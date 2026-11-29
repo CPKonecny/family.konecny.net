@@ -45964,6 +45964,446 @@
    ],
    "tier": "index",
    "url": "https://www.2manitowoc.com/vb1905.html"
+  },
+  "C1529": {
+   "ancestry_record_id": "24616306",
+   "change": 1795879803,
+   "cited_by": [
+    {
+     "id": "E1744",
+     "type": "event"
+    },
+    {
+     "id": "E1745",
+     "type": "event"
+    },
+    {
+     "id": "I0526",
+     "type": "person"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": null,
+    "iso": "1963-04",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2438121,
+    "text": "April 1963",
+    "year": 1963
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc70a4e6fc7cb3fd143ae89",
+   "id": "C1529",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0273"
+    }
+   ],
+   "notes": [
+    "N2426",
+    "N2427"
+   ],
+   "page": "Louis Haeger, SSN 346-20-9389, issued Illinois (before 1951)",
+   "proposal_file": "2026-11-28_100000_haeger-louis-f_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0293",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "index",
+   "url": "https://www.ancestry.com/search/collections/3693/records/24616306"
+  },
+  "C1530": {
+   "ancestry_record_id": "10773073",
+   "change": 1795879805,
+   "cited_by": [
+    {
+     "id": "E1746",
+     "type": "event"
+    },
+    {
+     "id": "E1747",
+     "type": "event"
+    },
+    {
+     "id": "I0527",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1942",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2430361,
+    "text": "1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc758617a4549b3f47ef928",
+   "id": "C1530",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0274"
+    }
+   ],
+   "notes": [
+    "N2428",
+    "N2429"
+   ],
+   "page": "Samuel Warren Melendy, Wisconsin, Fourth Registration (1942); serial number as on the card thumbnail not read",
+   "proposal_file": "2026-11-28_100010_melendy-samuel-warren_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0294",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/1002/records/10773073"
+  },
+  "C1531": {
+   "ancestry_record_id": "30721560",
+   "change": 1795879807,
+   "cited_by": [
+    {
+     "id": "E1748",
+     "type": "event"
+    },
+    {
+     "id": "E1749",
+     "type": "event"
+    },
+    {
+     "id": "I0528",
+     "type": "person"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": null,
+    "iso": "1972-03",
+    "modifier": null,
+    "month": 3,
+    "quality": null,
+    "sort": 2441378,
+    "text": "March 1972",
+    "year": 1972
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc795686be305f6a1d936b7",
+   "id": "C1531",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0275"
+    }
+   ],
+   "notes": [
+    "N2430",
+    "N2431"
+   ],
+   "page": "Max Jentsch, SSN 159-03-5338, issued Pennsylvania (before 1951); last residence 08028 Glassboro, Gloucester, New Jersey",
+   "proposal_file": "2026-11-28_100020_jentsch-max-russell_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0295",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "index",
+   "url": "https://www.ancestry.com/search/collections/3693/records/30721560"
+  },
+  "C1532": {
+   "ancestry_record_id": "208265",
+   "change": 1795879808,
+   "cited_by": [
+    {
+     "id": "I0526",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 20,
+    "iso": "1908-06-20",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2418113,
+    "text": "20 June 1908",
+    "year": 1908
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc7c1051fe3fe894c149621",
+   "id": "C1532",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0276"
+    }
+   ],
+   "notes": [
+    "N2432",
+    "N2433"
+   ],
+   "page": "First Saint John Lutheran Church, Chicago, Church Records 1899-1922, image 170 of 380 (62265_302022005619_0153-00240), marriage register p. 47, entry 2312",
+   "proposal_file": "2026-11-28_100001_haeger-louis-f_synod-marriage-1908-citation.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0296",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/208265:62265"
+  },
+  "C1533": {
+   "ancestry_record_id": "4765723",
+   "change": 1795879809,
+   "cited_by": [
+    {
+     "id": "I0526",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1910-04",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2418763,
+    "text": "April 1910",
+    "year": 1910
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc7de6725dbcb7a66de096b",
+   "id": "C1533",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0277"
+    }
+   ],
+   "notes": [
+    "N2434",
+    "N2435"
+   ],
+   "page": "Year: 1910; Census Place: Chicago Ward 15, Cook, Illinois; Enumeration District: 0732; Page: 18B (supplemental sheet); Louis F. Hager (head), Anne (wife), Armand (son); image 31111_4328152-00898",
+   "proposal_file": "2026-11-28_100002_haeger-louis-f_census-1910-citation.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0297",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/7884/records/4765723"
+  },
+  "C1534": {
+   "ancestry_record_id": "15560234",
+   "change": 1795879809,
+   "cited_by": [
+    {
+     "id": "I0526",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1920-01",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2422325,
+    "text": "January 1920",
+    "year": 1920
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc7feb12b9ceb371e8a0052",
+   "id": "C1534",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0278"
+    }
+   ],
+   "notes": [
+    "N2436",
+    "N2437"
+   ],
+   "page": "Year: 1920; Census Place: Chicago Ward 33, Cook (Chicago), Illinois; Enumeration District: 2098; Page: 20A; lines 9-12, Louis Haeger (head), Anna (wife), Armand (son), Leona (daughter); image 4300503_01047",
+   "proposal_file": "2026-11-28_100003_haeger-louis-f_census-1920-citation.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0298",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6061/records/15560234"
+  },
+  "C1535": {
+   "ancestry_record_id": "208265",
+   "change": 1795879810,
+   "cited_by": [
+    {
+     "id": "E1750",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 20,
+    "iso": "1908-06-20",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2418113,
+    "text": "20 June 1908",
+    "year": 1908
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc818dd3b144272dfea172c",
+   "id": "C1535",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0279"
+    }
+   ],
+   "notes": [
+    "N2438",
+    "N2439"
+   ],
+   "page": "First Saint John Lutheran Church, Chicago, Church Records 1899-1922, image 170 of 380 (62265_302022005619_0153-00240), marriage register p. 47, entry 2312",
+   "proposal_file": "2026-11-28_100004_haeger-louis-f_x_chill-anna_marriage.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0296",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/208265:62265"
+  },
+  "C1536": {
+   "ancestry_record_id": "57394200",
+   "change": 1795879811,
+   "cited_by": [
+    {
+     "id": "I0527",
+     "type": "person"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": null,
+    "iso": "1930-04",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2426068,
+    "text": "April 1930",
+    "year": 1930
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc84c577ef85754036e8ad5",
+   "id": "C1536",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0280"
+    }
+   ],
+   "notes": [
+    "N2441",
+    "N2442"
+   ],
+   "page": "Year: 1930; Census Place: Waukesha, Waukesha, Wisconsin; Ward 4; 854 Perkins; Samuel W Melendy (head)",
+   "proposal_file": "2026-11-28_100011_melendy-samuel-warren_census-1930-index-citation.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0299",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "index",
+   "url": "https://www.ancestry.com/search/collections/6224/records/57394200"
   }
  },
  "events": {
@@ -100663,6 +101103,307 @@
     "agent-proposed"
    ],
    "type": "Marriage"
+  },
+  "E1744": {
+   "attributes": [],
+   "change": 1795879803,
+   "citations": [
+    "C1529"
+   ],
+   "date": {
+    "day": 16,
+    "iso": "1885-09-16",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2409801,
+    "text": "16 September 1885",
+    "year": 1885
+   },
+   "description": "",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc7103b942f893e59eaff1",
+   "id": "E1744",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0526",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Birth"
+  },
+  "E1745": {
+   "attributes": [],
+   "change": 1795879803,
+   "citations": [
+    "C1529"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1963-04",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2438121,
+    "text": "April 1963",
+    "year": 1963
+   },
+   "description": "",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc7184cbb739510d3523c4",
+   "id": "E1745",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0526",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
+  },
+  "E1746": {
+   "attributes": [],
+   "change": 1795879805,
+   "citations": [
+    "C1530"
+   ],
+   "date": {
+    "day": 8,
+    "iso": "1887-02-08",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2410311,
+    "text": "8 February 1887",
+    "year": 1887
+   },
+   "description": "",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc76408267cb7165b4ad38f",
+   "id": "E1746",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0527",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0158",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Birth"
+  },
+  "E1747": {
+   "attributes": [],
+   "change": 1795879806,
+   "citations": [
+    "C1530"
+   ],
+   "date": {
+    "day": 13,
+    "iso": "1943-11-13",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2431042,
+    "text": "13 November 1943",
+    "year": 1943
+   },
+   "description": "",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc76c1e11cfdea617fa228c",
+   "id": "E1747",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0527",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0363",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
+  },
+  "E1748": {
+   "attributes": [],
+   "change": 1795879807,
+   "citations": [
+    "C1531"
+   ],
+   "date": {
+    "day": 20,
+    "iso": "1901-07-20",
+    "modifier": null,
+    "month": 7,
+    "quality": null,
+    "sort": 2415586,
+    "text": "20 July 1901",
+    "year": 1901
+   },
+   "description": "",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc79a0d3ba93ccc98a14465",
+   "id": "E1748",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0528",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Birth"
+  },
+  "E1749": {
+   "attributes": [],
+   "change": 1795879807,
+   "citations": [
+    "C1531"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1972-03",
+    "modifier": null,
+    "month": 3,
+    "quality": null,
+    "sort": 2441378,
+    "text": "March 1972",
+    "year": 1972
+   },
+   "description": "",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc79f9c1a6911ddb5b07c23",
+   "id": "E1749",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0528",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
+  },
+  "E1750": {
+   "attributes": [],
+   "change": 1795879810,
+   "citations": [
+    "C1535"
+   ],
+   "date": {
+    "day": 20,
+    "iso": "1908-06-20",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2418113,
+    "text": "20 June 1908",
+    "year": 1908
+   },
+   "description": "First Saint John Lutheran Church, Chicago",
+   "families": [
+    {
+     "family": "F0230",
+     "role": "Family"
+    }
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc81e993936ccb3cebb5a71",
+   "id": "E1750",
+   "media": [],
+   "notes": [],
+   "participants": [],
+   "place": "P0027",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Marriage"
   }
  },
  "families": {
@@ -108017,6 +108758,80 @@
    },
    "media": [],
    "mother": "I0513",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Married"
+  },
+  "F0230": {
+   "attributes": [],
+   "change": 1795879810,
+   "children": [],
+   "citations": [],
+   "events": [
+    {
+     "ref": "E1750",
+     "role": "Family"
+    }
+   ],
+   "father": "I0526",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc7275f640db30805c1b398",
+   "id": "F0230",
+   "marriage": {
+    "date": {
+     "day": 20,
+     "iso": "1908-06-20",
+     "modifier": null,
+     "month": 6,
+     "quality": null,
+     "sort": 2418113,
+     "text": "20 June 1908",
+     "year": 1908
+    },
+    "event": "E1750",
+    "place": "P0027",
+    "year": 1908
+   },
+   "media": [],
+   "mother": "I0517",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Married"
+  },
+  "F0231": {
+   "attributes": [],
+   "change": 1795879806,
+   "children": [],
+   "citations": [],
+   "events": [],
+   "father": "I0527",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc779344afd9b3e41e8ab37",
+   "id": "F0231",
+   "media": [],
+   "mother": "I0514",
    "notes": [],
    "provenance": [
     "agent-karel",
@@ -117250,6 +118065,270 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0273": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1529",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-11-28_100000_haeger-louis-f_add-person.jpg"
+   },
+   "checksum": "6e9a7ad671afe512d7509f404bb37ae5",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., Social Security Death Index, 1935-2014: Louis Haeger — Louis Haeger, SSN 346-20-9389, issued Illinois (before 1951)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc701e865c97c070e8667bc",
+   "id": "O0273",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0273",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0274": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1530",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-11-28_100010_melendy-samuel-warren_add-person.jpg"
+   },
+   "checksum": "47a50fd83025dd8bccec2a484d480025",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Registration Cards, 1942: Samuel Warren Melendy — Samuel Warren Melendy, Wisconsin, Fourth Registration (1942); serial number as on the card thumbnail not read",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc74c1242cd4f48e36c52a0",
+   "id": "O0274",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0274",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0275": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1531",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-11-28_100020_jentsch-max-russell_add-person.jpg"
+   },
+   "checksum": "4d486a64745b30ca29399522bf5055af",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., Social Security Death Index, 1935-2014: Max Jentsch — Max Jentsch, SSN 159-03-5338, issued Pennsylvania (before 1951); last residence 08028 Glassboro, Gloucester, New Jersey",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc78dda751b92a537dc41d7",
+   "id": "O0275",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0275",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0276": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1532",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-11-28_100001_haeger-louis-f_synod-marriage-1908-citation.jpg"
+   },
+   "checksum": "725b6ebdd6d7c6221397db2379ff9c6a",
+   "citations": [],
+   "date": null,
+   "desc": "Missouri Synod, U.S., Lutheran Church Records, 1851-1973: marriage of Louis Haeger and Anna Chill, 20 June 1908, First Saint John Lutheran Church, Chicago — First Saint John Lutheran Church, Chicago, Church Records 1899-1922, image 170 of 380 (62265_302022005619_0153-00240), marriage register p. 47, entry 2312",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc7b98e2c9afd3b3120d90c",
+   "id": "O0276",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0276",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0277": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1533",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-11-28_100002_haeger-louis-f_census-1910-citation.jpg"
+   },
+   "checksum": "6f73170e0029d97cb6e6f2027e796952",
+   "citations": [],
+   "date": null,
+   "desc": "1910 United States Census, Population Schedule, Illinois, Cook County, Chicago Ward 15, ED 732, sheet 18B — Year: 1910; Census Place: Chicago Ward 15, Cook, Illinois; Enumeration District: 0732; Page: 18B (supplemental sheet); Louis F. Hager (head), Anne (wife), Armand (son); image 31111_4328152-00898",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc7d65fe32a78d79962343",
+   "id": "O0277",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0277",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0278": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1534",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-11-28_100003_haeger-louis-f_census-1920-citation.jpg"
+   },
+   "checksum": "ba91673781e7cea763b02241751cf251",
+   "citations": [],
+   "date": null,
+   "desc": "1920 United States Census, Population Schedule, Illinois, Cook County, Chicago Ward 33, ED 2098, sheet 20A — Year: 1920; Census Place: Chicago Ward 33, Cook (Chicago), Illinois; Enumeration District: 2098; Page: 20A; lines 9-12, Louis Haeger (head), Anna (wife), Armand (son), Leona (daughter); image 4300503_01047",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc7f717172a61229445a0a",
+   "id": "O0278",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0278",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0279": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1535",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-11-28_100004_haeger-louis-f_x_chill-anna_marriage.jpg"
+   },
+   "checksum": "725b6ebdd6d7c6221397db2379ff9c6a",
+   "citations": [],
+   "date": null,
+   "desc": "Missouri Synod, U.S., Lutheran Church Records, 1851-1973: marriage of Louis Haeger and Anna Chill, 20 June 1908, First Saint John Lutheran Church, Chicago — First Saint John Lutheran Church, Chicago, Church Records 1899-1922, image 170 of 380 (62265_302022005619_0153-00240), marriage register p. 47, entry 2312",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc810722ef791c8ea143775",
+   "id": "O0279",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0279",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0280": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1536",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-11-28_100011_melendy-samuel-warren_census-1930-index-citation.jpg"
+   },
+   "checksum": "4c548f5f9c5ccd31bc7a9054f33838c0",
+   "citations": [],
+   "date": null,
+   "desc": "1930 United States Census, Waukesha, Waukesha County, Wisconsin: Samuel W Melendy (Ancestry index) — Year: 1930; Census Place: Waukesha, Waukesha, Wisconsin; Ward 4; 854 Perkins; Samuel W Melendy (head)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc841e432855fefbb98e3ff",
+   "id": "O0280",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0280",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -117261,21 +118340,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1359,
-   "events": 1506,
-   "families": 221,
-   "media": 256,
-   "notes": 1590,
-   "people": 520,
+   "citations": 1367,
+   "events": 1513,
+   "families": 223,
+   "media": 264,
+   "notes": 1609,
+   "people": 523,
    "places": 346,
-   "repositories": 58,
-   "sources": 282
+   "repositories": 63,
+   "sources": 289
   },
   "counts_people": {
-   "full": 376,
+   "full": 379,
    "living": 144
   },
-  "generated": "2026-11-28T08:17:02+00:00",
+  "generated": "2026-11-29T08:17:02+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -117300,7 +118379,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-11-28",
+  "today": "2026-11-29",
   "tree": "Konecny"
  },
  "notes": {
@@ -150876,6 +151955,367 @@
    "review": "unreviewed",
    "tags": [],
    "text": "2026-11-27 (karel): Marriage of Emil A. Schlundt 212819283584 (add_person 100040) and Martha Jentsch 212818335485 (I0513); the family is the one the applier makes from Emil's spouse link. Manitowoc County marriage index: 'Emil Aug Schlundt' and 'Martha Jentsch', both 08 Jun 1905, Vol 05 p. 0441. The 1910 census gives both as married 4 years, and the Manitowoc Herald News of 9 Jun 1925 reports that Mr. and Mrs. Emil Schlundt celebrated their twentieth wedding anniversary. Ancestry has Marriage 8 Jun 1905 on both profiles. Index tier.\nConflicts: [\"Ancestry gives the place as 'Manitowoc, Wisconsin, USA'; the index is the county register, so Manitowoc County is entered. No marriage record image yet.\"]",
+   "type": "Research"
+  },
+  "N2426": {
+   "attached_to": [
+    {
+     "id": "C1529",
+     "type": "citation"
+    }
+   ],
+   "change": 1795879803,
+   "flags": [],
+   "handle": "10555bc6fc9d391471046f07854e",
+   "html": "<p>Transcription (as written): Name Louis Haeger; Social Security Number 346-20-9389; Birth Date 16 Sep 1885; Issue Year Before 1951; Issue State Illinois; Death Date Apr 1963</p>",
+   "id": "N2426",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Name Louis Haeger; Social Security Number 346-20-9389; Birth Date 16 Sep 1885; Issue Year Before 1951; Issue State Illinois; Death Date Apr 1963",
+   "type": "Transcript"
+  },
+  "N2427": {
+   "attached_to": [
+    {
+     "id": "C1529",
+     "type": "citation"
+    }
+   ],
+   "change": 1795879803,
+   "flags": [],
+   "handle": "10555bc6ff077ec408b7dace7bc6",
+   "html": "<p>2026-11-28 (karel): Ancestry profile 212819503079 (tree 208290233, created 28 Nov 2026) shows Louis F. Haeger, M, b. 16 Sep 1885 (no place), d. Apr 1963 (no place), burial Concordia Cemetery, Forest Park, Cook, Illinois (Find a Grave 163565639), marriage 20 Jun 1908 Chicago, spouse Anna A. Chill 212818335906 (Gramps I0517). Attached there: SSDI 24616306 (this citation, his birth and death source: &#x27;Louis Haeger&#x27;, b. 16 Sep 1885, d. Apr 1963, SSN issued Illinois), the Missouri Synod marriage record 208265 (companion 100001; image 170 of 380, First Saint John Lutheran Church, Chicago, register entry 2312: &#x27;Louis Haeger | 16 Sept 1884 | Chicago, Ill. | 20 Juni 1908&#x27; with &#x27;Anna Chill | 18 Sept 1884&#x27;), 1910 census 4765723 (100002), 1920 census 15560234 (100003), and 1930 (6224, 83577707, Berwyn) and 1940 (2442, Berwyn) census residences (no screenshots, not filed). Anna&#x27;s Find a Grave 163565639 links her as spouse of Louis F. Haeger (m. 1908) and her 1975 Chicago Tribune obituary index gives &#x27;Spouse Louis F.&#x27;. Birth date and death month from SSDI, as on Ancestry. Checked the 28 Nov export (commit 544d1e2, generated 3:17 AM ET, 520 people / 221 families): no person with this Ancestry ID and no Haeger person; I0517 has families [] (child only in F0004), so the spouse link makes a new family (no add_family, no hand link). Born 1885, died 1963: private false.<br>Conflicts: [&quot;Birth year: SSDI 16 Sep 1885 (entered, as on Ancestry; agrees with the stone &#x27;1885&#x27; and 1920 census age 35) vs the marriage register 16 Sept 1884 (index age 23) vs 1910 census age 24 (about 1886). See research note 100005.&quot;, &#x27;The SSDI row names no middle initial or spouse; the match rests on birth 1885 + death April 1963 (Tribune obituary index 18 Apr 1963) + Illinois SSN: NEEDS REVIEW (Ancestry note).&#x27;, &#x27;No birth or death place entered (SSDI gives none; 1910/1920 censuses say Illinois; the register says Chicago).&#x27;]</p>",
+   "id": "N2427",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-28 (karel): Ancestry profile 212819503079 (tree 208290233, created 28 Nov 2026) shows Louis F. Haeger, M, b. 16 Sep 1885 (no place), d. Apr 1963 (no place), burial Concordia Cemetery, Forest Park, Cook, Illinois (Find a Grave 163565639), marriage 20 Jun 1908 Chicago, spouse Anna A. Chill 212818335906 (Gramps I0517). Attached there: SSDI 24616306 (this citation, his birth and death source: 'Louis Haeger', b. 16 Sep 1885, d. Apr 1963, SSN issued Illinois), the Missouri Synod marriage record 208265 (companion 100001; image 170 of 380, First Saint John Lutheran Church, Chicago, register entry 2312: 'Louis Haeger | 16 Sept 1884 | Chicago, Ill. | 20 Juni 1908' with 'Anna Chill | 18 Sept 1884'), 1910 census 4765723 (100002), 1920 census 15560234 (100003), and 1930 (6224, 83577707, Berwyn) and 1940 (2442, Berwyn) census residences (no screenshots, not filed). Anna's Find a Grave 163565639 links her as spouse of Louis F. Haeger (m. 1908) and her 1975 Chicago Tribune obituary index gives 'Spouse Louis F.'. Birth date and death month from SSDI, as on Ancestry. Checked the 28 Nov export (commit 544d1e2, generated 3:17 AM ET, 520 people / 221 families): no person with this Ancestry ID and no Haeger person; I0517 has families [] (child only in F0004), so the spouse link makes a new family (no add_family, no hand link). Born 1885, died 1963: private false.\nConflicts: [\"Birth year: SSDI 16 Sep 1885 (entered, as on Ancestry; agrees with the stone '1885' and 1920 census age 35) vs the marriage register 16 Sept 1884 (index age 23) vs 1910 census age 24 (about 1886). See research note 100005.\", 'The SSDI row names no middle initial or spouse; the match rests on birth 1885 + death April 1963 (Tribune obituary index 18 Apr 1963) + Illinois SSN: NEEDS REVIEW (Ancestry note).', 'No birth or death place entered (SSDI gives none; 1910/1920 censuses say Illinois; the register says Chicago).']",
+   "type": "Research"
+  },
+  "N2428": {
+   "attached_to": [
+    {
+     "id": "C1530",
+     "type": "citation"
+    }
+   ],
+   "change": 1795879804,
+   "flags": [],
+   "handle": "10555bc741076e30c5772729a76a",
+   "html": "<p>Transcription (as written): Ancestry record page with card image: Name Samuel Warren Melendy; Gender Male; Race White; Birth Date 8 Feb 1887; Birth Place Manitowoc, Wisconsin, USA; Residence Place Waukesha, Wisconsin, USA; Military Draft Date 1942; Next of Kin Alice Melendy. The card itself (thumbnail) is signed &#x27;Samuel Warren Melendy&#x27;.</p>",
+   "id": "N2428",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Ancestry record page with card image: Name Samuel Warren Melendy; Gender Male; Race White; Birth Date 8 Feb 1887; Birth Place Manitowoc, Wisconsin, USA; Residence Place Waukesha, Wisconsin, USA; Military Draft Date 1942; Next of Kin Alice Melendy. The card itself (thumbnail) is signed 'Samuel Warren Melendy'.",
+   "type": "Transcript"
+  },
+  "N2429": {
+   "attached_to": [
+    {
+     "id": "C1530",
+     "type": "citation"
+    }
+   ],
+   "change": 1795879805,
+   "flags": [],
+   "handle": "10555bc745f4783cc3d055c1115b",
+   "html": "<p>2026-11-28 (karel): Ancestry profile 212819503590 (tree 208290233, created 28 Nov 2026) shows Samuel Warren Melendy, M, b. 8 Feb 1887 Manitowoc, d. 13 Nov 1943 Waukesha, spouse Alice S. Jentsch 212818335498 (Gramps I0514), no marriage event. Attached there: the 1942 WWII draft registration card 10773073 (this citation: b. 8 Feb 1887 Manitowoc, Wisconsin, residence Waukesha, next of kin Alice Melendy; image is the Ancestry record page with the card thumbnail) and the 1930 census 57394200 (companion 100011: Samuel W Melendy, 43, cabinet maker, 854 Perkins, Waukesha, wife Alice S, 41). Alice&#x27;s Find a Grave 168419414 names her spouse Samuel Warren Melendy 1887–1943 (m. 1919); her father&#x27;s 1926 obituary lists &#x27;Mrs. Warren Melendy, Waukesha&#x27;; his brother Edward I. Melendy&#x27;s 1941 obituary names &#x27;S.W. Melendy of Waukesha&#x27;. Death date 13 Nov 1943 Waukesha as on Ancestry (Find a Grave 168419429; not attached, not filed as a citation). Checked the 28 Nov export (commit 544d1e2, generated 3:17 AM ET, 520 people / 221 families): no person with this Ancestry ID and no Melendy person; I0514 has families [] (child only in F0225), so the spouse link makes a new family. Born 1887, died 1943: private false.<br>Conflicts: [&#x27;Death day: Find a Grave 13 Nov 1943 (entered, as on Ancestry) vs the Wisconsin death record index and VA index, 12 Nov 1943; see research note 100012.&#x27;, &#x27;The VA index gives birth 8 Feb 1890; the draft card gives 8 Feb 1887 (entered).&#x27;, &#x27;Marriage not filed: a Wisconsin marriage 18 Dec 1919 Manitowoc is a lead only (not attached on Ancestry).&#x27;, &quot;Anna (Lodl) Jentsch&#x27;s 1952 obituary calls her daughter &#x27;Mrs. F. W. Melendy&#x27;; other sources say Warren / S.W.&quot;]</p>",
+   "id": "N2429",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-28 (karel): Ancestry profile 212819503590 (tree 208290233, created 28 Nov 2026) shows Samuel Warren Melendy, M, b. 8 Feb 1887 Manitowoc, d. 13 Nov 1943 Waukesha, spouse Alice S. Jentsch 212818335498 (Gramps I0514), no marriage event. Attached there: the 1942 WWII draft registration card 10773073 (this citation: b. 8 Feb 1887 Manitowoc, Wisconsin, residence Waukesha, next of kin Alice Melendy; image is the Ancestry record page with the card thumbnail) and the 1930 census 57394200 (companion 100011: Samuel W Melendy, 43, cabinet maker, 854 Perkins, Waukesha, wife Alice S, 41). Alice's Find a Grave 168419414 names her spouse Samuel Warren Melendy 1887–1943 (m. 1919); her father's 1926 obituary lists 'Mrs. Warren Melendy, Waukesha'; his brother Edward I. Melendy's 1941 obituary names 'S.W. Melendy of Waukesha'. Death date 13 Nov 1943 Waukesha as on Ancestry (Find a Grave 168419429; not attached, not filed as a citation). Checked the 28 Nov export (commit 544d1e2, generated 3:17 AM ET, 520 people / 221 families): no person with this Ancestry ID and no Melendy person; I0514 has families [] (child only in F0225), so the spouse link makes a new family. Born 1887, died 1943: private false.\nConflicts: ['Death day: Find a Grave 13 Nov 1943 (entered, as on Ancestry) vs the Wisconsin death record index and VA index, 12 Nov 1943; see research note 100012.', 'The VA index gives birth 8 Feb 1890; the draft card gives 8 Feb 1887 (entered).', 'Marriage not filed: a Wisconsin marriage 18 Dec 1919 Manitowoc is a lead only (not attached on Ancestry).', \"Anna (Lodl) Jentsch's 1952 obituary calls her daughter 'Mrs. F. W. Melendy'; other sources say Warren / S.W.\"]",
+   "type": "Research"
+  },
+  "N2430": {
+   "attached_to": [
+    {
+     "id": "C1531",
+     "type": "citation"
+    }
+   ],
+   "change": 1795879806,
+   "flags": [],
+   "handle": "10555bc78766216709d9e6fd0277",
+   "html": "<p>Transcription (as written): Name Max Jentsch; Social Security Number 159-03-5338; Birth Date 20 Jul 1901; Issue Year Before 1951; Issue State Pennsylvania; Last Residence 08028, Glassboro, Gloucester, New Jersey, USA; Death Date Mar 1972</p>",
+   "id": "N2430",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Name Max Jentsch; Social Security Number 159-03-5338; Birth Date 20 Jul 1901; Issue Year Before 1951; Issue State Pennsylvania; Last Residence 08028, Glassboro, Gloucester, New Jersey, USA; Death Date Mar 1972",
+   "type": "Transcript"
+  },
+  "N2431": {
+   "attached_to": [
+    {
+     "id": "C1531",
+     "type": "citation"
+    }
+   ],
+   "change": 1795879806,
+   "flags": [],
+   "handle": "10555bc78a8e452a53ecd9bad6e3",
+   "html": "<p>2026-11-28 (karel): Ancestry profile 212819503729 (tree 208290233, created 28 Nov 2026) shows Max Russell Jentsch, M, b. 20 Jul 1901 (no place), d. Mar 1972 (no place), son of Frank Jentsch 212818118177 (I0508) and Anna Lodl 212818118179 (I0509). Attached there: SSDI 30721560 (this citation: Max Jentsch, b. 20 Jul 1901, d. Mar 1972, SSN issued Pennsylvania, last residence 08028 Glassboro, Gloucester, New Jersey). The Glassboro residence matches &#x27;Max of Glassboro&#x27; in both parents&#x27; obituaries (Frank 1926: &#x27;Max of Glassboro, N.Y.&#x27; [sic]; Anna 1952: &#x27;Max of Glassboro, N.J.&#x27;). Checked the 28 Nov export (commit 544d1e2, generated 3:17 AM ET, 520 people / 221 families): no person with this Ancestry ID and no Max Jentsch person; No relations block on purpose: he is placed in the existing family F0225 by update_family 100021 in this batch (never add_family for an existing couple). Born 1901, died 1972: private false.<br>Conflicts: [&#x27;Find a Grave gives b. 28 Jul 1901 Manitowoc and d. 29 Mar 1972 Woodbury, New Jersey; SSDI gives 20 Jul 1901 and Mar 1972 (entered, as on Ancestry). See research note 100022.&#x27;, &quot;Identity by match (name + Glassboro residence + birth 1901 = Find a Grave &#x27;1901–1972&#x27;); index tier.&quot;]</p>",
+   "id": "N2431",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-28 (karel): Ancestry profile 212819503729 (tree 208290233, created 28 Nov 2026) shows Max Russell Jentsch, M, b. 20 Jul 1901 (no place), d. Mar 1972 (no place), son of Frank Jentsch 212818118177 (I0508) and Anna Lodl 212818118179 (I0509). Attached there: SSDI 30721560 (this citation: Max Jentsch, b. 20 Jul 1901, d. Mar 1972, SSN issued Pennsylvania, last residence 08028 Glassboro, Gloucester, New Jersey). The Glassboro residence matches 'Max of Glassboro' in both parents' obituaries (Frank 1926: 'Max of Glassboro, N.Y.' [sic]; Anna 1952: 'Max of Glassboro, N.J.'). Checked the 28 Nov export (commit 544d1e2, generated 3:17 AM ET, 520 people / 221 families): no person with this Ancestry ID and no Max Jentsch person; No relations block on purpose: he is placed in the existing family F0225 by update_family 100021 in this batch (never add_family for an existing couple). Born 1901, died 1972: private false.\nConflicts: ['Find a Grave gives b. 28 Jul 1901 Manitowoc and d. 29 Mar 1972 Woodbury, New Jersey; SSDI gives 20 Jul 1901 and Mar 1972 (entered, as on Ancestry). See research note 100022.', \"Identity by match (name + Glassboro residence + birth 1901 = Find a Grave '1901–1972'); index tier.\"]",
+   "type": "Research"
+  },
+  "N2432": {
+   "attached_to": [
+    {
+     "id": "C1532",
+     "type": "citation"
+    }
+   ],
+   "change": 1795879807,
+   "flags": [],
+   "handle": "10555bc7b39514305ebe62367dff",
+   "html": "<p>Transcription (as written): First Saint John Lutheran Church, Chicago; Church Records 1899-1922; marriage register page 47 [page number as read, top right], columns No. | Namen | Geburtstag | Geburtsort | Tag der Kopulation | Zeugen | Kopulator. Entry 2312 / 4: Louis Haeger | 16 Sept 1884 | Chicago, Ill. | 20 Juni 1908 | [witnesses not transcribed]. Anna Chill | 18 Sept 1884 | Chicago, Ill. | [same entry]. Ancestry index: Louis Haeger, age 23, birth 16 Sept 1884 Chicago, marriage 20 Juni 1908, spouse Anna Chill, First Saint John Lutheran Church, Chicago.</p>",
+   "id": "N2432",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): First Saint John Lutheran Church, Chicago; Church Records 1899-1922; marriage register page 47 [page number as read, top right], columns No. | Namen | Geburtstag | Geburtsort | Tag der Kopulation | Zeugen | Kopulator. Entry 2312 / 4: Louis Haeger | 16 Sept 1884 | Chicago, Ill. | 20 Juni 1908 | [witnesses not transcribed]. Anna Chill | 18 Sept 1884 | Chicago, Ill. | [same entry]. Ancestry index: Louis Haeger, age 23, birth 16 Sept 1884 Chicago, marriage 20 Juni 1908, spouse Anna Chill, First Saint John Lutheran Church, Chicago.",
+   "type": "Transcript"
+  },
+  "N2433": {
+   "attached_to": [
+    {
+     "id": "C1532",
+     "type": "citation"
+    }
+   ],
+   "change": 1795879807,
+   "flags": [],
+   "handle": "10555bc7b6a711e61c674de666d0",
+   "html": "<p>2026-11-28 (karel): Record-tier evidence for Louis F. Haeger (212819503079; companion to add_person 100000, applied after it): Missouri Synod, First Saint John Lutheran Church, Chicago, marriage register p. 47, entry 2312: &#x27;Louis Haeger | 16 Sept 1884 | Chicago, Ill. | 20 Juni 1908&#x27; with &#x27;Anna Chill | 18 Sept 1884 | Chicago, Ill.&#x27; (Anna I0517). Names his wife, so it is the relationship source for the spouse link; also the marriage source (event 100004). Ancestry record 208265 (index: age 23, b. 16 Sept 1884 Chicago) is attached to Louis. Image is a crop of register image 170 of 380 from the Ancestry viewer.<br>Conflicts: [&#x27;Birth 16 Sept 1884 here vs 16 Sep 1885 in the SSDI (entered); see research note 100005.&#x27;, &quot;Anna Chill&#x27;s birth is written 18 Sept 1884 here; her confirmation, SSDI and 1900 census give 1885.&quot;]</p>",
+   "id": "N2433",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-28 (karel): Record-tier evidence for Louis F. Haeger (212819503079; companion to add_person 100000, applied after it): Missouri Synod, First Saint John Lutheran Church, Chicago, marriage register p. 47, entry 2312: 'Louis Haeger | 16 Sept 1884 | Chicago, Ill. | 20 Juni 1908' with 'Anna Chill | 18 Sept 1884 | Chicago, Ill.' (Anna I0517). Names his wife, so it is the relationship source for the spouse link; also the marriage source (event 100004). Ancestry record 208265 (index: age 23, b. 16 Sept 1884 Chicago) is attached to Louis. Image is a crop of register image 170 of 380 from the Ancestry viewer.\nConflicts: ['Birth 16 Sept 1884 here vs 16 Sep 1885 in the SSDI (entered); see research note 100005.', \"Anna Chill's birth is written 18 Sept 1884 here; her confirmation, SSDI and 1900 census give 1885.\"]",
+   "type": "Research"
+  },
+  "N2434": {
+   "attached_to": [
+    {
+     "id": "C1533",
+     "type": "citation"
+    }
+   ],
+   "change": 1795879808,
+   "flags": [],
+   "handle": "10555bc7cf871fea271f06b7faaa",
+   "html": "<p>Transcription (as written): Thirteenth Census of the United States, 1910, Population (Supplemental sheet); Illinois; Cook; Chicago City, Ward 15; Tract 07 (part of); ED 732; sheet 18B. Hager, Louis F. | Head | M | W | 24 | M1 | 2 [years married] | Illinois | Ger. German | Ger. German | English | Stone cutter. Anne | Wife | F | W | 24 | M1 | 2 | 1 [born] | 1 [living] | Illinois | Ger. German | Ger. German. Armand | Son | M | W | 1 3/12 | S | Illinois | Illinois | Illinois. (Read from the Ancestry viewer screenshot; line numbers not read. Ancestry index: Louis F Hager, birth abt 1886 Illinois.)</p>",
+   "id": "N2434",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Thirteenth Census of the United States, 1910, Population (Supplemental sheet); Illinois; Cook; Chicago City, Ward 15; Tract 07 (part of); ED 732; sheet 18B. Hager, Louis F. | Head | M | W | 24 | M1 | 2 [years married] | Illinois | Ger. German | Ger. German | English | Stone cutter. Anne | Wife | F | W | 24 | M1 | 2 | 1 [born] | 1 [living] | Illinois | Ger. German | Ger. German. Armand | Son | M | W | 1 3/12 | S | Illinois | Illinois | Illinois. (Read from the Ancestry viewer screenshot; line numbers not read. Ancestry index: Louis F Hager, birth abt 1886 Illinois.)",
+   "type": "Transcript"
+  },
+  "N2435": {
+   "attached_to": [
+    {
+     "id": "C1533",
+     "type": "citation"
+    }
+   ],
+   "change": 1795879808,
+   "flags": [],
+   "handle": "10555bc7d288dc5e9c1bf48a01e",
+   "html": "<p>2026-11-28 (karel): Record-tier evidence for Louis F. Haeger (212819503079; companion to add_person 100000): 1910 census, Chicago Ward 15, ED 732, supplemental sheet 18B: &#x27;Hager, Louis F.&#x27;, head, 24, married once 2 years (fits June 1908), born Illinois, stone cutter, with Anne, wife, 24, married 2 years, and Armand, son, 1 3/12. Ancestry record 4765723 (indexed &#x27;Louis F Hager&#x27;, b. 1886) is attached to Louis. Image is a crop of the sheet from the Ancestry viewer.<br>Conflicts: [&quot;Indexed and written &#x27;Hager&#x27;.&quot;, &#x27;Age 24 gives about 1886, not 1885 or 1884.&#x27;]</p>",
+   "id": "N2435",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-28 (karel): Record-tier evidence for Louis F. Haeger (212819503079; companion to add_person 100000): 1910 census, Chicago Ward 15, ED 732, supplemental sheet 18B: 'Hager, Louis F.', head, 24, married once 2 years (fits June 1908), born Illinois, stone cutter, with Anne, wife, 24, married 2 years, and Armand, son, 1 3/12. Ancestry record 4765723 (indexed 'Louis F Hager', b. 1886) is attached to Louis. Image is a crop of the sheet from the Ancestry viewer.\nConflicts: [\"Indexed and written 'Hager'.\", 'Age 24 gives about 1886, not 1885 or 1884.']",
+   "type": "Research"
+  },
+  "N2436": {
+   "attached_to": [
+    {
+     "id": "C1534",
+     "type": "citation"
+    }
+   ],
+   "change": 1795879809,
+   "flags": [],
+   "handle": "10555bc7f10f4728102dafbb8e14",
+   "html": "<p>Transcription (as written): Fourteenth Census of the United States, 1920, Population; Illinois; Cook; Chicago, Ward 33; ED 2098; sheet 20A. Line 9: [house, dwelling and family numbers faint, not read] | Haeger, Louis | Head | O [owned] | M [mortgaged] | M | W | 35 | M | Illinois. Line 10: Anna | Wife | F | W | 35 | M. Line 11: Armand | Son | M | W | 11 | S. Line 12: Leona | Daughter | F | W | [age not read]. (Read from the Ancestry viewer screenshot. Ancestry index: Louis Haeger, birth abt 1885 Illinois.)</p>",
+   "id": "N2436",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Fourteenth Census of the United States, 1920, Population; Illinois; Cook; Chicago, Ward 33; ED 2098; sheet 20A. Line 9: [house, dwelling and family numbers faint, not read] | Haeger, Louis | Head | O [owned] | M [mortgaged] | M | W | 35 | M | Illinois. Line 10: Anna | Wife | F | W | 35 | M. Line 11: Armand | Son | M | W | 11 | S. Line 12: Leona | Daughter | F | W | [age not read]. (Read from the Ancestry viewer screenshot. Ancestry index: Louis Haeger, birth abt 1885 Illinois.)",
+   "type": "Transcript"
+  },
+  "N2437": {
+   "attached_to": [
+    {
+     "id": "C1534",
+     "type": "citation"
+    }
+   ],
+   "change": 1795879809,
+   "flags": [],
+   "handle": "10555bc7f406295d1880af1089e6",
+   "html": "<p>2026-11-28 (karel): Record-tier evidence for Louis F. Haeger (212819503079; companion to add_person 100000): 1920 census, Chicago Ward 33, ED 2098, sheet 20A, lines 9-12: &#x27;Haeger, Louis&#x27;, head, 35, married, born Illinois, home owned with mortgage, with Anna, wife, 35, Armand, son, 11, and Leona, daughter. Ancestry record 15560234 (b. abt 1885) is attached to Louis. Image is a crop of the sheet from the Ancestry viewer.<br>Conflicts: [&quot;Leona&#x27;s age and the house/dwelling numbers are faint and read with uncertainty.&quot;]</p>",
+   "id": "N2437",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-28 (karel): Record-tier evidence for Louis F. Haeger (212819503079; companion to add_person 100000): 1920 census, Chicago Ward 33, ED 2098, sheet 20A, lines 9-12: 'Haeger, Louis', head, 35, married, born Illinois, home owned with mortgage, with Anna, wife, 35, Armand, son, 11, and Leona, daughter. Ancestry record 15560234 (b. abt 1885) is attached to Louis. Image is a crop of the sheet from the Ancestry viewer.\nConflicts: [\"Leona's age and the house/dwelling numbers are faint and read with uncertainty.\"]",
+   "type": "Research"
+  },
+  "N2438": {
+   "attached_to": [
+    {
+     "id": "C1535",
+     "type": "citation"
+    }
+   ],
+   "change": 1795879810,
+   "flags": [],
+   "handle": "10555bc809b31b28ffff0b92dce6",
+   "html": "<p>Transcription (as written): First Saint John Lutheran Church, Chicago; Church Records 1899-1922; marriage register page 47 [page number as read, top right], columns No. | Namen | Geburtstag | Geburtsort | Tag der Kopulation | Zeugen | Kopulator. Entry 2312 / 4: Louis Haeger | 16 Sept 1884 | Chicago, Ill. | 20 Juni 1908 | [witnesses not transcribed]. Anna Chill | 18 Sept 1884 | Chicago, Ill. | [same entry]. Ancestry index: Louis Haeger, age 23, birth 16 Sept 1884 Chicago, marriage 20 Juni 1908, spouse Anna Chill, First Saint John Lutheran Church, Chicago.</p>",
+   "id": "N2438",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): First Saint John Lutheran Church, Chicago; Church Records 1899-1922; marriage register page 47 [page number as read, top right], columns No. | Namen | Geburtstag | Geburtsort | Tag der Kopulation | Zeugen | Kopulator. Entry 2312 / 4: Louis Haeger | 16 Sept 1884 | Chicago, Ill. | 20 Juni 1908 | [witnesses not transcribed]. Anna Chill | 18 Sept 1884 | Chicago, Ill. | [same entry]. Ancestry index: Louis Haeger, age 23, birth 16 Sept 1884 Chicago, marriage 20 Juni 1908, spouse Anna Chill, First Saint John Lutheran Church, Chicago.",
+   "type": "Transcript"
+  },
+  "N2439": {
+   "attached_to": [
+    {
+     "id": "C1535",
+     "type": "citation"
+    }
+   ],
+   "change": 1795879810,
+   "flags": [],
+   "handle": "10555bc80cf4751fff7388366bdb",
+   "html": "<p>2026-11-28 (karel): Marriage of Louis F. Haeger 212819503079 (add_person 100000) and Anna A. Chill 212818335906 (I0517); the family is the one the applier makes from Louis&#x27;s spouse link. Missouri Synod record 208265 (image attached on Ancestry to both): First Saint John Lutheran Church, Chicago, entry 2312, &#x27;Tag der Kopulation 20 Juni 1908&#x27;, Louis Haeger and Anna Chill, both born Chicago, Ill. The 1910 census gives both as married 2 years. Ancestry has Marriage 20 Jun 1908 Chicago on Louis&#x27;s profile. Record tier.<br>Conflicts: [&quot;The register gives both birth dates as 1884 (Louis 16 Sept, Anna 18 Sept); Anna&#x27;s other records give 1885 (see Anna&#x27;s 25 Nov research note).&quot;]</p>",
+   "id": "N2439",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-28 (karel): Marriage of Louis F. Haeger 212819503079 (add_person 100000) and Anna A. Chill 212818335906 (I0517); the family is the one the applier makes from Louis's spouse link. Missouri Synod record 208265 (image attached on Ancestry to both): First Saint John Lutheran Church, Chicago, entry 2312, 'Tag der Kopulation 20 Juni 1908', Louis Haeger and Anna Chill, both born Chicago, Ill. The 1910 census gives both as married 2 years. Ancestry has Marriage 20 Jun 1908 Chicago on Louis's profile. Record tier.\nConflicts: [\"The register gives both birth dates as 1884 (Louis 16 Sept, Anna 18 Sept); Anna's other records give 1885 (see Anna's 25 Nov research note).\"]",
+   "type": "Research"
+  },
+  "N2440": {
+   "attached_to": [
+    {
+     "id": "I0526",
+     "type": "person"
+    }
+   ],
+   "change": 1795879810,
+   "flags": [],
+   "handle": "10555bc829ec75b645cba9bb2e5a",
+   "html": "<p>2026-11-28 (karel): RESEARCH NOTE — Louis F. Haeger (1885–1963), husband of Anna A. (Chill) Haeger. 28 Nov 2026.<br>Birth year conflict: the Social Security Death Index (Louis Haeger, SSN issued Illinois) gives 16 Sep 1885, matching the gravestone &#x27;1885&#x27; (Find a Grave 163565639) and his age 35 in the January 1920 census. The 1908 Missouri Synod marriage register (First Saint John Lutheran Church, Chicago, entry 2312) gives 16 Sept 1884, Chicago, and the 1910 census age 24 points to about 1886. 16 Sep 1885 is entered; the day (16 September) agrees in both dated sources.<br>NEEDS REVIEW: the SSDI row has no middle initial or spouse. It is matched to Louis F. by birth 1885, death April 1963 (Chicago Tribune obituary index, 18 Apr 1963) and the Illinois SSN; Anna&#x27;s own SSDI row is in the same index.<br>Census: 1910 Chicago Ward 15 &#x27;Louis F. Hager&#x27;, 24, stone cutter, wife Anne, son Armand; 1920 Chicago Ward 33, wife Anna, son Armand (11) and daughter Leona; 1930 and 1940 in Berwyn, Illinois (attached on Ancestry for residence only).<br>Burial: Concordia Cemetery, Forest Park, Cook County, Illinois, Section 10 (Find a Grave 163565639; not filed as an event).<br>Still open: a Cook County birth record (1884 or 1885), his death certificate or Tribune obituary text, and the children Armand and Leona.</p><p>Tier: ai-draft</p>",
+   "id": "N2440",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-28 (karel): RESEARCH NOTE — Louis F. Haeger (1885–1963), husband of Anna A. (Chill) Haeger. 28 Nov 2026.\nBirth year conflict: the Social Security Death Index (Louis Haeger, SSN issued Illinois) gives 16 Sep 1885, matching the gravestone '1885' (Find a Grave 163565639) and his age 35 in the January 1920 census. The 1908 Missouri Synod marriage register (First Saint John Lutheran Church, Chicago, entry 2312) gives 16 Sept 1884, Chicago, and the 1910 census age 24 points to about 1886. 16 Sep 1885 is entered; the day (16 September) agrees in both dated sources.\nNEEDS REVIEW: the SSDI row has no middle initial or spouse. It is matched to Louis F. by birth 1885, death April 1963 (Chicago Tribune obituary index, 18 Apr 1963) and the Illinois SSN; Anna's own SSDI row is in the same index.\nCensus: 1910 Chicago Ward 15 'Louis F. Hager', 24, stone cutter, wife Anne, son Armand; 1920 Chicago Ward 33, wife Anna, son Armand (11) and daughter Leona; 1930 and 1940 in Berwyn, Illinois (attached on Ancestry for residence only).\nBurial: Concordia Cemetery, Forest Park, Cook County, Illinois, Section 10 (Find a Grave 163565639; not filed as an event).\nStill open: a Cook County birth record (1884 or 1885), his death certificate or Tribune obituary text, and the children Armand and Leona.\n\nTier: ai-draft",
+   "type": "Research"
+  },
+  "N2441": {
+   "attached_to": [
+    {
+     "id": "C1536",
+     "type": "citation"
+    }
+   ],
+   "change": 1795879811,
+   "flags": [],
+   "handle": "10555bc839f97caf180e1f884857",
+   "html": "<p>Transcription (as written): Name Samuel W Melendy; Birth Year abt 1887; Gender Male; Race White; Age in 1930 43; Birthplace Wisconsin; Marital Status Married; Relation to Head of House Head; Home in 1930 Waukesha, Waukesha, Wisconsin, USA; Street Address Perkins; Ward of City 4th; House Number 854; Occupation cabinet maker; household member Alice S Melendy, wife, 41 (index).</p>",
+   "id": "N2441",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Name Samuel W Melendy; Birth Year abt 1887; Gender Male; Race White; Age in 1930 43; Birthplace Wisconsin; Marital Status Married; Relation to Head of House Head; Home in 1930 Waukesha, Waukesha, Wisconsin, USA; Street Address Perkins; Ward of City 4th; House Number 854; Occupation cabinet maker; household member Alice S Melendy, wife, 41 (index).",
+   "type": "Transcript"
+  },
+  "N2442": {
+   "attached_to": [
+    {
+     "id": "C1536",
+     "type": "citation"
+    }
+   ],
+   "change": 1795879811,
+   "flags": [],
+   "handle": "10555bc83d3d17c9a8b18ad59085",
+   "html": "<p>2026-11-28 (karel): Index evidence for Samuel Warren Melendy (212819503590; companion to add_person 100010, applied after it): 1930 census index, Waukesha, 854 Perkins, ward 4: Samuel W Melendy, head, 43 (fits Feb 1887), married, born Wisconsin, cabinet maker, with Alice S, wife, 41 (Alice I0514 b. Aug 1888). Ancestry record 57394200 is attached to Samuel. Image is the Ancestry index page screenshot (no census image captured), so index tier.</p>",
+   "id": "N2442",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-28 (karel): Index evidence for Samuel Warren Melendy (212819503590; companion to add_person 100010, applied after it): 1930 census index, Waukesha, 854 Perkins, ward 4: Samuel W Melendy, head, 43 (fits Feb 1887), married, born Wisconsin, cabinet maker, with Alice S, wife, 41 (Alice I0514 b. Aug 1888). Ancestry record 57394200 is attached to Samuel. Image is the Ancestry index page screenshot (no census image captured), so index tier.",
+   "type": "Research"
+  },
+  "N2443": {
+   "attached_to": [
+    {
+     "id": "I0527",
+     "type": "person"
+    }
+   ],
+   "change": 1795879812,
+   "flags": [],
+   "handle": "10555bc85a0915c5b38bcd618216",
+   "html": "<p>2026-11-28 (karel): RESEARCH NOTE — Samuel Warren Melendy (1887–1943), husband of Alice S. (Jentsch) Melendy. 28 Nov 2026.<br>Death day conflict: Find a Grave 168419429 (Prairie Home Cemetery, Waukesha, Section 7, Block A, Lot 357, the same lot as Alice) gives 13 Nov 1943, Waukesha. The Wisconsin death record index and the VA (BIRLS) index give 12 Nov 1943. 13 Nov 1943 is entered for now, as on Ancestry; the Wisconsin death certificate should settle it.<br>Birth: the 1942 WWII draft card gives 8 Feb 1887, Manitowoc (entered); the VA index gives 8 Feb 1890; the 1930 census age 43 fits 1887.<br>Name: he appears as Samuel Warren, Samuel W., S.W., Sam and Warren Melendy (&#x27;Mrs. Warren Melendy&#x27; in Frank Jentsch&#x27;s 1926 obituary; &#x27;Mrs. F. W. Melendy&#x27; in Anna Jentsch&#x27;s 1952 obituary, probably a slip).<br>Lead, not filed: a Wisconsin marriage of Samuel Melendy and Alice Jentsch on 18 Dec 1919 at Manitowoc (Find a Grave says m. 1919); no marriage event until the record is attached.<br>Find a Grave names his parents Arthur Bryant Melendy and Elizabeth (Libbie) Stuart and a son Warren A. Melendy; not added.</p><p>Tier: ai-draft</p>",
+   "id": "N2443",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-28 (karel): RESEARCH NOTE — Samuel Warren Melendy (1887–1943), husband of Alice S. (Jentsch) Melendy. 28 Nov 2026.\nDeath day conflict: Find a Grave 168419429 (Prairie Home Cemetery, Waukesha, Section 7, Block A, Lot 357, the same lot as Alice) gives 13 Nov 1943, Waukesha. The Wisconsin death record index and the VA (BIRLS) index give 12 Nov 1943. 13 Nov 1943 is entered for now, as on Ancestry; the Wisconsin death certificate should settle it.\nBirth: the 1942 WWII draft card gives 8 Feb 1887, Manitowoc (entered); the VA index gives 8 Feb 1890; the 1930 census age 43 fits 1887.\nName: he appears as Samuel Warren, Samuel W., S.W., Sam and Warren Melendy ('Mrs. Warren Melendy' in Frank Jentsch's 1926 obituary; 'Mrs. F. W. Melendy' in Anna Jentsch's 1952 obituary, probably a slip).\nLead, not filed: a Wisconsin marriage of Samuel Melendy and Alice Jentsch on 18 Dec 1919 at Manitowoc (Find a Grave says m. 1919); no marriage event until the record is attached.\nFind a Grave names his parents Arthur Bryant Melendy and Elizabeth (Libbie) Stuart and a son Warren A. Melendy; not added.\n\nTier: ai-draft",
+   "type": "Research"
+  },
+  "N2444": {
+   "attached_to": [
+    {
+     "id": "I0528",
+     "type": "person"
+    }
+   ],
+   "change": 1795879812,
+   "flags": [],
+   "handle": "10555bc8666e499d8ad7c11d326b",
+   "html": "<p>2026-11-28 (karel): RESEARCH NOTE — Max Russell Jentsch (1901–1972), son of Frank Jentsch and Anna (Lodl) Jentsch. 28 Nov 2026.<br>Date conflict: the Social Security Death Index (Max Jentsch, SSN issued Pennsylvania, last residence Glassboro, Gloucester County, New Jersey) gives born 20 Jul 1901, died Mar 1972. Find a Grave gives born 28 Jul 1901, Manitowoc, and died 29 Mar 1972, Woodbury, New Jersey. The SSDI dates are entered for now, as on Ancestry; a birth record or death certificate should settle the day of birth.<br>Relationship: both parents&#x27; obituaries name a son &#x27;Max of Glassboro&#x27; (Frank 1926, printed &#x27;N.Y.&#x27;; Anna 1952, &#x27;N.J.&#x27;); his sister Alice&#x27;s Find a Grave lists &#x27;Max Russell Jentsch Sr 1901–1972&#x27;.<br>Still open: 1910/1920 Manitowoc census rows, his wife and children (he is &#x27;Sr.&#x27; on Find a Grave), and a New Jersey obituary.</p><p>Tier: ai-draft</p>",
+   "id": "N2444",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-28 (karel): RESEARCH NOTE — Max Russell Jentsch (1901–1972), son of Frank Jentsch and Anna (Lodl) Jentsch. 28 Nov 2026.\nDate conflict: the Social Security Death Index (Max Jentsch, SSN issued Pennsylvania, last residence Glassboro, Gloucester County, New Jersey) gives born 20 Jul 1901, died Mar 1972. Find a Grave gives born 28 Jul 1901, Manitowoc, and died 29 Mar 1972, Woodbury, New Jersey. The SSDI dates are entered for now, as on Ancestry; a birth record or death certificate should settle the day of birth.\nRelationship: both parents' obituaries name a son 'Max of Glassboro' (Frank 1926, printed 'N.Y.'; Anna 1952, 'N.J.'); his sister Alice's Find a Grave lists 'Max Russell Jentsch Sr 1901–1972'.\nStill open: 1910/1920 Manitowoc census rows, his wife and children (he is 'Sr.' on Find a Grave), and a New Jersey obituary.\n\nTier: ai-draft",
    "type": "Research"
   }
  },
@@ -187550,7 +188990,7 @@
     "type": "Birth",
     "year": 1888
    },
-   "change": 1795618921,
+   "change": 1795879806,
    "citations": [
     "C1477"
    ],
@@ -187580,7 +189020,9 @@
      "role": "Primary"
     }
    ],
-   "families": [],
+   "families": [
+    "F0231"
+   ],
    "flags": [
     "agent-proposed"
    ],
@@ -187824,7 +189266,7 @@
     "type": "Birth",
     "year": 1885
    },
-   "change": 1795618922,
+   "change": 1795879804,
    "citations": [
     "C1480",
     "C1481"
@@ -187855,7 +189297,9 @@
      "role": "Primary"
     }
    ],
-   "families": [],
+   "families": [
+    "F0230"
+   ],
    "flags": [
     "agent-proposed"
    ],
@@ -188483,6 +189927,278 @@
    "urls": [],
    "xref": {
     "ancestry": "212819283584"
+   }
+  },
+  "I0526": {
+   "alt_names": [],
+   "attributes": [],
+   "birth": {
+    "date": {
+     "day": 16,
+     "iso": "1885-09-16",
+     "modifier": null,
+     "month": 9,
+     "quality": null,
+     "sort": 2409801,
+     "text": "16 September 1885",
+     "year": 1885
+    },
+    "event": "E1744",
+    "place": null,
+    "type": "Birth",
+    "year": 1885
+   },
+   "change": 1795879811,
+   "citations": [
+    "C1529",
+    "C1532",
+    "C1533",
+    "C1534"
+   ],
+   "death": {
+    "date": {
+     "day": null,
+     "iso": "1963-04",
+     "modifier": null,
+     "month": 4,
+     "quality": null,
+     "sort": 2438121,
+     "text": "April 1963",
+     "year": 1963
+    },
+    "event": "E1745",
+    "place": null,
+    "type": "Death",
+    "year": 1963
+   },
+   "events": [
+    {
+     "ref": "E1744",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1745",
+     "role": "Primary"
+    }
+   ],
+   "families": [
+    "F0230"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "M",
+   "handle": "10555bc71f94122a7b5fadcea8b",
+   "id": "I0526",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Louis F. Haeger",
+    "first": "Louis F.",
+    "nick": "",
+    "prefix": "",
+    "sort": "Haeger, Louis F.",
+    "suffix": "",
+    "surname": "Haeger",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [
+    "N2440"
+   ],
+   "parents": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "ancestry": "212819503079"
+   }
+  },
+  "I0527": {
+   "alt_names": [],
+   "attributes": [],
+   "birth": {
+    "date": {
+     "day": 8,
+     "iso": "1887-02-08",
+     "modifier": null,
+     "month": 2,
+     "quality": null,
+     "sort": 2410311,
+     "text": "8 February 1887",
+     "year": 1887
+    },
+    "event": "E1746",
+    "place": "P0158",
+    "type": "Birth",
+    "year": 1887
+   },
+   "change": 1795879812,
+   "citations": [
+    "C1530",
+    "C1536"
+   ],
+   "death": {
+    "date": {
+     "day": 13,
+     "iso": "1943-11-13",
+     "modifier": null,
+     "month": 11,
+     "quality": null,
+     "sort": 2431042,
+     "text": "13 November 1943",
+     "year": 1943
+    },
+    "event": "E1747",
+    "place": "P0363",
+    "type": "Death",
+    "year": 1943
+   },
+   "events": [
+    {
+     "ref": "E1746",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1747",
+     "role": "Primary"
+    }
+   ],
+   "families": [
+    "F0231"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "M",
+   "handle": "10555bc7722729b666cac36b0b22",
+   "id": "I0527",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Samuel Warren Melendy",
+    "first": "Samuel Warren",
+    "nick": "",
+    "prefix": "",
+    "sort": "Melendy, Samuel Warren",
+    "suffix": "",
+    "surname": "Melendy",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [
+    "N2443"
+   ],
+   "parents": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "ancestry": "212819503590"
+   }
+  },
+  "I0528": {
+   "alt_names": [],
+   "attributes": [],
+   "birth": {
+    "date": {
+     "day": 20,
+     "iso": "1901-07-20",
+     "modifier": null,
+     "month": 7,
+     "quality": null,
+     "sort": 2415586,
+     "text": "20 July 1901",
+     "year": 1901
+    },
+    "event": "E1748",
+    "place": null,
+    "type": "Birth",
+    "year": 1901
+   },
+   "change": 1795879812,
+   "citations": [
+    "C1531"
+   ],
+   "death": {
+    "date": {
+     "day": null,
+     "iso": "1972-03",
+     "modifier": null,
+     "month": 3,
+     "quality": null,
+     "sort": 2441378,
+     "text": "March 1972",
+     "year": 1972
+    },
+    "event": "E1749",
+    "place": null,
+    "type": "Death",
+    "year": 1972
+   },
+   "events": [
+    {
+     "ref": "E1748",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1749",
+     "role": "Primary"
+    }
+   ],
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "M",
+   "handle": "10555bc7a4b5386e8af9ecb7b453",
+   "id": "I0528",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Max Russell Jentsch",
+    "first": "Max Russell",
+    "nick": "",
+    "prefix": "",
+    "sort": "Jentsch, Max Russell",
+    "suffix": "",
+    "surname": "Jentsch",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [
+    "N2444"
+   ],
+   "parents": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "ancestry": "212819503729"
    }
   }
  },
@@ -198539,6 +200255,46 @@
    "notes": [],
    "type": "Archive",
    "urls": []
+  },
+  "R0059": {
+   "handle": "10555bc6f4ecbe6e982c0d58f6d",
+   "id": "R0059",
+   "name": "Social Security Administration, Death Master File; Ancestry.com, U.S., Social Security Death Index, 1935-2014 (collection 3693), index",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0060": {
+   "handle": "10555bc735214dae07ff02801079",
+   "id": "R0060",
+   "name": "National Archives at St. Louis; World War II Draft Cards (Fourth Registration) for the State of Wisconsin; Record Group 147; Ancestry.com, U.S., World War II Draft Registration Cards, 1942 (collection 1002)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0061": {
+   "handle": "10555bc7abfe70e03936f8ba8838",
+   "id": "R0061",
+   "name": "Concordia Historical Institute (Lutheran Church-Missouri Synod) records; Ancestry.com, Missouri Synod, U.S., Lutheran Church Records, 1851-1973 (collection 62265)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0062": {
+   "handle": "10555bc7e9bf5d6e0bcbdaf1920c",
+   "id": "R0062",
+   "name": "National Archives and Records Administration (NARA), microfilm T625; Ancestry.com, 1920 United States Federal Census (collection 6061)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0063": {
+   "handle": "10555bc8327c1cfe5fa0eeaed85a",
+   "id": "R0063",
+   "name": "National Archives and Records Administration (NARA), microfilm T626; Ancestry.com, 1930 United States Federal Census (collection 6224), index",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
   }
  },
  "sources": {
@@ -207794,6 +209550,238 @@
     "agent-proposed"
    ],
    "title": "Manitowoc County, Wisconsin, marriages, Vol. B 1905 (library microfiche index, 2manitowoc.com)"
+  },
+  "S0293": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1529"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc6f8e56a0f844affcef63d",
+   "id": "S0293",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0059"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., Social Security Death Index, 1935-2014: Louis Haeger"
+  },
+  "S0294": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1530"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc73a52d1fc32fb6ca0b61",
+   "id": "S0294",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0060"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., World War II Draft Registration Cards, 1942: Samuel Warren Melendy"
+  },
+  "S0295": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1531"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc782d457fe7029401e7022",
+   "id": "S0295",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0059"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., Social Security Death Index, 1935-2014: Max Jentsch"
+  },
+  "S0296": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1532",
+    "C1535"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc7af551495de8fc5570027",
+   "id": "S0296",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0061"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Missouri Synod, U.S., Lutheran Church Records, 1851-1973: marriage of Louis Haeger and Anna Chill, 20 June 1908, First Saint John Lutheran Church, Chicago"
+  },
+  "S0297": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1533"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc7cb7b1cfe302458551eea",
+   "id": "S0297",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0055"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "1910 United States Census, Population Schedule, Illinois, Cook County, Chicago Ward 15, ED 732, sheet 18B"
+  },
+  "S0298": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1534"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc7ed4e614d0037ad3b2de2",
+   "id": "S0298",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0062"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "1920 United States Census, Population Schedule, Illinois, Cook County, Chicago Ward 33, ED 2098, sheet 20A"
+  },
+  "S0299": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1536"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10555bc8361764381b3022c244e8",
+   "id": "S0299",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0063"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "1930 United States Census, Waukesha, Waukesha County, Wisconsin: Samuel W Melendy (Ancestry index)"
   }
  }
 }
