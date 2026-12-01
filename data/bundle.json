@@ -46404,6 +46404,58 @@
    ],
    "tier": "index",
    "url": "https://www.ancestry.com/search/collections/6224/records/57394200"
+  },
+  "C1537": {
+   "ancestry_record_id": "12640131",
+   "change": 1796050803,
+   "cited_by": [
+    {
+     "id": "E1751",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 4,
+    "iso": "1837-09-04",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2392257,
+    "text": "4 September 1837",
+    "year": 1837
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1055c1b38b598cd157319482724",
+   "id": "C1537",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0281"
+    }
+   ],
+   "notes": [
+    "N2445",
+    "N2446"
+   ],
+   "page": "Institut Généalogique Drouin; Montreal, Quebec, Canada; Drouin Collection; Author: Gabriel Drouin, Comp. Dunham, Church of England, 1837, image 13 of 18 (d13p_32440662), sixth leaf; record 12640131 (indexed 'Abigait [Abigail] Wood')",
+   "proposal_file": "2026-11-30_100000_church-abigail_burial-1837.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0300",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/12640131:1091"
   }
  },
  "events": {
@@ -101404,6 +101456,49 @@
     "agent-proposed"
    ],
    "type": "Marriage"
+  },
+  "E1751": {
+   "attributes": [],
+   "change": 1796050803,
+   "citations": [
+    "C1537"
+   ],
+   "date": {
+    "day": 4,
+    "iso": "1837-09-04",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2392257,
+    "text": "4 September 1837",
+    "year": 1837
+   },
+   "description": "Dunham Church of England (Anglican) burial register 1837, sixth leaf: Abigail, wife of Samuel Wood Esquire, of Farnham, died 2 Sep 1837, buried 4 Sep 1837; Chas. C. Cotton, Minister.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1055c1b3953318bbe50514de4626",
+   "id": "E1751",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0123",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0372",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Burial"
   }
  },
  "families": {
@@ -118329,6 +118424,39 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0281": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1537",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-11-30_100000_church-abigail_burial-1837.jpg"
+   },
+   "checksum": "9919df36fcfd4a1815c8b82c7be505e7",
+   "citations": [],
+   "date": null,
+   "desc": "Quebec, Canada, Vital and Church Records (Drouin Collection), 1621-1968 — Institut Généalogique Drouin; Montreal, Quebec, Canada; Drouin Collection; Author: Gabriel Drouin, Comp. Dunham, Church of England, 1837, image 13 of 18 (d13p_32440662), sixth leaf; record 12640131 (indexed 'Abigait [Abigail] Wood')",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1055c1b382ef417b63e4ac535833",
+   "id": "O0281",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0281",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -118340,21 +118468,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1367,
-   "events": 1513,
+   "citations": 1368,
+   "events": 1514,
    "families": 223,
-   "media": 264,
-   "notes": 1609,
+   "media": 265,
+   "notes": 1611,
    "people": 523,
-   "places": 346,
-   "repositories": 63,
-   "sources": 289
+   "places": 347,
+   "repositories": 64,
+   "sources": 290
   },
   "counts_people": {
    "full": 379,
    "living": 144
   },
-  "generated": "2026-11-30T08:17:16+00:00",
+  "generated": "2026-12-01T08:17:02+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -118379,7 +118507,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-11-30",
+  "today": "2026-12-01",
   "tree": "Konecny"
  },
  "notes": {
@@ -152317,6 +152445,44 @@
    "tags": [],
    "text": "2026-11-28 (karel): RESEARCH NOTE — Max Russell Jentsch (1901–1972), son of Frank Jentsch and Anna (Lodl) Jentsch. 28 Nov 2026.\nDate conflict: the Social Security Death Index (Max Jentsch, SSN issued Pennsylvania, last residence Glassboro, Gloucester County, New Jersey) gives born 20 Jul 1901, died Mar 1972. Find a Grave gives born 28 Jul 1901, Manitowoc, and died 29 Mar 1972, Woodbury, New Jersey. The SSDI dates are entered for now, as on Ancestry; a birth record or death certificate should settle the day of birth.\nRelationship: both parents' obituaries name a son 'Max of Glassboro' (Frank 1926, printed 'N.Y.'; Anna 1952, 'N.J.'); his sister Alice's Find a Grave lists 'Max Russell Jentsch Sr 1901–1972'.\nStill open: 1910/1920 Manitowoc census rows, his wife and children (he is 'Sr.' on Find a Grave), and a New Jersey obituary.\n\nTier: ai-draft",
    "type": "Research"
+  },
+  "N2445": {
+   "attached_to": [
+    {
+     "id": "C1537",
+     "type": "citation"
+    }
+   ],
+   "change": 1796050803,
+   "flags": [],
+   "handle": "1055c1b37cbd2b789d2e84ee44a9",
+   "html": "<p>Transcription (as written): On this fourth of September, eighteen hundred and thirty seven, Abigail, Wife of Samuel Wood Esquire, of Farnham, deceased the second instant, was buried this day in presence of the following persons, by me, Chas. C. Cotton, Minister. [Witnesses] Sheldon Wells, Alfred Nash.</p>",
+   "id": "N2445",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): On this fourth of September, eighteen hundred and thirty seven, Abigail, Wife of Samuel Wood Esquire, of Farnham, deceased the second instant, was buried this day in presence of the following persons, by me, Chas. C. Cotton, Minister. [Witnesses] Sheldon Wells, Alfred Nash.",
+   "type": "Transcript"
+  },
+  "N2446": {
+   "attached_to": [
+    {
+     "id": "C1537",
+     "type": "citation"
+    }
+   ],
+   "change": 1796050803,
+   "flags": [],
+   "handle": "1055c1b37fe2278b558e0e77d7b1",
+   "html": "<p>2026-11-30 (karel): Harvest job H006 (30 Nov 2026). New Burial event for Abigail (Church) Wood, I0123. Register entry names her as wife of Samuel Wood Esquire of Farnham and agrees with the existing death date 2 Sep 1837 (&#x27;deceased the second instant&#x27;). Ancestry record 12640131 attached to Abigail Church (212735895871) on 30 Nov 2026 with the Burial fact only; Death fact and name left unchanged. Image is a crop of the right-hand entry from the Drouin page image.<br>Conflicts: [&#x27;Gramps death place is East Farnham, Quebec; the burial was entered in the Dunham Church of England register (she is described as of Farnham). Not changed; Chris to review whether the death place should stay East Farnham.&#x27;]</p>",
+   "id": "N2446",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-30 (karel): Harvest job H006 (30 Nov 2026). New Burial event for Abigail (Church) Wood, I0123. Register entry names her as wife of Samuel Wood Esquire of Farnham and agrees with the existing death date 2 Sep 1837 ('deceased the second instant'). Ancestry record 12640131 attached to Abigail Church (212735895871) on 30 Nov 2026 with the Burial fact only; Death fact and name left unchanged. Image is a crop of the right-hand entry from the Drouin page image.\nConflicts: ['Gramps death place is East Farnham, Quebec; the burial was entered in the Dunham Church of England register (she is described as of Farnham). Not changed; Chris to review whether the death place should stay East Farnham.']",
+   "type": "Research"
   }
  },
  "people": {
@@ -161963,7 +162129,7 @@
     "type": "Birth",
     "year": 1788
    },
-   "change": 1793478617,
+   "change": 1796050803,
    "citations": [],
    "death": {
     "date": {
@@ -161992,6 +162158,10 @@
     },
     {
      "ref": "E0405",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1751",
      "role": "Primary"
     }
    ],
@@ -199789,6 +199959,38 @@
    ],
    "type": "Unknown",
    "urls": []
+  },
+  "P0372": {
+   "alt_names": [],
+   "citations": [],
+   "code": "",
+   "display": "Dunham, Missisquoi, Quebec, Canada",
+   "enclosed_by": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1055c1b39068140a978dc5cffd6b",
+   "hierarchy": [
+    "P0372"
+   ],
+   "id": "P0372",
+   "lat": null,
+   "long": null,
+   "media": [],
+   "name": "Dunham, Missisquoi, Quebec, Canada",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed",
+    "needs-place"
+   ],
+   "type": "Unknown",
+   "urls": []
   }
  },
  "repositories": {
@@ -200292,6 +200494,14 @@
    "handle": "10555bc8327c1cfe5fa0eeaed85a",
    "id": "R0063",
    "name": "National Archives and Records Administration (NARA), microfilm T626; Ancestry.com, 1930 United States Federal Census (collection 6224), index",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0064": {
+   "handle": "1055c1b374c55dd743f553a81c73",
+   "id": "R0064",
+   "name": "Institut Généalogique Drouin; Ancestry.com (collection 1091)",
    "notes": [],
    "type": "Archive",
    "urls": []
@@ -209782,6 +209992,39 @@
     "agent-proposed"
    ],
    "title": "1930 United States Census, Waukesha, Waukesha County, Wisconsin: Samuel W Melendy (Ancestry index)"
+  },
+  "S0300": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1537"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1055c1b378b868dab1d95291bbc2",
+   "id": "S0300",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0064"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Quebec, Canada, Vital and Church Records (Drouin Collection), 1621-1968"
   }
  }
 }
