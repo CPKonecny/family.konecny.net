@@ -46456,6 +46456,266 @@
    ],
    "tier": "record",
    "url": "https://www.ancestry.com/discoveryui-content/view/12640131:1091"
+  },
+  "C1538": {
+   "ancestry_record_id": "1154809",
+   "change": 1796223603,
+   "cited_by": [
+    {
+     "id": "E1563",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 5,
+    "iso": "1834-11-05",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2391223,
+    "text": "5 November 1834",
+    "year": 1834
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105628b2aeab6895fed6117731f1",
+   "id": "C1538",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0282"
+    }
+   ],
+   "notes": [
+    "N2447",
+    "N2448"
+   ],
+   "page": "Probate Records, 1781-1918; With General Index; Author: Vermont. Probate Court (Marlboro District). Probate Records Vol 13-14 1830-1837, pp. 49-53 (images 369-371 of 591, 007714778_00369 to _00371); record 1154809",
+   "proposal_file": "2026-12-01_100000_church-reuben_probate-1834.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0301",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/1154809:9084"
+  },
+  "C1539": {
+   "ancestry_record_id": "1154809",
+   "change": 1796223603,
+   "cited_by": [
+    {
+     "id": "I0123",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 21,
+    "iso": "1833-09-21",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2390813,
+    "text": "21 September 1833",
+    "year": 1833
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105628b2c8e778fe14831e2bccc3",
+   "id": "C1539",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0283"
+    }
+   ],
+   "notes": [
+    "N2449",
+    "N2450"
+   ],
+   "page": "Probate Records Vol 13-14 1830-1837, will of Reuben Church dated 21 Sep 1833, recorded pp. 49-51 (image 370 of 591, 007714778_00370, pp. 50-51); record 1154809",
+   "proposal_file": "2026-12-01_100002_church-abigail_reuben-will-1833.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0301",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/1154809:9084"
+  },
+  "C1540": {
+   "ancestry_record_id": "1154809",
+   "change": 1796223604,
+   "cited_by": [
+    {
+     "id": "I0038",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 7,
+    "iso": "1834-11-07",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2391225,
+    "text": "7 November 1834",
+    "year": 1834
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105628b2ecb761044b510bc968c3",
+   "id": "C1540",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0284"
+    }
+   ],
+   "notes": [
+    "N2451",
+    "N2452"
+   ],
+   "page": "Probate Records Vol 13-14 1830-1837, Reuben Church estate, inventories pp. 66-67 (image 378 of 591, 007714778_00378), returned 21 Nov 1834; record 1154809",
+   "proposal_file": "2026-12-01_100004_wood-samuel_church-inventory-1834.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0301",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/1154809:9084"
+  },
+  "C1541": {
+   "ancestry_record_id": "11611",
+   "change": 1796223605,
+   "cited_by": [
+    {
+     "id": "I0018",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1818",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2385071,
+    "text": "1818",
+    "year": 1818
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105628b31a1458d6ea3d60146195",
+   "id": "C1541",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0285"
+    }
+   ],
+   "notes": [
+    "N2453",
+    "N2454"
+   ],
+   "page": "Pension file S. 40834, Reuben Church, Vermont; M804 roll 544; declaration image 00210 (204 of 530 in viewer sequence); record 11611",
+   "proposal_file": "2026-12-02_100000_church-reuben_rev-war-pension-1818.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0302",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/1995/records/11611"
+  },
+  "C1542": {
+   "ancestry_record_id": "92595",
+   "change": 1796223606,
+   "cited_by": [
+    {
+     "id": "I0124",
+     "type": "person"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": 8,
+    "iso": "1776-12-08",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2370073,
+    "text": "8 December 1776",
+    "year": 1776
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105628b33c5c9bbe4f7359fd8e7",
+   "id": "C1542",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0286"
+    }
+   ],
+   "notes": [
+    "N2455",
+    "N2456"
+   ],
+   "page": "Vol. 17, p. 765, WOOD, PHILIP (image 766 of 1045); record 92595",
+   "proposal_file": "2026-12-02_100002_wood-philip_mass-soldiers-sailors-1776.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0303",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://www.ancestry.com/search/collections/62337/records/92595"
   }
  },
  "events": {
@@ -96295,9 +96555,10 @@
   },
   "E1563": {
    "attributes": [],
-   "change": 1793545204,
+   "change": 1796223603,
    "citations": [
-    "C1244"
+    "C1244",
+    "C1538"
    ],
    "date": {
     "day": 5,
@@ -118457,6 +118718,171 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0282": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1538",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-01_100000_church-reuben_probate-1834.jpg"
+   },
+   "checksum": "c994ed81a650f8ac116ccdd8e7fad985",
+   "citations": [],
+   "date": null,
+   "desc": "Vermont, U.S., Wills and Probate Records, 1749-1999 — Probate Records, 1781-1918; With General Index; Author: Vermont. Probate Court (Marlboro District). Probate Records Vol 13-14 1830-1837, pp. 49-53 (images 369-371 of 591, 007714778_00369 to _00371); record 1154809",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105628b2a5402a4c42d42dce6b47",
+   "id": "O0282",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0282",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0283": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1539",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-01_100002_church-abigail_reuben-will-1833.jpg"
+   },
+   "checksum": "141f8a5f0f297c8304948366c1e8d789",
+   "citations": [],
+   "date": null,
+   "desc": "Vermont, U.S., Wills and Probate Records, 1749-1999 — Probate Records Vol 13-14 1830-1837, will of Reuben Church dated 21 Sep 1833, recorded pp. 49-51 (image 370 of 591, 007714778_00370, pp. 50-51); record 1154809",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105628b2c07f33ff4cce66cd0474",
+   "id": "O0283",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0283",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0284": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1540",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-01_100004_wood-samuel_church-inventory-1834.jpg"
+   },
+   "checksum": "af1b9f6380be5d475f2e792cb94090a3",
+   "citations": [],
+   "date": null,
+   "desc": "Vermont, U.S., Wills and Probate Records, 1749-1999 — Probate Records Vol 13-14 1830-1837, Reuben Church estate, inventories pp. 66-67 (image 378 of 591, 007714778_00378), returned 21 Nov 1834; record 1154809",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105628b2e1d47c35096ef79fac0c",
+   "id": "O0284",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0284",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0285": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1541",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-02_100000_church-reuben_rev-war-pension-1818.jpg"
+   },
+   "checksum": "48657524d5cf4b482a37d7b1e4fa3ed1",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., Revolutionary War Pension and Bounty-Land Warrant Application Files, 1800-1900 — Pension file S. 40834, Reuben Church, Vermont; M804 roll 544; declaration image 00210 (204 of 530 in viewer sequence); record 11611",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105628b311b72a7f66e3bec98ceb",
+   "id": "O0285",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0285",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0286": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1542",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-02_100002_wood-philip_mass-soldiers-sailors-1776.jpg"
+   },
+   "checksum": "a281b72fb74e71d233a764aabed0c82b",
+   "citations": [],
+   "date": null,
+   "desc": "Massachusetts, U.S., Soldiers and Sailors in the Revolutionary War — Vol. 17, p. 765, WOOD, PHILIP (image 766 of 1045); record 92595",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105628b3346a11ee6e6a5e82d9d1",
+   "id": "O0286",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0286",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -118468,21 +118894,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1368,
+   "citations": 1373,
    "events": 1514,
    "families": 223,
-   "media": 265,
-   "notes": 1611,
+   "media": 270,
+   "notes": 1621,
    "people": 523,
    "places": 347,
-   "repositories": 64,
-   "sources": 290
+   "repositories": 67,
+   "sources": 293
   },
   "counts_people": {
    "full": 379,
    "living": 144
   },
-  "generated": "2026-12-02T08:17:01+00:00",
+  "generated": "2026-12-03T08:17:02+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -118507,7 +118933,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-02",
+  "today": "2026-12-03",
   "tree": "Konecny"
  },
  "notes": {
@@ -152483,6 +152909,196 @@
    "tags": [],
    "text": "2026-11-30 (karel): Harvest job H006 (30 Nov 2026). New Burial event for Abigail (Church) Wood, I0123. Register entry names her as wife of Samuel Wood Esquire of Farnham and agrees with the existing death date 2 Sep 1837 ('deceased the second instant'). Ancestry record 12640131 attached to Abigail Church (212735895871) on 30 Nov 2026 with the Burial fact only; Death fact and name left unchanged. Image is a crop of the right-hand entry from the Drouin page image.\nConflicts: ['Gramps death place is East Farnham, Quebec; the burial was entered in the Dunham Church of England register (she is described as of Farnham). Not changed; Chris to review whether the death place should stay East Farnham.']",
    "type": "Research"
+  },
+  "N2447": {
+   "attached_to": [
+    {
+     "id": "C1538",
+     "type": "citation"
+    }
+   ],
+   "change": 1796223602,
+   "flags": [],
+   "handle": "105628b29eb25a99e526a79e363b",
+   "html": "<p>Transcription (as written): [p.49] November 5. 1834. ... Be it Remembered - That Samuel Wood and John B. Morehouse, the Executors named in an Instrument purporting to be the last Will and Testament of Reuben Church, late of Brattleborough in said district, deceased; exhibited the same, with a codicil thereto annexed; for Probate ... [p.53] State of Vermont - District of Marlborough ss. By the Honourable John Roberts, Esq. Judge of the Probate of Wills &amp;c. ... was presented for Probate before me by Samuel Wood and John B. Morehouse, therein named Executors ... [letters testamentary committed] unto him the said Samuel Wood, one of the Executors ... The other Executor named having declined the said trust ... at Brattleborough aforesaid the fifth day of November ... one thousand eight hundred and thirty four. John Roberts, Judge of Probate.</p>",
+   "id": "N2447",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): [p.49] November 5. 1834. ... Be it Remembered - That Samuel Wood and John B. Morehouse, the Executors named in an Instrument purporting to be the last Will and Testament of Reuben Church, late of Brattleborough in said district, deceased; exhibited the same, with a codicil thereto annexed; for Probate ... [p.53] State of Vermont - District of Marlborough ss. By the Honourable John Roberts, Esq. Judge of the Probate of Wills &c. ... was presented for Probate before me by Samuel Wood and John B. Morehouse, therein named Executors ... [letters testamentary committed] unto him the said Samuel Wood, one of the Executors ... The other Executor named having declined the said trust ... at Brattleborough aforesaid the fifth day of November ... one thousand eight hundred and thirty four. John Roberts, Judge of Probate.",
+   "type": "Transcript"
+  },
+  "N2448": {
+   "attached_to": [
+    {
+     "id": "C1538",
+     "type": "citation"
+    }
+   ],
+   "change": 1796223602,
+   "flags": [],
+   "handle": "105628b2a15e3262ddda84d8b9d1",
+   "html": "<p>2026-12-02 (karel): Harvest job H011 (1 Dec 2026). Reuben Church I0018 has a Death event with no date and no citations in the 30 Nov 2026 export. Probate 5 Nov 1834 at Brattleboro from the Marlboro District register (record 1154809, attached on Ancestry to Reuben 212801280628 on 1 Dec 2026, with Residence abt 1833 and Probate facts as indexed). Death date itself is not stated in the pages read, so no death date is proposed. Image is the register spread with pp. 52-53 (probate and letters).<br>Conflicts: [&quot;Ancestry index gives Probate Date 21 Sep 1833 (the will date) as well as 5 Nov 1834; the register&#x27;s probate is 5 Nov 1834. Ancestry now carries a Probate fact 21 Sep 1833 from the index; Chris may want that Ancestry fact relabelled.&quot;]</p>",
+   "id": "N2448",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-02 (karel): Harvest job H011 (1 Dec 2026). Reuben Church I0018 has a Death event with no date and no citations in the 30 Nov 2026 export. Probate 5 Nov 1834 at Brattleboro from the Marlboro District register (record 1154809, attached on Ancestry to Reuben 212801280628 on 1 Dec 2026, with Residence abt 1833 and Probate facts as indexed). Death date itself is not stated in the pages read, so no death date is proposed. Image is the register spread with pp. 52-53 (probate and letters).\nConflicts: [\"Ancestry index gives Probate Date 21 Sep 1833 (the will date) as well as 5 Nov 1834; the register's probate is 5 Nov 1834. Ancestry now carries a Probate fact 21 Sep 1833 from the index; Chris may want that Ancestry fact relabelled.\"]",
+   "type": "Research"
+  },
+  "N2449": {
+   "attached_to": [
+    {
+     "id": "C1539",
+     "type": "citation"
+    }
+   ],
+   "change": 1796223603,
+   "flags": [],
+   "handle": "105628b2b9723510a82a9699a261",
+   "html": "<p>Transcription (as written): [p.50, Secondly] ... to my beloved son Alonzo Church, and my beloved daughters Elizabeth Church the wife of Simon Griggs, Abigail Church the wife of Samuel Wood, Eliza Church the widow of the late Aloin Mc.Cune, Rebecca Church the wife of John B. Morehouse, and to my Grand Children being the heirs of my late son Jonathan W. Church ... [p.51] I have nominated &amp; appointed Samuel Wood, the husband of my daughter Abigail Church, and John B. Morehouse, husband of my daughter Rebecca Church Executors hereof ... this 21st day of September A.D. 1833. Reuben Church [Seal.]</p>",
+   "id": "N2449",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): [p.50, Secondly] ... to my beloved son Alonzo Church, and my beloved daughters Elizabeth Church the wife of Simon Griggs, Abigail Church the wife of Samuel Wood, Eliza Church the widow of the late Aloin Mc.Cune, Rebecca Church the wife of John B. Morehouse, and to my Grand Children being the heirs of my late son Jonathan W. Church ... [p.51] I have nominated & appointed Samuel Wood, the husband of my daughter Abigail Church, and John B. Morehouse, husband of my daughter Rebecca Church Executors hereof ... this 21st day of September A.D. 1833. Reuben Church [Seal.]",
+   "type": "Transcript"
+  },
+  "N2450": {
+   "attached_to": [
+    {
+     "id": "C1539",
+     "type": "citation"
+    }
+   ],
+   "change": 1796223603,
+   "flags": [],
+   "handle": "105628b2bc293fdde625651ccd4e",
+   "html": "<p>2026-12-02 (karel): Harvest job H011. Original register copy of Reuben Church&#x27;s will naming &#x27;my daughter Abigail Church&#x27; as &#x27;the wife of Samuel Wood&#x27;. Replaces reliance on the 1949 typescript abstract for Abigail&#x27;s parentage (Reuben Church I0018). Record 1154809 attached on Ancestry to Abigail Church 212735895871 on 1 Dec 2026 (source only, no facts changed).</p>",
+   "id": "N2450",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-02 (karel): Harvest job H011. Original register copy of Reuben Church's will naming 'my daughter Abigail Church' as 'the wife of Samuel Wood'. Replaces reliance on the 1949 typescript abstract for Abigail's parentage (Reuben Church I0018). Record 1154809 attached on Ancestry to Abigail Church 212735895871 on 1 Dec 2026 (source only, no facts changed).",
+   "type": "Research"
+  },
+  "N2451": {
+   "attached_to": [
+    {
+     "id": "C1540",
+     "type": "citation"
+    }
+   ],
+   "change": 1796223604,
+   "flags": [],
+   "handle": "105628b2d89772603dcd70a58f10",
+   "html": "<p>Transcription (as written): [p.66] Samuel Wood, Executor of Reuben Church, late of Brattleborough ... returned the following Inventories. ... [p.67] Saml Wood [note to] R. Church, 60, 22 Nov 1833, 63.45; Saml Wood [note to] R. Church, 48.30, 30 Sept 1831, 51.11 ... Receipt for Mortgages on Lands in Canada. Saml Wood - R. Church - 498.32. 5 Aug 1830. 25 Aug 1832. 7- / Dec 1833. 2.34 - 617.42. ... Brattleborough 7th November 1834, Samuel Wood, Executor.</p>",
+   "id": "N2451",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): [p.66] Samuel Wood, Executor of Reuben Church, late of Brattleborough ... returned the following Inventories. ... [p.67] Saml Wood [note to] R. Church, 60, 22 Nov 1833, 63.45; Saml Wood [note to] R. Church, 48.30, 30 Sept 1831, 51.11 ... Receipt for Mortgages on Lands in Canada. Saml Wood - R. Church - 498.32. 5 Aug 1830. 25 Aug 1832. 7- / Dec 1833. 2.34 - 617.42. ... Brattleborough 7th November 1834, Samuel Wood, Executor.",
+   "type": "Transcript"
+  },
+  "N2452": {
+   "attached_to": [
+    {
+     "id": "C1540",
+     "type": "citation"
+    }
+   ],
+   "change": 1796223604,
+   "flags": [],
+   "handle": "105628b2dbf8383e6a208e4656ec",
+   "html": "<p>2026-12-02 (karel): Harvest job H011. Samuel Wood, husband of Abigail Church (named so in the same will, p.51), acted as executor at Brattleboro in Nov 1834 and held mortgages on lands in Canada for Reuben Church. Ties Abigail&#x27;s husband Samuel to both Brattleboro and Canada. It does NOT name Samuel&#x27;s father, so the Philip Wood paternity question (board R02) stays open. Record 1154809 attached on Ancestry to Samuel Wood 212735895605 on 1 Dec 2026 (source only). Image is a crop of p.67.<br>Conflicts: [&quot;Ancestry shows Samuel&#x27;s death as 24 Jan 1848; Drouin burial register (H002) is 26 Jan 1848 burial - not changed here.&quot;, &#x27;Gramps birth 27 Jan 1787 vs compiled 26 Jan 1787 (wood-gap S2) still unresolved; no Vermont 4661 birth card found 1 Dec 2026.&#x27;]</p>",
+   "id": "N2452",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-02 (karel): Harvest job H011. Samuel Wood, husband of Abigail Church (named so in the same will, p.51), acted as executor at Brattleboro in Nov 1834 and held mortgages on lands in Canada for Reuben Church. Ties Abigail's husband Samuel to both Brattleboro and Canada. It does NOT name Samuel's father, so the Philip Wood paternity question (board R02) stays open. Record 1154809 attached on Ancestry to Samuel Wood 212735895605 on 1 Dec 2026 (source only). Image is a crop of p.67.\nConflicts: [\"Ancestry shows Samuel's death as 24 Jan 1848; Drouin burial register (H002) is 26 Jan 1848 burial - not changed here.\", 'Gramps birth 27 Jan 1787 vs compiled 26 Jan 1787 (wood-gap S2) still unresolved; no Vermont 4661 birth card found 1 Dec 2026.']",
+   "type": "Research"
+  },
+  "N2453": {
+   "attached_to": [
+    {
+     "id": "C1541",
+     "type": "citation"
+    }
+   ],
+   "change": 1796223605,
+   "flags": [],
+   "handle": "105628b3083b580b4834ee109f7f",
+   "html": "<p>Transcription (as written): Windham ss. State of Vermont. To the Hon. Gilbert Denison Esq. associate Judge of the County Court within and for said County of Windham, Represents Rueben Church of Brattleborough in said County of Windham, an Ensign in the Service of the United States in the Revolutionary War: That your petitioner enlisted at said Brattleborough in May 1775 for the term of six months as a soldier under Captain Benedict of Ballstown N. York in the Regiment of Col. Van Schaick ... honorably discharged at Chambly in Lower Canada. That in the winter of 1777 your petitioner enlisted again at Brattleborough aforesaid for the term of three years as a Sergeant in the Company of Capt. William McCune of said Brattleborough and in the Regiment of Col. Seth Warner of Bennington Vt. ... served as a Sergeant until the twelfth day of Nov. in the Year 1779 when he received an ensigns Commission in the same Regiment ... served as an Ensign ... until the army was disbanded at the close of the War. [pension roll card] Inscribed on the Roll of Vermont at the rate of 20 Dollars per month, to commence the 28th of March 1818. Certificate of Pension issued the 30th of June 1818, and sent to Boaz M. Atherton, Esq., Brattleboro&#x27;, Vt.</p>",
+   "id": "N2453",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Windham ss. State of Vermont. To the Hon. Gilbert Denison Esq. associate Judge of the County Court within and for said County of Windham, Represents Rueben Church of Brattleborough in said County of Windham, an Ensign in the Service of the United States in the Revolutionary War: That your petitioner enlisted at said Brattleborough in May 1775 for the term of six months as a soldier under Captain Benedict of Ballstown N. York in the Regiment of Col. Van Schaick ... honorably discharged at Chambly in Lower Canada. That in the winter of 1777 your petitioner enlisted again at Brattleborough aforesaid for the term of three years as a Sergeant in the Company of Capt. William McCune of said Brattleborough and in the Regiment of Col. Seth Warner of Bennington Vt. ... served as a Sergeant until the twelfth day of Nov. in the Year 1779 when he received an ensigns Commission in the same Regiment ... served as an Ensign ... until the army was disbanded at the close of the War. [pension roll card] Inscribed on the Roll of Vermont at the rate of 20 Dollars per month, to commence the 28th of March 1818. Certificate of Pension issued the 30th of June 1818, and sent to Boaz M. Atherton, Esq., Brattleboro', Vt.",
+   "type": "Transcript"
+  },
+  "N2454": {
+   "attached_to": [
+    {
+     "id": "C1541",
+     "type": "citation"
+    }
+   ],
+   "change": 1796223605,
+   "flags": [],
+   "handle": "105628b30c5a174505fbc132444",
+   "html": "<p>2026-12-02 (karel): Harvest job H013 (2 Dec 2026). Reuben Church of Brattleborough&#x27;s own Revolutionary War pension declaration (file S. 40834, 28 pages saved to the harvest share). Same Reuben Church of Brattleborough whose 1833 will (record 1154809) names daughter Abigail, wife of Samuel Wood. Record 11611 attached on Ancestry to Reuben Church 212801280628 on 2 Dec 2026 (source only; Ancestry offered no Military fact, residence facts declined). Citation only; no event dates are proposed because the declaration date itself was not read.</p>",
+   "id": "N2454",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-02 (karel): Harvest job H013 (2 Dec 2026). Reuben Church of Brattleborough's own Revolutionary War pension declaration (file S. 40834, 28 pages saved to the harvest share). Same Reuben Church of Brattleborough whose 1833 will (record 1154809) names daughter Abigail, wife of Samuel Wood. Record 11611 attached on Ancestry to Reuben Church 212801280628 on 2 Dec 2026 (source only; Ancestry offered no Military fact, residence facts declined). Citation only; no event dates are proposed because the declaration date itself was not read.",
+   "type": "Research"
+  },
+  "N2455": {
+   "attached_to": [
+    {
+     "id": "C1542",
+     "type": "citation"
+    }
+   ],
+   "change": 1796223606,
+   "flags": [],
+   "handle": "105628b32e144e2f575dc0c58d8d",
+   "html": "<p>Transcription (as written): WOOD, PHILIP. Private, Capt. Stephen Bullock&#x27;s co., Col. Thomas Carpenter&#x27;s regt.; service, 16 days; company marched from Rehoboth to Bristol, R. I., on the alarm of Dec. 8, 1776.</p>",
+   "id": "N2455",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): WOOD, PHILIP. Private, Capt. Stephen Bullock's co., Col. Thomas Carpenter's regt.; service, 16 days; company marched from Rehoboth to Bristol, R. I., on the alarm of Dec. 8, 1776.",
+   "type": "Transcript"
+  },
+  "N2456": {
+   "attached_to": [
+    {
+     "id": "C1542",
+     "type": "citation"
+    }
+   ],
+   "change": 1796223606,
+   "flags": [],
+   "handle": "105628b331023e47159d6ab70c27",
+   "html": "<p>2026-12-02 (karel): Harvest jobs H013/H014 (2 Dec 2026). Published abstract of Massachusetts muster rolls; the same service statement is quoted in the 1920 SAR application of Norman Bentley Wood (National No. 33663) for Philip Wood b. 29 Apr 1756 Rehoboth, d. 16 Jul 1845 Brattleboro. Record 92595 attached on Ancestry to Philip Wood 212735895872 on 2 Dec 2026 (source only). The second Philip Wood entry on the same page (Hathaway&#x27;s Bristol Co. regt., Slade&#x27;s Ferry 1777, record 92596) is NOT claimed for this Philip. No Rev War pension file exists for Philip in M804 (searched 2 Dec 2026).</p>",
+   "id": "N2456",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-02 (karel): Harvest jobs H013/H014 (2 Dec 2026). Published abstract of Massachusetts muster rolls; the same service statement is quoted in the 1920 SAR application of Norman Bentley Wood (National No. 33663) for Philip Wood b. 29 Apr 1756 Rehoboth, d. 16 Jul 1845 Brattleboro. Record 92595 attached on Ancestry to Philip Wood 212735895872 on 2 Dec 2026 (source only). The second Philip Wood entry on the same page (Hathaway's Bristol Co. regt., Slade's Ferry 1777, record 92596) is NOT claimed for this Philip. No Rev War pension file exists for Philip in M804 (searched 2 Dec 2026).",
+   "type": "Research"
   }
  },
  "people": {
@@ -153913,8 +154529,10 @@
     "type": "Birth",
     "year": 1757
    },
-   "change": 1793545204,
-   "citations": [],
+   "change": 1796223606,
+   "citations": [
+    "C1541"
+   ],
    "death": {
     "date": null,
     "event": "E0047",
@@ -155656,8 +156274,10 @@
     "type": "Birth",
     "year": 1787
    },
-   "change": 1794178816,
-   "citations": [],
+   "change": 1796223604,
+   "citations": [
+    "C1540"
+   ],
    "death": {
     "date": {
      "day": 24,
@@ -162129,8 +162749,10 @@
     "type": "Birth",
     "year": 1788
    },
-   "change": 1796050803,
-   "citations": [],
+   "change": 1796223604,
+   "citations": [
+    "C1539"
+   ],
    "death": {
     "date": {
      "day": 2,
@@ -162240,8 +162862,10 @@
     "type": "Birth",
     "year": 1756
    },
-   "change": 1794063613,
-   "citations": [],
+   "change": 1796223606,
+   "citations": [
+    "C1542"
+   ],
    "death": {
     "date": {
      "day": 16,
@@ -200505,6 +201129,30 @@
    "notes": [],
    "type": "Archive",
    "urls": []
+  },
+  "R0065": {
+   "handle": "105628b296bc122a063e7563cfa3",
+   "id": "R0065",
+   "name": "Vermont. Probate Court (Marlboro District), Probate Records, 1781-1918; Ancestry.com (collection 9084)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0066": {
+   "handle": "105628b2fb721328a2c8063b3f69",
+   "id": "R0066",
+   "name": "National Archives, Washington, D.C., Records of the Department of Veterans Affairs, RG 15, NARA M804; Ancestry.com (collection 1995)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0067": {
+   "handle": "105628b325a22f14edadf7d7ea51",
+   "id": "R0067",
+   "name": "Massachusetts. Secretary of the Commonwealth, Massachusetts Soldiers and Sailors of the Revolutionary War (Boston: Wright & Potter, 1896-1908); Ancestry.com (collection 62337)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
   }
  },
  "sources": {
@@ -210025,6 +210673,107 @@
     "agent-proposed"
    ],
    "title": "Quebec, Canada, Vital and Church Records (Drouin Collection), 1621-1968"
+  },
+  "S0301": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1538",
+    "C1539",
+    "C1540"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105628b29a98437ff054ea49bf66",
+   "id": "S0301",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0065"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Vermont, U.S., Wills and Probate Records, 1749-1999"
+  },
+  "S0302": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1541"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105628b301c7262390c4332664e0",
+   "id": "S0302",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0066"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., Revolutionary War Pension and Bounty-Land Warrant Application Files, 1800-1900"
+  },
+  "S0303": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1542"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105628b32a05741879e185f6d657",
+   "id": "S0303",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0067"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Massachusetts, U.S., Soldiers and Sailors in the Revolutionary War"
   }
  }
 }
