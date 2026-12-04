@@ -46716,6 +46716,214 @@
    ],
    "tier": "compiled",
    "url": "https://www.ancestry.com/search/collections/62337/records/92595"
+  },
+  "C1543": {
+   "ancestry_record_id": "5780643",
+   "change": 1796320803,
+   "cited_by": [
+    {
+     "id": "E1752",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 13,
+    "iso": "1876-09-13",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2406511,
+    "text": "13 September 1876",
+    "year": 1876
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105662a2401c53ede0edd2b5cf3c",
+   "id": "C1543",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0287"
+    }
+   ],
+   "notes": [
+    "N2457",
+    "N2458"
+   ],
+   "page": "Staatsarchiv Hamburg; Hamburg, Deutschland; Hamburger Passagierlisten; Volume: 373-7 I, VIII A 1 Band 033 C; Page: 472; Microfilm No.: K_1721; image 322 of 440 (K_1721_080480-0576); record 5780643",
+   "proposal_file": "2026-12-03_100000_jentsch-frank_emigration-1876.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0304",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/1068/records/5780643"
+  },
+  "C1544": {
+   "ancestry_record_id": "14265727",
+   "change": 1796320804,
+   "cited_by": [
+    {
+     "id": "E1753",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 27,
+    "iso": "1876-09-27",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2406525,
+    "text": "27 September 1876",
+    "year": 1876
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105662a269bd3094e295fe8139e8",
+   "id": "C1544",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0288"
+    }
+   ],
+   "notes": [
+    "N2459",
+    "N2460"
+   ],
+   "page": "The National Archives in Washington, DC; Washington, DC, USA; Passenger Lists of Vessels Arriving at New York, New York, 1820-1897; Microfilm Serial or NAID: M237; RG Title: Records of the U.S. Customs Service; RG: 36; image 7 of 8 (NYM237_406-0069); record 14265727",
+   "proposal_file": "2026-12-03_100002_jentsch-frank_immigration-1876.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0305",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/7488/records/14265727"
+  },
+  "C1545": {
+   "ancestry_record_id": "12002577",
+   "change": 1796320805,
+   "cited_by": [
+    {
+     "id": "E1754",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 22,
+    "iso": "1858-10-22",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2399975,
+    "text": "22 October 1858",
+    "year": 1858
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105662a288cb32c4a1e8eeb75d49",
+   "id": "C1545",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0289"
+    }
+   ],
+   "notes": [
+    "N2461",
+    "N2462"
+   ],
+   "page": "Institut Généalogique Drouin; Montreal, Quebec, Canada; Drouin Collection; Author: Gabriel Drouin, Comp. Granby, Anglican Church, 1858, image 16 of 19 (d13p_32501823); record 12002577 (indexed 'George Fack Theore Wood')",
+   "proposal_file": "2026-12-03_100004_wood-george_baptism-1858.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0300",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/1091/records/12002577"
+  },
+  "C1546": {
+   "ancestry_record_id": "3963541",
+   "change": 1796320806,
+   "cited_by": [
+    {
+     "id": "E1755",
+     "type": "event"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": 7,
+    "iso": "1921-06-07",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2422848,
+    "text": "7 June 1921",
+    "year": 1921
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105662a2b0136f131c0f6a29a942",
+   "id": "C1546",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0290"
+    }
+   ],
+   "notes": [
+    "N2463",
+    "N2464"
+   ],
+   "page": "National Archives at Chicago; Chicago, Illinois; ARC Title: Petitions For Naturalization For the United States District and Circuit Courts, Northern District of Illinois and Immigration and Naturalization Service District 9, 1840-1950; NAI Number: M1285; Record Group Number: RG 85; image 3823 of 11108 (004641164_03823); record 3963541. Same card also indexed as U.S. Naturalization Record Indexes, 1791-1992 (collection 1629, record 4489192).",
+   "proposal_file": "2026-12-03_100006_jentsch-frank_naturalization-1921.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0306",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "index",
+   "url": "https://www.ancestry.com/search/collections/61196/records/3963541"
   }
  },
  "events": {
@@ -101760,6 +101968,178 @@
     "agent-proposed"
    ],
    "type": "Burial"
+  },
+  "E1752": {
+   "attributes": [],
+   "change": 1796320803,
+   "citations": [
+    "C1543"
+   ],
+   "date": {
+    "day": 13,
+    "iso": "1876-09-13",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2406511,
+    "text": "13 September 1876",
+    "year": 1876
+   },
+   "description": "Departed Hamburg on the steamship Lessing (Capt. Ludwig, HAPAG) for New York; listed as Franz Jentsch, occupation Brauer (brewer), age 23, Zweite Kajüte (second cabin).",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105662a245892bf79c39ac80195f",
+   "id": "E1752",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0508",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0199",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Emigration"
+  },
+  "E1753": {
+   "attributes": [],
+   "change": 1796320804,
+   "citations": [
+    "C1544"
+   ],
+   "date": {
+    "day": 27,
+    "iso": "1876-09-27",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2406525,
+    "text": "27 September 1876",
+    "year": 1876
+   },
+   "description": "Arrived New York on the ship Lessing, 27 Sep 1876; listed as Franz Jentsch, age 23, origin Germany. The index names the departure ports as Hamburg, Germany and Le Havre, France.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105662a26efd1061129420700690",
+   "id": "E1753",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0508",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0166",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Immigration"
+  },
+  "E1754": {
+   "attributes": [],
+   "change": 1796320805,
+   "citations": [
+    "C1545"
+   ],
+   "date": {
+    "day": 22,
+    "iso": "1858-10-22",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2399975,
+    "text": "22 October 1858",
+    "year": 1858
+   },
+   "description": "Baptised 22 Oct 1858 in the Anglican Church at Granby; born 26 Jun 1858, recorded as George Slack, third son of Franklin Wood of Granby, yeoman, and of Sarah Eliza his wife, maiden name Barber.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105662a28d5d186de6800824dd08",
+   "id": "E1754",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0025",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0022",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Baptism"
+  },
+  "E1755": {
+   "attributes": [],
+   "change": 1796320806,
+   "citations": [
+    "C1546"
+   ],
+   "date": {
+    "day": 7,
+    "iso": "1921-06-07",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2422848,
+    "text": "7 June 1921",
+    "year": 1921
+   },
+   "description": "Naturalized 7 Jun 1921 in the Circuit Court of Manitowoc County, Manitowoc, Wis.; INS index card Form No. 1-I P., no. J 532, certificate F-655; born 30 Oct 1854 in Germany; address 1121 S. 16th St.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105662a2b8fb1d43e4cb7be68cbe",
+   "id": "E1755",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0508",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0373",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Naturalization"
   }
  },
  "families": {
@@ -118883,6 +119263,138 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0287": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1543",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-03_100000_jentsch-frank_emigration-1876.jpg"
+   },
+   "checksum": "ba80722633bf09ce750b6317a8b8b70b",
+   "citations": [],
+   "date": null,
+   "desc": "Hamburg Passenger Lists, 1850-1934 — Staatsarchiv Hamburg; Hamburg, Deutschland; Hamburger Passagierlisten; Volume: 373-7 I, VIII A 1 Band 033 C; Page: 472; Microfilm No.: K_1721; image 322 of 440 (K_1721_080480-0576); record 5780643",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105662a237d473b61d16e3f45f88",
+   "id": "O0287",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0287",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0288": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1544",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-03_100002_jentsch-frank_immigration-1876.jpg"
+   },
+   "checksum": "3c32f4360a8bc0240994fca799b894d0",
+   "citations": [],
+   "date": null,
+   "desc": "New York, U.S., Arriving Passenger and Crew Lists (including Castle Garden and Ellis Island), 1820-1957 — The National Archives in Washington, DC; Washington, DC, USA; Passenger Lists of Vessels Arriving at New York, New York, 1820-1897; Microfilm Serial or NAID: M237; RG Title: Records of the U.S. Customs Service; RG: 36; image 7 of 8 (NYM237_406-0069); record 14265727",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105662a2619e7189d8926cffaaed",
+   "id": "O0288",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0288",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0289": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1545",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-03_100004_wood-george_baptism-1858.jpg"
+   },
+   "checksum": "77fa4bbdc5fdbc4d3e19f4fe656dd4e3",
+   "citations": [],
+   "date": null,
+   "desc": "Quebec, Canada, Vital and Church Records (Drouin Collection), 1621-1968 — Institut Généalogique Drouin; Montreal, Quebec, Canada; Drouin Collection; Author: Gabriel Drouin, Comp. Granby, Anglican Church, 1858, image 16 of 19 (d13p_32501823); record 12002577 (indexed 'George Fack Theore Wood')",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105662a281806078b1bcba8f4ba0",
+   "id": "O0289",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0289",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0290": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1546",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-03_100006_jentsch-frank_naturalization-1921.jpg"
+   },
+   "checksum": "b9bf83fd0a28ef536c08aa542d266058",
+   "citations": [],
+   "date": null,
+   "desc": "Illinois, U.S., Federal Naturalization Records, 1856-1991 — National Archives at Chicago; Chicago, Illinois; ARC Title: Petitions For Naturalization For the United States District and Circuit Courts, Northern District of Illinois and Immigration and Naturalization Service District 9, 1840-1950; NAI Number: M1285; Record Group Number: RG 85; image 3823 of 11108 (004641164_03823); record 3963541. Same card also indexed as U.S. Naturalization Record Indexes, 1791-1992 (collection 1629, record 4489192).",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105662a2a8473efc02d80c024808",
+   "id": "O0290",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0290",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -118894,21 +119406,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1373,
-   "events": 1514,
+   "citations": 1377,
+   "events": 1518,
    "families": 223,
-   "media": 270,
-   "notes": 1621,
+   "media": 274,
+   "notes": 1629,
    "people": 523,
-   "places": 347,
-   "repositories": 67,
-   "sources": 293
+   "places": 348,
+   "repositories": 70,
+   "sources": 296
   },
   "counts_people": {
    "full": 379,
    "living": 144
   },
-  "generated": "2026-12-03T08:17:02+00:00",
+  "generated": "2026-12-04T08:17:02+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -118933,7 +119445,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-03",
+  "today": "2026-12-04",
   "tree": "Konecny"
  },
  "notes": {
@@ -153099,6 +153611,158 @@
    "tags": [],
    "text": "2026-12-02 (karel): Harvest jobs H013/H014 (2 Dec 2026). Published abstract of Massachusetts muster rolls; the same service statement is quoted in the 1920 SAR application of Norman Bentley Wood (National No. 33663) for Philip Wood b. 29 Apr 1756 Rehoboth, d. 16 Jul 1845 Brattleboro. Record 92595 attached on Ancestry to Philip Wood 212735895872 on 2 Dec 2026 (source only). The second Philip Wood entry on the same page (Hathaway's Bristol Co. regt., Slade's Ferry 1777, record 92596) is NOT claimed for this Philip. No Rev War pension file exists for Philip in M804 (searched 2 Dec 2026).",
    "type": "Research"
+  },
+  "N2457": {
+   "attached_to": [
+    {
+     "id": "C1543",
+     "type": "citation"
+    }
+   ],
+   "change": 1796320802,
+   "flags": [],
+   "handle": "105662a231ee15b87462ad5b7476",
+   "html": "<p>Transcription (as written): Heading (right-hand leaf): Verzeichniss … Dampfschiff Lessing … nach New York. Abgang des Schiffes, d. 13 Sept 1876. [Ancestry index, record 5780643:] Franz Jentsch, männlich, departure age 23, born abt 1853, occupation Brauer, ship Lessing, Capt. Ludwig, shipping clerk Aug. Bolten Wm. Miller&#x27;s Nachfolger, Hamburg-Amerikanische Packetfahrt-Actien-Gesellschaft, Zweite Kajüte; departed Hamburg 13 Sept 1876 for New York. Franz&#x27;s own line on the register was not reliably read from the image (handwriting too small).</p>",
+   "id": "N2457",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Heading (right-hand leaf): Verzeichniss … Dampfschiff Lessing … nach New York. Abgang des Schiffes, d. 13 Sept 1876. [Ancestry index, record 5780643:] Franz Jentsch, männlich, departure age 23, born abt 1853, occupation Brauer, ship Lessing, Capt. Ludwig, shipping clerk Aug. Bolten Wm. Miller's Nachfolger, Hamburg-Amerikanische Packetfahrt-Actien-Gesellschaft, Zweite Kajüte; departed Hamburg 13 Sept 1876 for New York. Franz's own line on the register was not reliably read from the image (handwriting too small).",
+   "type": "Transcript"
+  },
+  "N2458": {
+   "attached_to": [
+    {
+     "id": "C1543",
+     "type": "citation"
+    }
+   ],
+   "change": 1796320802,
+   "flags": [],
+   "handle": "105662a234de7d2517687073f0e7",
+   "html": "<p>2026-12-03 (karel): Harvest job H020 (3 Dec 2026). New Emigration event for Frank Jentsch I0508 (Ancestry pid 212818118177, tree 208290233). The Hamburg departure list names him Franz Jentsch, a 23-year-old brewer in second cabin on the Lessing, departing 13 Sep 1876 for New York. That is the same man already in the tree with Arrival 1876 from the 1900 census (record 63557432, Manitowoc Ward 7). Ancestry record 5780643 was confirmed already attached to Frank Jentsch 212818118177 on 3 Dec 2026. Image is the two-page Hamburg register spread.<br>Conflicts: [&#x27;The Hamburg index gives age 23 (born abt 1853). The 1921 naturalization card and the 1926 obituary point to a birth of 30 Oct 1854, which would make him 21 in September 1876. Not changed here.&#x27;]</p>",
+   "id": "N2458",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-03 (karel): Harvest job H020 (3 Dec 2026). New Emigration event for Frank Jentsch I0508 (Ancestry pid 212818118177, tree 208290233). The Hamburg departure list names him Franz Jentsch, a 23-year-old brewer in second cabin on the Lessing, departing 13 Sep 1876 for New York. That is the same man already in the tree with Arrival 1876 from the 1900 census (record 63557432, Manitowoc Ward 7). Ancestry record 5780643 was confirmed already attached to Frank Jentsch 212818118177 on 3 Dec 2026. Image is the two-page Hamburg register spread.\nConflicts: ['The Hamburg index gives age 23 (born abt 1853). The 1921 naturalization card and the 1926 obituary point to a birth of 30 Oct 1854, which would make him 21 in September 1876. Not changed here.']",
+   "type": "Research"
+  },
+  "N2459": {
+   "attached_to": [
+    {
+     "id": "C1544",
+     "type": "citation"
+    }
+   ],
+   "change": 1796320803,
+   "flags": [],
+   "handle": "105662a25adc3c60ae9c7c879375",
+   "html": "<p>Transcription (as written): List headed Cabin passengers. [Ancestry index, record 14265727:] Franz Jentsch, male, German, age 23, born abt 1853, place of origin Germany, departure port Hamburg, Germany and Le Havre, France, destination USA, arrival 27 Sep 1876, New York, ship Lessing. His line on the stained cabin-passenger page was not read from the image.</p>",
+   "id": "N2459",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): List headed Cabin passengers. [Ancestry index, record 14265727:] Franz Jentsch, male, German, age 23, born abt 1853, place of origin Germany, departure port Hamburg, Germany and Le Havre, France, destination USA, arrival 27 Sep 1876, New York, ship Lessing. His line on the stained cabin-passenger page was not read from the image.",
+   "type": "Transcript"
+  },
+  "N2460": {
+   "attached_to": [
+    {
+     "id": "C1544",
+     "type": "citation"
+    }
+   ],
+   "change": 1796320804,
+   "flags": [],
+   "handle": "105662a25e781970bcb1ab7855b1",
+   "html": "<p>2026-12-03 (karel): Harvest job H020 (3 Dec 2026). New Immigration event for Frank Jentsch I0508 (pid 212818118177). Completes the Hamburg departure of 13 Sep 1876 (companion proposal 100000, record 5780643) with the New York arrival of the same ship, the Lessing, on 27 Sep 1876. The tree previously had Arrival 1876 (year only) from the 1900 census. Ancestry record 14265727 was confirmed already attached to Frank Jentsch 212818118177 on 3 Dec 2026. Image is the stained cabin-passenger page.</p>",
+   "id": "N2460",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-03 (karel): Harvest job H020 (3 Dec 2026). New Immigration event for Frank Jentsch I0508 (pid 212818118177). Completes the Hamburg departure of 13 Sep 1876 (companion proposal 100000, record 5780643) with the New York arrival of the same ship, the Lessing, on 27 Sep 1876. The tree previously had Arrival 1876 (year only) from the 1900 census. Ancestry record 14265727 was confirmed already attached to Frank Jentsch 212818118177 on 3 Dec 2026. Image is the stained cabin-passenger page.",
+   "type": "Research"
+  },
+  "N2461": {
+   "attached_to": [
+    {
+     "id": "C1545",
+     "type": "citation"
+    }
+   ],
+   "change": 1796320804,
+   "flags": [],
+   "handle": "105662a27b3b4a5fc47639a9421e",
+   "html": "<p>Transcription (as written): Was baptised on the twenty second day of October eighteen hundred &amp; fifty eight George Slack Third son of Franklin Wood of Granby Yeoman &amp; of Sarah Eliza his wife maiden name Barber on the twenty sixth day of June in the same year —. Also at the same time Francis Barber, second son of the above was received into the Church having been privately baptised in infancy, born on the [blank] day of October Eighteen hundred &amp; fifty four — by me [minister]. [Witnesses/signatures:] Franklin Wood, Sarah Eliza Wood, William Lord.</p>",
+   "id": "N2461",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Was baptised on the twenty second day of October eighteen hundred & fifty eight George Slack Third son of Franklin Wood of Granby Yeoman & of Sarah Eliza his wife maiden name Barber on the twenty sixth day of June in the same year —. Also at the same time Francis Barber, second son of the above was received into the Church having been privately baptised in infancy, born on the [blank] day of October Eighteen hundred & fifty four — by me [minister]. [Witnesses/signatures:] Franklin Wood, Sarah Eliza Wood, William Lord.",
+   "type": "Transcript"
+  },
+  "N2462": {
+   "attached_to": [
+    {
+     "id": "C1545",
+     "type": "citation"
+    }
+   ],
+   "change": 1796320804,
+   "flags": [],
+   "handle": "105662a27e45652f0d4c4e6b1b02",
+   "html": "<p>2026-12-03 (karel): Harvest job H018 (3 Dec 2026). New Baptism event for George S Wood I0025 (pid 212735835008). The Granby Anglican register gives his baptism as 22 Oct 1858 and his birth as 26 Jun 1858, matching the tree&#x27;s birth date, and names his parents as Franklin Wood and Sarah Eliza, maiden name Barber, who both signed the entry. That supports Sarah Eliza Barber over Spackman as his mother. Ancestry record 12002577 was confirmed already attached to George S Wood 212735835008 on 3 Dec 2026. Image is the Drouin register opening (baptisms on the right-hand leaf). The harvest sidecar had only a partial reading of the parents (&#x27;F?? Wood&#x27;, &#x27;Sarah U??&#x27;); the names above are from the register image itself.<br>Conflicts: [&quot;The Ancestry index names him &#x27;George Fack Theore Wood&#x27;; the register reads George Slack, third son of Franklin Wood. Index error, not a tree conflict.&quot;]</p>",
+   "id": "N2462",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-03 (karel): Harvest job H018 (3 Dec 2026). New Baptism event for George S Wood I0025 (pid 212735835008). The Granby Anglican register gives his baptism as 22 Oct 1858 and his birth as 26 Jun 1858, matching the tree's birth date, and names his parents as Franklin Wood and Sarah Eliza, maiden name Barber, who both signed the entry. That supports Sarah Eliza Barber over Spackman as his mother. Ancestry record 12002577 was confirmed already attached to George S Wood 212735835008 on 3 Dec 2026. Image is the Drouin register opening (baptisms on the right-hand leaf). The harvest sidecar had only a partial reading of the parents ('F?? Wood', 'Sarah U??'); the names above are from the register image itself.\nConflicts: [\"The Ancestry index names him 'George Fack Theore Wood'; the register reads George Slack, third son of Franklin Wood. Index error, not a tree conflict.\"]",
+   "type": "Research"
+  },
+  "N2463": {
+   "attached_to": [
+    {
+     "id": "C1546",
+     "type": "citation"
+    }
+   ],
+   "change": 1796320805,
+   "flags": [],
+   "handle": "105662a2a1c76fc1126c14439e5b",
+   "html": "<p>Transcription (as written): U.S. Department of Labor, Immigration and Naturalization Service, Form No. 1-I P. [front:] J 532. Family name: Jentsch. Given name or names: Frank. Address: 1121 S. 16th St. Certificate no. (or vol. and page): F-655. Title and location of court: Cir. Manitowoc Co., Manitowoc, Wis. Country of birth or allegiance: Germany. When born (or age): Oct. 30, 1854. Date and port of arrival in U.S.: [blank]. Date of naturalization: June 7, 1921. Names and addresses of witnesses: [blank]. [reverse, Additional information in court record:] blank.</p>",
+   "id": "N2463",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): U.S. Department of Labor, Immigration and Naturalization Service, Form No. 1-I P. [front:] J 532. Family name: Jentsch. Given name or names: Frank. Address: 1121 S. 16th St. Certificate no. (or vol. and page): F-655. Title and location of court: Cir. Manitowoc Co., Manitowoc, Wis. Country of birth or allegiance: Germany. When born (or age): Oct. 30, 1854. Date and port of arrival in U.S.: [blank]. Date of naturalization: June 7, 1921. Names and addresses of witnesses: [blank]. [reverse, Additional information in court record:] blank.",
+   "type": "Transcript"
+  },
+  "N2464": {
+   "attached_to": [
+    {
+     "id": "C1546",
+     "type": "citation"
+    }
+   ],
+   "change": 1796320805,
+   "flags": [],
+   "handle": "105662a2a4d91b4c08e878ef4861",
+   "html": "<p>2026-12-03 (karel): Harvest job H020 (3 Dec 2026). New Naturalization event for Frank Jentsch I0508 (pid 212818118177). This is an INS Soundex index card (Form No. 1-I P., no. J 532), not the court petition itself, so it is filed as tier index. The card states he was naturalized 7 Jun 1921 in the Circuit Court of Manitowoc County, Manitowoc, Wis., certificate F-655, born Oct. 30, 1854 in Germany, address 1121 S. 16th St. The collection title is Illinois, U.S., Federal Naturalization Records, because M1285 covers INS District 9 (Northern District of Illinois and adjoining states, including Wisconsin); the court on the card is Manitowoc, not Illinois. Ancestry record 3963541 was confirmed already attached to Frank Jentsch 212818118177 on 3 Dec 2026. Image is the front and back of the card.<br>Conflicts: [&#x27;The 1900 census (record 63557432) indexes him as Naturalized, 24 years after an 1876 arrival. The card dates the naturalization 7 Jun 1921. The census answer may be wrong; not changed here.&#x27;, &#x27;The card gives a birth date of 30 Oct 1854. Gramps currently has Oct 1854 only (from the 1900 census); the 26 Oct 1926 obituary had already implied 30 Oct 1854 from an age statement. Not changed here.&#x27;]</p>",
+   "id": "N2464",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-03 (karel): Harvest job H020 (3 Dec 2026). New Naturalization event for Frank Jentsch I0508 (pid 212818118177). This is an INS Soundex index card (Form No. 1-I P., no. J 532), not the court petition itself, so it is filed as tier index. The card states he was naturalized 7 Jun 1921 in the Circuit Court of Manitowoc County, Manitowoc, Wis., certificate F-655, born Oct. 30, 1854 in Germany, address 1121 S. 16th St. The collection title is Illinois, U.S., Federal Naturalization Records, because M1285 covers INS District 9 (Northern District of Illinois and adjoining states, including Wisconsin); the court on the card is Manitowoc, not Illinois. Ancestry record 3963541 was confirmed already attached to Frank Jentsch 212818118177 on 3 Dec 2026. Image is the front and back of the card.\nConflicts: ['The 1900 census (record 63557432) indexes him as Naturalized, 24 years after an 1876 arrival. The card dates the naturalization 7 Jun 1921. The census answer may be wrong; not changed here.', 'The card gives a birth date of 30 Oct 1854. Gramps currently has Oct 1854 only (from the 1900 census); the 26 Oct 1926 obituary had already implied 30 Oct 1854 from an age statement. Not changed here.']",
+   "type": "Research"
   }
  },
  "people": {
@@ -155102,7 +155766,7 @@
     "type": "Birth",
     "year": 1858
    },
-   "change": 1793478615,
+   "change": 1796320805,
    "citations": [],
    "death": {
     "date": {
@@ -155163,6 +155827,10 @@
     },
     {
      "ref": "E0085",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1754",
      "role": "Primary"
     }
    ],
@@ -189216,7 +189884,7 @@
     "type": "Birth",
     "year": 1854
    },
-   "change": 1795534211,
+   "change": 1796320806,
    "citations": [
     "C1460",
     "C1466"
@@ -189244,6 +189912,18 @@
     },
     {
      "ref": "E1707",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1752",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1753",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1755",
      "role": "Primary"
     }
    ],
@@ -200615,6 +201295,38 @@
    ],
    "type": "Unknown",
    "urls": []
+  },
+  "P0373": {
+   "alt_names": [],
+   "citations": [],
+   "code": "",
+   "display": "Circuit Court of Manitowoc County, Manitowoc, Wisconsin",
+   "enclosed_by": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105662a2b4fc6cc7d4b637a67330",
+   "hierarchy": [
+    "P0373"
+   ],
+   "id": "P0373",
+   "lat": null,
+   "long": null,
+   "media": [],
+   "name": "Circuit Court of Manitowoc County, Manitowoc, Wisconsin",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed",
+    "needs-place"
+   ],
+   "type": "Unknown",
+   "urls": []
   }
  },
  "repositories": {
@@ -201150,6 +201862,30 @@
    "handle": "105628b325a22f14edadf7d7ea51",
    "id": "R0067",
    "name": "Massachusetts. Secretary of the Commonwealth, Massachusetts Soldiers and Sailors of the Revolutionary War (Boston: Wright & Potter, 1896-1908); Ancestry.com (collection 62337)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0068": {
+   "handle": "105662a229c7b9f0c58d92bba33",
+   "id": "R0068",
+   "name": "Staatsarchiv Hamburg, Bestand 373-7 I, VIII (Auswanderungsamt I); Ancestry.com (collection 1068)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0069": {
+   "handle": "105662a251ed125e93182526fd47",
+   "id": "R0069",
+   "name": "The National Archives in Washington, DC, Passenger Lists of Vessels Arriving at New York, New York, 1820-1897, Microfilm Serial M237, RG 36; Ancestry.com (collection 7488)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0070": {
+   "handle": "105662a2996f63f04410c7dbd96",
+   "id": "R0070",
+   "name": "National Archives at Chicago, M1285, RG 85; Ancestry.com (collection 61196)",
    "notes": [],
    "type": "Archive",
    "urls": []
@@ -210646,7 +211382,8 @@
    "attributes": {},
    "author": "",
    "citations": [
-    "C1537"
+    "C1537",
+    "C1545"
    ],
    "flags": [
     "agent-proposed"
@@ -210774,6 +211511,105 @@
     "agent-proposed"
    ],
    "title": "Massachusetts, U.S., Soldiers and Sailors in the Revolutionary War"
+  },
+  "S0304": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1543"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105662a22e41e8333baa49d0364",
+   "id": "S0304",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0068"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Hamburg Passenger Lists, 1850-1934"
+  },
+  "S0305": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1544"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105662a25605190d27bc7bece0fe",
+   "id": "S0305",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0069"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "New York, U.S., Arriving Passenger and Crew Lists (including Castle Garden and Ellis Island), 1820-1957"
+  },
+  "S0306": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1546"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105662a29d90279759961541d88e",
+   "id": "S0306",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0070"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Illinois, U.S., Federal Naturalization Records, 1856-1991"
   }
  }
 }
