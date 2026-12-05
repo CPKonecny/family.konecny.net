@@ -46924,6 +46924,318 @@
    ],
    "tier": "index",
    "url": "https://www.ancestry.com/search/collections/61196/records/3963541"
+  },
+  "C1547": {
+   "ancestry_record_id": "4011990213",
+   "change": 1796398203,
+   "cited_by": [
+    {
+     "id": "E1756",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 14,
+    "iso": "1913-05-14",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2419902,
+    "text": "14 May 1913",
+    "year": 1913
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c48c084826bd27f5bd3e87",
+   "id": "C1547",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0291"
+    }
+   ],
+   "notes": [
+    "N2465",
+    "N2466"
+   ],
+   "page": "The National Archives in Washington, DC; Washington, DC, USA; Passenger and Crew Lists of Vessels Arriving at New York, New York, 1897-1957; Microfilm Serial or NAID: T715; RG Title: Records of the Immigration and Naturalization Service, 1787-2004; RG: 85; list 32, line 28; image NYT715_2077-0945 (page 193 of 214); record 4011990213",
+   "proposal_file": "2026-12-04_104500_konecny-frantisek_immigration-1913.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0305",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/7488/records/4011990213"
+  },
+  "C1548": {
+   "ancestry_record_id": "1747121",
+   "change": 1796398204,
+   "cited_by": [
+    {
+     "id": "I0351",
+     "type": "person"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": 1,
+    "iso": "1881-07-01",
+    "modifier": null,
+    "month": 7,
+    "quality": null,
+    "sort": 2408263,
+    "text": "1 July 1881",
+    "year": 1881
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c4c0114ad70eb18bda5e39",
+   "id": "C1548",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0292"
+    }
+   ],
+   "notes": [
+    "N2467",
+    "N2468"
+   ],
+   "page": "Archives of Ontario; Toronto, Ontario, Canada; Series: Delayed Registrations of Births and Stillbirths, \"90\" Series, 1869-1911, 1913; Reel: 8; image ONMS933_8-1731; record 1747121",
+   "proposal_file": "2026-12-04_104502_morris-alice_birth-1881.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0307",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/8838/records/1747121"
+  },
+  "C1549": {
+   "ancestry_record_id": "75932595",
+   "change": 1796398205,
+   "cited_by": [
+    {
+     "id": "E1757",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1900",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2415021,
+    "text": "1900",
+    "year": 1900
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c4ed4955503b73476962e1",
+   "id": "C1549",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0293"
+    }
+   ],
+   "notes": [
+    "N2469",
+    "N2470"
+   ],
+   "page": "Year: 1900; Census Place: Albert Lea Ward 1, Freeborn, Minnesota; Roll: 764; Page: 7; Enumeration District: 0041; image 4120275_00017; record 75932595",
+   "proposal_file": "2026-12-04_104504_hansen-charles_residence-1900.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0308",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/7602/records/75932595"
+  },
+  "C1550": {
+   "ancestry_record_id": "75932595",
+   "change": 1796398206,
+   "cited_by": [
+    {
+     "id": "E1758",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1900",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2415021,
+    "text": "1900",
+    "year": 1900
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c513a165edf2c9eafa9d2e",
+   "id": "C1550",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0294"
+    }
+   ],
+   "notes": [
+    "N2471",
+    "N2472"
+   ],
+   "page": "Year: 1900; Census Place: Albert Lea Ward 1, Freeborn, Minnesota; Roll: 764; Page: 7; Enumeration District: 0041; image 4120275_00017; record 75932595",
+   "proposal_file": "2026-12-04_104506_hansen-ervin_residence-1900.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0308",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/7602/records/75932595"
+  },
+  "C1551": {
+   "ancestry_record_id": "12921785",
+   "change": 1796398207,
+   "cited_by": [
+    {
+     "id": "E1759",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1910",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2418673,
+    "text": "1910",
+    "year": 1910
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c539007f67484f140b408f",
+   "id": "C1551",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0295"
+    }
+   ],
+   "notes": [
+    "N2473",
+    "N2474"
+   ],
+   "page": "Year: 1910; Census Place: Albert Lea Ward 1, Freeborn, Minnesota; Roll: T624_695; Page: 6a; Enumeration District: 0039; FHL microfilm: 1374708; image 31111_4330219-00838; record 12921785",
+   "proposal_file": "2026-12-04_104508_hansen-charles_residence-1910.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0309",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/7884/records/12921785"
+  },
+  "C1552": {
+   "ancestry_record_id": "12921785",
+   "change": 1796398208,
+   "cited_by": [
+    {
+     "id": "E1760",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1910",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2418673,
+    "text": "1910",
+    "year": 1910
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c556d12fc9c9b0edd1cd5",
+   "id": "C1552",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0296"
+    }
+   ],
+   "notes": [
+    "N2475",
+    "N2476"
+   ],
+   "page": "Year: 1910; Census Place: Albert Lea Ward 1, Freeborn, Minnesota; Roll: T624_695; Page: 6a; Enumeration District: 0039; FHL microfilm: 1374708; image 31111_4330219-00838; record 12921785",
+   "proposal_file": "2026-12-04_104510_hansen-ervin_residence-1910.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0309",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/7884/records/12921785"
   }
  },
  "events": {
@@ -102140,6 +102452,221 @@
     "agent-proposed"
    ],
    "type": "Naturalization"
+  },
+  "E1756": {
+   "attributes": [],
+   "change": 1796398203,
+   "citations": [
+    "C1547"
+   ],
+   "date": {
+    "day": 14,
+    "iso": "1913-05-14",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2419902,
+    "text": "14 May 1913",
+    "year": 1913
+   },
+   "description": "Arrived New York on the Kaiser Wilhelm der Grosse from Bremen, 14 May 1913, listed as Frantisek Konecny, 18, glazier, last residence Kostany, Bohemia, going to Milwaukee, Wisconsin; travelled with his father Jan Konecny (next line, 46).",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c492043c58688cf8d0ca06",
+   "id": "E1756",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0149",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0166",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Immigration"
+  },
+  "E1757": {
+   "attributes": [],
+   "change": 1796398206,
+   "citations": [
+    "C1549"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1900",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2415021,
+    "text": "1900",
+    "year": 1900
+   },
+   "description": "1900 census, household of Charles C Hansen at Albert Lea Ward 1; Charles Christian Hansen listed as head of household.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c4fa71576a7e36abbd3c",
+   "id": "E1757",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0377",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0374",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Residence"
+  },
+  "E1758": {
+   "attributes": [],
+   "change": 1796398206,
+   "citations": [
+    "C1550"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1900",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2415021,
+    "text": "1900",
+    "year": 1900
+   },
+   "description": "1900 census, household of Charles C Hansen at Albert Lea Ward 1; Ervin William Hansen listed as son, age 1 (indexed Irvin W).",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c5180848153256b7ea4e16",
+   "id": "E1758",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0352",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0374",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Residence"
+  },
+  "E1759": {
+   "attributes": [],
+   "change": 1796398207,
+   "citations": [
+    "C1551"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1910",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2418673,
+    "text": "1910",
+    "year": 1910
+   },
+   "description": "1910 census, household of Charles C Hansen at Albert Lea Ward 1; Charles Christian Hansen listed as head of household.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c53d6b4265016ac5217f43",
+   "id": "E1759",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0377",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0374",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Residence"
+  },
+  "E1760": {
+   "attributes": [],
+   "change": 1796398208,
+   "citations": [
+    "C1552"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1910",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2418673,
+    "text": "1910",
+    "year": 1910
+   },
+   "description": "1910 census, household of Charles C Hansen at Albert Lea Ward 1; Ervin William Hansen listed as son, age 11 (indexed Ervin W Hanson).",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c55b5c39662db19727a33c",
+   "id": "E1760",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0352",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0374",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Residence"
   }
  },
  "families": {
@@ -119395,6 +119922,204 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0291": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1547",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-04_104500_konecny-frantisek_immigration-1913.jpg"
+   },
+   "checksum": "c3e68c3a5741ca010ed6bb2f80929e93",
+   "citations": [],
+   "date": null,
+   "desc": "New York, U.S., Arriving Passenger and Crew Lists (including Castle Garden and Ellis Island), 1820-1957 — The National Archives in Washington, DC; Washington, DC, USA; Passenger and Crew Lists of Vessels Arriving at New York, New York, 1897-1957; Microfilm Serial or NAID: T715; RG Title: Records of the Immigration and Naturalization Service, 1787-2004; RG: 85; list 32, line 28; image NYT715_2077-0945 (page 193 of 214); record 4011990213",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c484ca2c3514986091481",
+   "id": "O0291",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0291",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0292": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1548",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-04_104502_morris-alice_birth-1881.jpg"
+   },
+   "checksum": "ba2113828f24314a77fab62e20ad7026",
+   "citations": [],
+   "date": null,
+   "desc": "Ontario, Canada, Births, 1856-1919 — Archives of Ontario; Toronto, Ontario, Canada; Series: Delayed Registrations of Births and Stillbirths, \"90\" Series, 1869-1911, 1913; Reel: 8; image ONMS933_8-1731; record 1747121",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c4b45252b5126642471567",
+   "id": "O0292",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0292",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0293": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1549",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-04_104504_hansen-charles_residence-1900.jpg"
+   },
+   "checksum": "25067084714f48107e6181405ae5b05e",
+   "citations": [],
+   "date": null,
+   "desc": "1900 United States Federal Census — Year: 1900; Census Place: Albert Lea Ward 1, Freeborn, Minnesota; Roll: 764; Page: 7; Enumeration District: 0041; image 4120275_00017; record 75932595",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c4e4676ef8229cdd86e726",
+   "id": "O0293",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0293",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0294": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1550",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-04_104506_hansen-ervin_residence-1900.jpg"
+   },
+   "checksum": "25067084714f48107e6181405ae5b05e",
+   "citations": [],
+   "date": null,
+   "desc": "1900 United States Federal Census — Year: 1900; Census Place: Albert Lea Ward 1, Freeborn, Minnesota; Roll: 764; Page: 7; Enumeration District: 0041; image 4120275_00017; record 75932595",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c50c473ffc58e5c8512267",
+   "id": "O0294",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0294",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0295": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1551",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-04_104508_hansen-charles_residence-1910.jpg"
+   },
+   "checksum": "0167f956738b302a566f99825c4de2e8",
+   "citations": [],
+   "date": null,
+   "desc": "1910 United States Federal Census — Year: 1910; Census Place: Albert Lea Ward 1, Freeborn, Minnesota; Roll: T624_695; Page: 6a; Enumeration District: 0039; FHL microfilm: 1374708; image 31111_4330219-00838; record 12921785",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c531db5a6e07400f7630e",
+   "id": "O0295",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0295",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0296": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1552",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-04_104510_hansen-ervin_residence-1910.jpg"
+   },
+   "checksum": "0167f956738b302a566f99825c4de2e8",
+   "citations": [],
+   "date": null,
+   "desc": "1910 United States Federal Census — Year: 1910; Census Place: Albert Lea Ward 1, Freeborn, Minnesota; Roll: T624_695; Page: 6a; Enumeration District: 0039; FHL microfilm: 1374708; image 31111_4330219-00838; record 12921785",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c54f36126e0ae27519f6da",
+   "id": "O0296",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0296",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -119406,21 +120131,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1377,
-   "events": 1518,
+   "citations": 1383,
+   "events": 1523,
    "families": 223,
-   "media": 274,
-   "notes": 1629,
+   "media": 280,
+   "notes": 1641,
    "people": 523,
-   "places": 348,
-   "repositories": 70,
-   "sources": 296
+   "places": 349,
+   "repositories": 73,
+   "sources": 299
   },
   "counts_people": {
    "full": 379,
    "living": 144
   },
-  "generated": "2026-12-04T08:17:02+00:00",
+  "generated": "2026-12-05T08:17:02+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -119445,7 +120170,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-04",
+  "today": "2026-12-05",
   "tree": "Konecny"
  },
  "notes": {
@@ -153763,6 +154488,234 @@
    "tags": [],
    "text": "2026-12-03 (karel): Harvest job H020 (3 Dec 2026). New Naturalization event for Frank Jentsch I0508 (pid 212818118177). This is an INS Soundex index card (Form No. 1-I P., no. J 532), not the court petition itself, so it is filed as tier index. The card states he was naturalized 7 Jun 1921 in the Circuit Court of Manitowoc County, Manitowoc, Wis., certificate F-655, born Oct. 30, 1854 in Germany, address 1121 S. 16th St. The collection title is Illinois, U.S., Federal Naturalization Records, because M1285 covers INS District 9 (Northern District of Illinois and adjoining states, including Wisconsin); the court on the card is Manitowoc, not Illinois. Ancestry record 3963541 was confirmed already attached to Frank Jentsch 212818118177 on 3 Dec 2026. Image is the front and back of the card.\nConflicts: ['The 1900 census (record 63557432) indexes him as Naturalized, 24 years after an 1876 arrival. The card dates the naturalization 7 Jun 1921. The census answer may be wrong; not changed here.', 'The card gives a birth date of 30 Oct 1854. Gramps currently has Oct 1854 only (from the 1900 census); the 26 Oct 1926 obituary had already implied 30 Oct 1854 from an age statement. Not changed here.']",
    "type": "Research"
+  },
+  "N2465": {
+   "attached_to": [
+    {
+     "id": "C1547",
+     "type": "citation"
+    }
+   ],
+   "change": 1796398202,
+   "flags": [],
+   "handle": "105690c47e7a5487fbcd89630713",
+   "html": "<p>Transcription (as written): [Image, line 28:] Konecny Frantisek, 18, glazier ... [line 29] Jan, 46 ... Bohemia, Kostany. [Ancestry index, record 4011990213:] Frantisek Konecny, age 18, single, Bohemian, born abt 1895, birth place Mähren / Sidoring, residence Kostany, Bohemia, departure Bremen, arrival 14 May 1913 New York, ship Kaiser Wilhelm Der Grosse, final destination Milwaukee, Wisconsin; person in old country Veronika Konecny, mother; person in US Felip Johanik.</p>",
+   "id": "N2465",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): [Image, line 28:] Konecny Frantisek, 18, glazier ... [line 29] Jan, 46 ... Bohemia, Kostany. [Ancestry index, record 4011990213:] Frantisek Konecny, age 18, single, Bohemian, born abt 1895, birth place Mähren / Sidoring, residence Kostany, Bohemia, departure Bremen, arrival 14 May 1913 New York, ship Kaiser Wilhelm Der Grosse, final destination Milwaukee, Wisconsin; person in old country Veronika Konecny, mother; person in US Felip Johanik.",
+   "type": "Transcript"
+  },
+  "N2466": {
+   "attached_to": [
+    {
+     "id": "C1547",
+     "type": "citation"
+    }
+   ],
+   "change": 1796398202,
+   "flags": [],
+   "handle": "105690c4816f64ee4f07091810ff",
+   "html": "<p>2026-12-04 (karel): Harvest job H021 (4 Dec 2026). Gramps has only &#x27;Arrival 1912&#x27; and &#x27;Arrival 1913 Milwaukee&#x27; for František I0149 (28 Nov export). This manifest gives the exact New York arrival on the same page as his father Jan Konecny I0147 (Gramps already has Jan&#x27;s Arrival 14 May 1913, New York) and names his mother Veronika. Record 4011990213 attached on Ancestry to František 212735561761 on 4 Dec 2026 (arrival fact only).<br>Conflicts: [&quot;Manifest residence Kostany / birthplace &#x27;Sidoring&#x27; vs Gramps birth Svatý Štěpán (osada of Bylnice); &#x27;Arrival 1912&#x27; in Gramps not supported by this record - flagged, not changed.&quot;]</p>",
+   "id": "N2466",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-04 (karel): Harvest job H021 (4 Dec 2026). Gramps has only 'Arrival 1912' and 'Arrival 1913 Milwaukee' for František I0149 (28 Nov export). This manifest gives the exact New York arrival on the same page as his father Jan Konecny I0147 (Gramps already has Jan's Arrival 14 May 1913, New York) and names his mother Veronika. Record 4011990213 attached on Ancestry to František 212735561761 on 4 Dec 2026 (arrival fact only).\nConflicts: [\"Manifest residence Kostany / birthplace 'Sidoring' vs Gramps birth Svatý Štěpán (osada of Bylnice); 'Arrival 1912' in Gramps not supported by this record - flagged, not changed.\"]",
+   "type": "Research"
+  },
+  "N2467": {
+   "attached_to": [
+    {
+     "id": "C1548",
+     "type": "citation"
+    }
+   ],
+   "change": 1796398203,
+   "flags": [],
+   "handle": "105690c4aaae1874383d17c4c837",
+   "html": "<p>Transcription (as written): [Ancestry index, record 1747121:] Alice Maud Morris, female, born 1 Jul 1881, Peel, Ontario, Canada; father Samuel Alfred Morris; mother Isabelle Orr. [Image, delayed registration, partial read, NEEDS REVIEW:] affidavit sworn at Ashland, Wisconsin (year appears to be 1943); birth at Alton, Peel Co.; parents Samuel Alfred Morris, farmer, and Isabella Orr.</p>",
+   "id": "N2467",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): [Ancestry index, record 1747121:] Alice Maud Morris, female, born 1 Jul 1881, Peel, Ontario, Canada; father Samuel Alfred Morris; mother Isabelle Orr. [Image, delayed registration, partial read, NEEDS REVIEW:] affidavit sworn at Ashland, Wisconsin (year appears to be 1943); birth at Alton, Peel Co.; parents Samuel Alfred Morris, farmer, and Isabella Orr.",
+   "type": "Transcript"
+  },
+  "N2468": {
+   "attached_to": [
+    {
+     "id": "C1548",
+     "type": "citation"
+    }
+   ],
+   "change": 1796398204,
+   "flags": [],
+   "handle": "105690c4ae6f7ca30b5ea608ce11",
+   "html": "<p>2026-12-04 (karel): Harvest job H023 (4 Dec 2026). First record for Alice&#x27;s Canadian birth; agrees with the existing 1 Jul 1881 birth date and the Minnesota death index (mother&#x27;s maiden name Orr). Delayed registration made decades later, so information is secondary. Record attached on Ancestry to Alice 212807148915 on 4 Dec 2026 as a source on her existing Birth fact only; place left as &#x27;Canada&#x27;; parents NOT added (not in Gramps; would need their own evidence).<br>Conflicts: [&#x27;1910/1940/1950 census ages imply birth about 1884, not 1881 - flagged.&#x27;, &#x27;Census immigration years differ: 1885 (1910), 1892 (1920), 1888 (1930).&#x27;]</p>",
+   "id": "N2468",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-04 (karel): Harvest job H023 (4 Dec 2026). First record for Alice's Canadian birth; agrees with the existing 1 Jul 1881 birth date and the Minnesota death index (mother's maiden name Orr). Delayed registration made decades later, so information is secondary. Record attached on Ancestry to Alice 212807148915 on 4 Dec 2026 as a source on her existing Birth fact only; place left as 'Canada'; parents NOT added (not in Gramps; would need their own evidence).\nConflicts: ['1910/1940/1950 census ages imply birth about 1884, not 1881 - flagged.', 'Census immigration years differ: 1885 (1910), 1892 (1920), 1888 (1930).']",
+   "type": "Research"
+  },
+  "N2469": {
+   "attached_to": [
+    {
+     "id": "C1549",
+     "type": "citation"
+    }
+   ],
+   "change": 1796398205,
+   "flags": [],
+   "handle": "105690c4d93d5de4cc5d14691894",
+   "html": "<p>Transcription (as written): [Ancestry index, record 75932595; image row not read:] Charles C Hansen, head, 32, born Sep 1867 Denmark, immigration 1868, 32 years in US, naturalized, grocery clerk, 105 N First Ave W; Mary T Hansen, wife, 32, married 1888 (12 years); Edna L, daughter, 11; Melvin S, son, 9; Ruby L, daughter, 7; Irvin W Hansen, son, 1.</p>",
+   "id": "N2469",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): [Ancestry index, record 75932595; image row not read:] Charles C Hansen, head, 32, born Sep 1867 Denmark, immigration 1868, 32 years in US, naturalized, grocery clerk, 105 N First Ave W; Mary T Hansen, wife, 32, married 1888 (12 years); Edna L, daughter, 11; Melvin S, son, 9; Ruby L, daughter, 7; Irvin W Hansen, son, 1.",
+   "type": "Transcript"
+  },
+  "N2470": {
+   "attached_to": [
+    {
+     "id": "C1549",
+     "type": "citation"
+    }
+   ],
+   "change": 1796398205,
+   "flags": [],
+   "handle": "105690c4dd987a4052fc40ebf41",
+   "html": "<p>2026-12-04 (karel): Harvest job H024 (4 Dec 2026). 1900 census places Charles C Hansen with wife Mary and children including Edna L, Ervin W. Record 75932595 attached on Ancestry on 4 Dec 2026 as a Residence 1900 source to Charles 212811655300, Inger 212811655323, Ervin 212807149623, Edna 212815368044; no new people added. Census day not stated in index, so year only.<br>Conflicts: [&#x27;Immigration 1868 (1900) vs 1869 (1910); Gramps/Ancestry give Inger birth Gillett, Wisconsin; children Melvin S, Ruby L not in Gramps - flagged, not added.&#x27;]</p>",
+   "id": "N2470",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-04 (karel): Harvest job H024 (4 Dec 2026). 1900 census places Charles C Hansen with wife Mary and children including Edna L, Ervin W. Record 75932595 attached on Ancestry on 4 Dec 2026 as a Residence 1900 source to Charles 212811655300, Inger 212811655323, Ervin 212807149623, Edna 212815368044; no new people added. Census day not stated in index, so year only.\nConflicts: ['Immigration 1868 (1900) vs 1869 (1910); Gramps/Ancestry give Inger birth Gillett, Wisconsin; children Melvin S, Ruby L not in Gramps - flagged, not added.']",
+   "type": "Research"
+  },
+  "N2471": {
+   "attached_to": [
+    {
+     "id": "C1550",
+     "type": "citation"
+    }
+   ],
+   "change": 1796398206,
+   "flags": [],
+   "handle": "105690c505dacae6f5217b09873",
+   "html": "<p>Transcription (as written): [Ancestry index, record 75932595; image row not read:] Charles C Hansen, head, 32, born Sep 1867 Denmark, immigration 1868, 32 years in US, naturalized, grocery clerk, 105 N First Ave W; Mary T Hansen, wife, 32, married 1888 (12 years); Edna L, daughter, 11; Melvin S, son, 9; Ruby L, daughter, 7; Irvin W Hansen, son, 1.</p>",
+   "id": "N2471",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): [Ancestry index, record 75932595; image row not read:] Charles C Hansen, head, 32, born Sep 1867 Denmark, immigration 1868, 32 years in US, naturalized, grocery clerk, 105 N First Ave W; Mary T Hansen, wife, 32, married 1888 (12 years); Edna L, daughter, 11; Melvin S, son, 9; Ruby L, daughter, 7; Irvin W Hansen, son, 1.",
+   "type": "Transcript"
+  },
+  "N2472": {
+   "attached_to": [
+    {
+     "id": "C1550",
+     "type": "citation"
+    }
+   ],
+   "change": 1796398206,
+   "flags": [],
+   "handle": "105690c508ce4943ea244e9334d5",
+   "html": "<p>2026-12-04 (karel): Harvest job H024 (4 Dec 2026). 1900 census places Ervin as a son in the household of Charles C Hansen and his wife Mary (Inger Marie Mary Jensen I0379), supporting the existing NEEDS REVIEW parent link from the obituary. Record 75932595 attached on Ancestry on 4 Dec 2026 as a Residence 1900 source to Charles 212811655300, Inger 212811655323, Ervin 212807149623, Edna 212815368044; no new people added. Census day not stated in index, so year only.<br>Conflicts: [&#x27;Immigration 1868 (1900) vs 1869 (1910); Gramps/Ancestry give Inger birth Gillett, Wisconsin; children Melvin S, Ruby L not in Gramps - flagged, not added.&#x27;]</p>",
+   "id": "N2472",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-04 (karel): Harvest job H024 (4 Dec 2026). 1900 census places Ervin as a son in the household of Charles C Hansen and his wife Mary (Inger Marie Mary Jensen I0379), supporting the existing NEEDS REVIEW parent link from the obituary. Record 75932595 attached on Ancestry on 4 Dec 2026 as a Residence 1900 source to Charles 212811655300, Inger 212811655323, Ervin 212807149623, Edna 212815368044; no new people added. Census day not stated in index, so year only.\nConflicts: ['Immigration 1868 (1900) vs 1869 (1910); Gramps/Ancestry give Inger birth Gillett, Wisconsin; children Melvin S, Ruby L not in Gramps - flagged, not added.']",
+   "type": "Research"
+  },
+  "N2473": {
+   "attached_to": [
+    {
+     "id": "C1551",
+     "type": "citation"
+    }
+   ],
+   "change": 1796398207,
+   "flags": [],
+   "handle": "105690c52b3d66f25dceced819f1",
+   "html": "<p>Transcription (as written): [Ancestry index, record 12921785; image row not read:] Charles C Hanson, head, 42, born 1868 Denmark, immigration 1869, naturalized, merchant (grocery), 105 1st Ave West N; Mary Hanson, wife, 42; Edna L, daughter, 21; Melvin S, son, 18; Ruby L, daughter, 17; Ervin W Hanson, son, 11; Russell A, son, 8; Elva C, daughter, 4; Florence M, daughter, 1; Hans P Hanson, father, 75.</p>",
+   "id": "N2473",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): [Ancestry index, record 12921785; image row not read:] Charles C Hanson, head, 42, born 1868 Denmark, immigration 1869, naturalized, merchant (grocery), 105 1st Ave West N; Mary Hanson, wife, 42; Edna L, daughter, 21; Melvin S, son, 18; Ruby L, daughter, 17; Ervin W Hanson, son, 11; Russell A, son, 8; Elva C, daughter, 4; Florence M, daughter, 1; Hans P Hanson, father, 75.",
+   "type": "Transcript"
+  },
+  "N2474": {
+   "attached_to": [
+    {
+     "id": "C1551",
+     "type": "citation"
+    }
+   ],
+   "change": 1796398207,
+   "flags": [],
+   "handle": "105690c52e5f19d8c3f122035789",
+   "html": "<p>2026-12-04 (karel): Harvest job H024 (4 Dec 2026). 1910 census places Charles C Hansen with wife Mary and children including Edna L, Ervin W, Florence M and his father Hans P Hanson, 75. Record 12921785 attached on Ancestry on 4 Dec 2026 as a Residence 1910 source to Charles 212811655300, Inger 212811655323, Ervin 212807149623, Edna 212815368044, Florence 212815368078; no new people added. Census day not stated in index, so year only.<br>Conflicts: [&#x27;Children Melvin S, Ruby L, Russell A, Elva C and father Hans P Hanson not in Gramps - flagged, not added (Hans Peter Hansen only a Potential match on Ancestry).&#x27;]</p>",
+   "id": "N2474",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-04 (karel): Harvest job H024 (4 Dec 2026). 1910 census places Charles C Hansen with wife Mary and children including Edna L, Ervin W, Florence M and his father Hans P Hanson, 75. Record 12921785 attached on Ancestry on 4 Dec 2026 as a Residence 1910 source to Charles 212811655300, Inger 212811655323, Ervin 212807149623, Edna 212815368044, Florence 212815368078; no new people added. Census day not stated in index, so year only.\nConflicts: ['Children Melvin S, Ruby L, Russell A, Elva C and father Hans P Hanson not in Gramps - flagged, not added (Hans Peter Hansen only a Potential match on Ancestry).']",
+   "type": "Research"
+  },
+  "N2475": {
+   "attached_to": [
+    {
+     "id": "C1552",
+     "type": "citation"
+    }
+   ],
+   "change": 1796398208,
+   "flags": [],
+   "handle": "105690c548c92439fa6ebdfe7f8d",
+   "html": "<p>Transcription (as written): [Ancestry index, record 12921785; image row not read:] Charles C Hanson, head, 42, born 1868 Denmark, immigration 1869, naturalized, merchant (grocery), 105 1st Ave West N; Mary Hanson, wife, 42; Edna L, daughter, 21; Melvin S, son, 18; Ruby L, daughter, 17; Ervin W Hanson, son, 11; Russell A, son, 8; Elva C, daughter, 4; Florence M, daughter, 1; Hans P Hanson, father, 75.</p>",
+   "id": "N2475",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): [Ancestry index, record 12921785; image row not read:] Charles C Hanson, head, 42, born 1868 Denmark, immigration 1869, naturalized, merchant (grocery), 105 1st Ave West N; Mary Hanson, wife, 42; Edna L, daughter, 21; Melvin S, son, 18; Ruby L, daughter, 17; Ervin W Hanson, son, 11; Russell A, son, 8; Elva C, daughter, 4; Florence M, daughter, 1; Hans P Hanson, father, 75.",
+   "type": "Transcript"
+  },
+  "N2476": {
+   "attached_to": [
+    {
+     "id": "C1552",
+     "type": "citation"
+    }
+   ],
+   "change": 1796398208,
+   "flags": [],
+   "handle": "105690c54bd3c533767f6d6400",
+   "html": "<p>2026-12-04 (karel): Harvest job H024 (4 Dec 2026). 1910 census places Ervin as a son in the household of Charles C Hansen and his wife Mary (Inger Marie Mary Jensen I0379), supporting the existing NEEDS REVIEW parent link from the obituary. Record 12921785 attached on Ancestry on 4 Dec 2026 as a Residence 1910 source to Charles 212811655300, Inger 212811655323, Ervin 212807149623, Edna 212815368044, Florence 212815368078; no new people added. Census day not stated in index, so year only.<br>Conflicts: [&#x27;Children Melvin S, Ruby L, Russell A, Elva C and father Hans P Hanson not in Gramps - flagged, not added (Hans Peter Hansen only a Potential match on Ancestry).&#x27;]</p>",
+   "id": "N2476",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-04 (karel): Harvest job H024 (4 Dec 2026). 1910 census places Ervin as a son in the household of Charles C Hansen and his wife Mary (Inger Marie Mary Jensen I0379), supporting the existing NEEDS REVIEW parent link from the obituary. Record 12921785 attached on Ancestry on 4 Dec 2026 as a Residence 1910 source to Charles 212811655300, Inger 212811655323, Ervin 212807149623, Edna 212815368044, Florence 212815368078; no new people added. Census day not stated in index, so year only.\nConflicts: ['Children Melvin S, Ruby L, Russell A, Elva C and father Hans P Hanson not in Gramps - flagged, not added (Hans Peter Hansen only a Potential match on Ancestry).']",
+   "type": "Research"
   }
  },
  "people": {
@@ -166234,7 +167187,7 @@
     "type": "Birth",
     "year": 1895
    },
-   "change": 1794151810,
+   "change": 1796398203,
    "citations": [],
    "death": {
     "date": {
@@ -166315,6 +167268,10 @@
     },
     {
      "ref": "E0592",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1756",
      "role": "Primary"
     }
    ],
@@ -181796,9 +182753,10 @@
     "type": "Birth",
     "year": 1881
    },
-   "change": 1795618919,
+   "change": 1796398204,
    "citations": [
-    "C1512"
+    "C1512",
+    "C1548"
    ],
    "death": {
     "date": {
@@ -181909,7 +182867,7 @@
     "type": "Birth",
     "year": 1899
    },
-   "change": 1793478602,
+   "change": 1796398208,
    "citations": [],
    "death": {
     "date": {
@@ -181938,6 +182896,14 @@
     },
     {
      "ref": "E1382",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1758",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1760",
      "role": "Primary"
     }
    ],
@@ -183497,7 +184463,7 @@
   "I0377": {
    "alt_names": [],
    "attributes": [],
-   "change": 1793478604,
+   "change": 1796398207,
    "citations": [
     "C1174"
    ],
@@ -183520,6 +184486,14 @@
    "events": [
     {
      "ref": "E1522",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1757",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1759",
      "role": "Primary"
     }
    ],
@@ -201327,6 +202301,38 @@
    ],
    "type": "Unknown",
    "urls": []
+  },
+  "P0374": {
+   "alt_names": [],
+   "citations": [],
+   "code": "",
+   "display": "Albert Lea Ward 1, Freeborn, Minnesota, USA",
+   "enclosed_by": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c4f54a1b773fcfbffd123c",
+   "hierarchy": [
+    "P0374"
+   ],
+   "id": "P0374",
+   "lat": null,
+   "long": null,
+   "media": [],
+   "name": "Albert Lea Ward 1, Freeborn, Minnesota, USA",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed",
+    "needs-place"
+   ],
+   "type": "Unknown",
+   "urls": []
   }
  },
  "repositories": {
@@ -201886,6 +202892,30 @@
    "handle": "105662a2996f63f04410c7dbd96",
    "id": "R0070",
    "name": "National Archives at Chicago, M1285, RG 85; Ancestry.com (collection 61196)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0071": {
+   "handle": "105690c4a22f1c9fd91e13832eaf",
+   "id": "R0071",
+   "name": "Archives of Ontario, Delayed Registrations of Births and Stillbirths, '90' Series; Ancestry.com (collection 8838)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0072": {
+   "handle": "105690c4cf131ca3186f0e507732",
+   "id": "R0072",
+   "name": "Twelfth Census of the United States, 1900, NARA T623; Ancestry.com (collection 7602)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0073": {
+   "handle": "105690c523901bc99f43bc290870",
+   "id": "R0073",
+   "name": "Thirteenth Census of the United States, 1910, NARA T624; Ancestry.com (collection 7884)",
    "notes": [],
    "type": "Archive",
    "urls": []
@@ -211550,7 +212580,8 @@
    "attributes": {},
    "author": "",
    "citations": [
-    "C1544"
+    "C1544",
+    "C1547"
    ],
    "flags": [
     "agent-proposed"
@@ -211610,6 +212641,107 @@
     "agent-proposed"
    ],
    "title": "Illinois, U.S., Federal Naturalization Records, 1856-1991"
+  },
+  "S0307": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1548"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c4a66174ab31f4311e4521",
+   "id": "S0307",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0071"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Ontario, Canada, Births, 1856-1919"
+  },
+  "S0308": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1549",
+    "C1550"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c4d2ba1ca870335816dc5",
+   "id": "S0308",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0072"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "1900 United States Federal Census"
+  },
+  "S0309": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1551",
+    "C1552"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105690c527114046c5f18cecc753",
+   "id": "S0309",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0073"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "1910 United States Federal Census"
   }
  }
 }
