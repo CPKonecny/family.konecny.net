@@ -47236,6 +47236,682 @@
    ],
    "tier": "record",
    "url": "https://www.ancestry.com/search/collections/7884/records/12921785"
+  },
+  "C1553": {
+   "ancestry_record_id": "538923661",
+   "change": 1796484603,
+   "cited_by": [
+    {
+     "id": "E1596",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 27,
+    "iso": "1969-01-27",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2440249,
+    "text": "27 January 1969",
+    "year": 1969
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c444378476fa69823fbc5579",
+   "id": "C1553",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0297"
+    }
+   ],
+   "notes": [
+    "N2477",
+    "N2478"
+   ],
+   "page": "27 Jan 1969, p. 14, Minneapolis, Minnesota; Newspapers.com image 188343782; Ancestry Obituary Index record 538923661",
+   "proposal_file": "2026-12-05_102000_toepel-alfred_death-obit-1969.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0310",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/188343782/?article=18976e38-29f6-40dc-80d4-19b3e5281db6"
+  },
+  "C1554": {
+   "ancestry_record_id": "538923661",
+   "change": 1796484604,
+   "cited_by": [
+    {
+     "id": "E1761",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 27,
+    "iso": "1969-01-27",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2440249,
+    "text": "27 January 1969",
+    "year": 1969
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c4445275579de4e8be369dd1",
+   "id": "C1554",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0298"
+    }
+   ],
+   "notes": [
+    "N2479",
+    "N2480"
+   ],
+   "page": "27 Jan 1969, p. 14, Minneapolis, Minnesota; Newspapers.com image 188343782; Ancestry Obituary Index record 538923661",
+   "proposal_file": "2026-12-05_102002_toepel-alfred_burial-1969.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0310",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/188343782/?article=18976e38-29f6-40dc-80d4-19b3e5281db6"
+  },
+  "C1555": {
+   "ancestry_record_id": "606980811",
+   "change": 1796484606,
+   "cited_by": [
+    {
+     "id": "E1610",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 19,
+    "iso": "1995-10-19",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2450010,
+    "text": "19 October 1995",
+    "year": 1995
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c44490cd65a89cf791bdefa2",
+   "id": "C1555",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0299"
+    }
+   ],
+   "notes": [
+    "N2481",
+    "N2482"
+   ],
+   "page": "19 Oct 1995, p. 31, Minneapolis, Minnesota, \"Jim Toepel, president of Minnesota Senior Federation, dies at 73\"; Newspapers.com image 193948009; Ancestry Obituary Index record 606980811",
+   "proposal_file": "2026-12-05_102004_toepel-james_death-obit-1995.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0311",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/193948009/?article=6a4c9ebd-a72f-4467-bfeb-dc80814a99cf"
+  },
+  "C1556": {
+   "ancestry_record_id": "527841905",
+   "change": 1796484606,
+   "cited_by": [
+    {
+     "id": "E1379",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 22,
+    "iso": "1963-04-22",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2438142,
+    "text": "22 April 1963",
+    "year": 1963
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c444b1df378d916b8edc907e",
+   "id": "C1556",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0300"
+    }
+   ],
+   "notes": [
+    "N2483",
+    "N2484"
+   ],
+   "page": "22 Apr 1963, p. 8, Stevens Point, Wisconsin, \"Mrs. O. N. Toepel\"; Newspapers.com image 250429594; Ancestry Obituary Index record 527841905 (indexed as O. N. Toepel)",
+   "proposal_file": "2026-12-05_102006_morris-alice_death-obit-1963.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0312",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/250429594/?article=41249601-8e0c-4275-b0dc-a7c3a699af5f"
+  },
+  "C1557": {
+   "ancestry_record_id": "",
+   "change": 1796484607,
+   "cited_by": [
+    {
+     "id": "E1373",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1963-02-12",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2438073,
+    "text": "12 February 1963",
+    "year": 1963
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c444d2a0411329c914e353c0",
+   "id": "C1557",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0301"
+    }
+   ],
+   "notes": [
+    "N2485",
+    "N2486"
+   ],
+   "page": "Tue 12 Feb 1963, p. 8, Albert Lea, Minnesota, \"Oscar Toepel, Ex-Garageman Dies, Rites Set\"; Newspapers.com image 1025025416",
+   "proposal_file": "2026-12-05_102008_toepel-oscar_death-obit-1963.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0313",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025025416/?article=c913d9c3-f077-41b6-9f6f-19f2a91ad94e"
+  },
+  "C1558": {
+   "ancestry_record_id": "",
+   "change": 1796484608,
+   "cited_by": [
+    {
+     "id": "E1762",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1963-02-12",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2438073,
+    "text": "12 February 1963",
+    "year": 1963
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c444ea3c205cc19e30d90ca0",
+   "id": "C1558",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0302"
+    }
+   ],
+   "notes": [
+    "N2487",
+    "N2488"
+   ],
+   "page": "Tue 12 Feb 1963, p. 8, Albert Lea, Minnesota, \"Oscar Toepel, Ex-Garageman Dies, Rites Set\"; Newspapers.com image 1025025416",
+   "proposal_file": "2026-12-05_102010_toepel-oscar_burial-1963.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0313",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025025416/?article=c913d9c3-f077-41b6-9f6f-19f2a91ad94e"
+  },
+  "C1559": {
+   "ancestry_record_id": "",
+   "change": 1796484609,
+   "cited_by": [
+    {
+     "id": "E1612",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 18,
+    "iso": "1962-12-18",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2438017,
+    "text": "18 December 1962",
+    "year": 1962
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c4450dd72606b933d1e07c7",
+   "id": "C1559",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0303"
+    }
+   ],
+   "notes": [
+    "N2489",
+    "N2490"
+   ],
+   "page": "Tue 18 Dec 1962, p. 10, Albert Lea, Minnesota, \"Wife of Local Garageman Dies\"; Newspapers.com image 1025040611",
+   "proposal_file": "2026-12-05_102012_toepel-clara_death-obit-1962.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0313",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025040611/?article=9976e148-083e-4516-a3b9-51eb37412600"
+  },
+  "C1560": {
+   "ancestry_record_id": "",
+   "change": 1796484609,
+   "cited_by": [
+    {
+     "id": "E1763",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 18,
+    "iso": "1962-12-18",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2438017,
+    "text": "18 December 1962",
+    "year": 1962
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c44523d91db9e8d2aedc957d",
+   "id": "C1560",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0304"
+    }
+   ],
+   "notes": [
+    "N2491",
+    "N2492"
+   ],
+   "page": "Tue 18 Dec 1962, p. 10, Albert Lea, Minnesota, \"Wife of Local Garageman Dies\"; Newspapers.com image 1025040611",
+   "proposal_file": "2026-12-05_102014_toepel-clara_burial-1962.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0313",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025040611/?article=9976e148-083e-4516-a3b9-51eb37412600"
+  },
+  "C1561": {
+   "ancestry_record_id": "3425",
+   "change": 1796484610,
+   "cited_by": [
+    {
+     "id": "E0905",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 8,
+    "iso": "1936-06-08",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2428328,
+    "text": "8 June 1936",
+    "year": 1936
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c44541ed776a079e6aac7f40",
+   "id": "C1561",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0305"
+    }
+   ],
+   "notes": [
+    "N2493",
+    "N2494"
+   ],
+   "page": "National Archives at Chicago; Chicago, Illinois; ARC Title: Petitions For Naturalization, 1906-1991; NAI Number: M1285; Record Group Title: Records of District Courts of the United States, 1685-2009; Record Group Number: Rg 21; petition no. 146503; image 007789624_00361; record 3425",
+   "proposal_file": "2026-12-05_102016_kionack-elizabeth_birth-petition-1936.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0306",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/61196/records/3425"
+  },
+  "C1562": {
+   "ancestry_record_id": "3425",
+   "change": 1796484611,
+   "cited_by": [
+    {
+     "id": "E1764",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 8,
+    "iso": "1936-06-08",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2428328,
+    "text": "8 June 1936",
+    "year": 1936
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c4455ab25f54fd85bb9a0a62",
+   "id": "C1562",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0306"
+    }
+   ],
+   "notes": [
+    "N2495",
+    "N2496"
+   ],
+   "page": "National Archives at Chicago; Chicago, Illinois; ARC Title: Petitions For Naturalization, 1906-1991; NAI Number: M1285; Record Group Title: Records of District Courts of the United States, 1685-2009; Record Group Number: Rg 21; petition no. 146503; image 007789624_00361; record 3425",
+   "proposal_file": "2026-12-05_102018_kionack-elizabeth_immigration-1928.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0306",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/61196/records/3425"
+  },
+  "C1563": {
+   "ancestry_record_id": "3425",
+   "change": 1796484612,
+   "cited_by": [
+    {
+     "id": "E1765",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 9,
+    "iso": "1936-12-09",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2428512,
+    "text": "9 December 1936",
+    "year": 1936
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c445813b16f999644727e68",
+   "id": "C1563",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0307"
+    }
+   ],
+   "notes": [
+    "N2497",
+    "N2498"
+   ],
+   "page": "National Archives at Chicago; Chicago, Illinois; ARC Title: Petitions For Naturalization, 1906-1991; NAI Number: M1285; Record Group Title: Records of District Courts of the United States, 1685-2009; Record Group Number: Rg 21; petition no. 146503; oath of allegiance, image 007789624_00362 (record 3426; petition record 3425)",
+   "proposal_file": "2026-12-05_102020_kionack-elizabeth_naturalization-1936.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0306",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/61196/records/3425"
+  },
+  "C1564": {
+   "ancestry_record_id": "147619875",
+   "change": 1796484613,
+   "cited_by": [
+    {
+     "id": "E1766",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1940",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2429630,
+    "text": "1940",
+    "year": 1940
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c445b15451781da55c0fac26",
+   "id": "C1564",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0308"
+    }
+   ],
+   "notes": [
+    "N2499",
+    "N2500"
+   ],
+   "page": "Year: 1940; Census Place: Chicago, Cook, Illinois; Roll: m-t0627-01004; Page: 10B; Enumeration District: 103-2594; image M-T0627-01004-00095; record 147619875",
+   "proposal_file": "2026-12-05_102022_kionack-elizabeth_residence-1940.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0314",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2442/records/147619875"
+  },
+  "C1565": {
+   "ancestry_record_id": "2016815551",
+   "change": 1796484614,
+   "cited_by": [
+    {
+     "id": "I0215",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 19,
+    "iso": "1934-01-19",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2427457,
+    "text": "19 January 1934",
+    "year": 1934
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c445d0255db3cf0fca49167c",
+   "id": "C1565",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0309"
+    }
+   ],
+   "notes": [
+    "N2501",
+    "N2502"
+   ],
+   "page": "The National Archives in Washington, DC; Washington, DC, USA; Passenger and Crew Lists of Vessels Arriving at New York, New York, 1897-1957; Microfilm Serial or NAID: T715; RG Title: Records of the Immigration and Naturalization Service, 1787-2004; RG: 85; image NYT715_5440-0261; record 2016815551",
+   "proposal_file": "2026-12-05_102024_kionack-elizabeth_arrival-1934-list.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0305",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/7488/records/2016815551"
   }
  },
  "events": {
@@ -77759,8 +78435,10 @@
   },
   "E0905": {
    "attributes": [],
-   "change": 1793041055,
-   "citations": [],
+   "change": 1796484610,
+   "citations": [
+    "C1561"
+   ],
    "date": {
     "day": 7,
     "iso": "1907-03-07",
@@ -77773,7 +78451,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54bde878e2e3aa10c95f10",
    "id": "E0905",
    "media": [],
@@ -77786,12 +78466,16 @@
    ],
    "place": "P0003",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Birth"
   },
@@ -90989,10 +91673,11 @@
   },
   "E1373": {
    "attributes": [],
-   "change": 1793041160,
+   "change": 1796484607,
    "citations": [
     "C1076",
-    "C1077"
+    "C1077",
+    "C1557"
    ],
    "date": {
     "day": 11,
@@ -91006,7 +91691,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54c82a29abe93df5e23a3f",
    "id": "E1373",
    "media": [],
@@ -91019,12 +91706,16 @@
    ],
    "place": "P0094",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -91228,10 +91919,11 @@
   },
   "E1379": {
    "attributes": [],
-   "change": 1793041162,
+   "change": 1796484607,
    "citations": [
     "C1085",
-    "C1086"
+    "C1086",
+    "C1556"
    ],
    "date": {
     "day": 20,
@@ -91245,7 +91937,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54c8643e01ec8b19acf170",
    "id": "E1379",
    "media": [],
@@ -91258,12 +91952,16 @@
    ],
    "place": "P0094",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -98456,9 +99154,10 @@
   },
   "E1596": {
    "attributes": [],
-   "change": 1794324602,
+   "change": 1796484603,
    "citations": [
-    "C1291"
+    "C1291",
+    "C1553"
    ],
    "date": {
     "day": 25,
@@ -99058,9 +99757,10 @@
   },
   "E1610": {
    "attributes": [],
-   "change": 1794846605,
+   "change": 1796484606,
    "citations": [
-    "C1309"
+    "C1309",
+    "C1555"
    ],
    "date": {
     "day": 14,
@@ -99144,9 +99844,10 @@
   },
   "E1612": {
    "attributes": [],
-   "change": 1794846606,
+   "change": 1796484609,
    "citations": [
-    "C1310"
+    "C1310",
+    "C1559"
    ],
    "date": {
     "day": 17,
@@ -102657,6 +103358,237 @@
     }
    ],
    "place": "P0374",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Residence"
+  },
+  "E1761": {
+   "attributes": [],
+   "change": 1796484604,
+   "citations": [
+    "C1554"
+   ],
+   "date": null,
+   "description": "Burial in Lakewood Cemetery per obituary (services Tuesday at Welander-Quist mortuary); burial date not stated.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c44461ba368ce73fab61e6f2",
+   "id": "E1761",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0408",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0375",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Burial"
+  },
+  "E1762": {
+   "attributes": [],
+   "change": 1796484608,
+   "citations": [
+    "C1558"
+   ],
+   "date": null,
+   "description": "Interment in Graceland Cemetery per obituary (services Wednesday at Christ Episcopal Church); burial date not stated.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c444f3b51480c821cf9da003",
+   "id": "E1762",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0350",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0376",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Burial"
+  },
+  "E1763": {
+   "attributes": [],
+   "change": 1796484609,
+   "citations": [
+    "C1560"
+   ],
+   "date": null,
+   "description": "Interment in Graceland Cemetery per obituary (services Thursday at First Presbyterian Church); burial date not stated.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c445281e2bb232cce5555a85",
+   "id": "E1763",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0416",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0376",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Burial"
+  },
+  "E1764": {
+   "attributes": [],
+   "change": 1796484611,
+   "citations": [
+    "C1562"
+   ],
+   "date": {
+    "day": 19,
+    "iso": "1928-03-19",
+    "modifier": null,
+    "month": 3,
+    "quality": null,
+    "sort": 2425325,
+    "text": "19 March 1928",
+    "year": 1928
+   },
+   "description": "Lawful entry at New York under the name Elise Fehm on the vessel Republic, from Hamburg, per her 1936 naturalization petition (certificate of arrival 11-152886). Last foreign residence Nurnberg, Germany.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c4455fb92162c52a6dbea95",
+   "id": "E1764",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0215",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0166",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Immigration"
+  },
+  "E1765": {
+   "attributes": [],
+   "change": 1796484612,
+   "citations": [
+    "C1563"
+   ],
+   "date": {
+    "day": 9,
+    "iso": "1936-12-09",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2428512,
+    "text": "9 December 1936",
+    "year": 1936
+   },
+   "description": "Oath of allegiance sworn in open court, District Court of the United States at Chicago, 9 Dec 1936, as Elisabeth Koinack; petition no. 146503 (filed 8 Jun 1936) granted, line 9 of list 2548, certificate no. 4157638.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c445894b5abe34d20526b2cd",
+   "id": "E1765",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0215",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0027",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Naturalization"
+  },
+  "E1766": {
+   "attributes": [],
+   "change": 1796484613,
+   "citations": [
+    "C1564"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1940",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2429630,
+    "text": "1940",
+    "year": 1940
+   },
+   "description": "1940 census: Elizabeth Koinack, 33, wife, born Germany, naturalized, maid; household of Rudolph Koinack, 34; 6510 Ester Ave; same place (Chicago) in 1935.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c445b650793f0ea3085ce06b",
+   "id": "E1766",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0215",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0027",
    "provenance": [
     "agent-karel",
     "agent-proposed"
@@ -120120,6 +121052,435 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0297": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1553",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-05_102000_toepel-alfred_death-obit-1969.jpg"
+   },
+   "checksum": "9e66a5323e214ef455f286349c625faa",
+   "citations": [],
+   "date": null,
+   "desc": "The Minneapolis Star — 27 Jan 1969, p. 14, Minneapolis, Minnesota; Newspapers.com image 188343782; Ancestry Obituary Index record 538923661",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c4442e78386646df012a20fa",
+   "id": "O0297",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0297",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0298": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1554",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-05_102002_toepel-alfred_burial-1969.jpg"
+   },
+   "checksum": "9e66a5323e214ef455f286349c625faa",
+   "citations": [],
+   "date": null,
+   "desc": "The Minneapolis Star — 27 Jan 1969, p. 14, Minneapolis, Minnesota; Newspapers.com image 188343782; Ancestry Obituary Index record 538923661",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c44449c713ce64b39d5492e5",
+   "id": "O0298",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0298",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0299": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1555",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-05_102004_toepel-james_death-obit-1995.jpg"
+   },
+   "checksum": "f1094c3aeabbb75ee36ed204ba465fad",
+   "citations": [],
+   "date": null,
+   "desc": "Star Tribune — 19 Oct 1995, p. 31, Minneapolis, Minnesota, \"Jim Toepel, president of Minnesota Senior Federation, dies at 73\"; Newspapers.com image 193948009; Ancestry Obituary Index record 606980811",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c444858f424e9818ae667d3a",
+   "id": "O0299",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0299",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0300": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1556",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-05_102006_morris-alice_death-obit-1963.jpg"
+   },
+   "checksum": "09296f258d90385d1a93babdf13e58e4",
+   "citations": [],
+   "date": null,
+   "desc": "Stevens Point Journal — 22 Apr 1963, p. 8, Stevens Point, Wisconsin, \"Mrs. O. N. Toepel\"; Newspapers.com image 250429594; Ancestry Obituary Index record 527841905 (indexed as O. N. Toepel)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c444aa8f161e975e082f5657",
+   "id": "O0300",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0300",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0301": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1557",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-05_102008_toepel-oscar_death-obit-1963.jpg"
+   },
+   "checksum": "317d5503418769a0061da7f539f3ab49",
+   "citations": [],
+   "date": null,
+   "desc": "The Albert Lea Tribune — Tue 12 Feb 1963, p. 8, Albert Lea, Minnesota, \"Oscar Toepel, Ex-Garageman Dies, Rites Set\"; Newspapers.com image 1025025416",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c444cad342c5e98114b5fde9",
+   "id": "O0301",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0301",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0302": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1558",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-05_102010_toepel-oscar_burial-1963.jpg"
+   },
+   "checksum": "317d5503418769a0061da7f539f3ab49",
+   "citations": [],
+   "date": null,
+   "desc": "The Albert Lea Tribune — Tue 12 Feb 1963, p. 8, Albert Lea, Minnesota, \"Oscar Toepel, Ex-Garageman Dies, Rites Set\"; Newspapers.com image 1025025416",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c444e2cde2e4d688f586c84",
+   "id": "O0302",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0302",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0303": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1559",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-05_102012_toepel-clara_death-obit-1962.jpg"
+   },
+   "checksum": "b3b4623cda5de3fdd96ecb430f4c7c10",
+   "citations": [],
+   "date": null,
+   "desc": "The Albert Lea Tribune — Tue 18 Dec 1962, p. 10, Albert Lea, Minnesota, \"Wife of Local Garageman Dies\"; Newspapers.com image 1025040611",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c44505a21f8c070ad1a69a6e",
+   "id": "O0303",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0303",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0304": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1560",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-05_102014_toepel-clara_burial-1962.jpg"
+   },
+   "checksum": "b3b4623cda5de3fdd96ecb430f4c7c10",
+   "citations": [],
+   "date": null,
+   "desc": "The Albert Lea Tribune — Tue 18 Dec 1962, p. 10, Albert Lea, Minnesota, \"Wife of Local Garageman Dies\"; Newspapers.com image 1025040611",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c4451cc5264b3588a94635e6",
+   "id": "O0304",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0304",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0305": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1561",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-05_102016_kionack-elizabeth_birth-petition-1936.jpg"
+   },
+   "checksum": "f6edcb338caf7f49a1ec7ab59561306a",
+   "citations": [],
+   "date": null,
+   "desc": "Illinois, U.S., Federal Naturalization Records, 1856-1991 — National Archives at Chicago; Chicago, Illinois; ARC Title: Petitions For Naturalization, 1906-1991; NAI Number: M1285; Record Group Title: Records of District Courts of the United States, 1685-2009; Record Group Number: Rg 21; petition no. 146503; image 007789624_00361; record 3425",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c445399b19c1329eb88dd6a5",
+   "id": "O0305",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0305",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0306": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1562",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-05_102018_kionack-elizabeth_immigration-1928.jpg"
+   },
+   "checksum": "f6edcb338caf7f49a1ec7ab59561306a",
+   "citations": [],
+   "date": null,
+   "desc": "Illinois, U.S., Federal Naturalization Records, 1856-1991 — National Archives at Chicago; Chicago, Illinois; ARC Title: Petitions For Naturalization, 1906-1991; NAI Number: M1285; Record Group Title: Records of District Courts of the United States, 1685-2009; Record Group Number: Rg 21; petition no. 146503; image 007789624_00361; record 3425",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c44553bd3bc66e81fc2a0862",
+   "id": "O0306",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0306",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0307": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1563",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-05_102020_kionack-elizabeth_naturalization-1936.jpg"
+   },
+   "checksum": "43ac8d90d513b99422d88e7342020e86",
+   "citations": [],
+   "date": null,
+   "desc": "Illinois, U.S., Federal Naturalization Records, 1856-1991 — National Archives at Chicago; Chicago, Illinois; ARC Title: Petitions For Naturalization, 1906-1991; NAI Number: M1285; Record Group Title: Records of District Courts of the United States, 1685-2009; Record Group Number: Rg 21; petition no. 146503; oath of allegiance, image 007789624_00362 (record 3426; petition record 3425)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c4457691c0e2fa9fca64825",
+   "id": "O0307",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0307",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0308": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1564",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-05_102022_kionack-elizabeth_residence-1940.jpg"
+   },
+   "checksum": "b885c51b3328ea02a5df578c1fafbfe2",
+   "citations": [],
+   "date": null,
+   "desc": "1940 United States Federal Census — Year: 1940; Census Place: Chicago, Cook, Illinois; Roll: m-t0627-01004; Page: 10B; Enumeration District: 103-2594; image M-T0627-01004-00095; record 147619875",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c445aa784cbcb3c43d7e698b",
+   "id": "O0308",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0308",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0309": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1565",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-05_102024_kionack-elizabeth_arrival-1934-list.jpg"
+   },
+   "checksum": "880de311d9c72bf368dca124127b9221",
+   "citations": [],
+   "date": null,
+   "desc": "New York, U.S., Arriving Passenger and Crew Lists (including Castle Garden and Ellis Island), 1820-1957 — The National Archives in Washington, DC; Washington, DC, USA; Passenger and Crew Lists of Vessels Arriving at New York, New York, 1897-1957; Microfilm Serial or NAID: T715; RG Title: Records of the Immigration and Naturalization Service, 1787-2004; RG: 85; image NYT715_5440-0261; record 2016815551",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c445c8ba3b916cef4210daa2",
+   "id": "O0309",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0309",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -120131,21 +121492,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1383,
-   "events": 1523,
+   "citations": 1396,
+   "events": 1529,
    "families": 223,
-   "media": 280,
-   "notes": 1641,
+   "media": 293,
+   "notes": 1667,
    "people": 523,
-   "places": 349,
-   "repositories": 73,
-   "sources": 299
+   "places": 351,
+   "repositories": 76,
+   "sources": 304
   },
   "counts_people": {
    "full": 379,
    "living": 144
   },
-  "generated": "2026-12-05T08:17:02+00:00",
+  "generated": "2026-12-06T08:17:02+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -120170,7 +121531,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-05",
+  "today": "2026-12-06",
   "tree": "Konecny"
  },
  "notes": {
@@ -154716,6 +156077,500 @@
    "tags": [],
    "text": "2026-12-04 (karel): Harvest job H024 (4 Dec 2026). 1910 census places Ervin as a son in the household of Charles C Hansen and his wife Mary (Inger Marie Mary Jensen I0379), supporting the existing NEEDS REVIEW parent link from the obituary. Record 12921785 attached on Ancestry on 4 Dec 2026 as a Residence 1910 source to Charles 212811655300, Inger 212811655323, Ervin 212807149623, Edna 212815368044, Florence 212815368078; no new people added. Census day not stated in index, so year only.\nConflicts: ['Children Melvin S, Ruby L, Russell A, Elva C and father Hans P Hanson not in Gramps - flagged, not added (Hans Peter Hansen only a Potential match on Ancestry).']",
    "type": "Research"
+  },
+  "N2477": {
+   "attached_to": [
+    {
+     "id": "C1553",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484603,
+   "flags": [],
+   "handle": "1056c44426563b959566413b57a3",
+   "html": "<p>Transcription (as written): ALFRED L. TOEPEL, 81, 2882 Humboldt Av. S., died Saturday. Services at Welander-Quist mortuary, 2301 Dupont Av. S., at 2 p.m. Tuesday. Burial in Lakewood Cemetery. He was a retired district manager of the Economic Department of General Electric, and a member of Lake Harriet Lodge 277, A.F. and A.M., and of the Minneapolis Scottish Rite. Survivors: his widow [name withheld]; a son, James E., Edina; a daughter, Mrs. Marshall Pratt, Albert Lea, Minn.; a stepson [name withheld]; 13 grandchildren and two great-grandchildren.</p>",
+   "id": "N2477",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): ALFRED L. TOEPEL, 81, 2882 Humboldt Av. S., died Saturday. Services at Welander-Quist mortuary, 2301 Dupont Av. S., at 2 p.m. Tuesday. Burial in Lakewood Cemetery. He was a retired district manager of the Economic Department of General Electric, and a member of Lake Harriet Lodge 277, A.F. and A.M., and of the Minneapolis Scottish Rite. Survivors: his widow [name withheld]; a son, James E., Edina; a daughter, Mrs. Marshall Pratt, Albert Lea, Minn.; a stepson [name withheld]; 13 grandchildren and two great-grandchildren.",
+   "type": "Transcript"
+  },
+  "N2478": {
+   "attached_to": [
+    {
+     "id": "C1553",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484603,
+   "flags": [],
+   "handle": "1056c44429794d2b13e6461ec3f6",
+   "html": "<p>2026-12-05 (karel): Harvest job H028 (5 Dec 2026). Obituary in The Minneapolis Star, Mon 27 Jan 1969, p. 14: Alfred L. Toepel, 81, died Saturday (= 25 Jan 1969), agreeing with the existing Death 25 January 1969 Hennepin County (E1596). Names son James E. (I0415) and daughter Mrs. Marshall Pratt (June I0414). Obituary Index record 538923661 attached on Ancestry to Alfred 212815367550 on 5 Dec 2026 (source only; proposed facts unchecked). Image is the full newspaper page.<br>Conflicts: [&#x27;Obituary names a widow (second wife) and a stepson who are not in Gramps; Gramps has only first wife Mabel Everest (d. 1946). Not added - relationship only.&#x27;]</p>",
+   "id": "N2478",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-05 (karel): Harvest job H028 (5 Dec 2026). Obituary in The Minneapolis Star, Mon 27 Jan 1969, p. 14: Alfred L. Toepel, 81, died Saturday (= 25 Jan 1969), agreeing with the existing Death 25 January 1969 Hennepin County (E1596). Names son James E. (I0415) and daughter Mrs. Marshall Pratt (June I0414). Obituary Index record 538923661 attached on Ancestry to Alfred 212815367550 on 5 Dec 2026 (source only; proposed facts unchecked). Image is the full newspaper page.\nConflicts: ['Obituary names a widow (second wife) and a stepson who are not in Gramps; Gramps has only first wife Mabel Everest (d. 1946). Not added - relationship only.']",
+   "type": "Research"
+  },
+  "N2479": {
+   "attached_to": [
+    {
+     "id": "C1554",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484603,
+   "flags": [],
+   "handle": "1056c44441e44fd796ecd8408a3e",
+   "html": "<p>Transcription (as written): ALFRED L. TOEPEL, 81, 2882 Humboldt Av. S., died Saturday. Services at Welander-Quist mortuary, 2301 Dupont Av. S., at 2 p.m. Tuesday. Burial in Lakewood Cemetery. He was a retired district manager of the Economic Department of General Electric, and a member of Lake Harriet Lodge 277, A.F. and A.M., and of the Minneapolis Scottish Rite. Survivors: his widow [name withheld]; a son, James E., Edina; a daughter, Mrs. Marshall Pratt, Albert Lea, Minn.; a stepson [name withheld]; 13 grandchildren and two great-grandchildren.</p>",
+   "id": "N2479",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): ALFRED L. TOEPEL, 81, 2882 Humboldt Av. S., died Saturday. Services at Welander-Quist mortuary, 2301 Dupont Av. S., at 2 p.m. Tuesday. Burial in Lakewood Cemetery. He was a retired district manager of the Economic Department of General Electric, and a member of Lake Harriet Lodge 277, A.F. and A.M., and of the Minneapolis Scottish Rite. Survivors: his widow [name withheld]; a son, James E., Edina; a daughter, Mrs. Marshall Pratt, Albert Lea, Minn.; a stepson [name withheld]; 13 grandchildren and two great-grandchildren.",
+   "type": "Transcript"
+  },
+  "N2480": {
+   "attached_to": [
+    {
+     "id": "C1554",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484604,
+   "flags": [],
+   "handle": "1056c44445d65de3b1479116abf5",
+   "html": "<p>2026-12-05 (karel): Harvest job H028 (5 Dec 2026). The 27 Jan 1969 Minneapolis Star obituary says &#x27;Burial in Lakewood Cemetery.&#x27; Gramps has no burial for Alfred I0408. No burial date is given in the notice, so none is proposed. Source (Obituary Index record 538923661) attached on Ancestry to Alfred 212815367550 on 5 Dec 2026.</p>",
+   "id": "N2480",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-05 (karel): Harvest job H028 (5 Dec 2026). The 27 Jan 1969 Minneapolis Star obituary says 'Burial in Lakewood Cemetery.' Gramps has no burial for Alfred I0408. No burial date is given in the notice, so none is proposed. Source (Obituary Index record 538923661) attached on Ancestry to Alfred 212815367550 on 5 Dec 2026.",
+   "type": "Research"
+  },
+  "N2481": {
+   "attached_to": [
+    {
+     "id": "C1555",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484605,
+   "flags": [],
+   "handle": "1056c44479a025b3385252dc3a92",
+   "html": "<p>Transcription (as written): [Summary of the obituary from the browser read; headline verbatim:] Jim Toepel, president of Minnesota Senior Federation, dies at 73. Died Saturday at St. Marys Hospital in Rochester, Minn., after heart surgery on Oct. 10. Born and raised in Minneapolis; graduated from the old West High School; trained as a metallurgical engineer at the University of Minnesota; helped develop the taconite industry in northern Minnesota after World War II; executive director of the Northwestern Lumbermen&#x27;s Association from 1965, retired 1987; Minnesota Senior Federation volunteer counselor from 1989, metro-region president from May 1994. Survivors: his wife, daughters and sons [names withheld - possibly living]; a sister, June Pratt, of Albert Lea, Minn. Services at Our Lady of Grace Church, Edina.</p>",
+   "id": "N2481",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): [Summary of the obituary from the browser read; headline verbatim:] Jim Toepel, president of Minnesota Senior Federation, dies at 73. Died Saturday at St. Marys Hospital in Rochester, Minn., after heart surgery on Oct. 10. Born and raised in Minneapolis; graduated from the old West High School; trained as a metallurgical engineer at the University of Minnesota; helped develop the taconite industry in northern Minnesota after World War II; executive director of the Northwestern Lumbermen's Association from 1965, retired 1987; Minnesota Senior Federation volunteer counselor from 1989, metro-region president from May 1994. Survivors: his wife, daughters and sons [names withheld - possibly living]; a sister, June Pratt, of Albert Lea, Minn. Services at Our Lady of Grace Church, Edina.",
+   "type": "Transcript"
+  },
+  "N2482": {
+   "attached_to": [
+    {
+     "id": "C1555",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484605,
+   "flags": [],
+   "handle": "1056c4447ea9410870caf3fad486",
+   "html": "<p>2026-12-05 (karel): Harvest job H028 (5 Dec 2026). Star Tribune obituary of 19 Oct 1995: died Saturday (= 14 Oct 1995) at St. Marys Hospital, Rochester, agreeing with the existing Death 14 October 1995 Olmsted County (E1610); born Minneapolis; sister June Pratt (I0414). Obituary Index record 606980811 attached on Ancestry to James 212815726334 on 5 Dec 2026 (source only; proposed facts and relatives unchecked).<br>Conflicts: [&#x27;Gramps birth place is Minnesota; obituary gives born and raised in Minneapolis - not changed.&#x27;]</p>",
+   "id": "N2482",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-05 (karel): Harvest job H028 (5 Dec 2026). Star Tribune obituary of 19 Oct 1995: died Saturday (= 14 Oct 1995) at St. Marys Hospital, Rochester, agreeing with the existing Death 14 October 1995 Olmsted County (E1610); born Minneapolis; sister June Pratt (I0414). Obituary Index record 606980811 attached on Ancestry to James 212815726334 on 5 Dec 2026 (source only; proposed facts and relatives unchecked).\nConflicts: ['Gramps birth place is Minnesota; obituary gives born and raised in Minneapolis - not changed.']",
+   "type": "Research"
+  },
+  "N2483": {
+   "attached_to": [
+    {
+     "id": "C1556",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484606,
+   "flags": [],
+   "handle": "1056c444a4694ba096b7bf00ea13",
+   "html": "<p>Transcription (as written): [Quoted passages, browser read of the page image:] Mrs. O. N. Toepel. Mrs. O. N. Toepel, 82, Albert Lea, Minn., died Saturday after a long illness. Mrs. Toepel, whose husband died Feb. 11, was the mother of John Toepel, 712 Simonis St. A resident of Albert Lea about 20 years, she formerly lived in Ashland. Survivors: two daughters, [one daughter - name withheld], Albert Lea, and Mrs. Richard French, Ironwood, Mich.; two sons, Richard, Cloquet, Minn., and John, who is purchasing agent for Hardware Mutuals-Sentry Life, and 12 grandchildren. Funeral services will be held Tuesday at the Episcopal Church in Albert Lea.</p>",
+   "id": "N2483",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): [Quoted passages, browser read of the page image:] Mrs. O. N. Toepel. Mrs. O. N. Toepel, 82, Albert Lea, Minn., died Saturday after a long illness. Mrs. Toepel, whose husband died Feb. 11, was the mother of John Toepel, 712 Simonis St. A resident of Albert Lea about 20 years, she formerly lived in Ashland. Survivors: two daughters, [one daughter - name withheld], Albert Lea, and Mrs. Richard French, Ironwood, Mich.; two sons, Richard, Cloquet, Minn., and John, who is purchasing agent for Hardware Mutuals-Sentry Life, and 12 grandchildren. Funeral services will be held Tuesday at the Episcopal Church in Albert Lea.",
+   "type": "Transcript"
+  },
+  "N2484": {
+   "attached_to": [
+    {
+     "id": "C1556",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484606,
+   "flags": [],
+   "handle": "1056c444a73c5589b6041a9b43a4",
+   "html": "<p>2026-12-05 (karel): Harvest job H027 (5 Dec 2026). Stevens Point Journal notice of 22 Apr 1963: Mrs. O. N. Toepel, 82, Albert Lea, died Saturday (= 20 Apr 1963), agreeing with the existing Death 20 April 1963 Freeborn (E1379). Identity: husband died Feb. 11 (Oscar I0350 d. 11 Feb 1963), formerly of Ashland, daughter Mrs. Richard French of Ironwood (Isabelle I0361), son Richard of Cloquet (I0072). Record 527841905 attached on Ancestry to Alice 212807148915 on 5 Dec 2026 (source only; Residence and child John unchecked).<br>Conflicts: [&#x27;Son John (b. about 1913; Stevens Point) is not in Gramps - not added.&#x27;]</p>",
+   "id": "N2484",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-05 (karel): Harvest job H027 (5 Dec 2026). Stevens Point Journal notice of 22 Apr 1963: Mrs. O. N. Toepel, 82, Albert Lea, died Saturday (= 20 Apr 1963), agreeing with the existing Death 20 April 1963 Freeborn (E1379). Identity: husband died Feb. 11 (Oscar I0350 d. 11 Feb 1963), formerly of Ashland, daughter Mrs. Richard French of Ironwood (Isabelle I0361), son Richard of Cloquet (I0072). Record 527841905 attached on Ancestry to Alice 212807148915 on 5 Dec 2026 (source only; Residence and child John unchecked).\nConflicts: ['Son John (b. about 1913; Stevens Point) is not in Gramps - not added.']",
+   "type": "Research"
+  },
+  "N2485": {
+   "attached_to": [
+    {
+     "id": "C1557",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484607,
+   "flags": [],
+   "handle": "1056c444c47674974e0bde63238f",
+   "html": "<p>Transcription (as written): Oscar Toepel, 80, of 133 W. William, an associate of Zetterholm and Toepel Garage, died at 10:55 a.m. Monday in Naeve Hospital. His death was attributed to a complication of ailments. Born at Appleton, Wis., April 29, 1883, he also lived at Ashland, Wis., and Minneapolis before he came to Albert Lea 25 years ago. At Ashland, Mr. Toepel was a banker 20 years. He retired from the garage business several years ago. Mr. Toepel and Alice Morris were married Feb. 12, 1910, at Ashland. She survives him. Other survivors are two sons, John A. Toepel, Stevens Point, Wis., and Richard O. Toepel, Cloquet; two daughters, [one daughter - name withheld], Albert Lea, and Mrs. Richard (Isabelle) French, Ironwood, Mich.; one brother, Alfred Toepel, Minneapolis, and 12 grandchildren. Besides his parents, he was preceded in death by three sisters, Mrs. G. A. Zetterholm, Mrs. Lillie Tompkins and Mrs. Mollie Orme. Services will be at 4 p.m. Wednesday in Christ Episcopal Church. Interment will be in Graceland Cemetery. The Rev. Phillip F. Lewis will officiate. Bonnerup &amp; Son Funeral Home is making arrangements.</p>",
+   "id": "N2485",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Oscar Toepel, 80, of 133 W. William, an associate of Zetterholm and Toepel Garage, died at 10:55 a.m. Monday in Naeve Hospital. His death was attributed to a complication of ailments. Born at Appleton, Wis., April 29, 1883, he also lived at Ashland, Wis., and Minneapolis before he came to Albert Lea 25 years ago. At Ashland, Mr. Toepel was a banker 20 years. He retired from the garage business several years ago. Mr. Toepel and Alice Morris were married Feb. 12, 1910, at Ashland. She survives him. Other survivors are two sons, John A. Toepel, Stevens Point, Wis., and Richard O. Toepel, Cloquet; two daughters, [one daughter - name withheld], Albert Lea, and Mrs. Richard (Isabelle) French, Ironwood, Mich.; one brother, Alfred Toepel, Minneapolis, and 12 grandchildren. Besides his parents, he was preceded in death by three sisters, Mrs. G. A. Zetterholm, Mrs. Lillie Tompkins and Mrs. Mollie Orme. Services will be at 4 p.m. Wednesday in Christ Episcopal Church. Interment will be in Graceland Cemetery. The Rev. Phillip F. Lewis will officiate. Bonnerup & Son Funeral Home is making arrangements.",
+   "type": "Transcript"
+  },
+  "N2486": {
+   "attached_to": [
+    {
+     "id": "C1557",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484607,
+   "flags": [],
+   "handle": "1056c444c78565b34ca9fd4f8a3b",
+   "html": "<p>2026-12-05 (karel): Harvest job H027 (5 Dec 2026). Albert Lea Tribune obituary of Tue 12 Feb 1963: Oscar Toepel, 80, died at 10:55 a.m. Monday (= 11 Feb 1963) in Naeve Hospital, Albert Lea, agreeing with the existing Death 11 February 1963 Freeborn (E1373). Found by Newspapers.com full-text search (no Ancestry record ID); the page image was uploaded to Oscar&#x27;s gallery on Ancestry (212807148588) on 5 Dec 2026. Place not changed (death place could be sharpened to Naeve Hospital, Albert Lea - left for Chris).<br>Conflicts: [&#x27;Obituary birth April 29, 1883, Appleton, Wis. vs Gramps Birth 29 April 1882 Wisconsin (E1367; 1900 census/Soundex give Apr 1882) - flagged, not changed.&#x27;, &quot;Obituary marriage Feb. 12, 1910 at Ashland vs Gramps family F0154 Marriage 12 February 1907 (Alice&#x27;s own Albert Lea notice says 1907; 1910 census says married 3 years) - flagged.&quot;, &#x27;Newspapers.com computer index gives death Feb 18, 1963 - wrong; the text says Monday.&#x27;]</p>",
+   "id": "N2486",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-05 (karel): Harvest job H027 (5 Dec 2026). Albert Lea Tribune obituary of Tue 12 Feb 1963: Oscar Toepel, 80, died at 10:55 a.m. Monday (= 11 Feb 1963) in Naeve Hospital, Albert Lea, agreeing with the existing Death 11 February 1963 Freeborn (E1373). Found by Newspapers.com full-text search (no Ancestry record ID); the page image was uploaded to Oscar's gallery on Ancestry (212807148588) on 5 Dec 2026. Place not changed (death place could be sharpened to Naeve Hospital, Albert Lea - left for Chris).\nConflicts: ['Obituary birth April 29, 1883, Appleton, Wis. vs Gramps Birth 29 April 1882 Wisconsin (E1367; 1900 census/Soundex give Apr 1882) - flagged, not changed.', \"Obituary marriage Feb. 12, 1910 at Ashland vs Gramps family F0154 Marriage 12 February 1907 (Alice's own Albert Lea notice says 1907; 1910 census says married 3 years) - flagged.\", 'Newspapers.com computer index gives death Feb 18, 1963 - wrong; the text says Monday.']",
+   "type": "Research"
+  },
+  "N2487": {
+   "attached_to": [
+    {
+     "id": "C1558",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484607,
+   "flags": [],
+   "handle": "1056c444dc8518c37c17cf55a523",
+   "html": "<p>Transcription (as written): Oscar Toepel, 80, of 133 W. William, an associate of Zetterholm and Toepel Garage, died at 10:55 a.m. Monday in Naeve Hospital. His death was attributed to a complication of ailments. Born at Appleton, Wis., April 29, 1883, he also lived at Ashland, Wis., and Minneapolis before he came to Albert Lea 25 years ago. At Ashland, Mr. Toepel was a banker 20 years. He retired from the garage business several years ago. Mr. Toepel and Alice Morris were married Feb. 12, 1910, at Ashland. She survives him. Other survivors are two sons, John A. Toepel, Stevens Point, Wis., and Richard O. Toepel, Cloquet; two daughters, [one daughter - name withheld], Albert Lea, and Mrs. Richard (Isabelle) French, Ironwood, Mich.; one brother, Alfred Toepel, Minneapolis, and 12 grandchildren. Besides his parents, he was preceded in death by three sisters, Mrs. G. A. Zetterholm, Mrs. Lillie Tompkins and Mrs. Mollie Orme. Services will be at 4 p.m. Wednesday in Christ Episcopal Church. Interment will be in Graceland Cemetery. The Rev. Phillip F. Lewis will officiate. Bonnerup &amp; Son Funeral Home is making arrangements.</p>",
+   "id": "N2487",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Oscar Toepel, 80, of 133 W. William, an associate of Zetterholm and Toepel Garage, died at 10:55 a.m. Monday in Naeve Hospital. His death was attributed to a complication of ailments. Born at Appleton, Wis., April 29, 1883, he also lived at Ashland, Wis., and Minneapolis before he came to Albert Lea 25 years ago. At Ashland, Mr. Toepel was a banker 20 years. He retired from the garage business several years ago. Mr. Toepel and Alice Morris were married Feb. 12, 1910, at Ashland. She survives him. Other survivors are two sons, John A. Toepel, Stevens Point, Wis., and Richard O. Toepel, Cloquet; two daughters, [one daughter - name withheld], Albert Lea, and Mrs. Richard (Isabelle) French, Ironwood, Mich.; one brother, Alfred Toepel, Minneapolis, and 12 grandchildren. Besides his parents, he was preceded in death by three sisters, Mrs. G. A. Zetterholm, Mrs. Lillie Tompkins and Mrs. Mollie Orme. Services will be at 4 p.m. Wednesday in Christ Episcopal Church. Interment will be in Graceland Cemetery. The Rev. Phillip F. Lewis will officiate. Bonnerup & Son Funeral Home is making arrangements.",
+   "type": "Transcript"
+  },
+  "N2488": {
+   "attached_to": [
+    {
+     "id": "C1558",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484607,
+   "flags": [],
+   "handle": "1056c444df7611e5d27d7ba4510d",
+   "html": "<p>2026-12-05 (karel): Harvest job H027 (5 Dec 2026). The Albert Lea Tribune obituary of 12 Feb 1963 says &#x27;Interment will be in Graceland Cemetery.&#x27; Gramps has no burial for Oscar I0350. No date is stated, so none is proposed. Page image uploaded to Oscar&#x27;s Ancestry gallery (212807148588) on 5 Dec 2026.</p>",
+   "id": "N2488",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-05 (karel): Harvest job H027 (5 Dec 2026). The Albert Lea Tribune obituary of 12 Feb 1963 says 'Interment will be in Graceland Cemetery.' Gramps has no burial for Oscar I0350. No date is stated, so none is proposed. Page image uploaded to Oscar's Ancestry gallery (212807148588) on 5 Dec 2026.",
+   "type": "Research"
+  },
+  "N2489": {
+   "attached_to": [
+    {
+     "id": "C1559",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484608,
+   "flags": [],
+   "handle": "1056c444ff342c9bfbf249e9e921",
+   "html": "<p>Transcription (as written): Wife of Local Garageman Dies. Mrs. G. Alfred (Clara) Zetterholm, 83, of 407 Park Ave., died at 12:30 p.m. Monday in Naeve Hospital. She had been in ill health and her death was attributed to complications. A daughter of the late Louis and Mary Toepel, she was born Oct. 9, 1897 [sic], at Chilton, Wis. She was a graduate of Ashland, Wis., High School. For several years she taught school at Highbridge, and Mellen, Wis. She was a member of First Presbyterian Church and its Gleaners Bible Class and Westminster Association. Mr. and Mrs. Zetterholm were married Oct. 29, 1908, at Ashland. He survives her. Other survivors are two brothers, Oscar Toepel, Albert Lea, and Alfred Toepel, Minneapolis. Several nieces and nephews also survive. Among them are Mrs. Marshall (June) Pratt and [one niece - name withheld], both of Albert Lea. Services will be at 2 p.m. Thursday in First Presbyterian Church. Interment will be in Graceland Cemetery. The Rev. Roger Allen will officiate. Freeborn Funeral Home is making arrangements.</p>",
+   "id": "N2489",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Wife of Local Garageman Dies. Mrs. G. Alfred (Clara) Zetterholm, 83, of 407 Park Ave., died at 12:30 p.m. Monday in Naeve Hospital. She had been in ill health and her death was attributed to complications. A daughter of the late Louis and Mary Toepel, she was born Oct. 9, 1897 [sic], at Chilton, Wis. She was a graduate of Ashland, Wis., High School. For several years she taught school at Highbridge, and Mellen, Wis. She was a member of First Presbyterian Church and its Gleaners Bible Class and Westminster Association. Mr. and Mrs. Zetterholm were married Oct. 29, 1908, at Ashland. He survives her. Other survivors are two brothers, Oscar Toepel, Albert Lea, and Alfred Toepel, Minneapolis. Several nieces and nephews also survive. Among them are Mrs. Marshall (June) Pratt and [one niece - name withheld], both of Albert Lea. Services will be at 2 p.m. Thursday in First Presbyterian Church. Interment will be in Graceland Cemetery. The Rev. Roger Allen will officiate. Freeborn Funeral Home is making arrangements.",
+   "type": "Transcript"
+  },
+  "N2490": {
+   "attached_to": [
+    {
+     "id": "C1559",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484608,
+   "flags": [],
+   "handle": "1056c445026f3af2f51e1919c7c4",
+   "html": "<p>2026-12-05 (karel): Harvest job H027 (5 Dec 2026). Albert Lea Tribune obituary of Tue 18 Dec 1962: Mrs. G. Alfred (Clara) Zetterholm, 83, died 12:30 p.m. Monday (= 17 Dec 1962) in Naeve Hospital, agreeing with the existing Death 17 December 1962 Freeborn County (E1612). Identity: brothers Oscar Toepel (I0350) and Alfred Toepel (I0408), niece Mrs. Marshall (June) Pratt (I0414). Found by Newspapers.com full-text search; page image uploaded to Clara&#x27;s gallery on Ancestry (212815727974) on 5 Dec 2026.<br>Conflicts: [&#x27;Printed birth year &quot;Oct. 9, 1897&quot; is a newspaper misprint (read on the image; age 83 fits 1879) vs Gramps Birth 9 October 1879 Wisconsin (E1611) - not changed. Birthplace Chilton, Wis. is new - not applied.&#x27;, &#x27;Parents named as &quot;the late Louis and Mary Toepel&quot;; Louis is not in Gramps (HOLD) - not created.&#x27;, &#x27;Husband G. Alfred Zetterholm and marriage 29 Oct 1908 at Ashland are not in Gramps - not added.&#x27;, &#x27;Newspapers.com computer index gives death Dec 24 - wrong; the text says Monday.&#x27;]</p>",
+   "id": "N2490",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-05 (karel): Harvest job H027 (5 Dec 2026). Albert Lea Tribune obituary of Tue 18 Dec 1962: Mrs. G. Alfred (Clara) Zetterholm, 83, died 12:30 p.m. Monday (= 17 Dec 1962) in Naeve Hospital, agreeing with the existing Death 17 December 1962 Freeborn County (E1612). Identity: brothers Oscar Toepel (I0350) and Alfred Toepel (I0408), niece Mrs. Marshall (June) Pratt (I0414). Found by Newspapers.com full-text search; page image uploaded to Clara's gallery on Ancestry (212815727974) on 5 Dec 2026.\nConflicts: ['Printed birth year \"Oct. 9, 1897\" is a newspaper misprint (read on the image; age 83 fits 1879) vs Gramps Birth 9 October 1879 Wisconsin (E1611) - not changed. Birthplace Chilton, Wis. is new - not applied.', 'Parents named as \"the late Louis and Mary Toepel\"; Louis is not in Gramps (HOLD) - not created.', 'Husband G. Alfred Zetterholm and marriage 29 Oct 1908 at Ashland are not in Gramps - not added.', 'Newspapers.com computer index gives death Dec 24 - wrong; the text says Monday.']",
+   "type": "Research"
+  },
+  "N2491": {
+   "attached_to": [
+    {
+     "id": "C1560",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484609,
+   "flags": [],
+   "handle": "1056c44516aa2f19a23d228b787b",
+   "html": "<p>Transcription (as written): Wife of Local Garageman Dies. Mrs. G. Alfred (Clara) Zetterholm, 83, of 407 Park Ave., died at 12:30 p.m. Monday in Naeve Hospital. She had been in ill health and her death was attributed to complications. A daughter of the late Louis and Mary Toepel, she was born Oct. 9, 1897 [sic], at Chilton, Wis. She was a graduate of Ashland, Wis., High School. For several years she taught school at Highbridge, and Mellen, Wis. She was a member of First Presbyterian Church and its Gleaners Bible Class and Westminster Association. Mr. and Mrs. Zetterholm were married Oct. 29, 1908, at Ashland. He survives her. Other survivors are two brothers, Oscar Toepel, Albert Lea, and Alfred Toepel, Minneapolis. Several nieces and nephews also survive. Among them are Mrs. Marshall (June) Pratt and [one niece - name withheld], both of Albert Lea. Services will be at 2 p.m. Thursday in First Presbyterian Church. Interment will be in Graceland Cemetery. The Rev. Roger Allen will officiate. Freeborn Funeral Home is making arrangements.</p>",
+   "id": "N2491",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Wife of Local Garageman Dies. Mrs. G. Alfred (Clara) Zetterholm, 83, of 407 Park Ave., died at 12:30 p.m. Monday in Naeve Hospital. She had been in ill health and her death was attributed to complications. A daughter of the late Louis and Mary Toepel, she was born Oct. 9, 1897 [sic], at Chilton, Wis. She was a graduate of Ashland, Wis., High School. For several years she taught school at Highbridge, and Mellen, Wis. She was a member of First Presbyterian Church and its Gleaners Bible Class and Westminster Association. Mr. and Mrs. Zetterholm were married Oct. 29, 1908, at Ashland. He survives her. Other survivors are two brothers, Oscar Toepel, Albert Lea, and Alfred Toepel, Minneapolis. Several nieces and nephews also survive. Among them are Mrs. Marshall (June) Pratt and [one niece - name withheld], both of Albert Lea. Services will be at 2 p.m. Thursday in First Presbyterian Church. Interment will be in Graceland Cemetery. The Rev. Roger Allen will officiate. Freeborn Funeral Home is making arrangements.",
+   "type": "Transcript"
+  },
+  "N2492": {
+   "attached_to": [
+    {
+     "id": "C1560",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484609,
+   "flags": [],
+   "handle": "1056c445199cff0a9c4de46ced2",
+   "html": "<p>2026-12-05 (karel): Harvest job H027 (5 Dec 2026). The Albert Lea Tribune obituary of 18 Dec 1962 says &#x27;Interment will be in Graceland Cemetery.&#x27; Gramps has no burial for Clara I0416. No date stated, so none proposed. Page image uploaded to Clara&#x27;s Ancestry gallery (212815727974) on 5 Dec 2026.</p>",
+   "id": "N2492",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-05 (karel): Harvest job H027 (5 Dec 2026). The Albert Lea Tribune obituary of 18 Dec 1962 says 'Interment will be in Graceland Cemetery.' Gramps has no burial for Clara I0416. No date stated, so none proposed. Page image uploaded to Clara's Ancestry gallery (212815727974) on 5 Dec 2026.",
+   "type": "Research"
+  },
+  "N2493": {
+   "attached_to": [
+    {
+     "id": "C1561",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484610,
+   "flags": [],
+   "handle": "1056c445336f1e5a59f36139de54",
+   "html": "<p>Transcription (as written): [Petition, image read:] ELISABETH KOINACK formerly FEHM, 5620 Ozark Ave., Chicago, Ill., housewife; born Sulybach, Germany, March 7, 1907; race German; married; husband Rudolf, married May 16, 1930 at Chicago, Ill.; he was born at Chicago, Ill., March 13, 1906; &#x27;My husband is a native born citizen of the United States.&#x27; Last foreign residence Nurnberg, Germany; emigrated from Hamburg, Germany; lawful entry New York, N.Y., under the name of Elise Fehm, March 19, 1928, on the vessel Republic; resided in US since March 19, 1928, Cook County since March 20, 1928; petition filed under Sec. 2, Act of Sept. 22, 1922; certificate of arrival No. 11-152886; subscribed and sworn 8th June 1936, Chicago.</p>",
+   "id": "N2493",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): [Petition, image read:] ELISABETH KOINACK formerly FEHM, 5620 Ozark Ave., Chicago, Ill., housewife; born Sulybach, Germany, March 7, 1907; race German; married; husband Rudolf, married May 16, 1930 at Chicago, Ill.; he was born at Chicago, Ill., March 13, 1906; 'My husband is a native born citizen of the United States.' Last foreign residence Nurnberg, Germany; emigrated from Hamburg, Germany; lawful entry New York, N.Y., under the name of Elise Fehm, March 19, 1928, on the vessel Republic; resided in US since March 19, 1928, Cook County since March 20, 1928; petition filed under Sec. 2, Act of Sept. 22, 1922; certificate of arrival No. 11-152886; subscribed and sworn 8th June 1936, Chicago.",
+   "type": "Transcript"
+  },
+  "N2494": {
+   "attached_to": [
+    {
+     "id": "C1561",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484610,
+   "flags": [],
+   "handle": "1056c445366be0e837f6d8dd3db",
+   "html": "<p>2026-12-05 (karel): Harvest job H026 (5 Dec 2026). Petition for naturalization no. 146503 of Elisabeth Koinack formerly Fehm gives birth March 7, 1907 at &#x27;Sulybach&#x27; (Sulzbach), Germany, agreeing with the existing Birth 7 March 1907 Germany (E0905), which had no source. Identity: same birth date, German birth, Chicago; the 1958 surname Kionack is taken as a variant of Koinack (inference; supported by the 1934 list and 1940 census). Record 3425 attached on Ancestry to Elizabeth 212801299325 on 5 Dec 2026 (source only; facts unchecked).<br>Conflicts: [&#x27;Birthplace Sulzbach (written Sulybach) is more exact than Gramps Germany - not changed.&#x27;, &#x27;Surname on records Koinack (married name from first husband Rudolf) and maiden Fehm (petition) / Pehm (1934 list) - Gramps name Kionack not changed.&#x27;]</p>",
+   "id": "N2494",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-05 (karel): Harvest job H026 (5 Dec 2026). Petition for naturalization no. 146503 of Elisabeth Koinack formerly Fehm gives birth March 7, 1907 at 'Sulybach' (Sulzbach), Germany, agreeing with the existing Birth 7 March 1907 Germany (E0905), which had no source. Identity: same birth date, German birth, Chicago; the 1958 surname Kionack is taken as a variant of Koinack (inference; supported by the 1934 list and 1940 census). Record 3425 attached on Ancestry to Elizabeth 212801299325 on 5 Dec 2026 (source only; facts unchecked).\nConflicts: ['Birthplace Sulzbach (written Sulybach) is more exact than Gramps Germany - not changed.', 'Surname on records Koinack (married name from first husband Rudolf) and maiden Fehm (petition) / Pehm (1934 list) - Gramps name Kionack not changed.']",
+   "type": "Research"
+  },
+  "N2495": {
+   "attached_to": [
+    {
+     "id": "C1562",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484610,
+   "flags": [],
+   "handle": "1056c4454c51bb82d8aa7c59372",
+   "html": "<p>Transcription (as written): [Petition, image read:] ELISABETH KOINACK formerly FEHM, 5620 Ozark Ave., Chicago, Ill., housewife; born Sulybach, Germany, March 7, 1907; race German; married; husband Rudolf, married May 16, 1930 at Chicago, Ill.; he was born at Chicago, Ill., March 13, 1906; &#x27;My husband is a native born citizen of the United States.&#x27; Last foreign residence Nurnberg, Germany; emigrated from Hamburg, Germany; lawful entry New York, N.Y., under the name of Elise Fehm, March 19, 1928, on the vessel Republic; resided in US since March 19, 1928, Cook County since March 20, 1928; petition filed under Sec. 2, Act of Sept. 22, 1922; certificate of arrival No. 11-152886; subscribed and sworn 8th June 1936, Chicago.</p>",
+   "id": "N2495",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): [Petition, image read:] ELISABETH KOINACK formerly FEHM, 5620 Ozark Ave., Chicago, Ill., housewife; born Sulybach, Germany, March 7, 1907; race German; married; husband Rudolf, married May 16, 1930 at Chicago, Ill.; he was born at Chicago, Ill., March 13, 1906; 'My husband is a native born citizen of the United States.' Last foreign residence Nurnberg, Germany; emigrated from Hamburg, Germany; lawful entry New York, N.Y., under the name of Elise Fehm, March 19, 1928, on the vessel Republic; resided in US since March 19, 1928, Cook County since March 20, 1928; petition filed under Sec. 2, Act of Sept. 22, 1922; certificate of arrival No. 11-152886; subscribed and sworn 8th June 1936, Chicago.",
+   "type": "Transcript"
+  },
+  "N2496": {
+   "attached_to": [
+    {
+     "id": "C1562",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484610,
+   "flags": [],
+   "handle": "1056c44550251109b3d45125db2b",
+   "html": "<p>2026-12-05 (karel): Harvest job H026 (5 Dec 2026). Her naturalization petition states lawful entry for permanent residence at New York on 19 Mar 1928 on the Republic from Hamburg, as Elise Fehm, verified by certificate of arrival 11-152886. Gramps has no immigration for Elizabeth I0215. Record 3425 attached on Ancestry to Elizabeth 212801299325 on 5 Dec 2026. The 1928 Republic manifest itself was not searched.<br>Conflicts: [&#x27;The NY passenger list of 19 Jan 1934 (record 2016815551, also attached) is a later return voyage, not her first arrival.&#x27;]</p>",
+   "id": "N2496",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-05 (karel): Harvest job H026 (5 Dec 2026). Her naturalization petition states lawful entry for permanent residence at New York on 19 Mar 1928 on the Republic from Hamburg, as Elise Fehm, verified by certificate of arrival 11-152886. Gramps has no immigration for Elizabeth I0215. Record 3425 attached on Ancestry to Elizabeth 212801299325 on 5 Dec 2026. The 1928 Republic manifest itself was not searched.\nConflicts: ['The NY passenger list of 19 Jan 1934 (record 2016815551, also attached) is a later return voyage, not her first arrival.']",
+   "type": "Research"
+  },
+  "N2497": {
+   "attached_to": [
+    {
+     "id": "C1563",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484611,
+   "flags": [],
+   "handle": "1056c4456cbc6cf8ef6e9414d111",
+   "html": "<p>Transcription (as written): OATH OF ALLEGIANCE. I hereby declare, on oath, that I absolutely and entirely renounce and abjure all allegiance and fidelity to any foreign prince, potentate, state, or sovereignty, and particularly to The German Reich ... [signed] Elisabeth Koinack. Sworn to in open court, this 9th day of December A.D. 1936. Petition granted: Line No. 9 of List No. 2548 and Certificate No. 4157638 issued.</p>",
+   "id": "N2497",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): OATH OF ALLEGIANCE. I hereby declare, on oath, that I absolutely and entirely renounce and abjure all allegiance and fidelity to any foreign prince, potentate, state, or sovereignty, and particularly to The German Reich ... [signed] Elisabeth Koinack. Sworn to in open court, this 9th day of December A.D. 1936. Petition granted: Line No. 9 of List No. 2548 and Certificate No. 4157638 issued.",
+   "type": "Transcript"
+  },
+  "N2498": {
+   "attached_to": [
+    {
+     "id": "C1563",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484611,
+   "flags": [],
+   "handle": "1056c44570e5273bd07531d3d4bd",
+   "html": "<p>2026-12-05 (karel): Harvest job H026 (5 Dec 2026). The oath of allegiance on the back of petition 146503 shows Elisabeth Koinack sworn in at Chicago on 9 Dec 1936, certificate 4157638. Gramps has no naturalization for Elizabeth I0215. The petition file (record 3425) was attached on Ancestry to Elizabeth 212801299325 on 5 Dec 2026; the oath page is the next image of the same file (indexed separately as record 3426).</p>",
+   "id": "N2498",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-05 (karel): Harvest job H026 (5 Dec 2026). The oath of allegiance on the back of petition 146503 shows Elisabeth Koinack sworn in at Chicago on 9 Dec 1936, certificate 4157638. Gramps has no naturalization for Elizabeth I0215. The petition file (record 3425) was attached on Ancestry to Elizabeth 212801299325 on 5 Dec 2026; the oath page is the next image of the same file (indexed separately as record 3426).",
+   "type": "Research"
+  },
+  "N2499": {
+   "attached_to": [
+    {
+     "id": "C1564",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484612,
+   "flags": [],
+   "handle": "1056c445a1a56dabf468c8cbff4e",
+   "html": "<p>Transcription (as written): [Ancestry index and browser read, record 147619875; row not re-read by executor:] Elizabeth Koinack, wife, 33, born Germany, naturalized, maid; head Rudolph Koinack, 34; 6510 Ester Ave, Chicago; residence 1935 Chicago, Cook, Illinois.</p>",
+   "id": "N2499",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): [Ancestry index and browser read, record 147619875; row not re-read by executor:] Elizabeth Koinack, wife, 33, born Germany, naturalized, maid; head Rudolph Koinack, 34; 6510 Ester Ave, Chicago; residence 1935 Chicago, Cook, Illinois.",
+   "type": "Transcript"
+  },
+  "N2500": {
+   "attached_to": [
+    {
+     "id": "C1564",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484613,
+   "flags": [],
+   "handle": "1056c445a5556ccbe03fa93bc676",
+   "html": "<p>2026-12-05 (karel): Harvest job H026 (5 Dec 2026). 1940 census places Elizabeth Koinack, born Germany about 1907, naturalized, with husband Rudolph in Chicago, matching her petition (husband Rudolf, Chicago, naturalized 1936). Gramps has no residence for Elizabeth I0215. Record 147619875 attached on Ancestry to Elizabeth 212801299325 on 5 Dec 2026 (source only; Residence facts unchecked). Census day not stated in index, so year only.<br>Conflicts: [&#x27;Husband Rudolph Koinack is not in Gramps - not added.&#x27;]</p>",
+   "id": "N2500",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-05 (karel): Harvest job H026 (5 Dec 2026). 1940 census places Elizabeth Koinack, born Germany about 1907, naturalized, with husband Rudolph in Chicago, matching her petition (husband Rudolf, Chicago, naturalized 1936). Gramps has no residence for Elizabeth I0215. Record 147619875 attached on Ancestry to Elizabeth 212801299325 on 5 Dec 2026 (source only; Residence facts unchecked). Census day not stated in index, so year only.\nConflicts: ['Husband Rudolph Koinack is not in Gramps - not added.']",
+   "type": "Research"
+  },
+  "N2501": {
+   "attached_to": [
+    {
+     "id": "C1565",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484613,
+   "flags": [],
+   "handle": "1056c445c1fd6e0dec0cf45e8285",
+   "html": "<p>Transcription (as written): [Ancestry index, record 2016815551; image row not re-read by executor:] Elisabeth Koinak [Elisabeth Pehm], age 26, married, born abt 1908 Germany, other birthplace Sulzbach; departure Bremen; arrival 19 Jan 1934, New York, ship Bremen; destination Chicago; last residence Chicago; father Lorenz Pehm, Bulzbach [Sulzbach], Bavaria, Pfarrgasse; sister B. Schraml in the US; 5 ft 4 in, blonde hair, green eyes; intends citizenship: yes.</p>",
+   "id": "N2501",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): [Ancestry index, record 2016815551; image row not re-read by executor:] Elisabeth Koinak [Elisabeth Pehm], age 26, married, born abt 1908 Germany, other birthplace Sulzbach; departure Bremen; arrival 19 Jan 1934, New York, ship Bremen; destination Chicago; last residence Chicago; father Lorenz Pehm, Bulzbach [Sulzbach], Bavaria, Pfarrgasse; sister B. Schraml in the US; 5 ft 4 in, blonde hair, green eyes; intends citizenship: yes.",
+   "type": "Transcript"
+  },
+  "N2502": {
+   "attached_to": [
+    {
+     "id": "C1565",
+     "type": "citation"
+    }
+   ],
+   "change": 1796484613,
+   "flags": [],
+   "handle": "1056c445c53b202629e0d9b2b307",
+   "html": "<p>2026-12-05 (karel): Harvest job H026 (5 Dec 2026). Return voyage from Bremen to New York, 19 Jan 1934, of Elisabeth Koinak, born Sulzbach about 1908, living in Chicago, naming her father Lorenz Pehm of Sulzbach. Filed as a person citation (no event): it is a return trip after her 1928 immigration and documents her maiden name and German origin. Record 2016815551 attached on Ancestry to Elizabeth 212801299325 on 5 Dec 2026 (source only; Residence/Departure/Arrival facts unchecked).<br>Conflicts: [&#x27;Age 26 (b. abt 1908) vs Gramps 7 Mar 1907.&#x27;, &#x27;Maiden name Pehm here vs Fehm on the petition.&#x27;, &#x27;Father Lorenz Pehm is not in Gramps - not added.&#x27;]</p>",
+   "id": "N2502",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-05 (karel): Harvest job H026 (5 Dec 2026). Return voyage from Bremen to New York, 19 Jan 1934, of Elisabeth Koinak, born Sulzbach about 1908, living in Chicago, naming her father Lorenz Pehm of Sulzbach. Filed as a person citation (no event): it is a return trip after her 1928 immigration and documents her maiden name and German origin. Record 2016815551 attached on Ancestry to Elizabeth 212801299325 on 5 Dec 2026 (source only; Residence/Departure/Arrival facts unchecked).\nConflicts: ['Age 26 (b. abt 1908) vs Gramps 7 Mar 1907.', 'Maiden name Pehm here vs Fehm on the petition.', 'Father Lorenz Pehm is not in Gramps - not added.']",
+   "type": "Research"
   }
  },
  "people": {
@@ -173260,8 +175115,10 @@
     "type": "Birth",
     "year": 1907
    },
-   "change": 1793043714,
-   "citations": [],
+   "change": 1796484614,
+   "citations": [
+    "C1565"
+   ],
    "death": {
     "date": {
      "day": 28,
@@ -173290,12 +175147,26 @@
     {
      "ref": "E0906",
      "role": "Primary"
+    },
+    {
+     "ref": "E1764",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1765",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1766",
+     "role": "Primary"
     }
    ],
    "families": [
     "F0102"
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "gender": "F",
    "handle": "104ebd54bde586d65cf4052afb6",
    "id": "I0215",
@@ -173315,13 +175186,17 @@
    "notes": [],
    "parents": [],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "urls": [],
    "xref": {
@@ -182602,7 +184477,7 @@
     "type": "Birth",
     "year": 1882
    },
-   "change": 1794409204,
+   "change": 1796484615,
    "citations": [],
    "death": {
     "date": {
@@ -182659,6 +184534,10 @@
     },
     {
      "ref": "E1531",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1762",
      "role": "Primary"
     }
    ],
@@ -186785,7 +188664,7 @@
     "type": "Birth",
     "year": 1888
    },
-   "change": 1794846609,
+   "change": 1796484615,
    "citations": [
     "C1291",
     "C1301"
@@ -186813,6 +188692,10 @@
     },
     {
      "ref": "E1596",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1761",
      "role": "Primary"
     }
    ],
@@ -187602,7 +189485,7 @@
     "type": "Birth",
     "year": 1879
    },
-   "change": 1795389544,
+   "change": 1796484614,
    "citations": [
     "C1310",
     "C1317"
@@ -187630,6 +189513,10 @@
     },
     {
      "ref": "E1612",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1763",
      "role": "Primary"
     }
    ],
@@ -202333,6 +204220,70 @@
    ],
    "type": "Unknown",
    "urls": []
+  },
+  "P0375": {
+   "alt_names": [],
+   "citations": [],
+   "code": "",
+   "display": "Lakewood Cemetery, Minneapolis, Hennepin, Minnesota, USA",
+   "enclosed_by": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c4445adf410f4a058767350f",
+   "hierarchy": [
+    "P0375"
+   ],
+   "id": "P0375",
+   "lat": null,
+   "long": null,
+   "media": [],
+   "name": "Lakewood Cemetery, Minneapolis, Hennepin, Minnesota, USA",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed",
+    "needs-place"
+   ],
+   "type": "Unknown",
+   "urls": []
+  },
+  "P0376": {
+   "alt_names": [],
+   "citations": [],
+   "code": "",
+   "display": "Graceland Cemetery, Albert Lea, Freeborn, Minnesota, USA",
+   "enclosed_by": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c444ef7f231750b087a048a4",
+   "hierarchy": [
+    "P0376"
+   ],
+   "id": "P0376",
+   "lat": null,
+   "long": null,
+   "media": [],
+   "name": "Graceland Cemetery, Albert Lea, Freeborn, Minnesota, USA",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed",
+    "needs-place"
+   ],
+   "type": "Unknown",
+   "urls": []
   }
  },
  "repositories": {
@@ -202916,6 +204867,30 @@
    "handle": "105690c523901bc99f43bc290870",
    "id": "R0073",
    "name": "Thirteenth Census of the United States, 1910, NARA T624; Ancestry.com (collection 7884)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0074": {
+   "handle": "1056c4441e8430d9c5b5cdeea4ce",
+   "id": "R0074",
+   "name": "Newspapers.com (via Ancestry All Access); indexed in U.S., Newspapers.com Obituary Index, 1800s-current (Ancestry collection 61843)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0075": {
+   "handle": "1056c444bc5b5064b886bb86ee2a",
+   "id": "R0075",
+   "name": "Newspapers.com (via Ancestry All Access)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0076": {
+   "handle": "1056c4459916560bdc1ceda971d1",
+   "id": "R0076",
+   "name": "Sixteenth Census of the United States, 1940, NARA T627; Ancestry.com (collection 2442)",
    "notes": [],
    "type": "Archive",
    "urls": []
@@ -212581,7 +214556,8 @@
    "author": "",
    "citations": [
     "C1544",
-    "C1547"
+    "C1547",
+    "C1565"
    ],
    "flags": [
     "agent-proposed"
@@ -212614,7 +214590,10 @@
    "attributes": {},
    "author": "",
    "citations": [
-    "C1546"
+    "C1546",
+    "C1561",
+    "C1562",
+    "C1563"
    ],
    "flags": [
     "agent-proposed"
@@ -212742,6 +214721,175 @@
     "agent-proposed"
    ],
    "title": "1910 United States Federal Census"
+  },
+  "S0310": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1553",
+    "C1554"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c44422395d020f032ecd539e",
+   "id": "S0310",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0074"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "The Minneapolis Star"
+  },
+  "S0311": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1555"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c44473024e62ea59f4ba603c",
+   "id": "S0311",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0074"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Star Tribune"
+  },
+  "S0312": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1556"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c444a01f6f62bb9a9a7a6222",
+   "id": "S0312",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0074"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Stevens Point Journal"
+  },
+  "S0313": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1557",
+    "C1558",
+    "C1559",
+    "C1560"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c444c04652bd0dccd249c818",
+   "id": "S0313",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "The Albert Lea Tribune"
+  },
+  "S0314": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1564"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1056c4459d8626edf01c9e023b86",
+   "id": "S0314",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0076"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "1940 United States Federal Census"
   }
  }
 }
