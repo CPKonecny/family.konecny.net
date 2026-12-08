@@ -47912,6 +47912,838 @@
    ],
    "tier": "record",
    "url": "https://www.ancestry.com/search/collections/7488/records/2016815551"
+  },
+  "C1566": {
+   "ancestry_record_id": "1865672268",
+   "change": 1796657403,
+   "cited_by": [
+    {
+     "id": "E1382",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 1,
+    "iso": "1954-11-01",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2435048,
+    "text": "1 November 1954",
+    "year": 1954
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b435e5d4afd9a4181a578db",
+   "id": "C1566",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0310"
+    }
+   ],
+   "notes": [
+    "N2507",
+    "N2508"
+   ],
+   "page": "Mon 1 Nov 1954, p. 3, Albert Lea, Minnesota, \"Ervin Hansen, Life Resident Of City, Dies\"; Newspapers.com image 1025684049; Ancestry Obituary Index record 1865672268",
+   "proposal_file": "2026-12-07_100000_hansen-ervin_death-obit-1954.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0315",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025684049/?article=1b1512e1-f655-4589-ab4b-f19e6f271332"
+  },
+  "C1567": {
+   "ancestry_record_id": "",
+   "change": 1796657404,
+   "cited_by": [
+    {
+     "id": "E1624",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 24,
+    "iso": "1990-07-24",
+    "modifier": null,
+    "month": 7,
+    "quality": null,
+    "sort": 2448097,
+    "text": "24 July 1990",
+    "year": 1990
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b437d8b2c3c7b5223238e1e",
+   "id": "C1567",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0311"
+    }
+   ],
+   "notes": [
+    "N2509",
+    "N2510"
+   ],
+   "page": "Tue 24 Jul 1990, p. 2, Albert Lea, Minnesota, \"Floyd Adair\"; Newspapers.com image 1026336865",
+   "proposal_file": "2026-12-07_100002_adair-floyd_death-obit-1990.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1026336865/"
+  },
+  "C1568": {
+   "ancestry_record_id": "",
+   "change": 1796657404,
+   "cited_by": [
+    {
+     "id": "E1623",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 24,
+    "iso": "1990-07-24",
+    "modifier": null,
+    "month": 7,
+    "quality": null,
+    "sort": 2448097,
+    "text": "24 July 1990",
+    "year": 1990
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b439235743b9ca0fd364deb",
+   "id": "C1568",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0312"
+    }
+   ],
+   "notes": [
+    "N2511",
+    "N2512"
+   ],
+   "page": "Tue 24 Jul 1990, p. 2, Albert Lea, Minnesota, \"Floyd Adair\"; Newspapers.com image 1026336865",
+   "proposal_file": "2026-12-07_100004_adair-floyd_birth-obit-1990.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1026336865/"
+  },
+  "C1569": {
+   "ancestry_record_id": "",
+   "change": 1796657405,
+   "cited_by": [
+    {
+     "id": "E1767",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 24,
+    "iso": "1990-07-24",
+    "modifier": null,
+    "month": 7,
+    "quality": null,
+    "sort": 2448097,
+    "text": "24 July 1990",
+    "year": 1990
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b43a782738acc881deb4580",
+   "id": "C1569",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0313"
+    }
+   ],
+   "notes": [
+    "N2513",
+    "N2514"
+   ],
+   "page": "Tue 24 Jul 1990, p. 2, Albert Lea, Minnesota, \"Floyd Adair\"; Newspapers.com image 1026336865",
+   "proposal_file": "2026-12-07_100006_adair-floyd_x_hansen-florence_marriage-1938.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1026336865/"
+  },
+  "C1570": {
+   "ancestry_record_id": "",
+   "change": 1796657406,
+   "cited_by": [
+    {
+     "id": "E1604",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 26,
+    "iso": "1952-03-26",
+    "modifier": null,
+    "month": 3,
+    "quality": null,
+    "sort": 2434098,
+    "text": "26 March 1952",
+    "year": 1952
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b43c40e39647a0b365ec737",
+   "id": "C1570",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0314"
+    }
+   ],
+   "notes": [
+    "N2515",
+    "N2516"
+   ],
+   "page": "Wed 26 Mar 1952, p. 3, Albert Lea, Minnesota, \"Mrs. John Horan Dies of Stroke; Rites Friday\"; Newspapers.com image 1025069737",
+   "proposal_file": "2026-12-07_100012_anderson-ada_death-obit-1952.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0315",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025069737/"
+  },
+  "C1571": {
+   "ancestry_record_id": "",
+   "change": 1796657407,
+   "cited_by": [
+    {
+     "id": "E1603",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 26,
+    "iso": "1952-03-26",
+    "modifier": null,
+    "month": 3,
+    "quality": null,
+    "sort": 2434098,
+    "text": "26 March 1952",
+    "year": 1952
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b43e93f7bdb253b582b3332",
+   "id": "C1571",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0315"
+    }
+   ],
+   "notes": [
+    "N2517",
+    "N2518"
+   ],
+   "page": "Wed 26 Mar 1952, p. 3, Albert Lea, Minnesota, \"Mrs. John Horan Dies of Stroke; Rites Friday\"; Newspapers.com image 1025069737",
+   "proposal_file": "2026-12-07_100014_anderson-ada_birth-obit-1952.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0315",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025069737/"
+  },
+  "C1572": {
+   "ancestry_record_id": "",
+   "change": 1796657407,
+   "cited_by": [
+    {
+     "id": "E1598",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 26,
+    "iso": "1979-09-26",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2444143,
+    "text": "26 September 1979",
+    "year": 1979
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b440b807d0ca6aca703f9b1",
+   "id": "C1572",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0316"
+    }
+   ],
+   "notes": [
+    "N2519",
+    "N2520"
+   ],
+   "page": "Wed 26 Sep 1979, p. 19, Albert Lea, Minnesota, \"Area Deaths\", Edna L. Shinofield; Newspapers.com image 1025900901",
+   "proposal_file": "2026-12-07_100016_hansen-edna_death-obit-1979.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025900901/"
+  },
+  "C1573": {
+   "ancestry_record_id": "",
+   "change": 1796657408,
+   "cited_by": [
+    {
+     "id": "E1597",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 26,
+    "iso": "1979-09-26",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2444143,
+    "text": "26 September 1979",
+    "year": 1979
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b442c911c237dc03417215b",
+   "id": "C1573",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0317"
+    }
+   ],
+   "notes": [
+    "N2521",
+    "N2522"
+   ],
+   "page": "Wed 26 Sep 1979, p. 19, Albert Lea, Minnesota, \"Area Deaths\", Edna L. Shinofield; Newspapers.com image 1025900901",
+   "proposal_file": "2026-12-07_100018_hansen-edna_birth-obit-1979.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025900901/"
+  },
+  "C1574": {
+   "ancestry_record_id": "",
+   "change": 1796657409,
+   "cited_by": [
+    {
+     "id": "E1768",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 26,
+    "iso": "1979-09-26",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2444143,
+    "text": "26 September 1979",
+    "year": 1979
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b4442714a61b81c7f197a9d",
+   "id": "C1574",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0318"
+    }
+   ],
+   "notes": [
+    "N2523",
+    "N2524"
+   ],
+   "page": "Wed 26 Sep 1979, p. 19, Albert Lea, Minnesota, \"Area Deaths\", Edna L. Shinofield; Newspapers.com image 1025900901",
+   "proposal_file": "2026-12-07_100020_shinofield-thomas_x_hansen-edna_marriage-1910.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025900901/"
+  },
+  "C1575": {
+   "ancestry_record_id": "",
+   "change": 1796657410,
+   "cited_by": [
+    {
+     "id": "E1600",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 7,
+    "iso": "1985-04-07",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2446163,
+    "text": "7 April 1985",
+    "year": 1985
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b445fca5f313aa38bb8f163",
+   "id": "C1575",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0319"
+    }
+   ],
+   "notes": [
+    "N2525",
+    "N2526"
+   ],
+   "page": "Sun 7 Apr 1985, p. 16, Albert Lea, Minnesota, \"Deaths\" list (April 5) and funeral notice; Newspapers.com image 1025981969",
+   "proposal_file": "2026-12-07_100022_hansen-florence_death-notice-1985.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025981969/"
+  },
+  "C1576": {
+   "ancestry_record_id": "",
+   "change": 1796657410,
+   "cited_by": [
+    {
+     "id": "E1405",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 22,
+    "iso": "1905-09-22",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2417111,
+    "text": "22 September 1905",
+    "year": 1905
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b44791a7f62c3af126f8a62",
+   "id": "C1576",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0320"
+    }
+   ],
+   "notes": [
+    "N2527",
+    "N2528"
+   ],
+   "page": "Fri 22 Sep 1905, p. 6, Albert Lea, Minnesota, \"Old Man Dies Suddenly\"; via Newspapers.com",
+   "proposal_file": "2026-12-07_100024_ingvaldson-halvor_death-obit-1905.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0317",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/"
+  },
+  "C1577": {
+   "ancestry_record_id": "",
+   "change": 1796657411,
+   "cited_by": [
+    {
+     "id": "E1703",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 10,
+    "iso": "1995-09-10",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2449971,
+    "text": "10 September 1995",
+    "year": 1995
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b448f09183138593054cdee",
+   "id": "C1577",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0321"
+    }
+   ],
+   "notes": [
+    "N2529",
+    "N2530"
+   ],
+   "page": "Sun 10 Sep 1995, p. 3, Albert Lea, Minnesota, obituary of Shirley Hansen; via Newspapers.com",
+   "proposal_file": "2026-12-07_100026_shinofield-shirley_death-obit-1995.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/"
+  },
+  "C1578": {
+   "ancestry_record_id": "",
+   "change": 1796657411,
+   "cited_by": [
+    {
+     "id": "E1702",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 10,
+    "iso": "1995-09-10",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2449971,
+    "text": "10 September 1995",
+    "year": 1995
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b44a5201bdf3f194b5d86b4",
+   "id": "C1578",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0322"
+    }
+   ],
+   "notes": [
+    "N2531",
+    "N2532"
+   ],
+   "page": "Sun 10 Sep 1995, p. 3, Albert Lea, Minnesota, obituary of Shirley Hansen; via Newspapers.com",
+   "proposal_file": "2026-12-07_100028_shinofield-shirley_birth-obit-1995.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/"
+  },
+  "C1579": {
+   "ancestry_record_id": "",
+   "change": 1796657412,
+   "cited_by": [
+    {
+     "id": "E1705",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 21,
+    "iso": "1978-01-21",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2443530,
+    "text": "21 January 1978",
+    "year": 1978
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b44be4946004a502ee41752",
+   "id": "C1579",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0323"
+    }
+   ],
+   "notes": [
+    "N2533",
+    "N2534"
+   ],
+   "page": "Sat 21 Jan 1978, p. 39, Minneapolis, Minnesota, death notice of Edna E. Chapin; via Newspapers.com",
+   "proposal_file": "2026-12-07_100030_shinofield-edna_death-obit-1978.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0318",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/"
+  },
+  "C1580": {
+   "ancestry_record_id": "",
+   "change": 1796657413,
+   "cited_by": [
+    {
+     "id": "E1386",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 15,
+    "iso": "1988-09-15",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2447420,
+    "text": "15 September 1988",
+    "year": 1988
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b44d38b7870c2537601dd64",
+   "id": "C1580",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0324"
+    }
+   ],
+   "notes": [
+    "N2535",
+    "N2536"
+   ],
+   "page": "Thu 15 Sep 1988, p. 2, Albert Lea, Minnesota, obituary of Edith Marvyl Hansen; Newspapers.com image 1025970081",
+   "proposal_file": "2026-12-07_100032_anderson-edith_death-obit-1988.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025970081/"
+  },
+  "C1581": {
+   "ancestry_record_id": "",
+   "change": 1796657413,
+   "cited_by": [
+    {
+     "id": "E1384",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 15,
+    "iso": "1988-09-15",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2447420,
+    "text": "15 September 1988",
+    "year": 1988
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b44ea89602fddb7d0f596b6",
+   "id": "C1581",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0325"
+    }
+   ],
+   "notes": [
+    "N2537",
+    "N2538"
+   ],
+   "page": "Thu 15 Sep 1988, p. 2, Albert Lea, Minnesota, obituary of Edith Marvyl Hansen; Newspapers.com image 1025970081",
+   "proposal_file": "2026-12-07_100034_anderson-edith_birth-obit-1988.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025970081/"
   }
  },
  "events": {
@@ -92034,10 +92866,11 @@
   },
   "E1382": {
    "attributes": [],
-   "change": 1793222602,
+   "change": 1796657403,
    "citations": [
     "C1088",
-    "C1201"
+    "C1201",
+    "C1566"
    ],
    "date": {
     "day": 31,
@@ -92051,7 +92884,9 @@
    },
    "description": "MNHS death index cert 1954-MN-004471 (Ervin W. / Erwin W. Hansen). Index does not name parents. Ancestry Death fact already had date+cite; gallery index screenshot + 2026-10-27 SOLID note added. Parents Charles C. × Mary/Inger remain LEAD only — not created.",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54c87f6d283d2b2fef37e4",
    "id": "E1382",
    "media": [],
@@ -92065,6 +92900,7 @@
    "place": "P0094",
    "provenance": [
     "agent-karel",
+    "agent-proposed",
     "agent-validator",
     "import-ancestry-2026-10-25"
    ],
@@ -92073,7 +92909,8 @@
     "agent-karel",
     "import-ancestry-2026-10-25",
     "ai-validated",
-    "agent-validator"
+    "agent-validator",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -92108,10 +92945,11 @@
   },
   "E1384": {
    "attributes": [],
-   "change": 1793041163,
+   "change": 1796657413,
    "citations": [
     "C1090",
-    "C1091"
+    "C1091",
+    "C1581"
    ],
    "date": {
     "day": 16,
@@ -92125,7 +92963,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54c8905bf47c9a6668fc64",
    "id": "E1384",
    "media": [],
@@ -92138,12 +92978,16 @@
    ],
    "place": null,
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Birth"
   },
@@ -92189,9 +93033,10 @@
   },
   "E1386": {
    "attributes": [],
-   "change": 1793041163,
+   "change": 1796657413,
    "citations": [
-    "C1093"
+    "C1093",
+    "C1580"
    ],
    "date": {
     "day": 13,
@@ -92205,7 +93050,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54c89d10a47825afaf500b",
    "id": "E1386",
    "media": [],
@@ -92218,12 +93065,16 @@
    ],
    "place": "P0094",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -92778,9 +93629,10 @@
   },
   "E1405": {
    "attributes": [],
-   "change": 1793222589,
+   "change": 1796657410,
    "citations": [
-    "C1110"
+    "C1110",
+    "C1576"
    ],
    "date": {
     "day": null,
@@ -92794,7 +93646,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54c92d1b80a9aa6bfc91ed",
    "id": "E1405",
    "media": [],
@@ -92807,6 +93661,8 @@
    ],
    "place": null,
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "agent-validator",
     "import-ancestry-2026-10-25"
    ],
@@ -92814,7 +93670,9 @@
    "tags": [
     "import-ancestry-2026-10-25",
     "ai-validated",
-    "agent-validator"
+    "agent-validator",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -99198,9 +100056,10 @@
   },
   "E1597": {
    "attributes": [],
-   "change": 1794324603,
+   "change": 1796657408,
    "citations": [
-    "C1292"
+    "C1292",
+    "C1573"
    ],
    "date": {
     "day": 6,
@@ -99241,9 +100100,10 @@
   },
   "E1598": {
    "attributes": [],
-   "change": 1794324603,
+   "change": 1796657408,
    "citations": [
-    "C1292"
+    "C1292",
+    "C1572"
    ],
    "date": {
     "day": 25,
@@ -99327,9 +100187,10 @@
   },
   "E1600": {
    "attributes": [],
-   "change": 1794324605,
+   "change": 1796657410,
    "citations": [
-    "C1293"
+    "C1293",
+    "C1575"
    ],
    "date": {
     "day": 5,
@@ -99456,9 +100317,10 @@
   },
   "E1603": {
    "attributes": [],
-   "change": 1794324606,
+   "change": 1796657407,
    "citations": [
-    "C1295"
+    "C1295",
+    "C1571"
    ],
    "date": {
     "day": 12,
@@ -99499,9 +100361,10 @@
   },
   "E1604": {
    "attributes": [],
-   "change": 1794324606,
+   "change": 1796657406,
    "citations": [
-    "C1295"
+    "C1295",
+    "C1570"
    ],
    "date": {
     "day": 26,
@@ -100318,9 +101181,10 @@
   },
   "E1623": {
    "attributes": [],
-   "change": 1795275003,
+   "change": 1796657404,
    "citations": [
-    "C1321"
+    "C1321",
+    "C1568"
    ],
    "date": {
     "day": 4,
@@ -100361,9 +101225,10 @@
   },
   "E1624": {
    "attributes": [],
-   "change": 1795275003,
+   "change": 1796657404,
    "citations": [
-    "C1321"
+    "C1321",
+    "C1567"
    ],
    "date": {
     "day": 21,
@@ -100920,9 +101785,10 @@
   },
   "E1702": {
    "attributes": [],
-   "change": 1795446005,
+   "change": 1796657411,
    "citations": [
-    "C1456"
+    "C1456",
+    "C1578"
    ],
    "date": {
     "day": 24,
@@ -100963,9 +101829,10 @@
   },
   "E1703": {
    "attributes": [],
-   "change": 1795446005,
+   "change": 1796657411,
    "citations": [
-    "C1456"
+    "C1456",
+    "C1577"
    ],
    "date": {
     "day": 7,
@@ -101049,9 +101916,10 @@
   },
   "E1705": {
    "attributes": [],
-   "change": 1795446007,
+   "change": 1796657412,
    "citations": [
-    "C1457"
+    "C1457",
+    "C1579"
    ],
    "date": {
     "day": 18,
@@ -103599,6 +104467,92 @@
     "agent-proposed"
    ],
    "type": "Residence"
+  },
+  "E1767": {
+   "attributes": [],
+   "change": 1796657405,
+   "citations": [
+    "C1569"
+   ],
+   "date": {
+    "day": 20,
+    "iso": "1938-10-20",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2429192,
+    "text": "20 October 1938",
+    "year": 1938
+   },
+   "description": "Per obituary of Floyd Adair, Albert Lea Tribune 24 Jul 1990",
+   "families": [
+    {
+     "family": "F0196",
+     "role": "Family"
+    }
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b43ab81647b316c8f09b117",
+   "id": "E1767",
+   "media": [],
+   "notes": [],
+   "participants": [],
+   "place": "P0091",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Marriage"
+  },
+  "E1768": {
+   "attributes": [],
+   "change": 1796657409,
+   "citations": [
+    "C1574"
+   ],
+   "date": {
+    "day": 22,
+    "iso": "1910-06-22",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2418845,
+    "text": "22 June 1910",
+    "year": 1910
+   },
+   "description": "Per obituary of Edna L. Shinofield, Albert Lea Tribune 26 Sep 1979",
+   "families": [
+    {
+     "family": "F0223",
+     "role": "Family"
+    }
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b4446f54708e8976d541fe1",
+   "id": "E1768",
+   "media": [],
+   "notes": [],
+   "participants": [],
+   "place": "P0091",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Marriage"
   }
  },
  "families": {
@@ -110224,20 +111178,40 @@
   },
   "F0196": {
    "attributes": [],
-   "change": 1795389527,
+   "change": 1796657405,
    "children": [
     {
      "ref": "I0503"
     }
    ],
    "citations": [],
-   "events": [],
+   "events": [
+    {
+     "ref": "E1767",
+     "role": "Family"
+    }
+   ],
    "father": "I0422",
    "flags": [
     "agent-proposed"
    ],
    "handle": "1053f349ef9d92673697472ef45",
    "id": "F0196",
+   "marriage": {
+    "date": {
+     "day": 20,
+     "iso": "1938-10-20",
+     "modifier": null,
+     "month": 10,
+     "quality": null,
+     "sort": 2429192,
+     "text": "20 October 1938",
+     "year": 1938
+    },
+    "event": "E1767",
+    "place": "P0091",
+    "year": 1938
+   },
    "media": [],
    "mother": "I0410",
    "notes": [],
@@ -110669,7 +111643,7 @@
   },
   "F0223": {
    "attributes": [],
-   "change": 1795446007,
+   "change": 1796657409,
    "children": [
     {
      "ref": "I0506"
@@ -110679,13 +111653,33 @@
     }
    ],
    "citations": [],
-   "events": [],
+   "events": [
+    {
+     "ref": "E1768",
+     "role": "Family"
+    }
+   ],
    "father": "I0505",
    "flags": [
     "agent-proposed"
    ],
    "handle": "105459368c534543a3913722b756",
    "id": "F0223",
+   "marriage": {
+    "date": {
+     "day": 22,
+     "iso": "1910-06-22",
+     "modifier": null,
+     "month": 6,
+     "quality": null,
+     "sort": 2418845,
+     "text": "22 June 1910",
+     "year": 1910
+    },
+    "event": "E1768",
+    "place": "P0091",
+    "year": 1910
+   },
    "media": [],
    "mother": "I0409",
    "notes": [],
@@ -121481,6 +122475,534 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0310": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1566",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-07_100000_hansen-ervin_death-obit-1954.jpg"
+   },
+   "checksum": "3406bd772961b5eebb2ec4cffbad17a6",
+   "citations": [],
+   "date": null,
+   "desc": "The Evening Tribune (Albert Lea) — Mon 1 Nov 1954, p. 3, Albert Lea, Minnesota, \"Ervin Hansen, Life Resident Of City, Dies\"; Newspapers.com image 1025684049; Ancestry Obituary Index record 1865672268",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b4354c74c0dd4997de60b76",
+   "id": "O0310",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0310",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0311": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1567",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-07_100002_adair-floyd_death-obit-1990.jpg"
+   },
+   "checksum": "30a7abe5f69a89fea42990ca315e0250",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Tue 24 Jul 1990, p. 2, Albert Lea, Minnesota, \"Floyd Adair\"; Newspapers.com image 1026336865",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b4376af6544d5fa61885421",
+   "id": "O0311",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0311",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0312": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1568",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-07_100004_adair-floyd_birth-obit-1990.jpg"
+   },
+   "checksum": "30a7abe5f69a89fea42990ca315e0250",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Tue 24 Jul 1990, p. 2, Albert Lea, Minnesota, \"Floyd Adair\"; Newspapers.com image 1026336865",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b438bab41975cea253612c2",
+   "id": "O0312",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0312",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0313": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1569",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-07_100006_adair-floyd_x_hansen-florence_marriage-1938.jpg"
+   },
+   "checksum": "30a7abe5f69a89fea42990ca315e0250",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Tue 24 Jul 1990, p. 2, Albert Lea, Minnesota, \"Floyd Adair\"; Newspapers.com image 1026336865",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b43a11b753b916b1176c4d2",
+   "id": "O0313",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0313",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0314": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1570",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-07_100012_anderson-ada_death-obit-1952.jpg"
+   },
+   "checksum": "fb9b2b897cdeee16b875a84707f31546",
+   "citations": [],
+   "date": null,
+   "desc": "The Evening Tribune (Albert Lea) — Wed 26 Mar 1952, p. 3, Albert Lea, Minnesota, \"Mrs. John Horan Dies of Stroke; Rites Friday\"; Newspapers.com image 1025069737",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b43ba9c2f2dd7259a35f01b",
+   "id": "O0314",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0314",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0315": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1571",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-07_100014_anderson-ada_birth-obit-1952.jpg"
+   },
+   "checksum": "fb9b2b897cdeee16b875a84707f31546",
+   "citations": [],
+   "date": null,
+   "desc": "The Evening Tribune (Albert Lea) — Wed 26 Mar 1952, p. 3, Albert Lea, Minnesota, \"Mrs. John Horan Dies of Stroke; Rites Friday\"; Newspapers.com image 1025069737",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b43e0695f8b2d4d15666867",
+   "id": "O0315",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0315",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0316": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1572",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-07_100016_hansen-edna_death-obit-1979.jpg"
+   },
+   "checksum": "767caae3a0c46a29148b932498a19621",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Wed 26 Sep 1979, p. 19, Albert Lea, Minnesota, \"Area Deaths\", Edna L. Shinofield; Newspapers.com image 1025900901",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b4401d7378b6bcb5f652c5",
+   "id": "O0316",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0316",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0317": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1573",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-07_100018_hansen-edna_birth-obit-1979.jpg"
+   },
+   "checksum": "767caae3a0c46a29148b932498a19621",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Wed 26 Sep 1979, p. 19, Albert Lea, Minnesota, \"Area Deaths\", Edna L. Shinofield; Newspapers.com image 1025900901",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b44210584fec5a6a7c65cc",
+   "id": "O0317",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0317",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0318": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1574",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-07_100020_shinofield-thomas_x_hansen-edna_marriage-1910.jpg"
+   },
+   "checksum": "767caae3a0c46a29148b932498a19621",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Wed 26 Sep 1979, p. 19, Albert Lea, Minnesota, \"Area Deaths\", Edna L. Shinofield; Newspapers.com image 1025900901",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b443c25533a910288e8c454",
+   "id": "O0318",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0318",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0319": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1575",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-07_100022_hansen-florence_death-notice-1985.jpg"
+   },
+   "checksum": "ba472e60dc9292583f089d0236da6c2b",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Sun 7 Apr 1985, p. 16, Albert Lea, Minnesota, \"Deaths\" list (April 5) and funeral notice; Newspapers.com image 1025981969",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b44593939c66bd94b92cc24",
+   "id": "O0319",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0319",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0320": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1576",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-07_100024_ingvaldson-halvor_death-obit-1905.jpg"
+   },
+   "checksum": "396c2fe21992cad8941cb9f6fee14b34",
+   "citations": [],
+   "date": null,
+   "desc": "Freeborn County Times — Fri 22 Sep 1905, p. 6, Albert Lea, Minnesota, \"Old Man Dies Suddenly\"; via Newspapers.com",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b4472cc5b6301ad5f173277",
+   "id": "O0320",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0320",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0321": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1577",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-07_100026_shinofield-shirley_death-obit-1995.jpg"
+   },
+   "checksum": "d8825e37e640dd73008fde4727987640",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Sun 10 Sep 1995, p. 3, Albert Lea, Minnesota, obituary of Shirley Hansen; via Newspapers.com",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b4488793020efa3c81fae7",
+   "id": "O0321",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0321",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0322": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1578",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-07_100028_shinofield-shirley_birth-obit-1995.jpg"
+   },
+   "checksum": "d8825e37e640dd73008fde4727987640",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Sun 10 Sep 1995, p. 3, Albert Lea, Minnesota, obituary of Shirley Hansen; via Newspapers.com",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b449eb27af8304d5a1a335f",
+   "id": "O0322",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0322",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0323": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1579",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-07_100030_shinofield-edna_death-obit-1978.jpg"
+   },
+   "checksum": "0715958e051a0f89518b5e34125e8941",
+   "citations": [],
+   "date": null,
+   "desc": "Star Tribune (Minneapolis) — Sat 21 Jan 1978, p. 39, Minneapolis, Minnesota, death notice of Edna E. Chapin; via Newspapers.com",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b44b7ab17d4215363bfd2ba",
+   "id": "O0323",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0323",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0324": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1580",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-07_100032_anderson-edith_death-obit-1988.jpg"
+   },
+   "checksum": "b74316c7031b73984aaa245b89890f73",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Thu 15 Sep 1988, p. 2, Albert Lea, Minnesota, obituary of Edith Marvyl Hansen; Newspapers.com image 1025970081",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b44cca679bcb1b23c66e00b",
+   "id": "O0324",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0324",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0325": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1581",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-07_100034_anderson-edith_birth-obit-1988.jpg"
+   },
+   "checksum": "b74316c7031b73984aaa245b89890f73",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Thu 15 Sep 1988, p. 2, Albert Lea, Minnesota, obituary of Edith Marvyl Hansen; Newspapers.com image 1025970081",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b44e3e53a489faf6fceeed8",
+   "id": "O0325",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0325",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -121492,21 +123014,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1396,
-   "events": 1529,
+   "citations": 1412,
+   "events": 1531,
    "families": 223,
-   "media": 293,
-   "notes": 1667,
+   "media": 309,
+   "notes": 1699,
    "people": 523,
    "places": 351,
    "repositories": 76,
-   "sources": 304
+   "sources": 308
   },
   "counts_people": {
    "full": 379,
    "living": 144
   },
-  "generated": "2026-12-07T08:17:01+00:00",
+  "generated": "2026-12-08T08:17:02+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -121531,7 +123053,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-07",
+  "today": "2026-12-08",
   "tree": "Konecny"
  },
  "notes": {
@@ -156570,6 +158092,614 @@
    "review": "unreviewed",
    "tags": [],
    "text": "2026-12-05 (karel): Harvest job H026 (5 Dec 2026). Return voyage from Bremen to New York, 19 Jan 1934, of Elisabeth Koinak, born Sulzbach about 1908, living in Chicago, naming her father Lorenz Pehm of Sulzbach. Filed as a person citation (no event): it is a return trip after her 1928 immigration and documents her maiden name and German origin. Record 2016815551 attached on Ancestry to Elizabeth 212801299325 on 5 Dec 2026 (source only; Residence/Departure/Arrival facts unchecked).\nConflicts: ['Age 26 (b. abt 1908) vs Gramps 7 Mar 1907.', 'Maiden name Pehm here vs Fehm on the petition.', 'Father Lorenz Pehm is not in Gramps - not added.']",
+   "type": "Research"
+  },
+  "N2507": {
+   "attached_to": [
+    {
+     "id": "C1566",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657402,
+   "flags": [],
+   "handle": "10572b434ac540d2b5b89b99ebcd",
+   "html": "<p>Transcription (as written): Ervin W. (&quot;Dane&quot;) Hansen, 56, life-long resident of Albert Lea died at his home, 504 St. Thomas ... He was born at Albert Lea June 7, 1898, the son of Mr. and Mrs. C. C. Hansen ... He married Edith M. Anderson Dec. 4, 1921 at Albert Lea. Survivors: two daughters - Mrs. Dick (Dorothy) Toepel, and [a second daughter - name withheld]; two grandchildren [names withheld]; preceded by Earl and Melvin Hansen, and Mrs. Ray Broholm; living siblings Mrs. Edna Shinofield, Mrs. C. T. Olson, Mrs. F. C. Adair and Russell Hansen. Hansen&#x27;s mother died in 1944 and his father in 1947. Burial Lakewood cemetery.</p>",
+   "id": "N2507",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Ervin W. (\"Dane\") Hansen, 56, life-long resident of Albert Lea died at his home, 504 St. Thomas ... He was born at Albert Lea June 7, 1898, the son of Mr. and Mrs. C. C. Hansen ... He married Edith M. Anderson Dec. 4, 1921 at Albert Lea. Survivors: two daughters - Mrs. Dick (Dorothy) Toepel, and [a second daughter - name withheld]; two grandchildren [names withheld]; preceded by Earl and Melvin Hansen, and Mrs. Ray Broholm; living siblings Mrs. Edna Shinofield, Mrs. C. T. Olson, Mrs. F. C. Adair and Russell Hansen. Hansen's mother died in 1944 and his father in 1947. Burial Lakewood cemetery.",
+   "type": "Transcript"
+  },
+  "N2508": {
+   "attached_to": [
+    {
+     "id": "C1566",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657403,
+   "flags": [],
+   "handle": "10572b434fae4e985abb688bf7f",
+   "html": "<p>2026-12-07 (karel): Harvest job H030. Obituary of Ervin W. (&quot;Dane&quot;) Hansen, 56, who died at his home, 504 St. Thomas, Albert Lea; published Mon 1 Nov 1954, consistent with the existing Death 31 Oct 1954 Freeborn (E1382). Obituary Index record 1865672268 attached to Ervin on Ancestry (source only) and clipping uploaded to his gallery 7 Dec 2026.<br>Conflicts: [&#x27;Obituary gives birth 7 Jun 1898 at Albert Lea; Gramps Birth E1381 is about 1899, Minnesota. Not changed - flagged for Chris.&#x27;, &#x27;Obituary names parents Mr. and Mrs. C. C. Hansen and sisters Mrs. Edna Shinofield and Mrs. F. C. Adair (I0409, I0410, children of F0176); Ervin has no parents in Gramps. Listed in the hand-link queue; not linked here (Ervin parent HOLD).&#x27;]</p>",
+   "id": "N2508",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-07 (karel): Harvest job H030. Obituary of Ervin W. (\"Dane\") Hansen, 56, who died at his home, 504 St. Thomas, Albert Lea; published Mon 1 Nov 1954, consistent with the existing Death 31 Oct 1954 Freeborn (E1382). Obituary Index record 1865672268 attached to Ervin on Ancestry (source only) and clipping uploaded to his gallery 7 Dec 2026.\nConflicts: ['Obituary gives birth 7 Jun 1898 at Albert Lea; Gramps Birth E1381 is about 1899, Minnesota. Not changed - flagged for Chris.', 'Obituary names parents Mr. and Mrs. C. C. Hansen and sisters Mrs. Edna Shinofield and Mrs. F. C. Adair (I0409, I0410, children of F0176); Ervin has no parents in Gramps. Listed in the hand-link queue; not linked here (Ervin parent HOLD).']",
+   "type": "Research"
+  },
+  "N2509": {
+   "attached_to": [
+    {
+     "id": "C1567",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657403,
+   "flags": [],
+   "handle": "10572b437037211ea3b05b2d9941",
+   "html": "<p>Transcription (as written): Floyd &quot;Shorty&quot; Adair of 105 N. First Ave. ... born May 4, 1902, at Omaha, Neb., the son of Andrew and Emma (Prill) Adair ... married Florence Hansen on Oct. 20, 1938, at Albert Lea ... Graduated high school in Brush, Colo. ... King Seeley, retired 1968 ... survived by son Dennis, a daughter and son-in-law, brother Elmer Adair of Philadelphia; preceded by brother Clay Adair (1986) ... burial Graceland Cemetery.</p>",
+   "id": "N2509",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Floyd \"Shorty\" Adair of 105 N. First Ave. ... born May 4, 1902, at Omaha, Neb., the son of Andrew and Emma (Prill) Adair ... married Florence Hansen on Oct. 20, 1938, at Albert Lea ... Graduated high school in Brush, Colo. ... King Seeley, retired 1968 ... survived by son Dennis, a daughter and son-in-law, brother Elmer Adair of Philadelphia; preceded by brother Clay Adair (1986) ... burial Graceland Cemetery.",
+   "type": "Transcript"
+  },
+  "N2510": {
+   "attached_to": [
+    {
+     "id": "C1567",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657403,
+   "flags": [],
+   "handle": "10572b43730c5eb07f186f93f30c",
+   "html": "<p>2026-12-07 (karel): Harvest job H029. Obituary of Floyd &quot;Shorty&quot; Adair; death notice of 23 Jul 1990 p. 2 says he died Saturday, July 21, agreeing with Death 21 Jul 1990 Freeborn County (E1624). Page image uploaded to the person&#x27;s Ancestry gallery on 7 Dec 2026.</p>",
+   "id": "N2510",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-07 (karel): Harvest job H029. Obituary of Floyd \"Shorty\" Adair; death notice of 23 Jul 1990 p. 2 says he died Saturday, July 21, agreeing with Death 21 Jul 1990 Freeborn County (E1624). Page image uploaded to the person's Ancestry gallery on 7 Dec 2026.",
+   "type": "Research"
+  },
+  "N2511": {
+   "attached_to": [
+    {
+     "id": "C1568",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657404,
+   "flags": [],
+   "handle": "10572b4385dba285de674a83281",
+   "html": "<p>Transcription (as written): Floyd &quot;Shorty&quot; Adair of 105 N. First Ave. ... born May 4, 1902, at Omaha, Neb., the son of Andrew and Emma (Prill) Adair ... married Florence Hansen on Oct. 20, 1938, at Albert Lea ... Graduated high school in Brush, Colo. ... King Seeley, retired 1968 ... survived by son Dennis, a daughter and son-in-law, brother Elmer Adair of Philadelphia; preceded by brother Clay Adair (1986) ... burial Graceland Cemetery.</p>",
+   "id": "N2511",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Floyd \"Shorty\" Adair of 105 N. First Ave. ... born May 4, 1902, at Omaha, Neb., the son of Andrew and Emma (Prill) Adair ... married Florence Hansen on Oct. 20, 1938, at Albert Lea ... Graduated high school in Brush, Colo. ... King Seeley, retired 1968 ... survived by son Dennis, a daughter and son-in-law, brother Elmer Adair of Philadelphia; preceded by brother Clay Adair (1986) ... burial Graceland Cemetery.",
+   "type": "Transcript"
+  },
+  "N2512": {
+   "attached_to": [
+    {
+     "id": "C1568",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657404,
+   "flags": [],
+   "handle": "10572b43884777a01faa4e78d0f2",
+   "html": "<p>2026-12-07 (karel): Harvest job H029. Same obituary: &quot;born May 4, 1902, at Omaha, Neb., the son of Andrew and Emma (Prill) Adair&quot;, agreeing with Birth 4 May 1902 Nebraska (E1623). Page image uploaded to the person&#x27;s Ancestry gallery on 7 Dec 2026.<br>Conflicts: [&#x27;Obituary gives the town, Omaha; Gramps has Nebraska only. Not changed.&#x27;]</p>",
+   "id": "N2512",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-07 (karel): Harvest job H029. Same obituary: \"born May 4, 1902, at Omaha, Neb., the son of Andrew and Emma (Prill) Adair\", agreeing with Birth 4 May 1902 Nebraska (E1623). Page image uploaded to the person's Ancestry gallery on 7 Dec 2026.\nConflicts: ['Obituary gives the town, Omaha; Gramps has Nebraska only. Not changed.']",
+   "type": "Research"
+  },
+  "N2513": {
+   "attached_to": [
+    {
+     "id": "C1569",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657405,
+   "flags": [],
+   "handle": "10572b439b6774705c7b858a85d3",
+   "html": "<p>Transcription (as written): Floyd &quot;Shorty&quot; Adair of 105 N. First Ave. ... born May 4, 1902, at Omaha, Neb., the son of Andrew and Emma (Prill) Adair ... married Florence Hansen on Oct. 20, 1938, at Albert Lea ... Graduated high school in Brush, Colo. ... King Seeley, retired 1968 ... survived by son Dennis, a daughter and son-in-law, brother Elmer Adair of Philadelphia; preceded by brother Clay Adair (1986) ... burial Graceland Cemetery.</p>",
+   "id": "N2513",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Floyd \"Shorty\" Adair of 105 N. First Ave. ... born May 4, 1902, at Omaha, Neb., the son of Andrew and Emma (Prill) Adair ... married Florence Hansen on Oct. 20, 1938, at Albert Lea ... Graduated high school in Brush, Colo. ... King Seeley, retired 1968 ... survived by son Dennis, a daughter and son-in-law, brother Elmer Adair of Philadelphia; preceded by brother Clay Adair (1986) ... burial Graceland Cemetery.",
+   "type": "Transcript"
+  },
+  "N2514": {
+   "attached_to": [
+    {
+     "id": "C1569",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657405,
+   "flags": [],
+   "handle": "10572b439de342ab7d52ca87f72b",
+   "html": "<p>2026-12-07 (karel): Harvest job H029. Floyd Adair obituary (Albert Lea Tribune 24 Jul 1990, p. 2): &quot;He married Florence Hansen on Oct. 20, 1938, at Albert Lea&quot; (re-read from the page image by OCR 7 Dec 2026). Existing family F0196 (Floyd I0422 x Florence I0410) has no marriage event. Page image uploaded to the person&#x27;s Ancestry gallery on 7 Dec 2026. (Floyd 212817587535).</p>",
+   "id": "N2514",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-07 (karel): Harvest job H029. Floyd Adair obituary (Albert Lea Tribune 24 Jul 1990, p. 2): \"He married Florence Hansen on Oct. 20, 1938, at Albert Lea\" (re-read from the page image by OCR 7 Dec 2026). Existing family F0196 (Floyd I0422 x Florence I0410) has no marriage event. Page image uploaded to the person's Ancestry gallery on 7 Dec 2026. (Floyd 212817587535).",
+   "type": "Research"
+  },
+  "N2515": {
+   "attached_to": [
+    {
+     "id": "C1570",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657405,
+   "flags": [],
+   "handle": "10572b43b4bc741d6840db586c20",
+   "html": "<p>Transcription (as written): Mrs. John Horan Dies of Stroke; Rites Friday ... died of a stroke at 1:15 a.m. today at Naeve hospital ... born March 12, 1896 in Freeborn county, a daughter of Mrs. William J. Anderson and the late William Anderson. In 1920 she was married to Bennett A. Hoium of Albert Lea. Mr. Hoium died in 1944 and in 1947 she became the wife of John Horan ... sisters Mrs. E. W. Hansen, Mrs. Vern Sodergren (St. Paul) ... Burial at Lakewood cemetery.</p>",
+   "id": "N2515",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Mrs. John Horan Dies of Stroke; Rites Friday ... died of a stroke at 1:15 a.m. today at Naeve hospital ... born March 12, 1896 in Freeborn county, a daughter of Mrs. William J. Anderson and the late William Anderson. In 1920 she was married to Bennett A. Hoium of Albert Lea. Mr. Hoium died in 1944 and in 1947 she became the wife of John Horan ... sisters Mrs. E. W. Hansen, Mrs. Vern Sodergren (St. Paul) ... Burial at Lakewood cemetery.",
+   "type": "Transcript"
+  },
+  "N2516": {
+   "attached_to": [
+    {
+     "id": "C1570",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657405,
+   "flags": [],
+   "handle": "10572b43b75e34899246d25a0b5d",
+   "html": "<p>2026-12-07 (karel): Harvest job H029. Mrs. John Horan (Ada) &quot;died of a stroke at 1:15 a.m. today at Naeve hospital&quot; (26 Mar 1952), agreeing with Death 26 Mar 1952 Freeborn County (E1604). Page image uploaded to the person&#x27;s Ancestry gallery on 7 Dec 2026.<br>Conflicts: [&#x27;Spouses Bennett A. Hoium (m. 1920, d. 1944) and John Horan (m. 1947) are not in Gramps; not added.&#x27;]</p>",
+   "id": "N2516",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-07 (karel): Harvest job H029. Mrs. John Horan (Ada) \"died of a stroke at 1:15 a.m. today at Naeve hospital\" (26 Mar 1952), agreeing with Death 26 Mar 1952 Freeborn County (E1604). Page image uploaded to the person's Ancestry gallery on 7 Dec 2026.\nConflicts: ['Spouses Bennett A. Hoium (m. 1920, d. 1944) and John Horan (m. 1947) are not in Gramps; not added.']",
+   "type": "Research"
+  },
+  "N2517": {
+   "attached_to": [
+    {
+     "id": "C1571",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657406,
+   "flags": [],
+   "handle": "10572b43d61f67d7db4aa9236277",
+   "html": "<p>Transcription (as written): Mrs. John Horan Dies of Stroke; Rites Friday ... died of a stroke at 1:15 a.m. today at Naeve hospital ... born March 12, 1896 in Freeborn county, a daughter of Mrs. William J. Anderson and the late William Anderson. In 1920 she was married to Bennett A. Hoium of Albert Lea. Mr. Hoium died in 1944 and in 1947 she became the wife of John Horan ... sisters Mrs. E. W. Hansen, Mrs. Vern Sodergren (St. Paul) ... Burial at Lakewood cemetery.</p>",
+   "id": "N2517",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Mrs. John Horan Dies of Stroke; Rites Friday ... died of a stroke at 1:15 a.m. today at Naeve hospital ... born March 12, 1896 in Freeborn county, a daughter of Mrs. William J. Anderson and the late William Anderson. In 1920 she was married to Bennett A. Hoium of Albert Lea. Mr. Hoium died in 1944 and in 1947 she became the wife of John Horan ... sisters Mrs. E. W. Hansen, Mrs. Vern Sodergren (St. Paul) ... Burial at Lakewood cemetery.",
+   "type": "Transcript"
+  },
+  "N2518": {
+   "attached_to": [
+    {
+     "id": "C1571",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657406,
+   "flags": [],
+   "handle": "10572b43da6f40b09a02048b8698",
+   "html": "<p>2026-12-07 (karel): Harvest job H029. &quot;born March 12, 1896 in Freeborn county, a daughter of Mrs. William J. Anderson and the late William Anderson&quot;, agreeing with Birth 12 Mar 1896 (E1603) and parents F0156. Page image uploaded to the person&#x27;s Ancestry gallery on 7 Dec 2026.</p>",
+   "id": "N2518",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-07 (karel): Harvest job H029. \"born March 12, 1896 in Freeborn county, a daughter of Mrs. William J. Anderson and the late William Anderson\", agreeing with Birth 12 Mar 1896 (E1603) and parents F0156. Page image uploaded to the person's Ancestry gallery on 7 Dec 2026.",
+   "type": "Research"
+  },
+  "N2519": {
+   "attached_to": [
+    {
+     "id": "C1572",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657407,
+   "flags": [],
+   "handle": "10572b43f69cb7480bccd54f666",
+   "html": "<p>Transcription (as written): Services for Edna L. Shinofield, 90, of Good Samaritan Center ... died Tuesday at the Good Samaritan Center ... born April 6, 1889 to Charles C. and Mary Hansen in Albert Lea ... She married Thomas Voris Shinofield on June 22, 1910 in Albert Lea ... preceded by her husband in 1916, a daughter Mrs. Clifford (Edna) Chapin, and brothers Melvin, Ervin, Russell and Earl, and sister Ruby Broholm.</p>",
+   "id": "N2519",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Services for Edna L. Shinofield, 90, of Good Samaritan Center ... died Tuesday at the Good Samaritan Center ... born April 6, 1889 to Charles C. and Mary Hansen in Albert Lea ... She married Thomas Voris Shinofield on June 22, 1910 in Albert Lea ... preceded by her husband in 1916, a daughter Mrs. Clifford (Edna) Chapin, and brothers Melvin, Ervin, Russell and Earl, and sister Ruby Broholm.",
+   "type": "Transcript"
+  },
+  "N2520": {
+   "attached_to": [
+    {
+     "id": "C1572",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657407,
+   "flags": [],
+   "handle": "10572b43fac33b835d0d612824ca",
+   "html": "<p>2026-12-07 (karel): Harvest job H030. Edna L. Shinofield, 90, &quot;died Tuesday at the Good Samaritan Center&quot; (Tuesday before 26 Sep 1979 = 25 Sep), agreeing with Death 25 Sep 1979 Albert Lea (E1598). Page image uploaded to the person&#x27;s Ancestry gallery on 7 Dec 2026.</p>",
+   "id": "N2520",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-07 (karel): Harvest job H030. Edna L. Shinofield, 90, \"died Tuesday at the Good Samaritan Center\" (Tuesday before 26 Sep 1979 = 25 Sep), agreeing with Death 25 Sep 1979 Albert Lea (E1598). Page image uploaded to the person's Ancestry gallery on 7 Dec 2026.",
+   "type": "Research"
+  },
+  "N2521": {
+   "attached_to": [
+    {
+     "id": "C1573",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657408,
+   "flags": [],
+   "handle": "10572b4415b41a91e965e4d65eb0",
+   "html": "<p>Transcription (as written): Services for Edna L. Shinofield, 90, of Good Samaritan Center ... died Tuesday at the Good Samaritan Center ... born April 6, 1889 to Charles C. and Mary Hansen in Albert Lea ... She married Thomas Voris Shinofield on June 22, 1910 in Albert Lea ... preceded by her husband in 1916, a daughter Mrs. Clifford (Edna) Chapin, and brothers Melvin, Ervin, Russell and Earl, and sister Ruby Broholm.</p>",
+   "id": "N2521",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Services for Edna L. Shinofield, 90, of Good Samaritan Center ... died Tuesday at the Good Samaritan Center ... born April 6, 1889 to Charles C. and Mary Hansen in Albert Lea ... She married Thomas Voris Shinofield on June 22, 1910 in Albert Lea ... preceded by her husband in 1916, a daughter Mrs. Clifford (Edna) Chapin, and brothers Melvin, Ervin, Russell and Earl, and sister Ruby Broholm.",
+   "type": "Transcript"
+  },
+  "N2522": {
+   "attached_to": [
+    {
+     "id": "C1573",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657408,
+   "flags": [],
+   "handle": "10572b441aa34e2c9db212c828",
+   "html": "<p>2026-12-07 (karel): Harvest job H030. &quot;born April 6, 1889 to Charles C. and Mary Hansen in Albert Lea&quot;, agreeing with Birth 6 Apr 1889 Albert Lea (E1597) and parents F0176. Page image uploaded to the person&#x27;s Ancestry gallery on 7 Dec 2026.<br>Conflicts: [&#x27;Mother is named Mary; Gramps has Inger Marie Jensen (AKA Mary fits). Not changed.&#x27;]</p>",
+   "id": "N2522",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-07 (karel): Harvest job H030. \"born April 6, 1889 to Charles C. and Mary Hansen in Albert Lea\", agreeing with Birth 6 Apr 1889 Albert Lea (E1597) and parents F0176. Page image uploaded to the person's Ancestry gallery on 7 Dec 2026.\nConflicts: ['Mother is named Mary; Gramps has Inger Marie Jensen (AKA Mary fits). Not changed.']",
+   "type": "Research"
+  },
+  "N2523": {
+   "attached_to": [
+    {
+     "id": "C1574",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657408,
+   "flags": [],
+   "handle": "10572b443635559e5a4d93145517",
+   "html": "<p>Transcription (as written): Services for Edna L. Shinofield, 90, of Good Samaritan Center ... died Tuesday at the Good Samaritan Center ... born April 6, 1889 to Charles C. and Mary Hansen in Albert Lea ... She married Thomas Voris Shinofield on June 22, 1910 in Albert Lea ... preceded by her husband in 1916, a daughter Mrs. Clifford (Edna) Chapin, and brothers Melvin, Ervin, Russell and Earl, and sister Ruby Broholm.</p>",
+   "id": "N2523",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Services for Edna L. Shinofield, 90, of Good Samaritan Center ... died Tuesday at the Good Samaritan Center ... born April 6, 1889 to Charles C. and Mary Hansen in Albert Lea ... She married Thomas Voris Shinofield on June 22, 1910 in Albert Lea ... preceded by her husband in 1916, a daughter Mrs. Clifford (Edna) Chapin, and brothers Melvin, Ervin, Russell and Earl, and sister Ruby Broholm.",
+   "type": "Transcript"
+  },
+  "N2524": {
+   "attached_to": [
+    {
+     "id": "C1574",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657409,
+   "flags": [],
+   "handle": "10572b4438d07e6577b6dfe57892",
+   "html": "<p>2026-12-07 (karel): Harvest job H030. Edna L. Shinofield obituary (Albert Lea Tribune 26 Sep 1979, p. 19): &quot;She married Thomas Voris Shinofield on June 22, 1910 in Albert Lea&quot; (re-read from the page image by OCR 7 Dec 2026). Existing family F0223 (Thomas Voris Shinofield I0505 x Edna Luella Hansen I0409) has no marriage event. Page image uploaded to the person&#x27;s Ancestry gallery on 7 Dec 2026. (Edna 212815368044).</p>",
+   "id": "N2524",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-07 (karel): Harvest job H030. Edna L. Shinofield obituary (Albert Lea Tribune 26 Sep 1979, p. 19): \"She married Thomas Voris Shinofield on June 22, 1910 in Albert Lea\" (re-read from the page image by OCR 7 Dec 2026). Existing family F0223 (Thomas Voris Shinofield I0505 x Edna Luella Hansen I0409) has no marriage event. Page image uploaded to the person's Ancestry gallery on 7 Dec 2026. (Edna 212815368044).",
+   "type": "Research"
+  },
+  "N2525": {
+   "attached_to": [
+    {
+     "id": "C1575",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657409,
+   "flags": [],
+   "handle": "10572b44537e3672d951431e00f2",
+   "html": "<p>Transcription (as written): DEATHS / April 5: Florence M. Adair, 76, 105 North First Ave., at the Conner Boarding Care Center. Funeral notice: Service Tuesday, 10:30 A.M. at Calvary Baptist Church.</p>",
+   "id": "N2525",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): DEATHS / April 5: Florence M. Adair, 76, 105 North First Ave., at the Conner Boarding Care Center. Funeral notice: Service Tuesday, 10:30 A.M. at Calvary Baptist Church.",
+   "type": "Transcript"
+  },
+  "N2526": {
+   "attached_to": [
+    {
+     "id": "C1575",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657409,
+   "flags": [],
+   "handle": "10572b44560d22c1cd03bfa1b2d5",
+   "html": "<p>2026-12-07 (karel): Harvest job H030. Deaths list for April 5: &quot;Florence M. Adair, 76, 105 North First Ave., at the Conner Boarding Care Center&quot;, agreeing with Death 5 Apr 1985 Albert Lea (E1600). Full obituary not found. Page image uploaded to the person&#x27;s Ancestry gallery on 7 Dec 2026.</p>",
+   "id": "N2526",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-07 (karel): Harvest job H030. Deaths list for April 5: \"Florence M. Adair, 76, 105 North First Ave., at the Conner Boarding Care Center\", agreeing with Death 5 Apr 1985 Albert Lea (E1600). Full obituary not found. Page image uploaded to the person's Ancestry gallery on 7 Dec 2026.",
+   "type": "Research"
+  },
+  "N2527": {
+   "attached_to": [
+    {
+     "id": "C1576",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657410,
+   "flags": [],
+   "handle": "10572b446c3a46a92d622d59e4a5",
+   "html": "<p>Transcription (as written): OLD MAN DIES SUDDENLY ... Halvor Ingvaldson died suddenly at the home of his son Edward in Riceland Tuesday evening of a stroke of apoplexy ... The funeral will be held this afternoon from the East church in Bancroft ... Mr. Ingvaldson was born in Sogn, Norway, about 65 years ago. He came to this country about 1872 and settled on his farm in Riceland ... He leaves his wife and six children: Mrs. N. G. Bagaasen, Mrs. W. J. Anderson, both of Bancroft, Miss Nettie, Mrs. Louis Kaasa, Mrs. John Christenson and Miss Alma, of this city, and Edward.</p>",
+   "id": "N2527",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): OLD MAN DIES SUDDENLY ... Halvor Ingvaldson died suddenly at the home of his son Edward in Riceland Tuesday evening of a stroke of apoplexy ... The funeral will be held this afternoon from the East church in Bancroft ... Mr. Ingvaldson was born in Sogn, Norway, about 65 years ago. He came to this country about 1872 and settled on his farm in Riceland ... He leaves his wife and six children: Mrs. N. G. Bagaasen, Mrs. W. J. Anderson, both of Bancroft, Miss Nettie, Mrs. Louis Kaasa, Mrs. John Christenson and Miss Alma, of this city, and Edward.",
+   "type": "Transcript"
+  },
+  "N2528": {
+   "attached_to": [
+    {
+     "id": "C1576",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657410,
+   "flags": [],
+   "handle": "10572b446eef6898a30f45dda1a1",
+   "html": "<p>2026-12-07 (karel): Harvest job H031. Obituary: Halvor Ingvaldson died suddenly at the home of his son Edward in Riceland &quot;Tuesday evening&quot;, funeral &quot;this afternoon&quot; (Fri 22 Sep 1905) from the East church in Bancroft. Agrees with Death 1905 (E1405, year only). Page image uploaded to the person&#x27;s Ancestry gallery on 7 Dec 2026.<br>Conflicts: [&#x27;Day of death conflicts between papers: Freeborn County Times (22 Sep) says Tuesday evening (19 Sep 1905); Times-Enterprise (27 Sep, p. 7) says last Wednesday evening (20 Sep). No date change proposed.&#x27;, &#x27;Born in Sogn, Norway, about 65 years before 1905 (about 1840); Gramps Birth E1404 is 1842. Not changed.&#x27;]</p>",
+   "id": "N2528",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-07 (karel): Harvest job H031. Obituary: Halvor Ingvaldson died suddenly at the home of his son Edward in Riceland \"Tuesday evening\", funeral \"this afternoon\" (Fri 22 Sep 1905) from the East church in Bancroft. Agrees with Death 1905 (E1405, year only). Page image uploaded to the person's Ancestry gallery on 7 Dec 2026.\nConflicts: ['Day of death conflicts between papers: Freeborn County Times (22 Sep) says Tuesday evening (19 Sep 1905); Times-Enterprise (27 Sep, p. 7) says last Wednesday evening (20 Sep). No date change proposed.', 'Born in Sogn, Norway, about 65 years before 1905 (about 1840); Gramps Birth E1404 is 1842. Not changed.']",
+   "type": "Research"
+  },
+  "N2529": {
+   "attached_to": [
+    {
+     "id": "C1577",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657410,
+   "flags": [],
+   "handle": "10572b4482794c0ff5ba6baece3c",
+   "html": "<p>Transcription (as written): Shirley died Thursday, Sept. 7, 1995, at Naeve Hospital. She was 80 years old. Shirley was born Sept. 24, 1914, in Albert Lea to Thomas and Edna (Hanson) Shinofield. Shirley married [husband - name withheld] on July 14, 1935, in Northwood, Iowa ... preceded in death by her parents, and by one sister, Edna Chapin.</p>",
+   "id": "N2529",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Shirley died Thursday, Sept. 7, 1995, at Naeve Hospital. She was 80 years old. Shirley was born Sept. 24, 1914, in Albert Lea to Thomas and Edna (Hanson) Shinofield. Shirley married [husband - name withheld] on July 14, 1935, in Northwood, Iowa ... preceded in death by her parents, and by one sister, Edna Chapin.",
+   "type": "Transcript"
+  },
+  "N2530": {
+   "attached_to": [
+    {
+     "id": "C1577",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657411,
+   "flags": [],
+   "handle": "10572b44854873791474addd46d9",
+   "html": "<p>2026-12-07 (karel): Harvest job H031. &quot;Shirley died Thursday, Sept. 7, 1995, at Naeve Hospital. She was 80&quot;, agreeing with Death 7 Sep 1995 Freeborn County (E1703). Page image uploaded to the person&#x27;s Ancestry gallery on 7 Dec 2026.</p>",
+   "id": "N2530",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-07 (karel): Harvest job H031. \"Shirley died Thursday, Sept. 7, 1995, at Naeve Hospital. She was 80\", agreeing with Death 7 Sep 1995 Freeborn County (E1703). Page image uploaded to the person's Ancestry gallery on 7 Dec 2026.",
+   "type": "Research"
+  },
+  "N2531": {
+   "attached_to": [
+    {
+     "id": "C1578",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657411,
+   "flags": [],
+   "handle": "10572b4497ee5a84a2b8fa399bd6",
+   "html": "<p>Transcription (as written): Shirley died Thursday, Sept. 7, 1995, at Naeve Hospital. She was 80 years old. Shirley was born Sept. 24, 1914, in Albert Lea to Thomas and Edna (Hanson) Shinofield. Shirley married [husband - name withheld] on July 14, 1935, in Northwood, Iowa ... preceded in death by her parents, and by one sister, Edna Chapin.</p>",
+   "id": "N2531",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Shirley died Thursday, Sept. 7, 1995, at Naeve Hospital. She was 80 years old. Shirley was born Sept. 24, 1914, in Albert Lea to Thomas and Edna (Hanson) Shinofield. Shirley married [husband - name withheld] on July 14, 1935, in Northwood, Iowa ... preceded in death by her parents, and by one sister, Edna Chapin.",
+   "type": "Transcript"
+  },
+  "N2532": {
+   "attached_to": [
+    {
+     "id": "C1578",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657411,
+   "flags": [],
+   "handle": "10572b449b1579636cb2519757e0",
+   "html": "<p>2026-12-07 (karel): Harvest job H031. &quot;born Sept. 24, 1914, in Albert Lea to Thomas and Edna (Hanson) Shinofield&quot;, agreeing with Birth 24 Sep 1914 (E1702) and parents F0223. Page image uploaded to the person&#x27;s Ancestry gallery on 7 Dec 2026.<br>Conflicts: [&#x27;Husband (m. 14 Jul 1935, Northwood, Iowa) is not in Gramps; not added.&#x27;]</p>",
+   "id": "N2532",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-07 (karel): Harvest job H031. \"born Sept. 24, 1914, in Albert Lea to Thomas and Edna (Hanson) Shinofield\", agreeing with Birth 24 Sep 1914 (E1702) and parents F0223. Page image uploaded to the person's Ancestry gallery on 7 Dec 2026.\nConflicts: ['Husband (m. 14 Jul 1935, Northwood, Iowa) is not in Gramps; not added.']",
+   "type": "Research"
+  },
+  "N2533": {
+   "attached_to": [
+    {
+     "id": "C1579",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657412,
+   "flags": [],
+   "handle": "10572b44b1b4722a3538b6fc9ffb",
+   "html": "<p>Transcription (as written): Edna E. (Anne), age 61, 10120 Abbott Av. S. Survived by husband [name withheld]; ... mother Edna L. Shinofield, Albert Lea; sister [Shirley], Ellendale MN ... Services Sat. 2 pm Werness Brothers Bloomington Chapel ... Interment Pleasantview Cemetery.</p>",
+   "id": "N2533",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Edna E. (Anne), age 61, 10120 Abbott Av. S. Survived by husband [name withheld]; ... mother Edna L. Shinofield, Albert Lea; sister [Shirley], Ellendale MN ... Services Sat. 2 pm Werness Brothers Bloomington Chapel ... Interment Pleasantview Cemetery.",
+   "type": "Transcript"
+  },
+  "N2534": {
+   "attached_to": [
+    {
+     "id": "C1579",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657412,
+   "flags": [],
+   "handle": "10572b44b45ee3c62a91e5f6473",
+   "html": "<p>2026-12-07 (karel): Harvest job H031. Star Tribune notice names Edna E. (Anne) Chapin, age 61, mother Edna L. Shinofield of Albert Lea. Albert Lea Tribune (20 Jan 1978, p. 11) says she died Wednesday night (18 Jan 1978) at Methodist Hospital, Minneapolis, agreeing with Death 18 Jan 1978 Hennepin County (E1705). Page image uploaded to the person&#x27;s Ancestry gallery on 7 Dec 2026.<br>Conflicts: [&#x27;Middle name printed &quot;E. (Anne)&quot;; Gramps has Edna Elizabeth. Not changed.&#x27;]</p>",
+   "id": "N2534",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-07 (karel): Harvest job H031. Star Tribune notice names Edna E. (Anne) Chapin, age 61, mother Edna L. Shinofield of Albert Lea. Albert Lea Tribune (20 Jan 1978, p. 11) says she died Wednesday night (18 Jan 1978) at Methodist Hospital, Minneapolis, agreeing with Death 18 Jan 1978 Hennepin County (E1705). Page image uploaded to the person's Ancestry gallery on 7 Dec 2026.\nConflicts: ['Middle name printed \"E. (Anne)\"; Gramps has Edna Elizabeth. Not changed.']",
+   "type": "Research"
+  },
+  "N2535": {
+   "attached_to": [
+    {
+     "id": "C1580",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657412,
+   "flags": [],
+   "handle": "10572b44c6c769764f0b17599dca",
+   "html": "<p>Transcription (as written): Mrs. Hansen died Tuesday, September 13, 1988 at the Good Samaritan Center. She was born October 16, 1898 in Minnesota, to Willie and Marie (Ingvaldson) Anderson ... two daughters: Dorothy Toepel and her husband Dick of Scottsdale, Arizona and [a second daughter and her husband - names withheld] ... two sisters, Ina Sodergren of St. Paul, MN, and [a sister - name withheld]; one brother [name withheld] Preceded in death by her husband, Ervin W. Hansen; sisters Ada Hoium and Stella Broff; and brother Henry Anderson. Burial will be in Lakewood Cemetery.</p>",
+   "id": "N2535",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Mrs. Hansen died Tuesday, September 13, 1988 at the Good Samaritan Center. She was born October 16, 1898 in Minnesota, to Willie and Marie (Ingvaldson) Anderson ... two daughters: Dorothy Toepel and her husband Dick of Scottsdale, Arizona and [a second daughter and her husband - names withheld] ... two sisters, Ina Sodergren of St. Paul, MN, and [a sister - name withheld]; one brother [name withheld] Preceded in death by her husband, Ervin W. Hansen; sisters Ada Hoium and Stella Broff; and brother Henry Anderson. Burial will be in Lakewood Cemetery.",
+   "type": "Transcript"
+  },
+  "N2536": {
+   "attached_to": [
+    {
+     "id": "C1580",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657412,
+   "flags": [],
+   "handle": "10572b44c96616bbe774f9eaeeb3",
+   "html": "<p>2026-12-07 (karel): Harvest job H032. &quot;Mrs. Hansen died Tuesday, September 13, 1988 at the Good Samaritan Center&quot;, agreeing with Death 13 Sep 1988 Freeborn (E1386). Page image uploaded to the person&#x27;s Ancestry gallery on 7 Dec 2026.</p>",
+   "id": "N2536",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-07 (karel): Harvest job H032. \"Mrs. Hansen died Tuesday, September 13, 1988 at the Good Samaritan Center\", agreeing with Death 13 Sep 1988 Freeborn (E1386). Page image uploaded to the person's Ancestry gallery on 7 Dec 2026.",
+   "type": "Research"
+  },
+  "N2537": {
+   "attached_to": [
+    {
+     "id": "C1581",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657413,
+   "flags": [],
+   "handle": "10572b44ddc5f27dcc7d035e8b4",
+   "html": "<p>Transcription (as written): Mrs. Hansen died Tuesday, September 13, 1988 at the Good Samaritan Center. She was born October 16, 1898 in Minnesota, to Willie and Marie (Ingvaldson) Anderson ... two daughters: Dorothy Toepel and her husband Dick of Scottsdale, Arizona and [a second daughter and her husband - names withheld] ... two sisters, Ina Sodergren of St. Paul, MN, and [a sister - name withheld]; one brother [name withheld] Preceded in death by her husband, Ervin W. Hansen; sisters Ada Hoium and Stella Broff; and brother Henry Anderson. Burial will be in Lakewood Cemetery.</p>",
+   "id": "N2537",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Mrs. Hansen died Tuesday, September 13, 1988 at the Good Samaritan Center. She was born October 16, 1898 in Minnesota, to Willie and Marie (Ingvaldson) Anderson ... two daughters: Dorothy Toepel and her husband Dick of Scottsdale, Arizona and [a second daughter and her husband - names withheld] ... two sisters, Ina Sodergren of St. Paul, MN, and [a sister - name withheld]; one brother [name withheld] Preceded in death by her husband, Ervin W. Hansen; sisters Ada Hoium and Stella Broff; and brother Henry Anderson. Burial will be in Lakewood Cemetery.",
+   "type": "Transcript"
+  },
+  "N2538": {
+   "attached_to": [
+    {
+     "id": "C1581",
+     "type": "citation"
+    }
+   ],
+   "change": 1796657413,
+   "flags": [],
+   "handle": "10572b44e0ad4c88b76c99f3885",
+   "html": "<p>2026-12-07 (karel): Harvest job H032. &quot;born October 16, 1898 in Minnesota, to Willie and Marie (Ingvaldson) Anderson&quot;, agreeing with Birth 16 Oct 1898 (E1384) and parents F0156. Page image uploaded to the person&#x27;s Ancestry gallery on 7 Dec 2026.</p>",
+   "id": "N2538",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-07 (karel): Harvest job H032. \"born October 16, 1898 in Minnesota, to Willie and Marie (Ingvaldson) Anderson\", agreeing with Birth 16 Oct 1898 (E1384) and parents F0156. Page image uploaded to the person's Ancestry gallery on 7 Dec 2026.",
    "type": "Research"
   }
  },
@@ -214890,6 +217020,150 @@
     "agent-proposed"
    ],
    "title": "1940 United States Federal Census"
+  },
+  "S0315": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1566",
+    "C1570",
+    "C1571"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b4342fe3ae904cb56e193de",
+   "id": "S0315",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0074"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "The Evening Tribune (Albert Lea)"
+  },
+  "S0316": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1567",
+    "C1568",
+    "C1569",
+    "C1572",
+    "C1573",
+    "C1574",
+    "C1575",
+    "C1577",
+    "C1578",
+    "C1580",
+    "C1581"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b436c7f3be50396cdea2be",
+   "id": "S0316",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Albert Lea Tribune"
+  },
+  "S0317": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1576"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b446902233079785de519fd",
+   "id": "S0317",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Freeborn County Times"
+  },
+  "S0318": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1579"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10572b44adc11727fde22f843b50",
+   "id": "S0318",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Star Tribune (Minneapolis)"
   }
  }
 }
