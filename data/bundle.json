@@ -48744,6 +48744,526 @@
    ],
    "tier": "record",
    "url": "https://www.newspapers.com/image/1025970081/"
+  },
+  "C1582": {
+   "ancestry_record_id": "546904542",
+   "change": 1796760002,
+   "cited_by": [
+    {
+     "id": "E1727",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 21,
+    "iso": "1975-08-21",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2442646,
+    "text": "21 August 1975",
+    "year": 1975
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686ac0677ca80708684a4cc9",
+   "id": "C1582",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0326"
+    }
+   ],
+   "notes": [
+    "N2539",
+    "N2540"
+   ],
+   "page": "Thu 21 Aug 1975, p. 38, Chicago, Illinois, death notice \"HAEGER\"; Newspapers.com image 382111210; Ancestry Obituary Index record 546904542",
+   "proposal_file": "2026-12-08_143000_chill-anna_death-notice-1975.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0319",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/382111210/?article=fc627492-1cc5-4610-bd72-f8ce26236d55"
+  },
+  "C1583": {
+   "ancestry_record_id": "",
+   "change": 1796760003,
+   "cited_by": [
+    {
+     "id": "E0106",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 3,
+    "iso": "1938-10-03",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2429175,
+    "text": "3 October 1938",
+    "year": 1938
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686ad76e600688ee81eeae6",
+   "id": "C1583",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0327"
+    }
+   ],
+   "notes": [
+    "N2541",
+    "N2542"
+   ],
+   "page": "Mon 3 Oct 1938, p. 22, Chicago, Illinois, death notice \"WOOD\"; Newspapers.com image 370623251",
+   "proposal_file": "2026-12-08_143002_bentley-mary_death-notice-1938.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0319",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/370623251/?article=ec995448-3993-4047-9c20-876bd8dbac22"
+  },
+  "C1584": {
+   "ancestry_record_id": "",
+   "change": 1796760004,
+   "cited_by": [
+    {
+     "id": "E1546",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 5,
+    "iso": "2007-08-05",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2454318,
+    "text": "5 August 2007",
+    "year": 2007
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686af9e7ec9bd43c332c73f",
+   "id": "C1584",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0328"
+    }
+   ],
+   "notes": [
+    "N2543",
+    "N2544"
+   ],
+   "page": "Sun 5 Aug 2007, p. B7, Louisville, Kentucky, obituary \"O'REGAN, RUTH CHARLTON\"; Newspapers.com image 181431132",
+   "proposal_file": "2026-12-08_143004_charlton-ruth_death-obit-2007.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0320",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/181431132/?article=b93524a1-3f84-4b7a-954a-ba8ff1528ccd"
+  },
+  "C1585": {
+   "ancestry_record_id": "604719372",
+   "change": 1796760004,
+   "cited_by": [
+    {
+     "id": "E0708",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 25,
+    "iso": "1994-10-25",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2449651,
+    "text": "25 October 1994",
+    "year": 1994
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686b1326731f81c72e3110ff",
+   "id": "C1585",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0329"
+    }
+   ],
+   "notes": [
+    "N2545",
+    "N2546"
+   ],
+   "page": "Tue 25 Oct 1994, p. 74, St. Petersburg, Florida, death notice \"McCANN, LOUISE\"; Newspapers.com image 324846063; Ancestry Obituary Index record 604719372",
+   "proposal_file": "2026-12-08_143010_chill-lizzie_death-notice-1994.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0321",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/324846063/?article=a7f8e6f6-3d79-4351-a970-2185399f4216"
+  },
+  "C1586": {
+   "ancestry_record_id": "555403809",
+   "change": 1796760005,
+   "cited_by": [
+    {
+     "id": "E1315",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 30,
+    "iso": "1971-10-30",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2441255,
+    "text": "30 October 1971",
+    "year": 1971
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686b28bd1ad85245ec3460bf",
+   "id": "C1586",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0330"
+    }
+   ],
+   "notes": [
+    "N2547",
+    "N2548"
+   ],
+   "page": "Sat 30 Oct 1971, p. 14, Chicago, Illinois, death notice \"Welhaven\"; Newspapers.com image 377195076; Ancestry Obituary Index record 555403809",
+   "proposal_file": "2026-12-08_143012_chill-bertha_death-notice-1971.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0319",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/377195076/?article=4326795b-fd66-4e8f-9c3e-dc3110e3dc9b"
+  },
+  "C1587": {
+   "ancestry_record_id": "586204598",
+   "change": 1796760006,
+   "cited_by": [
+    {
+     "id": "E0681",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 16,
+    "iso": "1989-04-16",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2447633,
+    "text": "16 April 1989",
+    "year": 1989
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686b47896dc3ea912f2dd068",
+   "id": "C1587",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0331"
+    }
+   ],
+   "notes": [
+    "N2549",
+    "N2550"
+   ],
+   "page": "Sun 16 Apr 1989, p. 9, Chicago, Illinois, death notice \"JOHANNSEN\"; Newspapers.com image 389294136; Ancestry Obituary Index record 586204598",
+   "proposal_file": "2026-12-08_143014_chill-elsie_death-notice-1989.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0319",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/389294136/?article=9463ea3c-9568-4f31-b69a-f2fc2c786420"
+  },
+  "C1588": {
+   "ancestry_record_id": "528350640",
+   "change": 1796760006,
+   "cited_by": [
+    {
+     "id": "E0884",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 2,
+    "iso": "1964-01-02",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2438397,
+    "text": "2 January 1964",
+    "year": 1964
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686b68423e5f34b96643444a",
+   "id": "C1588",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0332"
+    }
+   ],
+   "notes": [
+    "N2551",
+    "N2552"
+   ],
+   "page": "Thu 2 Jan 1964, p. 9, Marshfield, Wisconsin, \"DIES IN WEST\"; Newspapers.com image 267448377; Ancestry Obituary Index record 528350640",
+   "proposal_file": "2026-12-08_143016_chill-clarence_death-notice-1964.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0322",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/267448377/?article=cc21b2a5-0090-4379-ba27-cc1c459ec3b1"
+  },
+  "C1589": {
+   "ancestry_record_id": "539389071",
+   "change": 1796760007,
+   "cited_by": [
+    {
+     "id": "E0684",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 4,
+    "iso": "1968-02-04",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2439891,
+    "text": "4 February 1968",
+    "year": 1968
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686b840e7c39f048a5b37e1b",
+   "id": "C1589",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0333"
+    }
+   ],
+   "notes": [
+    "N2553",
+    "N2554"
+   ],
+   "page": "Sun 4 Feb 1968, p. 41, Chicago, Illinois, death notice \"Johannsen\"; Newspapers.com image 196634579; Ancestry Obituary Index record 539389071",
+   "proposal_file": "2026-12-08_143018_johannsen-carl_death-notice-1968.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0319",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/196634579/?article=4b9f3c15-5baf-422f-8c20-71159eecd2b3"
+  },
+  "C1590": {
+   "ancestry_record_id": "554389862",
+   "change": 1796760008,
+   "cited_by": [
+    {
+     "id": "E0144",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 15,
+    "iso": "1977-08-15",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2443371,
+    "text": "15 August 1977",
+    "year": 1977
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686b995a1ae0df190ff7241d",
+   "id": "C1590",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0334"
+    }
+   ],
+   "notes": [
+    "N2555",
+    "N2556"
+   ],
+   "page": "Mon 15 Aug 1977, p. 6, Marshfield, Wisconsin, \"George S. Wood\"; Newspapers.com image 267685416; Ancestry Obituary Index record 554389862",
+   "proposal_file": "2026-12-08_143020_wood-george-jr_death-obit-1977.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0322",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/267685416/?article=b68356cd-8084-4a01-8932-30b8e3b52add"
+  },
+  "C1591": {
+   "ancestry_record_id": "554389862",
+   "change": 1796760008,
+   "cited_by": [
+    {
+     "id": "E0135",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 15,
+    "iso": "1977-08-15",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2443371,
+    "text": "15 August 1977",
+    "year": 1977
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686baf8c2fba334a60b16015",
+   "id": "C1591",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0335"
+    }
+   ],
+   "notes": [
+    "N2557",
+    "N2558"
+   ],
+   "page": "Mon 15 Aug 1977, p. 6, Marshfield, Wisconsin, \"George S. Wood\"; Newspapers.com image 267685416; Ancestry Obituary Index record 554389862",
+   "proposal_file": "2026-12-08_143022_wood-george-jr_birth-obit-1977.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0322",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/267685416/?article=b68356cd-8084-4a01-8932-30b8e3b52add"
   }
  },
  "events": {
@@ -51992,12 +52512,13 @@
   },
   "E0106": {
    "attributes": [],
-   "change": 1793222547,
+   "change": 1796760003,
    "citations": [
     "C0134",
     "C0135",
     "C0136",
-    "C0137"
+    "C0137",
+    "C1583"
    ],
    "date": {
     "day": 1,
@@ -52012,6 +52533,7 @@
    "description": "",
    "families": [],
    "flags": [
+    "agent-proposed",
     "needs-human"
    ],
    "handle": "104ebd54a3a052eb120d4f092bcb",
@@ -52026,6 +52548,8 @@
    ],
    "place": "P0036",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "agent-validator",
     "import-ancestry-2026-10-25"
    ],
@@ -52033,7 +52557,9 @@
    "tags": [
     "import-ancestry-2026-10-25",
     "needs-human",
-    "agent-validator"
+    "agent-validator",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -53120,7 +53646,7 @@
   },
   "E0135": {
    "attributes": [],
-   "change": 1793219839,
+   "change": 1796760008,
    "citations": [
     "C0202",
     "C0203",
@@ -53130,7 +53656,8 @@
     "C0207",
     "C0208",
     "C0209",
-    "C0210"
+    "C0210",
+    "C1591"
    ],
    "date": {
     "day": 30,
@@ -53145,6 +53672,7 @@
    "description": "",
    "families": [],
    "flags": [
+    "agent-proposed",
     "needs-human"
    ],
    "handle": "104ebd54a5356786b6a5010f3c5d",
@@ -53159,6 +53687,8 @@
    ],
    "place": "P0044",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "agent-validator",
     "import-ancestry-2026-10-25"
    ],
@@ -53166,7 +53696,9 @@
    "tags": [
     "import-ancestry-2026-10-25",
     "agent-validator",
-    "needs-human"
+    "needs-human",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Birth"
   },
@@ -53510,11 +54042,12 @@
   },
   "E0144": {
    "attributes": [],
-   "change": 1793219935,
+   "change": 1796760008,
    "citations": [
     "C0219",
     "C0220",
-    "C0221"
+    "C0221",
+    "C1590"
    ],
    "date": {
     "day": 13,
@@ -53528,7 +54061,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54a5a43a0ecaa33cb2216b",
    "id": "E0144",
    "media": [],
@@ -53541,6 +54076,8 @@
    ],
    "place": "P0052",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "agent-validator",
     "import-ancestry-2026-10-25"
    ],
@@ -53548,7 +54085,9 @@
    "tags": [
     "import-ancestry-2026-10-25",
     "ai-validated",
-    "agent-validator"
+    "agent-validator",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -71543,8 +72082,10 @@
   },
   "E0681": {
    "attributes": [],
-   "change": 1793041006,
-   "citations": [],
+   "change": 1796760006,
+   "citations": [
+    "C1587"
+   ],
    "date": {
     "day": 14,
     "iso": "1989-04-14",
@@ -71557,7 +72098,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54b8bc63d8563ceefff53a",
    "id": "E0681",
    "media": [],
@@ -71570,12 +72113,16 @@
    ],
    "place": "P0203",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -71648,8 +72195,10 @@
   },
   "E0684": {
    "attributes": [],
-   "change": 1793041006,
-   "citations": [],
+   "change": 1796760007,
+   "citations": [
+    "C1589"
+   ],
    "date": {
     "day": null,
     "iso": "1968",
@@ -71662,7 +72211,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54b8ca715437731f5fe774",
    "id": "E0684",
    "media": [],
@@ -71675,12 +72226,16 @@
    ],
    "place": null,
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -72470,8 +73025,10 @@
   },
   "E0708": {
    "attributes": [],
-   "change": 1793041012,
-   "citations": [],
+   "change": 1796760004,
+   "citations": [
+    "C1585"
+   ],
    "date": {
     "day": 22,
     "iso": "1994-10-22",
@@ -72484,7 +73041,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54b93441ff4a8cdb15cf7e",
    "id": "E0708",
    "media": [],
@@ -72497,12 +73056,16 @@
    ],
    "place": "P0209",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -78611,8 +79174,10 @@
   },
   "E0884": {
    "attributes": [],
-   "change": 1793041051,
-   "citations": [],
+   "change": 1796760007,
+   "citations": [
+    "C1588"
+   ],
    "date": {
     "day": 1,
     "iso": "1964-01-01",
@@ -78625,7 +79190,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54bd65aa58c64ec6a9d74",
    "id": "E0884",
    "media": [],
@@ -78638,12 +79205,16 @@
    ],
    "place": "P0230",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -91110,8 +91681,10 @@
   },
   "E1315": {
    "attributes": [],
-   "change": 1793041148,
-   "citations": [],
+   "change": 1796760005,
+   "citations": [
+    "C1586"
+   ],
    "date": {
     "day": 28,
     "iso": "1971-10-28",
@@ -91124,7 +91697,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54c70b56ccf2e00e41dba1",
    "id": "E1315",
    "media": [],
@@ -91137,12 +91712,16 @@
    ],
    "place": "P0027",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -97936,10 +98515,11 @@
   },
   "E1546": {
    "attributes": [],
-   "change": 1794885380,
+   "change": 1796760004,
    "citations": [
     "C1222",
-    "C1207"
+    "C1207",
+    "C1584"
    ],
    "date": {
     "day": 4,
@@ -102863,9 +103443,10 @@
   },
   "E1727": {
    "attributes": [],
-   "change": 1795618808,
+   "change": 1796760002,
    "citations": [
-    "C1480"
+    "C1480",
+    "C1582"
    ],
    "date": {
     "day": null,
@@ -123003,6 +123584,336 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0326": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1582",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-08_143000_chill-anna_death-notice-1975.jpg"
+   },
+   "checksum": "dc33daa48a536582cb017cb05d09b1bc",
+   "citations": [],
+   "date": null,
+   "desc": "Chicago Tribune — Thu 21 Aug 1975, p. 38, Chicago, Illinois, death notice \"HAEGER\"; Newspapers.com image 382111210; Ancestry Obituary Index record 546904542",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686ab88f7f6cfa4de33c22ea",
+   "id": "O0326",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0326",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0327": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1583",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-08_143002_bentley-mary_death-notice-1938.jpg"
+   },
+   "checksum": "1a27f09e95eb5838391602d743cd0463",
+   "citations": [],
+   "date": null,
+   "desc": "Chicago Tribune — Mon 3 Oct 1938, p. 22, Chicago, Illinois, death notice \"WOOD\"; Newspapers.com image 370623251",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686acf683389c915351d2fc7",
+   "id": "O0327",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0327",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0328": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1584",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-08_143004_charlton-ruth_death-obit-2007.jpg"
+   },
+   "checksum": "e68d4b6ff49f5667ffd16c753fc69a9d",
+   "citations": [],
+   "date": null,
+   "desc": "The Courier-Journal (Louisville) — Sun 5 Aug 2007, p. B7, Louisville, Kentucky, obituary \"O'REGAN, RUTH CHARLTON\"; Newspapers.com image 181431132",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686af2eccc1fab3d1dc4804",
+   "id": "O0328",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0328",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0329": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1585",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-08_143010_chill-lizzie_death-notice-1994.jpg"
+   },
+   "checksum": "53994a4775d69744618128e05d2fe4ca",
+   "citations": [],
+   "date": null,
+   "desc": "Tampa Bay Times — Tue 25 Oct 1994, p. 74, St. Petersburg, Florida, death notice \"McCANN, LOUISE\"; Newspapers.com image 324846063; Ancestry Obituary Index record 604719372",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686b0cdb37d6e79d3a9d9743",
+   "id": "O0329",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0329",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0330": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1586",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-08_143012_chill-bertha_death-notice-1971.jpg"
+   },
+   "checksum": "8f5b05bd620777a287be3c661dbd8581",
+   "citations": [],
+   "date": null,
+   "desc": "Chicago Tribune — Sat 30 Oct 1971, p. 14, Chicago, Illinois, death notice \"Welhaven\"; Newspapers.com image 377195076; Ancestry Obituary Index record 555403809",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686b220f4aea4ad12509e84f",
+   "id": "O0330",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0330",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0331": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1587",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-08_143014_chill-elsie_death-notice-1989.jpg"
+   },
+   "checksum": "659eaf3256eb8433a617d50ad66907a9",
+   "citations": [],
+   "date": null,
+   "desc": "Chicago Tribune — Sun 16 Apr 1989, p. 9, Chicago, Illinois, death notice \"JOHANNSEN\"; Newspapers.com image 389294136; Ancestry Obituary Index record 586204598",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686b3dc3170e7d9ea3b3212a",
+   "id": "O0331",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0331",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0332": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1588",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-08_143016_chill-clarence_death-notice-1964.jpg"
+   },
+   "checksum": "2649a189b33ea29047c58efa369698ff",
+   "citations": [],
+   "date": null,
+   "desc": "Marshfield News-Herald — Thu 2 Jan 1964, p. 9, Marshfield, Wisconsin, \"DIES IN WEST\"; Newspapers.com image 267448377; Ancestry Obituary Index record 528350640",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686b5ea62b333191a3fa7ab",
+   "id": "O0332",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0332",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0333": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1589",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-08_143018_johannsen-carl_death-notice-1968.jpg"
+   },
+   "checksum": "591f5f152958470d73e1c4f1f4b8a6f3",
+   "citations": [],
+   "date": null,
+   "desc": "Chicago Tribune — Sun 4 Feb 1968, p. 41, Chicago, Illinois, death notice \"Johannsen\"; Newspapers.com image 196634579; Ancestry Obituary Index record 539389071",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686b7d682661fcefe79e05ea",
+   "id": "O0333",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0333",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0334": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1590",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-08_143020_wood-george-jr_death-obit-1977.jpg"
+   },
+   "checksum": "e745ea8db3d797cf64009d60962a8a06",
+   "citations": [],
+   "date": null,
+   "desc": "Marshfield News-Herald — Mon 15 Aug 1977, p. 6, Marshfield, Wisconsin, \"George S. Wood\"; Newspapers.com image 267685416; Ancestry Obituary Index record 554389862",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686b92bc77ab1567d6287ad3",
+   "id": "O0334",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0334",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0335": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1591",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-08_143022_wood-george-jr_birth-obit-1977.jpg"
+   },
+   "checksum": "e745ea8db3d797cf64009d60962a8a06",
+   "citations": [],
+   "date": null,
+   "desc": "Marshfield News-Herald — Mon 15 Aug 1977, p. 6, Marshfield, Wisconsin, \"George S. Wood\"; Newspapers.com image 267685416; Ancestry Obituary Index record 554389862",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686ba9204a56dcea5b28bd4b",
+   "id": "O0335",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0335",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -123014,21 +123925,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1412,
+   "citations": 1422,
    "events": 1531,
    "families": 223,
-   "media": 309,
-   "notes": 1699,
+   "media": 319,
+   "notes": 1719,
    "people": 523,
    "places": 351,
    "repositories": 76,
-   "sources": 308
+   "sources": 312
   },
   "counts_people": {
    "full": 379,
    "living": 144
   },
-  "generated": "2026-12-08T08:17:02+00:00",
+  "generated": "2026-12-09T08:17:02+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -123053,7 +123964,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-08",
+  "today": "2026-12-09",
   "tree": "Konecny"
  },
  "notes": {
@@ -158700,6 +159611,386 @@
    "review": "unreviewed",
    "tags": [],
    "text": "2026-12-07 (karel): Harvest job H032. \"born October 16, 1898 in Minnesota, to Willie and Marie (Ingvaldson) Anderson\", agreeing with Birth 16 Oct 1898 (E1384) and parents F0156. Page image uploaded to the person's Ancestry gallery on 7 Dec 2026.",
+   "type": "Research"
+  },
+  "N2539": {
+   "attached_to": [
+    {
+     "id": "C1582",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760002,
+   "flags": [],
+   "handle": "1057686ab39d18010d7df99f8969",
+   "html": "<p>Transcription (as written): Anna A. Haeger, nee Chill, of Elmhurst, Ill., wife of the late Louis F.; dear mother of [two children - names withheld]; fond grandmother of five; great-grandmother of two; sister of Mae Wood, Louise McCann and Elsie Johannsen. At the Pedersen-Ryberg Mortuary, 435 N. York St., Elmhurst ... Interment Concordia.</p>",
+   "id": "N2539",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Anna A. Haeger, nee Chill, of Elmhurst, Ill., wife of the late Louis F.; dear mother of [two children - names withheld]; fond grandmother of five; great-grandmother of two; sister of Mae Wood, Louise McCann and Elsie Johannsen. At the Pedersen-Ryberg Mortuary, 435 N. York St., Elmhurst ... Interment Concordia.",
+   "type": "Transcript"
+  },
+  "N2540": {
+   "attached_to": [
+    {
+     "id": "C1582",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760002,
+   "flags": [],
+   "handle": "1057686ab5f616f4d71bbad6c50b",
+   "html": "<p>2026-12-08 (karel): Harvest job H034. Death notice of &quot;Anna A. Haeger, nee Chill, of Elmhurst, Ill., wife of the late Louis F.&quot;, published Thu 21 Aug 1975 (repeated 22 Aug p. 54), consistent with the existing Death August 1975 (E1727). The notice prints no death date, so the date is not changed. Obituary Index record 546904542 attached to Anna on Ancestry (source only) and clipping in her gallery, 8 Dec 2026.<br>Conflicts: [&#x27;Notice names her sisters Mae Wood, Louise McCann and Elsie Johannsen and her husband Louis F. Haeger (on Ancestry, not yet in Gramps). No links filed.&#x27;]</p>",
+   "id": "N2540",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-08 (karel): Harvest job H034. Death notice of \"Anna A. Haeger, nee Chill, of Elmhurst, Ill., wife of the late Louis F.\", published Thu 21 Aug 1975 (repeated 22 Aug p. 54), consistent with the existing Death August 1975 (E1727). The notice prints no death date, so the date is not changed. Obituary Index record 546904542 attached to Anna on Ancestry (source only) and clipping in her gallery, 8 Dec 2026.\nConflicts: ['Notice names her sisters Mae Wood, Louise McCann and Elsie Johannsen and her husband Louis F. Haeger (on Ancestry, not yet in Gramps). No links filed.']",
+   "type": "Research"
+  },
+  "N2541": {
+   "attached_to": [
+    {
+     "id": "C1583",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760002,
+   "flags": [],
+   "handle": "1057686ac98a692283b86519079b",
+   "html": "<p>Transcription (as written): WOOD-Mary Wagner Bentley Wood of 1514 Lucia avenue, Waukegan, Ill.; beloved wife of George F., mother of Norman B., George F. Jr., Franklin [deceased], and Emily Van Pelt. Past chaplain, Hyde Park post, American Legion auxiliary, Chicago, Ill.; member D. A. R. and Gold Star Mothers. Funeral at Christ Episcopal, Waukegan, Ill., at 2 p.m., Tuesday, Oct. 4.</p>",
+   "id": "N2541",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): WOOD-Mary Wagner Bentley Wood of 1514 Lucia avenue, Waukegan, Ill.; beloved wife of George F., mother of Norman B., George F. Jr., Franklin [deceased], and Emily Van Pelt. Past chaplain, Hyde Park post, American Legion auxiliary, Chicago, Ill.; member D. A. R. and Gold Star Mothers. Funeral at Christ Episcopal, Waukegan, Ill., at 2 p.m., Tuesday, Oct. 4.",
+   "type": "Transcript"
+  },
+  "N2542": {
+   "attached_to": [
+    {
+     "id": "C1583",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760002,
+   "flags": [],
+   "handle": "1057686acc32a1a6230dd6a5704",
+   "html": "<p>2026-12-08 (karel): Harvest job H033. Death notice of &quot;Mary Wagner Bentley Wood of 1514 Lucia avenue, Waukegan, Ill.&quot; with funeral Tuesday, Oct. 4, consistent with Death 1 Oct 1938 (E0106) and Burial 4 Oct 1938 (E0107). Clipping uploaded to her Ancestry gallery 8 Dec 2026.<br>Conflicts: [&#x27;Notice calls her husband &quot;George F.&quot;; Gramps/Ancestry have George S. Wood. Notice gives middle name Wagner; tree has &quot;Mary W Bentley&quot;. Not changed - flagged for Chris.&#x27;]</p>",
+   "id": "N2542",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-08 (karel): Harvest job H033. Death notice of \"Mary Wagner Bentley Wood of 1514 Lucia avenue, Waukegan, Ill.\" with funeral Tuesday, Oct. 4, consistent with Death 1 Oct 1938 (E0106) and Burial 4 Oct 1938 (E0107). Clipping uploaded to her Ancestry gallery 8 Dec 2026.\nConflicts: ['Notice calls her husband \"George F.\"; Gramps/Ancestry have George S. Wood. Notice gives middle name Wagner; tree has \"Mary W Bentley\". Not changed - flagged for Chris.']",
+   "type": "Research"
+  },
+  "N2543": {
+   "attached_to": [
+    {
+     "id": "C1584",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760003,
+   "flags": [],
+   "handle": "1057686aec8d3f504d65254a14c4",
+   "html": "<p>Transcription (as written): O&#x27;REGAN, RUTH CHARLTON, 93, of Louisville, passed away Saturday, August 4, 2007 at Nazareth Home. Ruth attended Presentation Academy and Nazareth College in Louisville, and worked at Goodyear for a number of years until her marriage ... preceded in death by her husband, John F.X. O&#x27;Regan Sr. ... burial in Calvary Cemetery.</p>",
+   "id": "N2543",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): O'REGAN, RUTH CHARLTON, 93, of Louisville, passed away Saturday, August 4, 2007 at Nazareth Home. Ruth attended Presentation Academy and Nazareth College in Louisville, and worked at Goodyear for a number of years until her marriage ... preceded in death by her husband, John F.X. O'Regan Sr. ... burial in Calvary Cemetery.",
+   "type": "Transcript"
+  },
+  "N2544": {
+   "attached_to": [
+    {
+     "id": "C1584",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760003,
+   "flags": [],
+   "handle": "1057686af01858a3d432f7bd6385",
+   "html": "<p>2026-12-08 (karel): Harvest job H033. Obituary: &quot;passed away Saturday, August 4, 2007 at Nazareth Home&quot;, agreeing with Death 4 Aug 2007 (E1546). Clipping uploaded to her Ancestry gallery 8 Dec 2026.<br>Conflicts: [&#x27;Obituary gives age 93 (birth about 1913-14); Gramps Birth E1545 is 9 Jun 1915 (Find a Grave noted 1914). Not changed - flagged for Chris.&#x27;]</p>",
+   "id": "N2544",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-08 (karel): Harvest job H033. Obituary: \"passed away Saturday, August 4, 2007 at Nazareth Home\", agreeing with Death 4 Aug 2007 (E1546). Clipping uploaded to her Ancestry gallery 8 Dec 2026.\nConflicts: ['Obituary gives age 93 (birth about 1913-14); Gramps Birth E1545 is 9 Jun 1915 (Find a Grave noted 1914). Not changed - flagged for Chris.']",
+   "type": "Research"
+  },
+  "N2545": {
+   "attached_to": [
+    {
+     "id": "C1585",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760004,
+   "flags": [],
+   "handle": "1057686b06d530809e331c82047d",
+   "html": "<p>Transcription (as written): McCANN, LOUISE, 99, of Gulfport, died Saturday (Oct. 22, 1994) at Palms of Pasadena Hospital. She was born in Chicago and came here in 1960 from Berkeley, Mich. She was a member of the Unity Church, St. Petersburg, and Gulfport Senior Citizens. Survivors include a son, a daughter [names withheld], three grandchildren; three great-grandchildren; and a great-great-granddaughter. National Cremation Society, St. Petersburg.</p>",
+   "id": "N2545",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): McCANN, LOUISE, 99, of Gulfport, died Saturday (Oct. 22, 1994) at Palms of Pasadena Hospital. She was born in Chicago and came here in 1960 from Berkeley, Mich. She was a member of the Unity Church, St. Petersburg, and Gulfport Senior Citizens. Survivors include a son, a daughter [names withheld], three grandchildren; three great-grandchildren; and a great-great-granddaughter. National Cremation Society, St. Petersburg.",
+   "type": "Transcript"
+  },
+  "N2546": {
+   "attached_to": [
+    {
+     "id": "C1585",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760004,
+   "flags": [],
+   "handle": "1057686b09e811160bdf47a15310",
+   "html": "<p>2026-12-08 (karel): Harvest job H035. &quot;McCANN, LOUISE, 99, of Gulfport, died Saturday (Oct. 22, 1994) at Palms of Pasadena Hospital. She was born in Chicago&quot;, agreeing with Death 22 Oct 1994 (E0708); Louise McCann is her AKA. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 8 Dec 2026.</p>",
+   "id": "N2546",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-08 (karel): Harvest job H035. \"McCANN, LOUISE, 99, of Gulfport, died Saturday (Oct. 22, 1994) at Palms of Pasadena Hospital. She was born in Chicago\", agreeing with Death 22 Oct 1994 (E0708); Louise McCann is her AKA. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 8 Dec 2026.",
+   "type": "Research"
+  },
+  "N2547": {
+   "attached_to": [
+    {
+     "id": "C1586",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760004,
+   "flags": [],
+   "handle": "1057686b1c2f6755d8b07115e31b",
+   "html": "<p>Transcription (as written): Bertha Welhaven, beloved wife of John E.; fond mother of [two daughters - names withheld]; grandmother of [one]; great-grandmother of [one]; sister of Anna Haeger, Mae Wood, Louise McCann, Elsie Johannsen, and William Chill. Service Monday, Nov. 1, 1:30 p.m., at Wold &amp; Wold Funeral Home, 238 Chicago Av., Oak Park ... Interment Acacia Park.</p>",
+   "id": "N2547",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Bertha Welhaven, beloved wife of John E.; fond mother of [two daughters - names withheld]; grandmother of [one]; great-grandmother of [one]; sister of Anna Haeger, Mae Wood, Louise McCann, Elsie Johannsen, and William Chill. Service Monday, Nov. 1, 1:30 p.m., at Wold & Wold Funeral Home, 238 Chicago Av., Oak Park ... Interment Acacia Park.",
+   "type": "Transcript"
+  },
+  "N2548": {
+   "attached_to": [
+    {
+     "id": "C1586",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760005,
+   "flags": [],
+   "handle": "1057686b1f0347ed16cac0d5e4f2",
+   "html": "<p>2026-12-08 (karel): Harvest job H035. Death notice of &quot;Bertha Welhaven, beloved wife of John E.&quot;, sister of Anna Haeger, Mae Wood, Louise McCann, Elsie Johannsen and William Chill, published 30 Oct 1971 (repeated 31 Oct p. 37, record 555404156); consistent with Death 28 Oct 1971 (E1315). The notice prints no death date, so the date is not changed. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 8 Dec 2026.<br>Conflicts: [&#x27;Burial at Acacia Park is not in Gramps; not added.&#x27;]</p>",
+   "id": "N2548",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-08 (karel): Harvest job H035. Death notice of \"Bertha Welhaven, beloved wife of John E.\", sister of Anna Haeger, Mae Wood, Louise McCann, Elsie Johannsen and William Chill, published 30 Oct 1971 (repeated 31 Oct p. 37, record 555404156); consistent with Death 28 Oct 1971 (E1315). The notice prints no death date, so the date is not changed. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 8 Dec 2026.\nConflicts: ['Burial at Acacia Park is not in Gramps; not added.']",
+   "type": "Research"
+  },
+  "N2549": {
+   "attached_to": [
+    {
+     "id": "C1587",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760005,
+   "flags": [],
+   "handle": "1057686b34a44f3ca74b96d4e229",
+   "html": "<p>Transcription (as written): Elsie I. Johannsen, nee Chill, 86, of Brookfield, beloved wife of the late Charles A.; loving mother of [two children - names withheld]; cherished grandmother of [three]; great-grandmother of [five]; dear sister of Louise MacCann and the late Anna Hager, Mae Wood, Minnie Ritter, Emily Giovacchini, Bertha Welhaven, William and Clarence Chill. Resting at Hitzeman Funeral Home P.C., 9445 W. 31st St., Brookfield. Funeral Monday, 11:30 a.m. Interment Woodlawn.</p>",
+   "id": "N2549",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Elsie I. Johannsen, nee Chill, 86, of Brookfield, beloved wife of the late Charles A.; loving mother of [two children - names withheld]; cherished grandmother of [three]; great-grandmother of [five]; dear sister of Louise MacCann and the late Anna Hager, Mae Wood, Minnie Ritter, Emily Giovacchini, Bertha Welhaven, William and Clarence Chill. Resting at Hitzeman Funeral Home P.C., 9445 W. 31st St., Brookfield. Funeral Monday, 11:30 a.m. Interment Woodlawn.",
+   "type": "Transcript"
+  },
+  "N2550": {
+   "attached_to": [
+    {
+     "id": "C1587",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760005,
+   "flags": [],
+   "handle": "1057686b392d822627c7ab43e27",
+   "html": "<p>2026-12-08 (karel): Harvest job H035. Death notice of &quot;Elsie I. Johannsen, nee Chill, 86, of Brookfield&quot;, published 16 Apr 1989, consistent with Death 14 Apr 1989 (E0681); the notice prints no death date. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 8 Dec 2026.<br>Conflicts: [&#x27;Notice calls her husband &quot;the late Charles A.&quot;; Gramps has Carl A Johannsen (I0163). Not changed - flagged for Chris.&#x27;]</p>",
+   "id": "N2550",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-08 (karel): Harvest job H035. Death notice of \"Elsie I. Johannsen, nee Chill, 86, of Brookfield\", published 16 Apr 1989, consistent with Death 14 Apr 1989 (E0681); the notice prints no death date. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 8 Dec 2026.\nConflicts: ['Notice calls her husband \"the late Charles A.\"; Gramps has Carl A Johannsen (I0163). Not changed - flagged for Chris.']",
+   "type": "Research"
+  },
+  "N2551": {
+   "attached_to": [
+    {
+     "id": "C1588",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760006,
+   "flags": [],
+   "handle": "1057686b57134bf9acf0b702ba2d",
+   "html": "<p>Transcription (as written): DIES IN WEST. Word has been received that Clarence Chill, brother-in-law of Frank Raab, 1701 S. Maple Ave., died of a heart attack at his home in Torrance, Calif., on New Year&#x27;s Day. Mrs. Chill is the former Helen Raab, formerly of Marshfield.</p>",
+   "id": "N2551",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): DIES IN WEST. Word has been received that Clarence Chill, brother-in-law of Frank Raab, 1701 S. Maple Ave., died of a heart attack at his home in Torrance, Calif., on New Year's Day. Mrs. Chill is the former Helen Raab, formerly of Marshfield.",
+   "type": "Transcript"
+  },
+  "N2552": {
+   "attached_to": [
+    {
+     "id": "C1588",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760006,
+   "flags": [],
+   "handle": "1057686b59e44df7f4325468401e",
+   "html": "<p>2026-12-08 (karel): Harvest job H035. &quot;Clarence Chill ... died of a heart attack at his home in Torrance, Calif., on New Year&#x27;s Day&quot;, agreeing with Death 1 Jan 1964 (E0884). Also a death-list entry in The Tidings (Los Angeles) 10 Jan 1964 p. 17 (in his gallery). Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 8 Dec 2026.<br>Conflicts: [&#x27;Notice says &quot;Mrs. Chill is the former Helen Raab, formerly of Marshfield&quot;; Gramps I0216 Helen Katherine has no maiden name. Not changed - flagged for Chris.&#x27;]</p>",
+   "id": "N2552",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-08 (karel): Harvest job H035. \"Clarence Chill ... died of a heart attack at his home in Torrance, Calif., on New Year's Day\", agreeing with Death 1 Jan 1964 (E0884). Also a death-list entry in The Tidings (Los Angeles) 10 Jan 1964 p. 17 (in his gallery). Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 8 Dec 2026.\nConflicts: ['Notice says \"Mrs. Chill is the former Helen Raab, formerly of Marshfield\"; Gramps I0216 Helen Katherine has no maiden name. Not changed - flagged for Chris.']",
+   "type": "Research"
+  },
+  "N2553": {
+   "attached_to": [
+    {
+     "id": "C1589",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760007,
+   "flags": [],
+   "handle": "1057686b774b2df3ab565066ca4e",
+   "html": "<p>Transcription (as written): Charles A. Johannsen, age 69, of Brookfield, beloved husband of Elsie, nee Chill; fond father of [two children - names withheld]; grandfather of [three]; brother of Henry. Resting at Hitzeman Funeral Home, 9445 W. 31st street, Brookfield. Masonic services Sunday 8 p.m., under the auspices of the Brighton Park lodge, No. 854, A. F. &amp; A. M. Funeral Monday, 1:30 p.m. Interment Woodlawn.</p>",
+   "id": "N2553",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Charles A. Johannsen, age 69, of Brookfield, beloved husband of Elsie, nee Chill; fond father of [two children - names withheld]; grandfather of [three]; brother of Henry. Resting at Hitzeman Funeral Home, 9445 W. 31st street, Brookfield. Masonic services Sunday 8 p.m., under the auspices of the Brighton Park lodge, No. 854, A. F. & A. M. Funeral Monday, 1:30 p.m. Interment Woodlawn.",
+   "type": "Transcript"
+  },
+  "N2554": {
+   "attached_to": [
+    {
+     "id": "C1589",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760007,
+   "flags": [],
+   "handle": "1057686b7a6f7075760c98c38e3d",
+   "html": "<p>2026-12-08 (karel): Harvest job H036. Death notice of &quot;Charles A. Johannsen, age 69, of Brookfield, beloved husband of Elsie, nee Chill&quot;, consistent with Death 1968 (E0684). No death day printed, so the date stays 1968. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 8 Dec 2026.<br>Conflicts: [&quot;First name in the notice (and in Elsie&#x27;s 1989 notice) is Charles A.; Gramps has Carl A. Identity rests on wife Elsie nee Chill. Not changed - flagged for Chris. Index gives obituary date 3 Feb 1968; the page image is dated 4 Feb 1968.&quot;]</p>",
+   "id": "N2554",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-08 (karel): Harvest job H036. Death notice of \"Charles A. Johannsen, age 69, of Brookfield, beloved husband of Elsie, nee Chill\", consistent with Death 1968 (E0684). No death day printed, so the date stays 1968. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 8 Dec 2026.\nConflicts: [\"First name in the notice (and in Elsie's 1989 notice) is Charles A.; Gramps has Carl A. Identity rests on wife Elsie nee Chill. Not changed - flagged for Chris. Index gives obituary date 3 Feb 1968; the page image is dated 4 Feb 1968.\"]",
+   "type": "Research"
+  },
+  "N2555": {
+   "attached_to": [
+    {
+     "id": "C1590",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760007,
+   "flags": [],
+   "handle": "1057686b8d08770ab04c6d798aa8",
+   "html": "<p>Transcription (as written): George S. Wood, 86, of 103 W. Second St., died at 1:20 p.m. Saturday at St. Joseph&#x27;s Hospital where he was admitted July 31 ... Burial will be in Flanders Field in Hillside Cemetery where military rites will be conducted by the American Legion, Post 54 ... Mr. Wood was born July 30, 1891 in Richfield, N. J. and moved to Marshfield in 1910. He attended schools in Chicago and the University of Wisconsin-Madison. He married Amanda L. Witt Feb. 1, 1912 in Marshfield. They observed their 50th wedding anniversary in 1962. He was a public accountant and tax advisor and a former member of the Marshfield School Board. He was a veteran of World War I serving with the U. S. Army in France as a captain. He was a 50-year member of the American Legion and was the Legion&#x27;s historian ... He is survived by his widow; two daughters [names withheld]; and one sister, Mrs. Charles H. (Emilie) Van Pelt of Oceanside, Calif.; six grandchildren and two great-grandchildren. He was predeceased by two daughters, three brothers and two grandchildren.</p>",
+   "id": "N2555",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): George S. Wood, 86, of 103 W. Second St., died at 1:20 p.m. Saturday at St. Joseph's Hospital where he was admitted July 31 ... Burial will be in Flanders Field in Hillside Cemetery where military rites will be conducted by the American Legion, Post 54 ... Mr. Wood was born July 30, 1891 in Richfield, N. J. and moved to Marshfield in 1910. He attended schools in Chicago and the University of Wisconsin-Madison. He married Amanda L. Witt Feb. 1, 1912 in Marshfield. They observed their 50th wedding anniversary in 1962. He was a public accountant and tax advisor and a former member of the Marshfield School Board. He was a veteran of World War I serving with the U. S. Army in France as a captain. He was a 50-year member of the American Legion and was the Legion's historian ... He is survived by his widow; two daughters [names withheld]; and one sister, Mrs. Charles H. (Emilie) Van Pelt of Oceanside, Calif.; six grandchildren and two great-grandchildren. He was predeceased by two daughters, three brothers and two grandchildren.",
+   "type": "Transcript"
+  },
+  "N2556": {
+   "attached_to": [
+    {
+     "id": "C1590",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760007,
+   "flags": [],
+   "handle": "1057686b8fba2f18fd0185daa7d1",
+   "html": "<p>2026-12-08 (karel): Harvest job H036. &quot;George S. Wood, 86 ... died at 1:20 p.m. Saturday at St. Joseph&#x27;s Hospital&quot;; Saturday before Mon 15 Aug 1977 is 13 Aug 1977, agreeing with Death 13 Aug 1977 Marshfield (E0144). Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 8 Dec 2026.<br>Conflicts: [&#x27;Burial in Flanders Field, Hillside Cemetery, Marshfield (Gramps burial E0145 has no cemetery). Wife Amanda L. Witt, married 1 Feb 1912 in Marshfield, is not in Gramps; not added (no birth date in hand).&#x27;]</p>",
+   "id": "N2556",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-08 (karel): Harvest job H036. \"George S. Wood, 86 ... died at 1:20 p.m. Saturday at St. Joseph's Hospital\"; Saturday before Mon 15 Aug 1977 is 13 Aug 1977, agreeing with Death 13 Aug 1977 Marshfield (E0144). Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 8 Dec 2026.\nConflicts: ['Burial in Flanders Field, Hillside Cemetery, Marshfield (Gramps burial E0145 has no cemetery). Wife Amanda L. Witt, married 1 Feb 1912 in Marshfield, is not in Gramps; not added (no birth date in hand).']",
+   "type": "Research"
+  },
+  "N2557": {
+   "attached_to": [
+    {
+     "id": "C1591",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760008,
+   "flags": [],
+   "handle": "1057686ba3433fb0d87fa09a0777",
+   "html": "<p>Transcription (as written): George S. Wood, 86, of 103 W. Second St., died at 1:20 p.m. Saturday at St. Joseph&#x27;s Hospital where he was admitted July 31 ... Burial will be in Flanders Field in Hillside Cemetery where military rites will be conducted by the American Legion, Post 54 ... Mr. Wood was born July 30, 1891 in Richfield, N. J. and moved to Marshfield in 1910. He attended schools in Chicago and the University of Wisconsin-Madison. He married Amanda L. Witt Feb. 1, 1912 in Marshfield. They observed their 50th wedding anniversary in 1962. He was a public accountant and tax advisor and a former member of the Marshfield School Board. He was a veteran of World War I serving with the U. S. Army in France as a captain. He was a 50-year member of the American Legion and was the Legion&#x27;s historian ... He is survived by his widow; two daughters [names withheld]; and one sister, Mrs. Charles H. (Emilie) Van Pelt of Oceanside, Calif.; six grandchildren and two great-grandchildren. He was predeceased by two daughters, three brothers and two grandchildren.</p>",
+   "id": "N2557",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): George S. Wood, 86, of 103 W. Second St., died at 1:20 p.m. Saturday at St. Joseph's Hospital where he was admitted July 31 ... Burial will be in Flanders Field in Hillside Cemetery where military rites will be conducted by the American Legion, Post 54 ... Mr. Wood was born July 30, 1891 in Richfield, N. J. and moved to Marshfield in 1910. He attended schools in Chicago and the University of Wisconsin-Madison. He married Amanda L. Witt Feb. 1, 1912 in Marshfield. They observed their 50th wedding anniversary in 1962. He was a public accountant and tax advisor and a former member of the Marshfield School Board. He was a veteran of World War I serving with the U. S. Army in France as a captain. He was a 50-year member of the American Legion and was the Legion's historian ... He is survived by his widow; two daughters [names withheld]; and one sister, Mrs. Charles H. (Emilie) Van Pelt of Oceanside, Calif.; six grandchildren and two great-grandchildren. He was predeceased by two daughters, three brothers and two grandchildren.",
+   "type": "Transcript"
+  },
+  "N2558": {
+   "attached_to": [
+    {
+     "id": "C1591",
+     "type": "citation"
+    }
+   ],
+   "change": 1796760008,
+   "flags": [],
+   "handle": "1057686ba6214b75b992d7b2a825",
+   "html": "<p>2026-12-08 (karel): Harvest job H036. Same obituary: &quot;Mr. Wood was born July 30, 1891 in Richfield, N. J.&quot;, agreeing with Birth 30 Jul 1891 (E0135). Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 8 Dec 2026.<br>Conflicts: [&#x27;Obituary prints Richfield, N. J.; Gramps has Ridgefield, Bergen, New Jersey. Not changed - flagged for Chris.&#x27;]</p>",
+   "id": "N2558",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-08 (karel): Harvest job H036. Same obituary: \"Mr. Wood was born July 30, 1891 in Richfield, N. J.\", agreeing with Birth 30 Jul 1891 (E0135). Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 8 Dec 2026.\nConflicts: ['Obituary prints Richfield, N. J.; Gramps has Ridgefield, Bergen, New Jersey. Not changed - flagged for Chris.']",
    "type": "Research"
   }
  },
@@ -217164,6 +218455,144 @@
     "agent-proposed"
    ],
    "title": "Star Tribune (Minneapolis)"
+  },
+  "S0319": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1582",
+    "C1583",
+    "C1586",
+    "C1587",
+    "C1589"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686aafcb14f2f2e2707102a6",
+   "id": "S0319",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0074"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Chicago Tribune"
+  },
+  "S0320": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1584"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686ae77d64f5e295eb713803",
+   "id": "S0320",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "The Courier-Journal (Louisville)"
+  },
+  "S0321": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1585"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686b032257a514466968a441",
+   "id": "S0321",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0074"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Tampa Bay Times"
+  },
+  "S0322": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1588",
+    "C1590",
+    "C1591"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057686b5391695e19bc9b7fec9c",
+   "id": "S0322",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0074"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Marshfield News-Herald"
   }
  }
 }
