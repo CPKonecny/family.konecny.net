@@ -49264,6 +49264,318 @@
    ],
    "tier": "record",
    "url": "https://www.newspapers.com/image/267685416/?article=b68356cd-8084-4a01-8932-30b8e3b52add"
+  },
+  "C1592": {
+   "ancestry_record_id": "551222289",
+   "change": 1796846403,
+   "cited_by": [
+    {
+     "id": "E1544",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 17,
+    "iso": "1978-05-17",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2443646,
+    "text": "17 May 1978",
+    "year": 1978
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10579bea887278ae012cd5134812",
+   "id": "C1592",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0336"
+    }
+   ],
+   "notes": [
+    "N2559",
+    "N2560"
+   ],
+   "page": "Wed 17 May 1978, p. 22, Louisville, Kentucky, \"Louisville area deaths\" notice of John F. X. O'Regan Sr.; Newspapers.com image 109415775; Ancestry Obituary Index record 551222289",
+   "proposal_file": "2026-12-09_150010_oregan-john_death-notice-1978.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0323",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/109415775/?article=427963e6-3107-4720-be7b-767fd183917d"
+  },
+  "C1593": {
+   "ancestry_record_id": "",
+   "change": 1796846404,
+   "cited_by": [
+    {
+     "id": "E1544",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 18,
+    "iso": "1978-05-18",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2443647,
+    "text": "18 May 1978",
+    "year": 1978
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10579beaa16626a48314388837f7",
+   "id": "C1593",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0337"
+    }
+   ],
+   "notes": [
+    "N2561",
+    "N2562"
+   ],
+   "page": "Thu 18 May 1978, p. 54, Louisville, Kentucky, funeral notice \"O'REGAN, John F. X. Sr.\"; Newspapers.com image 109415911",
+   "proposal_file": "2026-12-09_150012_oregan-john_funeral-notice-1978.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0323",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/109415911/?article=a28fcc0e-c061-4eb4-ba3e-09d6075656f3"
+  },
+  "C1594": {
+   "ancestry_record_id": "620390514",
+   "change": 1796846405,
+   "cited_by": [
+    {
+     "id": "E0899",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1999-02-12",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2451222,
+    "text": "12 February 1999",
+    "year": 1999
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10579beab7eb521708191ba85a2c",
+   "id": "C1594",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0338"
+    }
+   ],
+   "notes": [
+    "N2563",
+    "N2564"
+   ],
+   "page": "Fri 12 Feb 1999, Newspapers.com page 258, Chicago, Illinois, death notice \"CHILL\"; Newspapers.com image 168863473; Ancestry Obituary Index record 620390514",
+   "proposal_file": "2026-12-09_150014_koune-marion_death-notice-1999.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0319",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/168863473/?article=73407b7e-ed9f-48bf-833f-73e1223afb26"
+  },
+  "C1595": {
+   "ancestry_record_id": "555301199",
+   "change": 1796846405,
+   "cited_by": [
+    {
+     "id": "E0906",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 3,
+    "iso": "1971-03-03",
+    "modifier": null,
+    "month": 3,
+    "quality": null,
+    "sort": 2441014,
+    "text": "3 March 1971",
+    "year": 1971
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10579bead583260392411a3e8d23",
+   "id": "C1595",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0339"
+    }
+   ],
+   "notes": [
+    "N2565",
+    "N2566"
+   ],
+   "page": "Wed 3 Mar 1971, p. 31, St. Petersburg, Florida, death notice \"CHILL, MRS. ELIZABETH\"; Newspapers.com image 317243522; Ancestry Obituary Index record 555301199",
+   "proposal_file": "2026-12-09_150016_kionack-elizabeth_death-notice-1971.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0321",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/317243522/?article=91beb65a-6690-4a8d-92e5-0d916b53da01"
+  },
+  "C1596": {
+   "ancestry_record_id": "",
+   "change": 1796846406,
+   "cited_by": [
+    {
+     "id": "E0170",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 25,
+    "iso": "1909-08-25",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2418544,
+    "text": "25 August 1909",
+    "year": 1909
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10579beafa111290ff49635b8699",
+   "id": "C1596",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0340"
+    }
+   ],
+   "notes": [
+    "N2567",
+    "N2568"
+   ],
+   "page": "Wed 25 Aug 1909, p. 5, Chicago, Illinois, \"OBITUARY.\" (combined column; article tagged \"Samuel Franklyn Wood\"); Newspapers.com image 355015318",
+   "proposal_file": "2026-12-09_150018_wood-samuel_death-obit-1909.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0319",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/355015318/?article=460ea585-f78c-4f5a-bc47-e052ede4d6ac"
+  },
+  "C1597": {
+   "ancestry_record_id": "575136968",
+   "change": 1796846407,
+   "cited_by": [
+    {
+     "id": "E0128",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 17,
+    "iso": "1918-11-17",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2421915,
+    "text": "17 November 1918",
+    "year": 1918
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10579beb177a37f89b22640c3e1a",
+   "id": "C1597",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0341"
+    }
+   ],
+   "notes": [
+    "N2569",
+    "N2570"
+   ],
+   "page": "Sun 17 Nov 1918, p. 13, Chicago, Illinois, Death Notices \"WOOD\"; Newspapers.com image 354895583; Ancestry Obituary Index record 575136968",
+   "proposal_file": "2026-12-09_150020_wood-franklin_death-notice-1918.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0319",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/354895583/?article=94627531-961c-4d5d-b3e8-e1badb76cecd"
   }
  },
  "events": {
@@ -53405,11 +53717,12 @@
   },
   "E0128": {
    "attributes": [],
-   "change": 1793219745,
+   "change": 1796846407,
    "citations": [
     "C0187",
     "C0188",
-    "C0189"
+    "C0189",
+    "C1597"
    ],
    "date": {
     "day": 11,
@@ -53423,7 +53736,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54a4d02337ab229c049b92",
    "id": "E0128",
    "media": [],
@@ -53436,6 +53751,8 @@
    ],
    "place": "P0046",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "agent-validator",
     "import-ancestry-2026-10-25"
    ],
@@ -53443,7 +53760,9 @@
    "tags": [
     "import-ancestry-2026-10-25",
     "ai-validated",
-    "agent-validator"
+    "agent-validator",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -55092,9 +55411,10 @@
   },
   "E0170": {
    "attributes": [],
-   "change": 1793040899,
+   "change": 1796846406,
    "citations": [
-    "C0272"
+    "C0272",
+    "C1596"
    ],
    "date": {
     "day": 23,
@@ -55108,7 +55428,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54a70615ecdb58b82c05f2",
    "id": "E0170",
    "media": [],
@@ -55121,12 +55443,16 @@
    ],
    "place": "P0067",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -79648,10 +79974,11 @@
   },
   "E0899": {
    "attributes": [],
-   "change": 1793041054,
+   "change": 1796846405,
    "citations": [
     "C0879",
-    "C0880"
+    "C0880",
+    "C1594"
    ],
    "date": {
     "day": 11,
@@ -79665,7 +79992,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54bdcb115d5d2847d85739",
    "id": "E0899",
    "media": [],
@@ -79678,12 +80007,16 @@
    ],
    "place": "P0233",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -79884,8 +80217,10 @@
   },
   "E0906": {
    "attributes": [],
-   "change": 1793041056,
-   "citations": [],
+   "change": 1796846406,
+   "citations": [
+    "C1595"
+   ],
    "date": {
     "day": 28,
     "iso": "1971-02-28",
@@ -79898,7 +80233,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54bdeda1c1136679174ec",
    "id": "E0906",
    "media": [],
@@ -79911,12 +80248,16 @@
    ],
    "place": "P0234",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -98419,10 +98760,12 @@
   },
   "E1544": {
    "attributes": [],
-   "change": 1794885378,
+   "change": 1796846404,
    "citations": [
     "C1220",
-    "C1206"
+    "C1206",
+    "C1592",
+    "C1593"
    ],
    "date": {
     "day": 16,
@@ -123914,6 +124257,204 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0336": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1592",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-09_150010_oregan-john_death-notice-1978.jpg"
+   },
+   "checksum": "bb0539c176df9ed64225861de4679c03",
+   "citations": [],
+   "date": null,
+   "desc": "The Courier-Journal — Wed 17 May 1978, p. 22, Louisville, Kentucky, \"Louisville area deaths\" notice of John F. X. O'Regan Sr.; Newspapers.com image 109415775; Ancestry Obituary Index record 551222289",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10579bea80c637242922fb84d204",
+   "id": "O0336",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0336",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0337": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1593",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-09_150012_oregan-john_funeral-notice-1978.jpg"
+   },
+   "checksum": "90024966cc4e568ac23a982a7c5ca1c3",
+   "citations": [],
+   "date": null,
+   "desc": "The Courier-Journal — Thu 18 May 1978, p. 54, Louisville, Kentucky, funeral notice \"O'REGAN, John F. X. Sr.\"; Newspapers.com image 109415911",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10579bea9a3b2caa0275cdd31d1f",
+   "id": "O0337",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0337",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0338": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1594",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-09_150014_koune-marion_death-notice-1999.jpg"
+   },
+   "checksum": "8f3c23d7a685938ac3b806ae23b17a6f",
+   "citations": [],
+   "date": null,
+   "desc": "Chicago Tribune — Fri 12 Feb 1999, Newspapers.com page 258, Chicago, Illinois, death notice \"CHILL\"; Newspapers.com image 168863473; Ancestry Obituary Index record 620390514",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10579beab0cf2a90c29229bf741",
+   "id": "O0338",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0338",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0339": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1595",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-09_150016_kionack-elizabeth_death-notice-1971.jpg"
+   },
+   "checksum": "f4883115ee5399c4071ca12cd7423577",
+   "citations": [],
+   "date": null,
+   "desc": "Tampa Bay Times — Wed 3 Mar 1971, p. 31, St. Petersburg, Florida, death notice \"CHILL, MRS. ELIZABETH\"; Newspapers.com image 317243522; Ancestry Obituary Index record 555301199",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10579beac9d23959a2db89810cad",
+   "id": "O0339",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0339",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0340": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1596",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-09_150018_wood-samuel_death-obit-1909.jpg"
+   },
+   "checksum": "dda67131fae92f5f56a251dc3f4e2f54",
+   "citations": [],
+   "date": null,
+   "desc": "Chicago Tribune — Wed 25 Aug 1909, p. 5, Chicago, Illinois, \"OBITUARY.\" (combined column; article tagged \"Samuel Franklyn Wood\"); Newspapers.com image 355015318",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10579beaeed019d21abaa7a0a29d",
+   "id": "O0340",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0340",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0341": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1597",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-09_150020_wood-franklin_death-notice-1918.jpg"
+   },
+   "checksum": "f8bb038c7a3dccbfa1939aea5c3a2641",
+   "citations": [],
+   "date": null,
+   "desc": "Chicago Tribune — Sun 17 Nov 1918, p. 13, Chicago, Illinois, Death Notices \"WOOD\"; Newspapers.com image 354895583; Ancestry Obituary Index record 575136968",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10579beb0fd95c8ca414faf398dc",
+   "id": "O0341",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0341",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -123925,21 +124466,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1422,
+   "citations": 1428,
    "events": 1531,
    "families": 223,
-   "media": 319,
-   "notes": 1719,
+   "media": 325,
+   "notes": 1731,
    "people": 523,
    "places": 351,
    "repositories": 76,
-   "sources": 312
+   "sources": 313
   },
   "counts_people": {
    "full": 379,
    "living": 144
   },
-  "generated": "2026-12-09T08:17:02+00:00",
+  "generated": "2026-12-10T08:17:02+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -123964,7 +124505,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-09",
+  "today": "2026-12-10",
   "tree": "Konecny"
  },
  "notes": {
@@ -159991,6 +160532,234 @@
    "review": "unreviewed",
    "tags": [],
    "text": "2026-12-08 (karel): Harvest job H036. Same obituary: \"Mr. Wood was born July 30, 1891 in Richfield, N. J.\", agreeing with Birth 30 Jul 1891 (E0135). Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 8 Dec 2026.\nConflicts: ['Obituary prints Richfield, N. J.; Gramps has Ridgefield, Bergen, New Jersey. Not changed - flagged for Chris.']",
+   "type": "Research"
+  },
+  "N2559": {
+   "attached_to": [
+    {
+     "id": "C1592",
+     "type": "citation"
+    }
+   ],
+   "change": 1796846403,
+   "flags": [],
+   "handle": "10579bea7ae779a4637c19f9eab6",
+   "html": "<p>Transcription (as written): John F. X. O&#x27;Regan Sr., 73, of 1021 Cardinal Drive, died Tuesday at Norton Infirmary. He was a native of West Haven, Conn., retired about 10 years ago as credit manager at the Southeast Division, Container Corp. of America and was a member of the Kentucky Bar Association and 1 Bishop Spalding Council Knights of Columbus. Survivors include his wife, the former Ruth Cheriton [OCR spelling]; [three daughters – names withheld]; [two sons – names withheld], and [a grandchild – name withheld]. The funeral will be at 10 a.m. Friday [at] Stephen Martyr Catholic Church, Pindell Avenue at Hess Lane, with burial in Calvary Cemetery. [The] family will be at Barrett Funeral Home, 1230 Bardstown Road, from 2 to 9 p.m. Wednesday and Thursday. The family requests that expressions of sympathy take the form of contributions to Arts for the Handicapped, Ursuline School of Music.</p>",
+   "id": "N2559",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): John F. X. O'Regan Sr., 73, of 1021 Cardinal Drive, died Tuesday at Norton Infirmary. He was a native of West Haven, Conn., retired about 10 years ago as credit manager at the Southeast Division, Container Corp. of America and was a member of the Kentucky Bar Association and 1 Bishop Spalding Council Knights of Columbus. Survivors include his wife, the former Ruth Cheriton [OCR spelling]; [three daughters – names withheld]; [two sons – names withheld], and [a grandchild – name withheld]. The funeral will be at 10 a.m. Friday [at] Stephen Martyr Catholic Church, Pindell Avenue at Hess Lane, with burial in Calvary Cemetery. [The] family will be at Barrett Funeral Home, 1230 Bardstown Road, from 2 to 9 p.m. Wednesday and Thursday. The family requests that expressions of sympathy take the form of contributions to Arts for the Handicapped, Ursuline School of Music.",
+   "type": "Transcript"
+  },
+  "N2560": {
+   "attached_to": [
+    {
+     "id": "C1592",
+     "type": "citation"
+    }
+   ],
+   "change": 1796846403,
+   "flags": [],
+   "handle": "10579bea7de63ef5cb1ea46ab740",
+   "html": "<p>2026-12-09 (karel): Harvest job H037. &quot;John F. X. O&#x27;Regan Sr., 73, of 1021 Cardinal Drive, died Tuesday at Norton Infirmary&quot;; the Tuesday before Wed 17 May 1978 is 16 May 1978, agreeing with Death 16 May 1978 (E1544). Wife &quot;the former Ruth Cheriton&quot; [OCR] = Ruth Charlton. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 9 Dec 2026.<br>Conflicts: [&#x27;Obituary Index record 551222289 misattributes the neighbouring Rasche/Schneider notices (Mother &quot;Laura Rasche&quot; and Rasche/Schneider survivors) and gives age 63 / birth abt 1915; the notice says 73. Index fields were not used.&#x27;, &#x27;Notice says native of West Haven, Conn.; Gramps birth E1543 has no place. Not changed - flagged for Chris.&#x27;]</p>",
+   "id": "N2560",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-09 (karel): Harvest job H037. \"John F. X. O'Regan Sr., 73, of 1021 Cardinal Drive, died Tuesday at Norton Infirmary\"; the Tuesday before Wed 17 May 1978 is 16 May 1978, agreeing with Death 16 May 1978 (E1544). Wife \"the former Ruth Cheriton\" [OCR] = Ruth Charlton. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 9 Dec 2026.\nConflicts: ['Obituary Index record 551222289 misattributes the neighbouring Rasche/Schneider notices (Mother \"Laura Rasche\" and Rasche/Schneider survivors) and gives age 63 / birth abt 1915; the notice says 73. Index fields were not used.', 'Notice says native of West Haven, Conn.; Gramps birth E1543 has no place. Not changed - flagged for Chris.']",
+   "type": "Research"
+  },
+  "N2561": {
+   "attached_to": [
+    {
+     "id": "C1593",
+     "type": "citation"
+    }
+   ],
+   "change": 1796846404,
+   "flags": [],
+   "handle": "10579bea943f2bcf324eaf76adff",
+   "html": "<p>Transcription (as written): Residence, 1021 Cardinal Dr. Tues., May 16, 1978 at 7:30 a.m. Husband of Mrs. Ruth Charlton O&#x27;Regan; father of [three daughters – names and residences withheld], [two sons – names and residences withheld]; also survived by a sister, Sr. Miriam Teresa, S.C.N.; brothers, Father Philip N. O&#x27;Regan, O.S.B., Corpus Christi, Tex. &amp; Joseph I. O&#x27;Regan &amp; by a [granddaughter – name withheld]. Funeral Mass Fri., May 19, at 10 a.m. at St. Stephen, Martyr Church. Interment in Calvary Cemetery. Parish Prayers Thurs., at 8 p.m. at Barrett Funeral Home, 1230 Bardstown Rd. Visitors received Wed. &amp; Thurs. 2-9 p.m. Memorial expressions might take the form of gifts to Arts For the Handicapped, Ursuline School of Music.</p>",
+   "id": "N2561",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Residence, 1021 Cardinal Dr. Tues., May 16, 1978 at 7:30 a.m. Husband of Mrs. Ruth Charlton O'Regan; father of [three daughters – names and residences withheld], [two sons – names and residences withheld]; also survived by a sister, Sr. Miriam Teresa, S.C.N.; brothers, Father Philip N. O'Regan, O.S.B., Corpus Christi, Tex. & Joseph I. O'Regan & by a [granddaughter – name withheld]. Funeral Mass Fri., May 19, at 10 a.m. at St. Stephen, Martyr Church. Interment in Calvary Cemetery. Parish Prayers Thurs., at 8 p.m. at Barrett Funeral Home, 1230 Bardstown Rd. Visitors received Wed. & Thurs. 2-9 p.m. Memorial expressions might take the form of gifts to Arts For the Handicapped, Ursuline School of Music.",
+   "type": "Transcript"
+  },
+  "N2562": {
+   "attached_to": [
+    {
+     "id": "C1593",
+     "type": "citation"
+    }
+   ],
+   "change": 1796846404,
+   "flags": [],
+   "handle": "10579bea970e226ce7e0f72d3f51",
+   "html": "<p>2026-12-09 (karel): Harvest job H037. Funeral notice: &quot;Residence, 1021 Cardinal Dr. Tues., May 16, 1978 at 7:30 a.m. Husband of Mrs. Ruth Charlton O&#x27;Regan&quot;, agreeing with Death 16 May 1978 (E1544). Clipping uploaded to the person&#x27;s Ancestry gallery, 9 Dec 2026 (no Obituary Index record).<br>Conflicts: [&quot;Notice names a sister, Sr. Miriam Teresa, S.C.N., and brothers Father Philip N. O&#x27;Regan, O.S.B., and Joseph I. O&#x27;Regan, who are not in Gramps; not added.&quot;]</p>",
+   "id": "N2562",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-09 (karel): Harvest job H037. Funeral notice: \"Residence, 1021 Cardinal Dr. Tues., May 16, 1978 at 7:30 a.m. Husband of Mrs. Ruth Charlton O'Regan\", agreeing with Death 16 May 1978 (E1544). Clipping uploaded to the person's Ancestry gallery, 9 Dec 2026 (no Obituary Index record).\nConflicts: [\"Notice names a sister, Sr. Miriam Teresa, S.C.N., and brothers Father Philip N. O'Regan, O.S.B., and Joseph I. O'Regan, who are not in Gramps; not added.\"]",
+   "type": "Research"
+  },
+  "N2563": {
+   "attached_to": [
+    {
+     "id": "C1594",
+     "type": "citation"
+    }
+   ],
+   "change": 1796846404,
+   "flags": [],
+   "handle": "10579beaaa9e411f8ca990a30652",
+   "html": "<p>Transcription (as written): CHILL Marion C. Chill, nee Kowne, age 85, of Chicago, beloved mother of [daughter and son-in-law – names withheld] [son and daughter-in-law – names withheld]; fond grandmother of six; great-grandmother of four; dear sister of the late Janet Kreiter and the late Catherine Schultz. Memorial mass Monday 10 a.m. at St. Emily Church, 1400 E. Central Rd., Mount Prospect. Interment private. In lieu of flowers memorials to The American Cancer Society or Alzheimer&#x27;s Association. Info Brust Funeral Home, Villa Park 888-629-0094.</p>",
+   "id": "N2563",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): CHILL Marion C. Chill, nee Kowne, age 85, of Chicago, beloved mother of [daughter and son-in-law – names withheld] [son and daughter-in-law – names withheld]; fond grandmother of six; great-grandmother of four; dear sister of the late Janet Kreiter and the late Catherine Schultz. Memorial mass Monday 10 a.m. at St. Emily Church, 1400 E. Central Rd., Mount Prospect. Interment private. In lieu of flowers memorials to The American Cancer Society or Alzheimer's Association. Info Brust Funeral Home, Villa Park 888-629-0094.",
+   "type": "Transcript"
+  },
+  "N2564": {
+   "attached_to": [
+    {
+     "id": "C1594",
+     "type": "citation"
+    }
+   ],
+   "change": 1796846404,
+   "flags": [],
+   "handle": "10579beaad7467aefc73f57986ca",
+   "html": "<p>2026-12-09 (karel): Harvest job H037. Death notice of &quot;Marion C. Chill, nee Kowne, age 85, of Chicago&quot;, published 12 Feb 1999, consistent with Death 11 Feb 1999 (E0899); the notice prints no death date or place, so nothing is changed. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 9 Dec 2026.<br>Conflicts: [&#x27;Notice and index spell the maiden name &quot;Kowne&quot;; Gramps has Koune. Not changed - flagged for Chris.&#x27;, &#x27;Notice names sisters &quot;the late Janet Kreiter and the late Catherine Schultz&quot;, not in Gramps; not added. The same notice is indexed under seven more record numbers (not saved).&#x27;]</p>",
+   "id": "N2564",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-09 (karel): Harvest job H037. Death notice of \"Marion C. Chill, nee Kowne, age 85, of Chicago\", published 12 Feb 1999, consistent with Death 11 Feb 1999 (E0899); the notice prints no death date or place, so nothing is changed. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 9 Dec 2026.\nConflicts: ['Notice and index spell the maiden name \"Kowne\"; Gramps has Koune. Not changed - flagged for Chris.', 'Notice names sisters \"the late Janet Kreiter and the late Catherine Schultz\", not in Gramps; not added. The same notice is indexed under seven more record numbers (not saved).']",
+   "type": "Research"
+  },
+  "N2565": {
+   "attached_to": [
+    {
+     "id": "C1595",
+     "type": "citation"
+    }
+   ],
+   "change": 1796846405,
+   "flags": [],
+   "handle": "10579beac1616179a4b4a8132e47",
+   "html": "<p>Transcription (as written): CHILL, MRS. ELIZABETH, 63, of 333 NE Laramore Ave., Port Charlotte, Sunday (Feb. 28, 1971). Born in Germany. In Port Charlotte seven years from Westmont, Ill. Member St. Charles Borromeo Catholic Church; the Illinois Club; the Port Charlotte Civic association and the American Assotion of Retired Persons. surSurvived by her husband William G.; [two brothers and three sisters – names not given]. Kays Funeral Home, Port Charlotte.</p>",
+   "id": "N2565",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): CHILL, MRS. ELIZABETH, 63, of 333 NE Laramore Ave., Port Charlotte, Sunday (Feb. 28, 1971). Born in Germany. In Port Charlotte seven years from Westmont, Ill. Member St. Charles Borromeo Catholic Church; the Illinois Club; the Port Charlotte Civic association and the American Assotion of Retired Persons. surSurvived by her husband William G.; [two brothers and three sisters – names not given]. Kays Funeral Home, Port Charlotte.",
+   "type": "Transcript"
+  },
+  "N2566": {
+   "attached_to": [
+    {
+     "id": "C1595",
+     "type": "citation"
+    }
+   ],
+   "change": 1796846405,
+   "flags": [],
+   "handle": "10579beac4d4101e1a5e1c02bae1",
+   "html": "<p>2026-12-09 (karel): Harvest job H037. &quot;CHILL, MRS. ELIZABETH, 63, of 333 NE Laramore Ave., Port Charlotte, Sunday (Feb. 28, 1971). Born in Germany&quot;, survived by her husband William G., agreeing with Death 28 Feb 1971 (E0906). Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 9 Dec 2026.<br>Conflicts: [&#x27;Notice gives prior residence Westmont, Ill., two brothers and three sisters (unnamed) and Kays Funeral Home; not added.&#x27;]</p>",
+   "id": "N2566",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-09 (karel): Harvest job H037. \"CHILL, MRS. ELIZABETH, 63, of 333 NE Laramore Ave., Port Charlotte, Sunday (Feb. 28, 1971). Born in Germany\", survived by her husband William G., agreeing with Death 28 Feb 1971 (E0906). Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 9 Dec 2026.\nConflicts: ['Notice gives prior residence Westmont, Ill., two brothers and three sisters (unnamed) and Kays Funeral Home; not added.']",
+   "type": "Research"
+  },
+  "N2567": {
+   "attached_to": [
+    {
+     "id": "C1596",
+     "type": "citation"
+    }
+   ],
+   "change": 1796846406,
+   "flags": [],
+   "handle": "10579beae6c51c58b3bf13b53b18",
+   "html": "<p>Transcription (as written): &quot;SAMUEL FRANKLYN WOOD, who had resided in Chicago since 1850, died on Monday at the home of his son, William F. Wood, 3616 Ellis park. He was an employé in the county recorder&#x27;s office for twenty-seven years, and was a veteran of the civil war. The funeral will be held from Holy Angels&#x27; church tomorrow morning. Burial will be at Mount Olivet.&quot;</p>",
+   "id": "N2567",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"SAMUEL FRANKLYN WOOD, who had resided in Chicago since 1850, died on Monday at the home of his son, William F. Wood, 3616 Ellis park. He was an employé in the county recorder's office for twenty-seven years, and was a veteran of the civil war. The funeral will be held from Holy Angels' church tomorrow morning. Burial will be at Mount Olivet.\"",
+   "type": "Transcript"
+  },
+  "N2568": {
+   "attached_to": [
+    {
+     "id": "C1596",
+     "type": "citation"
+    }
+   ],
+   "change": 1796846406,
+   "flags": [],
+   "handle": "10579beaeac1623a935b61c858cf",
+   "html": "<p>2026-12-09 (karel): Harvest job H038. &quot;SAMUEL FRANKLYN WOOD, who had resided in Chicago since 1850, died on Monday at the home of his son, William F. Wood, 3616 Ellis park&quot;; the Monday before Wed 25 Aug 1909 is 23 Aug 1909, agreeing with Death 23 Aug 1909 (E0170). Civil War veteran, as in the existing Civil War citation. Clipping uploaded to the person&#x27;s Ancestry gallery, 9 Dec 2026 (no Obituary Index record).<br>Conflicts: [&#x27;&quot;Resided in Chicago since 1850&quot; vs Gramps birth July 1845 (Brattleboro, VT per Ancestry); paper spells &quot;Franklyn&quot;. Burial at Mount Olivet and funeral at Holy Angels\\&#x27; church are not in Gramps; not added. Newspapers.com panel index gives death Aug 30, 1909, which disagrees with the notice itself; not used. Clipping also carries unrelated Halloff and Shaw notices (not transcribed).&#x27;]</p>",
+   "id": "N2568",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-09 (karel): Harvest job H038. \"SAMUEL FRANKLYN WOOD, who had resided in Chicago since 1850, died on Monday at the home of his son, William F. Wood, 3616 Ellis park\"; the Monday before Wed 25 Aug 1909 is 23 Aug 1909, agreeing with Death 23 Aug 1909 (E0170). Civil War veteran, as in the existing Civil War citation. Clipping uploaded to the person's Ancestry gallery, 9 Dec 2026 (no Obituary Index record).\nConflicts: ['\"Resided in Chicago since 1850\" vs Gramps birth July 1845 (Brattleboro, VT per Ancestry); paper spells \"Franklyn\". Burial at Mount Olivet and funeral at Holy Angels\\' church are not in Gramps; not added. Newspapers.com panel index gives death Aug 30, 1909, which disagrees with the notice itself; not used. Clipping also carries unrelated Halloff and Shaw notices (not transcribed).']",
+   "type": "Research"
+  },
+  "N2569": {
+   "attached_to": [
+    {
+     "id": "C1597",
+     "type": "citation"
+    }
+   ],
+   "change": 1796846407,
+   "flags": [],
+   "handle": "10579beb06234cff0b0750b827f8",
+   "html": "<p>Transcription (as written): WOOD—Franklin Wood, aged 23 years, son of George S. and Mary W. B. Wood, captain One Hundred and Thirty-second infantry, Company D, killed in action near Verdun, Oct. 9, 1918. Buried in Glorieaux cemetery, Verdun, France, American section. Services conducted by the regimental chaplain, Lieut. J. L. O&#x27;Donnell, assisted by Field Hospital Chaplain Lieut. A. C. Girard. Memorial services at Trinity Episcopal church, 26th-st. and Michigan-av., Sunday, Dec. 8, at 4 p.m.</p>",
+   "id": "N2569",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): WOOD—Franklin Wood, aged 23 years, son of George S. and Mary W. B. Wood, captain One Hundred and Thirty-second infantry, Company D, killed in action near Verdun, Oct. 9, 1918. Buried in Glorieaux cemetery, Verdun, France, American section. Services conducted by the regimental chaplain, Lieut. J. L. O'Donnell, assisted by Field Hospital Chaplain Lieut. A. C. Girard. Memorial services at Trinity Episcopal church, 26th-st. and Michigan-av., Sunday, Dec. 8, at 4 p.m.",
+   "type": "Transcript"
+  },
+  "N2570": {
+   "attached_to": [
+    {
+     "id": "C1597",
+     "type": "citation"
+    }
+   ],
+   "change": 1796846407,
+   "flags": [],
+   "handle": "10579beb0a96719c4747580dd140",
+   "html": "<p>2026-12-09 (karel): Harvest job H039. &quot;WOOD—Franklin Wood, aged 23 years, son of George S. and Mary W. B. Wood, captain One Hundred and Thirty-second infantry, Company D, killed in action near Verdun, Oct. 9, 1918.&quot; Parents match George S Wood and Mary W Bentley; this is his death (E0128). Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 9 Dec 2026.<br>Conflicts: [&#x27;DATE CONFLICT: notice says killed 9 Oct 1918 near Verdun; Gramps Death E0128 is 11 Oct 1918 (Bois de Chaumes per Ancestry). Date not changed - flagged for Chris.&#x27;, &#x27;Notice says buried in Glorieaux cemetery, Verdun (American section); Ancestry burial Romagne-sous-Montfaucon, Meuse. Not changed.&#x27;, &#x27;New: captain, Co. D, 132nd Infantry; memorial service Trinity Episcopal church, Chicago, Sunday 8 Dec 1918. Not added.&#x27;]</p>",
+   "id": "N2570",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-09 (karel): Harvest job H039. \"WOOD—Franklin Wood, aged 23 years, son of George S. and Mary W. B. Wood, captain One Hundred and Thirty-second infantry, Company D, killed in action near Verdun, Oct. 9, 1918.\" Parents match George S Wood and Mary W Bentley; this is his death (E0128). Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 9 Dec 2026.\nConflicts: ['DATE CONFLICT: notice says killed 9 Oct 1918 near Verdun; Gramps Death E0128 is 11 Oct 1918 (Bois de Chaumes per Ancestry). Date not changed - flagged for Chris.', 'Notice says buried in Glorieaux cemetery, Verdun (American section); Ancestry burial Romagne-sous-Montfaucon, Meuse. Not changed.', 'New: captain, Co. D, 132nd Infantry; memorial service Trinity Episcopal church, Chicago, Sunday 8 Dec 1918. Not added.']",
    "type": "Research"
   }
  },
@@ -218465,7 +219234,10 @@
     "C1583",
     "C1586",
     "C1587",
-    "C1589"
+    "C1589",
+    "C1594",
+    "C1596",
+    "C1597"
    ],
    "flags": [
     "agent-proposed"
@@ -218531,7 +219303,8 @@
    "attributes": {},
    "author": "",
    "citations": [
-    "C1585"
+    "C1585",
+    "C1595"
    ],
    "flags": [
     "agent-proposed"
@@ -218593,6 +219366,40 @@
     "agent-proposed"
    ],
    "title": "Marshfield News-Herald"
+  },
+  "S0323": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1592",
+    "C1593"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10579bea76951e22c30e8a4fadec",
+   "id": "S0323",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0074"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "The Courier-Journal"
   }
  }
 }
