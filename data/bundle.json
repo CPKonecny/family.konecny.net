@@ -49576,6 +49576,627 @@
    ],
    "tier": "record",
    "url": "https://www.newspapers.com/image/354895583/?article=94627531-961c-4d5d-b3e8-e1badb76cecd"
+  },
+  "C1598": {
+   "ancestry_record_id": "",
+   "change": 1796934602,
+   "cited_by": [
+    {
+     "id": "E1731",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 14,
+    "iso": "1930-01-14",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2425991,
+    "text": "14 January 1930",
+    "year": 1930
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07c9b995e69b9590156ede5",
+   "id": "C1598",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0342"
+    }
+   ],
+   "notes": [
+    "N2571",
+    "N2572"
+   ],
+   "page": "Tue 14 Jan 1930, p. 22, Trenton, New Jersey, death notice \"EVERETT\"; Newspapers.com image 1191794114",
+   "proposal_file": "2026-12-10_150010_everett-thomas_death-notice-1930.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0324",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1191794114/?article=ea454f4f-92c8-40e8-8c4a-2198b82bb589"
+  },
+  "C1599": {
+   "ancestry_record_id": "",
+   "change": 1796934603,
+   "cited_by": [
+    {
+     "id": "E1731",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 16,
+    "iso": "1930-01-16",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2425993,
+    "text": "16 January 1930",
+    "year": 1930
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07cb38768762ad116f2c84c",
+   "id": "C1599",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0343"
+    }
+   ],
+   "notes": [
+    "N2573",
+    "N2574"
+   ],
+   "page": "Thu 16 Jan 1930, p. 4, Trenton, New Jersey, \"THOMAS G. EVERETT\" funeral report; Newspapers.com image 1191794142",
+   "proposal_file": "2026-12-10_150012_everett-thomas_funeral-report-1930.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0324",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1191794142/?article=b8de1ff7-4d5d-40c6-a4a6-a7a5c113da11"
+  },
+  "C1600": {
+   "ancestry_record_id": "",
+   "change": 1796934603,
+   "cited_by": [
+    {
+     "id": "E1733",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 29,
+    "iso": "1967-10-29",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2439793,
+    "text": "29 October 1967",
+    "year": 1967
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07cc8dc147f3d2f55b67edd",
+   "id": "C1600",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0344"
+    }
+   ],
+   "notes": [
+    "N2575",
+    "N2576"
+   ],
+   "page": "Sun 29 Oct 1967, p. 38, Trenton, New Jersey, \"Mrs. Ella Everett\"; Newspapers.com image 1194747946",
+   "proposal_file": "2026-12-10_150014_hulit-ella_obit-1967.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0324",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1194747946/?article=4bab0248-7fa0-410b-a26b-cc155e0a0416"
+  },
+  "C1601": {
+   "ancestry_record_id": "602029001",
+   "change": 1796934604,
+   "cited_by": [
+    {
+     "id": "E1769",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 5,
+    "iso": "1993-11-05",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2449297,
+    "text": "5 November 1993",
+    "year": 1993
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07ceb9b1a3b82926380718b",
+   "id": "C1601",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0345"
+    }
+   ],
+   "notes": [],
+   "page": "Fri 5 Nov 1993, p. 68, Tampa, Florida, \"IRENE B. TAUBER\"; Newspapers.com image 339514624; Ancestry Obituary Index record 602029001",
+   "proposal_file": "2026-12-10_150016_benz-irene_death-1993.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0325",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/339514624/?article=a747be9c-d0b1-4a04-823c-b59d95fc7c4d"
+  },
+  "C1602": {
+   "ancestry_record_id": "5705809",
+   "change": 1796934605,
+   "cited_by": [
+    {
+     "id": "E1719",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 2,
+    "iso": "1940-02-02",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2429662,
+    "text": "2 February 1940",
+    "year": 1940
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07d1baf543ff0f11f4a6c7d",
+   "id": "C1602",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0346"
+    }
+   ],
+   "notes": [
+    "N2579",
+    "N2580"
+   ],
+   "page": "Fri 2 Feb 1940, p. 7, Manitowoc, Wisconsin, untitled death paragraph; Newspapers.com image 8326539; Ancestry Obituary Index record 5705809",
+   "proposal_file": "2026-12-10_150018_jentsch-martha_death-notice-1940.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0326",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/8326539/?article=1a2854a0-503e-4ee8-b651-f8a47af67423"
+  },
+  "C1603": {
+   "ancestry_record_id": "",
+   "change": 1796934606,
+   "cited_by": [
+    {
+     "id": "E1721",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 9,
+    "iso": "1987-10-09",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2447078,
+    "text": "9 October 1987",
+    "year": 1987
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07d35ee7129bfca4e8b194a",
+   "id": "C1603",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0347"
+    }
+   ],
+   "notes": [
+    "N2581",
+    "N2582"
+   ],
+   "page": "Fri 9 Oct 1987, p. 20, Waukesha, Wisconsin, \"Alice S. Melendy\"; Newspapers.com image 1070263549",
+   "proposal_file": "2026-12-10_150020_jentsch-alice_obit-1987.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0327",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1070263549/?article=c420508e-14b2-4eda-bc18-7eccf3e680ee"
+  },
+  "C1604": {
+   "ancestry_record_id": "531827309",
+   "change": 1796934607,
+   "cited_by": [
+    {
+     "id": "E1725",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 26,
+    "iso": "1967-06-26",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2439668,
+    "text": "26 June 1967",
+    "year": 1967
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07d4e6b262d8d10afd8aeed",
+   "id": "C1604",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0348"
+    }
+   ],
+   "notes": [
+    "N2583",
+    "N2584"
+   ],
+   "page": "Mon 26 Jun 1967, p. 16, Manitowoc, Wisconsin, \"Plantico\"; Newspapers.com image 291621630; Ancestry Obituary Index record 531827309",
+   "proposal_file": "2026-12-10_150022_jentsch-anna_obit-1967.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0328",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/291621630/?article=a0dbc775-7864-4032-b5bf-daa196d1d0fa"
+  },
+  "C1605": {
+   "ancestry_record_id": "",
+   "change": 1796934607,
+   "cited_by": [
+    {
+     "id": "E1452",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 11,
+    "iso": "1946-06-11",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2431983,
+    "text": "11 June 1946",
+    "year": 1946
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07d677065691354de681d69",
+   "id": "C1605",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0349"
+    }
+   ],
+   "notes": [
+    "N2585",
+    "N2586"
+   ],
+   "page": "Tue 11 Jun 1946, p. 5, Two Rivers, Wisconsin, \"Capt. Franklin Wood Takes Bride In Newark, New Jersey on June 8\"; Newspapers.com image 1028140603",
+   "proposal_file": "2026-12-10_150024_wood-franklin_x_wentura-beatrice_marriage-1946.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0329",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1028140603/?article=5954e789-f2d4-4550-a539-85cec531ef2c"
+  },
+  "C1606": {
+   "ancestry_record_id": "548899756",
+   "change": 1796934608,
+   "cited_by": [
+    {
+     "id": "E0558",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 26,
+    "iso": "1974-01-26",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2442074,
+    "text": "26 January 1974",
+    "year": 1974
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07d7db456f466e31739f2fc",
+   "id": "C1606",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0350"
+    }
+   ],
+   "notes": [
+    "N2587",
+    "N2588"
+   ],
+   "page": "Sat 26 Jan 1974, p. 3, Manitowoc, Wisconsin, \"Konecny\"; Newspapers.com image 293507966; Ancestry Obituary Index record 548899756",
+   "proposal_file": "2026-12-10_155010_tauber-anna_obit-1974.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0328",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/293507966/?article=8f33f263-1a35-483b-8398-f858f98a2fb5"
+  },
+  "C1607": {
+   "ancestry_record_id": "548517040",
+   "change": 1796934609,
+   "cited_by": [
+    {
+     "id": "E0588",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 4,
+    "iso": "1976-06-04",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2442934,
+    "text": "4 June 1976",
+    "year": 1976
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07d949a1f00b976d1f89d85",
+   "id": "C1607",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0351"
+    }
+   ],
+   "notes": [
+    "N2589",
+    "N2590"
+   ],
+   "page": "Fri 4 Jun 1976, p. 3, Manitowoc, Wisconsin, \"Konecny\"; Newspapers.com image 293606856; Ancestry Obituary Index record 548517040",
+   "proposal_file": "2026-12-10_155012_konecny-frantisek_obit-1976.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0328",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/293606856/?article=e148c6db-9345-4b14-88b8-6dab3d1ac985"
+  },
+  "C1608": {
+   "ancestry_record_id": "546409275",
+   "change": 1796934609,
+   "cited_by": [
+    {
+     "id": "E0588",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 5,
+    "iso": "1976-06-05",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2442935,
+    "text": "5 June 1976",
+    "year": 1976
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07daa773715a159fe93cfcd",
+   "id": "C1608",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0352"
+    }
+   ],
+   "notes": [
+    "N2591",
+    "N2592"
+   ],
+   "page": "Sat 5 Jun 1976, p. 3, Manitowoc, Wisconsin, \"Konecny Funeral\"; Newspapers.com image 293609581; Ancestry Obituary Index record 546409275",
+   "proposal_file": "2026-12-10_155014_konecny-frantisek_funeral-notice-1976.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0328",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/293609581/?article=f4031bbc-6ed0-461b-986a-c6354525b2b3"
+  },
+  "C1609": {
+   "ancestry_record_id": "569531920",
+   "change": 1796934610,
+   "cited_by": [
+    {
+     "id": "E0603",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 9,
+    "iso": "1985-04-09",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2446165,
+    "text": "9 April 1985",
+    "year": 1985
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07dbf8b593fc174940f038b",
+   "id": "C1609",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0353"
+    }
+   ],
+   "notes": [
+    "N2593",
+    "N2594"
+   ],
+   "page": "Tue 9 Apr 1985, p. 3, Manitowoc, Wisconsin, \"Konecny\"; Newspapers.com image 292822143; Ancestry Obituary Index record 569531920",
+   "proposal_file": "2026-12-10_155016_konecny-joseph_obit-1985.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0328",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/292822143/?article=0f4941f1-2cce-4e26-be09-0fcef3fa61df"
   }
  },
  "events": {
@@ -68140,11 +68761,12 @@
   },
   "E0558": {
    "attributes": [],
-   "change": 1793216804,
+   "change": 1796934608,
    "citations": [
     "C0645",
     "C0646",
-    "C0647"
+    "C0647",
+    "C1606"
    ],
    "date": {
     "day": 25,
@@ -68159,6 +68781,7 @@
    "description": "",
    "families": [],
    "flags": [
+    "agent-proposed",
     "needs-human"
    ],
    "handle": "104ebd54b43822c4ec194c250b49",
@@ -68173,6 +68796,8 @@
    ],
    "place": "P0016",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "agent-validator",
     "import-ancestry-2026-10-25"
    ],
@@ -68180,7 +68805,9 @@
    "tags": [
     "import-ancestry-2026-10-25",
     "needs-human",
-    "agent-validator"
+    "agent-validator",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -69238,10 +69865,12 @@
      "value": "*Frank Konecny. died in June 1976 in Wisconsin, USA, when he was 80 years old. | Family Heritage Home | Source: Herald Times Reporter (Manitowoc); Detail: obituary of Frank Konecny, 4 Jun 1976, p. 14 (2manitowoc.com transcription, 44Komobit.html#konecnyfra"
     }
    ],
-   "change": 1793040987,
+   "change": 1796934609,
    "citations": [
     "C0683",
-    "C0684"
+    "C0684",
+    "C1607",
+    "C1608"
    ],
    "date": {
     "day": 4,
@@ -69255,7 +69884,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54b57878cd1e29ed4d7b3a",
    "id": "E0588",
    "media": [],
@@ -69268,12 +69899,16 @@
    ],
    "place": "P0158",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -69822,9 +70457,10 @@
      "value": "Source: Herald Times Reporter (Manitowoc) (Newspapers.com); Detail: obituary of Joseph J. Konecny, 9 Apr 1985, p. 3; Image: Newspapers.com image 292822143; URL: https://www.newspapers.com/image/292822143/"
     }
    ],
-   "change": 1793040990,
+   "change": 1796934610,
    "citations": [
-    "C0707"
+    "C0707",
+    "C1609"
    ],
    "date": {
     "day": 8,
@@ -69838,7 +70474,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54b6263223f7b94596313d",
    "id": "E0603",
    "media": [],
@@ -69851,12 +70489,16 @@
    ],
    "place": "P0016",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Death"
   },
@@ -95602,8 +96244,10 @@
   },
   "E1452": {
    "attributes": [],
-   "change": 1793041178,
-   "citations": [],
+   "change": 1796934608,
+   "citations": [
+    "C1605"
+   ],
    "date": {
     "day": null,
     "iso": "1946",
@@ -95621,7 +96265,9 @@
      "role": "Family"
     }
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54cade66813d0e86295e3c",
    "id": "E1452",
    "media": [],
@@ -95629,12 +96275,16 @@
    "participants": [],
    "place": null,
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Marriage"
   },
@@ -103442,9 +104092,10 @@
   },
   "E1719": {
    "attributes": [],
-   "change": 1795618803,
+   "change": 1796934606,
    "citations": [
-    "C1476"
+    "C1476",
+    "C1602"
    ],
    "date": {
     "day": null,
@@ -103528,9 +104179,10 @@
   },
   "E1721": {
    "attributes": [],
-   "change": 1795618805,
+   "change": 1796934606,
    "citations": [
-    "C1477"
+    "C1477",
+    "C1603"
    ],
    "date": {
     "day": 7,
@@ -103700,9 +104352,10 @@
   },
   "E1725": {
    "attributes": [],
-   "change": 1795618807,
+   "change": 1796934607,
    "citations": [
-    "C1479"
+    "C1479",
+    "C1604"
    ],
    "date": {
     "day": 25,
@@ -103873,9 +104526,11 @@
   },
   "E1731": {
    "attributes": [],
-   "change": 1795705206,
+   "change": 1796934603,
    "citations": [
-    "C1518"
+    "C1518",
+    "C1598",
+    "C1599"
    ],
    "date": {
     "day": 12,
@@ -103959,9 +104614,10 @@
   },
   "E1733": {
    "attributes": [],
-   "change": 1795705207,
+   "change": 1796934603,
    "citations": [
-    "C1519"
+    "C1519",
+    "C1600"
    ],
    "date": {
     "day": 27,
@@ -105477,6 +106133,49 @@
     "agent-proposed"
    ],
    "type": "Marriage"
+  },
+  "E1769": {
+   "attributes": [],
+   "change": 1796934604,
+   "citations": [
+    "C1601"
+   ],
+   "date": {
+    "day": 3,
+    "iso": "1993-11-03",
+    "modifier": null,
+    "month": 11,
+    "quality": "calculated",
+    "sort": 2449295,
+    "text": "calculated 3 November 1993",
+    "year": 1993
+   },
+   "description": "Died at Lake Wales Convalescent Center (obituary, The Tampa Tribune 5 Nov 1993)",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07cf37c6ffc17829c6cb3cb",
+   "id": "E1769",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0226",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0238",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
   }
  },
  "families": {
@@ -124455,6 +125154,402 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0342": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1598",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-10_150010_everett-thomas_death-notice-1930.jpg"
+   },
+   "checksum": "248e91903ca3d1d843e4780732967061",
+   "citations": [],
+   "date": null,
+   "desc": "The Times (Trenton) — Tue 14 Jan 1930, p. 22, Trenton, New Jersey, death notice \"EVERETT\"; Newspapers.com image 1191794114",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07c93aa2676cd90eeb11fca",
+   "id": "O0342",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0342",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0343": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1599",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-10_150012_everett-thomas_funeral-report-1930.jpg"
+   },
+   "checksum": "3a70ac25b9dedab08124b1a76f49d369",
+   "citations": [],
+   "date": null,
+   "desc": "The Times (Trenton) — Thu 16 Jan 1930, p. 4, Trenton, New Jersey, \"THOMAS G. EVERETT\" funeral report; Newspapers.com image 1191794142",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07cacb860a513ed7f9a8e2c",
+   "id": "O0343",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0343",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0344": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1600",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-10_150014_hulit-ella_obit-1967.jpg"
+   },
+   "checksum": "cff2cc6f86f1823f4ce5cce6c7f73453",
+   "citations": [],
+   "date": null,
+   "desc": "The Times (Trenton) — Sun 29 Oct 1967, p. 38, Trenton, New Jersey, \"Mrs. Ella Everett\"; Newspapers.com image 1194747946",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07cc1cb24e27b0bee8a7038",
+   "id": "O0344",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0344",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0345": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1601",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-10_150016_benz-irene_death-1993.jpg"
+   },
+   "checksum": "71736dd0421024f5ac586703e3a2bf40",
+   "citations": [],
+   "date": null,
+   "desc": "The Tampa Tribune — Fri 5 Nov 1993, p. 68, Tampa, Florida, \"IRENE B. TAUBER\"; Newspapers.com image 339514624; Ancestry Obituary Index record 602029001",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07ce1a27a640dcdc242c976",
+   "id": "O0345",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0345",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0346": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1602",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-10_150018_jentsch-martha_death-notice-1940.jpg"
+   },
+   "checksum": "c04e7686a3f797750a1910faf7c8fd6c",
+   "citations": [],
+   "date": null,
+   "desc": "The Manitowoc Sun-Messenger — Fri 2 Feb 1940, p. 7, Manitowoc, Wisconsin, untitled death paragraph; Newspapers.com image 8326539; Ancestry Obituary Index record 5705809",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07d129e470131268730ef91",
+   "id": "O0346",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0346",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0347": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1603",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-10_150020_jentsch-alice_obit-1987.jpg"
+   },
+   "checksum": "d5fefd0a6d2e6fb347f4f9480061e03e",
+   "citations": [],
+   "date": null,
+   "desc": "The Waukesha County Freeman — Fri 9 Oct 1987, p. 20, Waukesha, Wisconsin, \"Alice S. Melendy\"; Newspapers.com image 1070263549",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07d2f1f2e6cb96c30efbc07",
+   "id": "O0347",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0347",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0348": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1604",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-10_150022_jentsch-anna_obit-1967.jpg"
+   },
+   "checksum": "733c06ad3691c1d98e93e21997d4af2b",
+   "citations": [],
+   "date": null,
+   "desc": "Herald-Times-Reporter (Manitowoc) — Mon 26 Jun 1967, p. 16, Manitowoc, Wisconsin, \"Plantico\"; Newspapers.com image 291621630; Ancestry Obituary Index record 531827309",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07d47b840d565b0136b84ff",
+   "id": "O0348",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0348",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0349": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1605",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-10_150024_wood-franklin_x_wentura-beatrice_marriage-1946.jpg"
+   },
+   "checksum": "f8c46d82af055b2e6cf4a39f0a9f11af",
+   "citations": [],
+   "date": null,
+   "desc": "Two Rivers Reporter — Tue 11 Jun 1946, p. 5, Two Rivers, Wisconsin, \"Capt. Franklin Wood Takes Bride In Newark, New Jersey on June 8\"; Newspapers.com image 1028140603",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07d60dc7fb97a1f1828cec9",
+   "id": "O0349",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0349",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0350": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1606",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-10_155010_tauber-anna_obit-1974.jpg"
+   },
+   "checksum": "0953642c8b379d65a31464254fd94b2d",
+   "citations": [],
+   "date": null,
+   "desc": "Herald-Times-Reporter (Manitowoc) — Sat 26 Jan 1974, p. 3, Manitowoc, Wisconsin, \"Konecny\"; Newspapers.com image 293507966; Ancestry Obituary Index record 548899756",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07d766d5d6bebcbaf754ffd",
+   "id": "O0350",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0350",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0351": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1607",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-10_155012_konecny-frantisek_obit-1976.jpg"
+   },
+   "checksum": "cf2ec8196d49d349d8822826498e466e",
+   "citations": [],
+   "date": null,
+   "desc": "Herald-Times-Reporter (Manitowoc) — Fri 4 Jun 1976, p. 3, Manitowoc, Wisconsin, \"Konecny\"; Newspapers.com image 293606856; Ancestry Obituary Index record 548517040",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07d8d36bf3baea5a2e0cc3",
+   "id": "O0351",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0351",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0352": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1608",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-10_155014_konecny-frantisek_funeral-notice-1976.jpg"
+   },
+   "checksum": "3182ed87175ae2a52e90a3465f567669",
+   "citations": [],
+   "date": null,
+   "desc": "Herald-Times-Reporter (Manitowoc) — Sat 5 Jun 1976, p. 3, Manitowoc, Wisconsin, \"Konecny Funeral\"; Newspapers.com image 293609581; Ancestry Obituary Index record 546409275",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07da3bd5ccc02d02160e9a5",
+   "id": "O0352",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0352",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0353": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1609",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-10_155016_konecny-joseph_obit-1985.jpg"
+   },
+   "checksum": "fa1ec13d4e43f56fedb3dc2f5a618969",
+   "citations": [],
+   "date": null,
+   "desc": "Herald-Times-Reporter (Manitowoc) — Tue 9 Apr 1985, p. 3, Manitowoc, Wisconsin, \"Konecny\"; Newspapers.com image 292822143; Ancestry Obituary Index record 569531920",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07db8a871be37d1a0164c31",
+   "id": "O0353",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0353",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -124466,21 +125561,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1428,
-   "events": 1531,
+   "citations": 1440,
+   "events": 1532,
    "families": 223,
-   "media": 325,
-   "notes": 1731,
+   "media": 337,
+   "notes": 1753,
    "people": 523,
    "places": 351,
    "repositories": 76,
-   "sources": 313
+   "sources": 319
   },
   "counts_people": {
    "full": 379,
    "living": 144
   },
-  "generated": "2026-12-10T08:17:02+00:00",
+  "generated": "2026-12-11T08:17:03+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -124505,7 +125600,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-10",
+  "today": "2026-12-11",
   "tree": "Konecny"
  },
  "notes": {
@@ -160761,6 +161856,424 @@
    "tags": [],
    "text": "2026-12-09 (karel): Harvest job H039. \"WOOD—Franklin Wood, aged 23 years, son of George S. and Mary W. B. Wood, captain One Hundred and Thirty-second infantry, Company D, killed in action near Verdun, Oct. 9, 1918.\" Parents match George S Wood and Mary W Bentley; this is his death (E0128). Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 9 Dec 2026.\nConflicts: ['DATE CONFLICT: notice says killed 9 Oct 1918 near Verdun; Gramps Death E0128 is 11 Oct 1918 (Bois de Chaumes per Ancestry). Date not changed - flagged for Chris.', 'Notice says buried in Glorieaux cemetery, Verdun (American section); Ancestry burial Romagne-sous-Montfaucon, Meuse. Not changed.', 'New: captain, Co. D, 132nd Infantry; memorial service Trinity Episcopal church, Chicago, Sunday 8 Dec 1918. Not added.']",
    "type": "Research"
+  },
+  "N2571": {
+   "attached_to": [
+    {
+     "id": "C1598",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934602,
+   "flags": [],
+   "handle": "1057d07c8e93192f72b6820ff967",
+   "html": "<p>Transcription (as written): &quot;EVERETT-In Philadelphia, Pa., on the 12th inst., Thomas G., son of James H. and Anna May Everett and husband of Ella May Hulit, in the 54th year of his age. ... funeral from the Poulson &amp; Van Hise Home for Services, No. 408 Bellevue Avenue, on Wednesday afternoon at 2:30 o&#x27;clock. ... Interment at Greenwood Cemetery.&quot;</p>",
+   "id": "N2571",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"EVERETT-In Philadelphia, Pa., on the 12th inst., Thomas G., son of James H. and Anna May Everett and husband of Ella May Hulit, in the 54th year of his age. ... funeral from the Poulson & Van Hise Home for Services, No. 408 Bellevue Avenue, on Wednesday afternoon at 2:30 o'clock. ... Interment at Greenwood Cemetery.\"",
+   "type": "Transcript"
+  },
+  "N2572": {
+   "attached_to": [
+    {
+     "id": "C1598",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934602,
+   "flags": [],
+   "handle": "1057d07c90e77389ca0adb9adeff",
+   "html": "<p>2026-12-10 (karel): Harvest job H041. &quot;EVERETT-In Philadelphia, Pa., on the 12th inst., Thomas G., son of James H. and Anna May Everett and husband of Ella May Hulit, in the 54th year of his age&quot;, agreeing with Death 12 January 1930 (E1731) and wife Ella Mae Hulit (I0521). Clipping uploaded to the person&#x27;s Ancestry gallery, 10 Dec 2026 (no Obituary Index record).<br>Conflicts: [&#x27;Notice gives death place Philadelphia, Pa.; E1731 has no place. Not changed - flagged for Chris.&#x27;, &#x27;Parents printed &quot;James H. and Anna May Everett&quot;; they are not linked in Gramps. Not added.&#x27;]</p>",
+   "id": "N2572",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-10 (karel): Harvest job H041. \"EVERETT-In Philadelphia, Pa., on the 12th inst., Thomas G., son of James H. and Anna May Everett and husband of Ella May Hulit, in the 54th year of his age\", agreeing with Death 12 January 1930 (E1731) and wife Ella Mae Hulit (I0521). Clipping uploaded to the person's Ancestry gallery, 10 Dec 2026 (no Obituary Index record).\nConflicts: ['Notice gives death place Philadelphia, Pa.; E1731 has no place. Not changed - flagged for Chris.', 'Parents printed \"James H. and Anna May Everett\"; they are not linked in Gramps. Not added.']",
+   "type": "Research"
+  },
+  "N2573": {
+   "attached_to": [
+    {
+     "id": "C1599",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934602,
+   "flags": [],
+   "handle": "1057d07ca68c71b89664fd676bd8",
+   "html": "<p>Transcription (as written): &quot;THOMAS G. EVERETT&quot;: funeral services for Thomas G. Everett, &quot;who died last Sunday from injuries received in an automobile accident&quot;, held at the Home for Services, 408 Bellevue Avenue; Rev. Elmer Walker, pastor of Ewing Presbyterian Church, officiating; interment Greenwood Cemetery. Bearers: Frederick Berrian, Walter Everett, James Everett, James Anderson, Howard Ross, Southerd Everett. Flowers from wife, father and mother, brother James and wife, brother Charles and family, George Everett and family, Mr. and Mrs. John Morris and others (clip cut off mid-list).</p>",
+   "id": "N2573",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"THOMAS G. EVERETT\": funeral services for Thomas G. Everett, \"who died last Sunday from injuries received in an automobile accident\", held at the Home for Services, 408 Bellevue Avenue; Rev. Elmer Walker, pastor of Ewing Presbyterian Church, officiating; interment Greenwood Cemetery. Bearers: Frederick Berrian, Walter Everett, James Everett, James Anderson, Howard Ross, Southerd Everett. Flowers from wife, father and mother, brother James and wife, brother Charles and family, George Everett and family, Mr. and Mrs. John Morris and others (clip cut off mid-list).",
+   "type": "Transcript"
+  },
+  "N2574": {
+   "attached_to": [
+    {
+     "id": "C1599",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934602,
+   "flags": [],
+   "handle": "1057d07ca9504d5eddafa80aa5a6",
+   "html": "<p>2026-12-10 (karel): Harvest job H041. Funeral report for Thomas G. Everett, &quot;who died last Sunday from injuries received in an automobile accident&quot;; Sunday before Thu 16 Jan 1930 is 12 Jan 1930, agreeing with E1731. Interment Greenwood Cemetery. Clipping uploaded to the person&#x27;s Ancestry gallery, 10 Dec 2026 (no Obituary Index record).<br>Conflicts: [&#x27;Cause of death (automobile accident) and Greenwood Cemetery burial are not in Gramps; not added.&#x27;]</p>",
+   "id": "N2574",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-10 (karel): Harvest job H041. Funeral report for Thomas G. Everett, \"who died last Sunday from injuries received in an automobile accident\"; Sunday before Thu 16 Jan 1930 is 12 Jan 1930, agreeing with E1731. Interment Greenwood Cemetery. Clipping uploaded to the person's Ancestry gallery, 10 Dec 2026 (no Obituary Index record).\nConflicts: ['Cause of death (automobile accident) and Greenwood Cemetery burial are not in Gramps; not added.']",
+   "type": "Research"
+  },
+  "N2575": {
+   "attached_to": [
+    {
+     "id": "C1600",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934603,
+   "flags": [],
+   "handle": "1057d07cbc181a27a228b2d385d",
+   "html": "<p>Transcription (as written): &quot;Mrs. Ella Everett&quot;: Mrs. Ella M. Everett, 82, who resided with her daughter (living status unknown, name withheld) of Levittown, died Friday in the Delaware Valley Hospital, Bristol. Widow of the late Thomas G. Everett; survived by two other daughters, Mrs. Annette Morris of Orlando, Fla. and a daughter of Levittown (name withheld); a sister (name withheld) of Trenton; four grandchildren; 12 great grandchildren. Services from Poulson &amp; Van Hise, 408 Bellevue Ave., Trenton; Rev. Neal D. Bachman of Emilie Methodist Church; interment Greenwood Cemetery.</p>",
+   "id": "N2575",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Mrs. Ella Everett\": Mrs. Ella M. Everett, 82, who resided with her daughter (living status unknown, name withheld) of Levittown, died Friday in the Delaware Valley Hospital, Bristol. Widow of the late Thomas G. Everett; survived by two other daughters, Mrs. Annette Morris of Orlando, Fla. and a daughter of Levittown (name withheld); a sister (name withheld) of Trenton; four grandchildren; 12 great grandchildren. Services from Poulson & Van Hise, 408 Bellevue Ave., Trenton; Rev. Neal D. Bachman of Emilie Methodist Church; interment Greenwood Cemetery.",
+   "type": "Transcript"
+  },
+  "N2576": {
+   "attached_to": [
+    {
+     "id": "C1600",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934603,
+   "flags": [],
+   "handle": "1057d07cbeca517b2024368bb1d2",
+   "html": "<p>2026-12-10 (karel): Harvest job H041. Obituary of &quot;Mrs. Ella M. Everett, 82&quot;, &quot;widow of the late Thomas G. Everett&quot; (I0520), who &quot;died Friday&quot;; the Friday before Sun 29 Oct 1967 is 27 Oct 1967, agreeing with Death 27 October 1967 (E1733). Names daughter &quot;Mrs. Annette Morris of Orlando, Fla.&quot; = Annetta Everett (I0522). Clipping uploaded to the person&#x27;s Ancestry gallery, 10 Dec 2026 (no Obituary Index record).<br>Conflicts: [&#x27;Death place Delaware Valley Hospital, Bristol, Pa. is not in Gramps; not added.&#x27;, &#x27;Two further daughters and a sister are named; not in Gramps and not added (living status unchecked, names withheld here).&#x27;]</p>",
+   "id": "N2576",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-10 (karel): Harvest job H041. Obituary of \"Mrs. Ella M. Everett, 82\", \"widow of the late Thomas G. Everett\" (I0520), who \"died Friday\"; the Friday before Sun 29 Oct 1967 is 27 Oct 1967, agreeing with Death 27 October 1967 (E1733). Names daughter \"Mrs. Annette Morris of Orlando, Fla.\" = Annetta Everett (I0522). Clipping uploaded to the person's Ancestry gallery, 10 Dec 2026 (no Obituary Index record).\nConflicts: ['Death place Delaware Valley Hospital, Bristol, Pa. is not in Gramps; not added.', 'Two further daughters and a sister are named; not in Gramps and not added (living status unchecked, names withheld here).']",
+   "type": "Research"
+  },
+  "N2579": {
+   "attached_to": [
+    {
+     "id": "C1602",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934605,
+   "flags": [],
+   "handle": "1057d07d0922492860bf8755a3e6",
+   "html": "<p>Transcription (as written): &quot;Mrs. Emil Schlundt, 55, nee Martha Jentsch, a former resident of the city, was found dead in bed at her home at Two Rivers late Saturday afternoon. She had been ill for more than a year. Funeral services will be held Monday afternoon at Two Rivers. Survivors are the husband, her mother, Mrs. Anna Jentsch, two brothers and four sisters.&quot;</p>",
+   "id": "N2579",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Mrs. Emil Schlundt, 55, nee Martha Jentsch, a former resident of the city, was found dead in bed at her home at Two Rivers late Saturday afternoon. She had been ill for more than a year. Funeral services will be held Monday afternoon at Two Rivers. Survivors are the husband, her mother, Mrs. Anna Jentsch, two brothers and four sisters.\"",
+   "type": "Transcript"
+  },
+  "N2580": {
+   "attached_to": [
+    {
+     "id": "C1602",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934605,
+   "flags": [],
+   "handle": "1057d07d0e511659cbeb8fcc83b3",
+   "html": "<p>2026-12-10 (karel): Harvest job H043. &quot;Mrs. Emil Schlundt, 55, nee Martha Jentsch ... was found dead in bed at her home at Two Rivers late Saturday afternoon&quot;; mother Mrs. Anna Jentsch. Agrees with Death 1940 (E1719), husband Emil A. Schlundt and birth June 1884. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 10 Dec 2026.<br>Conflicts: [&#x27;E1719 is year-only with no place. The notice implies Saturday 27 January 1940 at Two Rivers but prints no calendar date; not changed - flagged for Chris (would be an update_event).&#x27;, &#x27;Obituary Index indexes her as &quot;Schlundt&quot; only and its side panel &quot;died Feb 03, 1940&quot; is a machine error.&#x27;]</p>",
+   "id": "N2580",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-10 (karel): Harvest job H043. \"Mrs. Emil Schlundt, 55, nee Martha Jentsch ... was found dead in bed at her home at Two Rivers late Saturday afternoon\"; mother Mrs. Anna Jentsch. Agrees with Death 1940 (E1719), husband Emil A. Schlundt and birth June 1884. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 10 Dec 2026.\nConflicts: ['E1719 is year-only with no place. The notice implies Saturday 27 January 1940 at Two Rivers but prints no calendar date; not changed - flagged for Chris (would be an update_event).', 'Obituary Index indexes her as \"Schlundt\" only and its side panel \"died Feb 03, 1940\" is a machine error.']",
+   "type": "Research"
+  },
+  "N2581": {
+   "attached_to": [
+    {
+     "id": "C1603",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934606,
+   "flags": [],
+   "handle": "1057d07d291c1140fa0540b4dd71",
+   "html": "<p>Transcription (as written): &quot;PEWAUKEE - Alice S. Melendy, age 99, a former Waukesha resident, died Wednesday, Oct. 7, at River Hills West Health Care Center in Pewaukee. ... She was born in Chicago, Ill., on Aug. 19, 1888, and lived in Manitowoc, Wis., until she moved to Waukesha in 1922. She worked as a machine operator for the Manitowoc Church Furniture Co.&quot; Survived by a daughter (living), a son (living), three grandchildren, five great-grandchildren, and a sister (living per tree), &quot;as well as other relatives and friends. She was preceded in death by her husband, Samuel, in 1943; two brothers; four sisters and a grandson.&quot; &quot;Funeral services will be held at 4 p.m. Sunday at Randle-Dable Funeral Home, Waukesha. ... Burial will take place Monday at Prairie Home Cemetery, Waukesha.&quot;</p>",
+   "id": "N2581",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"PEWAUKEE - Alice S. Melendy, age 99, a former Waukesha resident, died Wednesday, Oct. 7, at River Hills West Health Care Center in Pewaukee. ... She was born in Chicago, Ill., on Aug. 19, 1888, and lived in Manitowoc, Wis., until she moved to Waukesha in 1922. She worked as a machine operator for the Manitowoc Church Furniture Co.\" Survived by a daughter (living), a son (living), three grandchildren, five great-grandchildren, and a sister (living per tree), \"as well as other relatives and friends. She was preceded in death by her husband, Samuel, in 1943; two brothers; four sisters and a grandson.\" \"Funeral services will be held at 4 p.m. Sunday at Randle-Dable Funeral Home, Waukesha. ... Burial will take place Monday at Prairie Home Cemetery, Waukesha.\"",
+   "type": "Transcript"
+  },
+  "N2582": {
+   "attached_to": [
+    {
+     "id": "C1603",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934606,
+   "flags": [],
+   "handle": "1057d07d2c387467ac3cdba7f141",
+   "html": "<p>2026-12-10 (karel): Harvest job H043. &quot;Alice S. Melendy, age 99, a former Waukesha resident, died Wednesday, Oct. 7, at River Hills West Health Care Center in Pewaukee&quot;, &quot;preceded in death by her husband, Samuel, in 1943&quot;, agreeing with Death 7 October 1987 (E1721) and husband Samuel Warren Melendy. Clipping uploaded to the person&#x27;s Ancestry gallery, 10 Dec 2026 (no Obituary Index record).<br>Conflicts: [&#x27;CONFLICT: obituary says &quot;born in Chicago, Ill., on Aug. 19, 1888&quot;; Gramps birth E1720 is &quot;August 1888&quot; and Ancestry Facts say Wisconsin. Not changed - flagged for Chris.&#x27;, &#x27;Burial Prairie Home Cemetery, Waukesha, not in Gramps; not added.&#x27;]</p>",
+   "id": "N2582",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-10 (karel): Harvest job H043. \"Alice S. Melendy, age 99, a former Waukesha resident, died Wednesday, Oct. 7, at River Hills West Health Care Center in Pewaukee\", \"preceded in death by her husband, Samuel, in 1943\", agreeing with Death 7 October 1987 (E1721) and husband Samuel Warren Melendy. Clipping uploaded to the person's Ancestry gallery, 10 Dec 2026 (no Obituary Index record).\nConflicts: ['CONFLICT: obituary says \"born in Chicago, Ill., on Aug. 19, 1888\"; Gramps birth E1720 is \"August 1888\" and Ancestry Facts say Wisconsin. Not changed - flagged for Chris.', 'Burial Prairie Home Cemetery, Waukesha, not in Gramps; not added.']",
+   "type": "Research"
+  },
+  "N2583": {
+   "attached_to": [
+    {
+     "id": "C1604",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934606,
+   "flags": [],
+   "handle": "1057d07d41ff60acf6dec7abdd09",
+   "html": "<p>Transcription (as written): &quot;Mrs. Chester A. Plantico, 70, of 1123 S. Seventh St., Manitowoc, died Sunday morning at Holy Family Hospital, Manitowoc, following a month&#x27;s illness. ... burial will be in Evergreen Cemetery, Manitowoc. Mrs. Plantico, nee Anna Gentsch, was born April 21, 1897, at Manitowoc, daughter of the late Frank and Anna Lodel Gentsch, attended area schools and was a graduate of Manitowoc Business College. She was married to Chester Plantico Nov. 11, 1923. She was a member of the Ladies Aid Society of the church. Her husband preceded her in death Jan. 27, 1952.&quot; Surviving are two sons (living); &quot;two brothers, Felix of Manitowoc and Max of Glassboro, N.J.; three sisters, Mrs. Alice Melendy of Waukesha, Mrs. Herman Staeding of Milwaukee and Mrs. George Burger, of Manitowoc.&quot;</p>",
+   "id": "N2583",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Mrs. Chester A. Plantico, 70, of 1123 S. Seventh St., Manitowoc, died Sunday morning at Holy Family Hospital, Manitowoc, following a month's illness. ... burial will be in Evergreen Cemetery, Manitowoc. Mrs. Plantico, nee Anna Gentsch, was born April 21, 1897, at Manitowoc, daughter of the late Frank and Anna Lodel Gentsch, attended area schools and was a graduate of Manitowoc Business College. She was married to Chester Plantico Nov. 11, 1923. She was a member of the Ladies Aid Society of the church. Her husband preceded her in death Jan. 27, 1952.\" Surviving are two sons (living); \"two brothers, Felix of Manitowoc and Max of Glassboro, N.J.; three sisters, Mrs. Alice Melendy of Waukesha, Mrs. Herman Staeding of Milwaukee and Mrs. George Burger, of Manitowoc.\"",
+   "type": "Transcript"
+  },
+  "N2584": {
+   "attached_to": [
+    {
+     "id": "C1604",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934606,
+   "flags": [],
+   "handle": "1057d07d44bb3b1b5744b6fa4c8c",
+   "html": "<p>2026-12-10 (karel): Harvest job H043. &quot;Mrs. Chester A. Plantico, 70 ... died Sunday morning at Holy Family Hospital, Manitowoc&quot;; &quot;nee Anna Gentsch, was born April 21, 1897, at Manitowoc, daughter of the late Frank and Anna Lodel Gentsch&quot;. Sunday before Mon 26 Jun 1967 is 25 Jun 1967, agreeing with Death 25 June 1967 (E1725) and Birth 21 April 1897 (E1724). Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 10 Dec 2026.<br>Conflicts: [&#x27;Obituary gives marriage to Chester Plantico on 11 Nov 1923 and Evergreen Cemetery burial; not filed here (marriage needs the existing family checked first).&#x27;, &#x27;Maiden name printed &quot;Gentsch&quot;; index name &quot;Chester A. Plantko&quot;.&#x27;]</p>",
+   "id": "N2584",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-10 (karel): Harvest job H043. \"Mrs. Chester A. Plantico, 70 ... died Sunday morning at Holy Family Hospital, Manitowoc\"; \"nee Anna Gentsch, was born April 21, 1897, at Manitowoc, daughter of the late Frank and Anna Lodel Gentsch\". Sunday before Mon 26 Jun 1967 is 25 Jun 1967, agreeing with Death 25 June 1967 (E1725) and Birth 21 April 1897 (E1724). Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 10 Dec 2026.\nConflicts: ['Obituary gives marriage to Chester Plantico on 11 Nov 1923 and Evergreen Cemetery burial; not filed here (marriage needs the existing family checked first).', 'Maiden name printed \"Gentsch\"; index name \"Chester A. Plantko\".']",
+   "type": "Research"
+  },
+  "N2585": {
+   "attached_to": [
+    {
+     "id": "C1605",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934607,
+   "flags": [],
+   "handle": "1057d07d5b097971109342767a81",
+   "html": "<p>Transcription (as written): &quot;Capt. Franklin Wood, United States army, son of Col. and Mrs. Norman B. Wood, Two Rivers, took as his bride Miss Beatrice Elizabeth Wentura, daughter of Mr. and Mrs. Rudolph Wentura, Newark, N. J., in a ceremony performed in the home of the bride&#x27;s parents by the Rev. Thomas J. Conlon of the Newark Sacred Heart church at 4 o&#x27;clock on the afternoon of June 8.&quot; &quot;Previously-made arrangements for a three-week honeymoon in the Pocono mountains were canceled when Captain Wood received urgent orders from the war department transferring him to headquarters, mid-Pacific area, Oahu, Hawaii. He has left by air for his new station. His bride will follow him immediately.&quot; &quot;Faille taffeta fashioned the gown of the bride, and her illusion veil fell from a Juliet cap. She carried a cascade of gardenias and sweetpeas. Her sister, Mrs. Carl R. Schutz, acted as her matron of honor, appearing in an aqua mousseline de soi, lace-trimmed gown and carrying Virginia carnations and sweetpeas.&quot; &quot;Carl R. Schutz was best man. He served with the groom in the CBI theater of operations.&quot; &quot;After the ceremony there was a reception at the home of the bride&#x27;s parents, and later a buffet supper was served to 75 guests.&quot; &quot;The bride was graduated from Weequahic high school in Newark. The groom was graduated from the United States Military academy at West Point in 1943. He served in the India-Burma theater of operations during the war. He holds his rank in the coast artillery corps.&quot; &quot;Out of town guests in Newark for the ceremony were the groom&#x27;s parents, Col. and Mrs. Norman B. Wood from Two Rivers, Mr. and Mrs. George Wentura of Detroit, Mich., and Lt. and Mrs. Harold F. Knowles, USMA &#x27;43, Washington.&quot;</p>",
+   "id": "N2585",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Capt. Franklin Wood, United States army, son of Col. and Mrs. Norman B. Wood, Two Rivers, took as his bride Miss Beatrice Elizabeth Wentura, daughter of Mr. and Mrs. Rudolph Wentura, Newark, N. J., in a ceremony performed in the home of the bride's parents by the Rev. Thomas J. Conlon of the Newark Sacred Heart church at 4 o'clock on the afternoon of June 8.\" \"Previously-made arrangements for a three-week honeymoon in the Pocono mountains were canceled when Captain Wood received urgent orders from the war department transferring him to headquarters, mid-Pacific area, Oahu, Hawaii. He has left by air for his new station. His bride will follow him immediately.\" \"Faille taffeta fashioned the gown of the bride, and her illusion veil fell from a Juliet cap. She carried a cascade of gardenias and sweetpeas. Her sister, Mrs. Carl R. Schutz, acted as her matron of honor, appearing in an aqua mousseline de soi, lace-trimmed gown and carrying Virginia carnations and sweetpeas.\" \"Carl R. Schutz was best man. He served with the groom in the CBI theater of operations.\" \"After the ceremony there was a reception at the home of the bride's parents, and later a buffet supper was served to 75 guests.\" \"The bride was graduated from Weequahic high school in Newark. The groom was graduated from the United States Military academy at West Point in 1943. He served in the India-Burma theater of operations during the war. He holds his rank in the coast artillery corps.\" \"Out of town guests in Newark for the ceremony were the groom's parents, Col. and Mrs. Norman B. Wood from Two Rivers, Mr. and Mrs. George Wentura of Detroit, Mich., and Lt. and Mrs. Harold F. Knowles, USMA '43, Washington.\"",
+   "type": "Transcript"
+  },
+  "N2586": {
+   "attached_to": [
+    {
+     "id": "C1605",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934607,
+   "flags": [],
+   "handle": "1057d07d5dea3cf8b55dac05a668",
+   "html": "<p>2026-12-10 (karel): Harvest job H038; Chris decision 9 Dec 2026 (a). Wedding story: &quot;Capt. Franklin Wood, United States army, son of Col. and Mrs. Norman B. Wood, Two Rivers, took as his bride Miss Beatrice Elizabeth Wentura, daughter of Mr. and Mrs. Rudolph Wentura, Newark, N. J., in a ceremony performed in the home of the bride&#x27;s parents ... on the afternoon of June 8.&quot; Existing family F0029 (Franklin Wood I0056 x Beatrice Elizabeth Wentura I0181, Ancestry 212801502274) has Marriage E1452 dated 1946; this citation goes on that event. Story attached as a source to the marriage on Ancestry, 10 Dec 2026.<br>Conflicts: [&quot;E1452 is year-only (1946) with no place; the story gives 8 June 1946 at the home of the bride&#x27;s parents, Newark, N.J. Not changed - flagged for Chris (would be an update_event).&quot;]</p>",
+   "id": "N2586",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-10 (karel): Harvest job H038; Chris decision 9 Dec 2026 (a). Wedding story: \"Capt. Franklin Wood, United States army, son of Col. and Mrs. Norman B. Wood, Two Rivers, took as his bride Miss Beatrice Elizabeth Wentura, daughter of Mr. and Mrs. Rudolph Wentura, Newark, N. J., in a ceremony performed in the home of the bride's parents ... on the afternoon of June 8.\" Existing family F0029 (Franklin Wood I0056 x Beatrice Elizabeth Wentura I0181, Ancestry 212801502274) has Marriage E1452 dated 1946; this citation goes on that event. Story attached as a source to the marriage on Ancestry, 10 Dec 2026.\nConflicts: [\"E1452 is year-only (1946) with no place; the story gives 8 June 1946 at the home of the bride's parents, Newark, N.J. Not changed - flagged for Chris (would be an update_event).\"]",
+   "type": "Research"
+  },
+  "N2587": {
+   "attached_to": [
+    {
+     "id": "C1606",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934608,
+   "flags": [],
+   "handle": "1057d07d70c33aa8a7f7d3697deb",
+   "html": "<p>Transcription (as written): &quot;Mrs. Anna Konecny, 81, a former Manitowoc resident, died Friday evening at Hamilton Memorial Home, Two Rivers. Funeral services will be at 1:30 p.m. Monday at Jens Funeral Home, Manitowoc. The Rev. Paul Blaufuss will officiate and burial will be in Evergreen Cemetery, Manitowoc. Mrs. Konecny, nee Anna Tauber, was born Sept. 15, 1892, in Czechoslovakia. She came to the United States at the age of 18 and resided in Chicago. She was married to Peter Konecny in 1919 at Manitowoc and the couple resided here all their lives. Her husband preceded her in death in 1935. Survivors include two sons, Frank, of Manitowoc and Joseph, of Milwaukee, a daughter, Mrs. [husband&#x27;s name withheld] (Mary) Matheys, of Two Rivers, a sister in Czechoslovakia and nine grandchildren. Two sons and a daughter preceded her in death.&quot; (clipping cut off at the bottom)</p>",
+   "id": "N2587",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Mrs. Anna Konecny, 81, a former Manitowoc resident, died Friday evening at Hamilton Memorial Home, Two Rivers. Funeral services will be at 1:30 p.m. Monday at Jens Funeral Home, Manitowoc. The Rev. Paul Blaufuss will officiate and burial will be in Evergreen Cemetery, Manitowoc. Mrs. Konecny, nee Anna Tauber, was born Sept. 15, 1892, in Czechoslovakia. She came to the United States at the age of 18 and resided in Chicago. She was married to Peter Konecny in 1919 at Manitowoc and the couple resided here all their lives. Her husband preceded her in death in 1935. Survivors include two sons, Frank, of Manitowoc and Joseph, of Milwaukee, a daughter, Mrs. [husband's name withheld] (Mary) Matheys, of Two Rivers, a sister in Czechoslovakia and nine grandchildren. Two sons and a daughter preceded her in death.\" (clipping cut off at the bottom)",
+   "type": "Transcript"
+  },
+  "N2588": {
+   "attached_to": [
+    {
+     "id": "C1606",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934608,
+   "flags": [],
+   "handle": "1057d07d739360693f7cee44c6a2",
+   "html": "<p>2026-12-10 (karel): Harvest job H044. &quot;Mrs. Anna Konecny, 81, a former Manitowoc resident, died Friday evening at Hamilton Memorial Home, Two Rivers&quot;; &quot;nee Anna Tauber&quot;; &quot;married to Peter Konecny in 1919 at Manitowoc&quot;. The Friday before Sat 26 Jan 1974 is 25 Jan 1974, agreeing with Death 25 January 1974 (E0558). Survivors Frank and Joseph and daughter Mary Matheys match the family. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 10 Dec 2026.<br>Conflicts: [&#x27;CONFLICT: obituary prints her birth as &quot;Sept. 15, 1892&quot;; the Radnice baptism register (RO32 p. 96) gives 15 September 1891 (E0549). Not changed - the register is preferred.&#x27;, &#x27;CONFLICT: &quot;Her husband preceded her in death in 1935&quot;; Petr Pavel Konečný (I0145) death is 28 February 1936 in Gramps (board R08). Not changed - flagged for Chris.&#x27;, &#x27;Death place Hamilton Memorial Home, Two Rivers, and burial Evergreen Cemetery, Manitowoc, are not on E0558; not changed.&#x27;, &#x27;Earlier 2manitowoc.com transcription cites p. 10; the newspaper image is p. 3.&#x27;]</p>",
+   "id": "N2588",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-10 (karel): Harvest job H044. \"Mrs. Anna Konecny, 81, a former Manitowoc resident, died Friday evening at Hamilton Memorial Home, Two Rivers\"; \"nee Anna Tauber\"; \"married to Peter Konecny in 1919 at Manitowoc\". The Friday before Sat 26 Jan 1974 is 25 Jan 1974, agreeing with Death 25 January 1974 (E0558). Survivors Frank and Joseph and daughter Mary Matheys match the family. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 10 Dec 2026.\nConflicts: ['CONFLICT: obituary prints her birth as \"Sept. 15, 1892\"; the Radnice baptism register (RO32 p. 96) gives 15 September 1891 (E0549). Not changed - the register is preferred.', 'CONFLICT: \"Her husband preceded her in death in 1935\"; Petr Pavel Konečný (I0145) death is 28 February 1936 in Gramps (board R08). Not changed - flagged for Chris.', 'Death place Hamilton Memorial Home, Two Rivers, and burial Evergreen Cemetery, Manitowoc, are not on E0558; not changed.', 'Earlier 2manitowoc.com transcription cites p. 10; the newspaper image is p. 3.']",
+   "type": "Research"
+  },
+  "N2589": {
+   "attached_to": [
+    {
+     "id": "C1607",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934608,
+   "flags": [],
+   "handle": "1057d07d86b2792d1fe2a6bd1186",
+   "html": "<p>Transcription (as written): &quot;Frank Konecny, 81, formerly of 412A N. Fifth St., Manitowoc, died Friday morning at Family Heritage Home, Manitowoc. Funeral services will be at 10 a.m. Monday at St. Paul Evangelical Lutheran Church, Manitowoc. The Rev. Edmund Olson will officiate with burial in Evergreen Cemetery, Manitowoc. Mr. Konecny was born Aug. 20, 1895, in Czechoslovakia, son of the late John and Veronica Konecny. He immigrated to the United States in 1913 to Milwaukee and moved to Manitowoc in 1917. He was a welder and foreman at Manitowoc Shipbuilding Inc., retiring in 1961. He married Lillian Wacek Aug. 22, 1917. She preceded him in death in 1946. He married Lydia Prochozka in 1948. She preceded him in death in 1959. He married Mayme Iverson in 1969. She preceded him in death in 1974. Mr. Konecny was a member of St. Paul Evangelical Lutheran Church, WBFO No. 115, Manitowoc Masonic Lodge No. 65, F &amp; AM, Manitowoc Chapter No. 16, Manitowoc Council No. 18, Manitowoc Commandery No. 45, Scottish Rite. He was also a 32nd Degree Mason and a&quot; (clipping ends; continuation not found on the page)</p>",
+   "id": "N2589",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Frank Konecny, 81, formerly of 412A N. Fifth St., Manitowoc, died Friday morning at Family Heritage Home, Manitowoc. Funeral services will be at 10 a.m. Monday at St. Paul Evangelical Lutheran Church, Manitowoc. The Rev. Edmund Olson will officiate with burial in Evergreen Cemetery, Manitowoc. Mr. Konecny was born Aug. 20, 1895, in Czechoslovakia, son of the late John and Veronica Konecny. He immigrated to the United States in 1913 to Milwaukee and moved to Manitowoc in 1917. He was a welder and foreman at Manitowoc Shipbuilding Inc., retiring in 1961. He married Lillian Wacek Aug. 22, 1917. She preceded him in death in 1946. He married Lydia Prochozka in 1948. She preceded him in death in 1959. He married Mayme Iverson in 1969. She preceded him in death in 1974. Mr. Konecny was a member of St. Paul Evangelical Lutheran Church, WBFO No. 115, Manitowoc Masonic Lodge No. 65, F & AM, Manitowoc Chapter No. 16, Manitowoc Council No. 18, Manitowoc Commandery No. 45, Scottish Rite. He was also a 32nd Degree Mason and a\" (clipping ends; continuation not found on the page)",
+   "type": "Transcript"
+  },
+  "N2590": {
+   "attached_to": [
+    {
+     "id": "C1607",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934608,
+   "flags": [],
+   "handle": "1057d07d89bf372bc73848ffeed9",
+   "html": "<p>2026-12-10 (karel): Harvest job H044. &quot;Frank Konecny, 81, formerly of 412A N. Fifth St., Manitowoc, died Friday morning at Family Heritage Home, Manitowoc&quot;; &quot;born Aug. 20, 1895, in Czechoslovakia, son of the late John and Veronica Konecny&quot;. Friday = 4 Jun 1976, the publication date, agreeing with Death 4 June 1976 (E0588) and Birth 20 August 1895 (E0578). Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 10 Dec 2026.<br>Conflicts: [&#x27;Death place Family Heritage Home, Manitowoc, not on E0588; not changed.&#x27;, &#x27;Obituary names three marriages: Lillian Wacek 22 Aug 1917 (F0075 agrees), Lydia Prochozka 1948 (filed separately on F0187), Mayme Iverson 1969 (F0074 agrees).&#x27;, &#x27;Existing 2manitowoc.com citation says p. 14; the newspaper image is p. 3. The clipping stops at &quot;32nd Degree Mason and a&quot;; continuation not yet found.&#x27;]</p>",
+   "id": "N2590",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-10 (karel): Harvest job H044. \"Frank Konecny, 81, formerly of 412A N. Fifth St., Manitowoc, died Friday morning at Family Heritage Home, Manitowoc\"; \"born Aug. 20, 1895, in Czechoslovakia, son of the late John and Veronica Konecny\". Friday = 4 Jun 1976, the publication date, agreeing with Death 4 June 1976 (E0588) and Birth 20 August 1895 (E0578). Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 10 Dec 2026.\nConflicts: ['Death place Family Heritage Home, Manitowoc, not on E0588; not changed.', 'Obituary names three marriages: Lillian Wacek 22 Aug 1917 (F0075 agrees), Lydia Prochozka 1948 (filed separately on F0187), Mayme Iverson 1969 (F0074 agrees).', 'Existing 2manitowoc.com citation says p. 14; the newspaper image is p. 3. The clipping stops at \"32nd Degree Mason and a\"; continuation not yet found.']",
+   "type": "Research"
+  },
+  "N2591": {
+   "attached_to": [
+    {
+     "id": "C1608",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934609,
+   "flags": [],
+   "handle": "1057d07d9e09639abadecf10709f",
+   "html": "<p>Transcription (as written): &quot;Funeral services for Frank Konecny, 81, formerly of 412A N. Fifth St., Manitowoc, who died Friday morning, will be at 10 a.m. Monday at St. Paul Evangelical Lutheran Church, Manitowoc. The Rev. Edmund Olson will officiate with burial in Evergreen Cemetery, Manitowoc. Friends may call at Jens Funeral Home, Manitowoc; from 7 to 9 p.m. Sunday and Monday until the time of service. Masonic memorial services will be at 7 p.m. Sunday at the funeral home.&quot;</p>",
+   "id": "N2591",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Funeral services for Frank Konecny, 81, formerly of 412A N. Fifth St., Manitowoc, who died Friday morning, will be at 10 a.m. Monday at St. Paul Evangelical Lutheran Church, Manitowoc. The Rev. Edmund Olson will officiate with burial in Evergreen Cemetery, Manitowoc. Friends may call at Jens Funeral Home, Manitowoc; from 7 to 9 p.m. Sunday and Monday until the time of service. Masonic memorial services will be at 7 p.m. Sunday at the funeral home.\"",
+   "type": "Transcript"
+  },
+  "N2592": {
+   "attached_to": [
+    {
+     "id": "C1608",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934609,
+   "flags": [],
+   "handle": "1057d07da0bc47fdc86ac3ceadb3",
+   "html": "<p>2026-12-10 (karel): Harvest job H044. Funeral notice for &quot;Frank Konecny, 81, formerly of 412A N. Fifth St., Manitowoc, who died Friday morning&quot;; the Friday before Sat 5 Jun 1976 is 4 Jun 1976, agreeing with E0588. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 10 Dec 2026.</p>",
+   "id": "N2592",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-10 (karel): Harvest job H044. Funeral notice for \"Frank Konecny, 81, formerly of 412A N. Fifth St., Manitowoc, who died Friday morning\"; the Friday before Sat 5 Jun 1976 is 4 Jun 1976, agreeing with E0588. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 10 Dec 2026.",
+   "type": "Research"
+  },
+  "N2593": {
+   "attached_to": [
+    {
+     "id": "C1609",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934609,
+   "flags": [],
+   "handle": "1057d07db2fc325a145106abab97",
+   "html": "<p>Transcription (as written): &quot;Joseph J. Konecny, 84, of Route 1, Maribel, died Monday afternoon, April 8, at Two Rivers Community Hospital. Survivors include two sons [names withheld] of Route 1, Maribel and of Maribel and a sister, Mrs. Mary Hejnal of Milwaukee. He was preceded in death by his wife, the former Agnes Masar in 1978. There will be no wake or funeral services at the funeral home. Cremation will take place. Klein &amp; Stangel Inc., Funeral Home of Two Rivers is in charge of arrangements.&quot;</p>",
+   "id": "N2593",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Joseph J. Konecny, 84, of Route 1, Maribel, died Monday afternoon, April 8, at Two Rivers Community Hospital. Survivors include two sons [names withheld] of Route 1, Maribel and of Maribel and a sister, Mrs. Mary Hejnal of Milwaukee. He was preceded in death by his wife, the former Agnes Masar in 1978. There will be no wake or funeral services at the funeral home. Cremation will take place. Klein & Stangel Inc., Funeral Home of Two Rivers is in charge of arrangements.\"",
+   "type": "Transcript"
+  },
+  "N2594": {
+   "attached_to": [
+    {
+     "id": "C1609",
+     "type": "citation"
+    }
+   ],
+   "change": 1796934609,
+   "flags": [],
+   "handle": "1057d07db5b54f58f47b09dfd881",
+   "html": "<p>2026-12-10 (karel): Harvest job H044. &quot;Joseph J. Konecny, 84, of Route 1, Maribel, died Monday afternoon, April 8, at Two Rivers Community Hospital&quot;; &quot;preceded in death by his wife, the former Agnes Masar in 1978&quot;; sister Mrs. Mary Hejnal of Milwaukee. Agrees with Death 8 April 1985 (E0603), which so far cites only the SSDI. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 10 Dec 2026.<br>Conflicts: [&#x27;Death place Two Rivers Community Hospital not on E0603; not changed.&#x27;]</p>",
+   "id": "N2594",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-10 (karel): Harvest job H044. \"Joseph J. Konecny, 84, of Route 1, Maribel, died Monday afternoon, April 8, at Two Rivers Community Hospital\"; \"preceded in death by his wife, the former Agnes Masar in 1978\"; sister Mrs. Mary Hejnal of Milwaukee. Agrees with Death 8 April 1985 (E0603), which so far cites only the SSDI. Obituary Index record attached to the person on Ancestry (source only) and clipping in the gallery, 10 Dec 2026.\nConflicts: ['Death place Two Rivers Community Hospital not on E0603; not changed.']",
+   "type": "Research"
   }
  },
  "people": {
@@ -180085,10 +181598,26 @@
     "type": "Birth",
     "year": 1914
    },
-   "change": 1795618907,
+   "change": 1796934605,
    "citations": [
     "C1497"
    ],
+   "death": {
+    "date": {
+     "day": 3,
+     "iso": "1993-11-03",
+     "modifier": null,
+     "month": 11,
+     "quality": "calculated",
+     "sort": 2449295,
+     "text": "calculated 3 November 1993",
+     "year": 1993
+    },
+    "event": "E1769",
+    "place": "P0238",
+    "type": "Death",
+    "year": 1993
+   },
    "events": [
     {
      "ref": "E0945",
@@ -180100,6 +181629,10 @@
     },
     {
      "ref": "E1537",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1769",
      "role": "Primary"
     }
    ],
@@ -219400,6 +220933,210 @@
     "agent-proposed"
    ],
    "title": "The Courier-Journal"
+  },
+  "S0324": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1598",
+    "C1599",
+    "C1600"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07c8aba1730d67050492620",
+   "id": "S0324",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "The Times (Trenton)"
+  },
+  "S0325": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1601"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07cd2244e08a87949fb704",
+   "id": "S0325",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0074"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "The Tampa Tribune"
+  },
+  "S0326": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1602"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07d02f87773a3ccb167e347",
+   "id": "S0326",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0074"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "The Manitowoc Sun-Messenger"
+  },
+  "S0327": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1603"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07d25233546d879e4a27752",
+   "id": "S0327",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "The Waukesha County Freeman"
+  },
+  "S0328": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1604",
+    "C1606",
+    "C1607",
+    "C1608",
+    "C1609"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07d3e3c649e688727e093cc",
+   "id": "S0328",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0074"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Herald-Times-Reporter (Manitowoc)"
+  },
+  "S0329": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1605"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1057d07d57007f7f9ad3f327de6e",
+   "id": "S0329",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Two Rivers Reporter"
   }
  }
 }
