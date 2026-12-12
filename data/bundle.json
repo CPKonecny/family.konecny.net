@@ -125575,7 +125575,7 @@
    "full": 379,
    "living": 144
   },
-  "generated": "2026-12-11T08:17:03+00:00",
+  "generated": "2026-12-12T08:17:01+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -125600,7 +125600,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-11",
+  "today": "2026-12-12",
   "tree": "Konecny"
  },
  "notes": {
