@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import plink, rel, placelink, datetext, stamp, fact, notecard, mediacard %}
+{% from "_macros.html" import plink, rel, placelink, datetext, stamp, fact, notecard, mediacard, ladder %}
 {% block body %}
 <article class="family">
   <header class="phead">
@@ -16,6 +16,14 @@
     <h2>Children</h2>
     <ol class="kids-list">{% for c in children %}<li>{{ plink(c.person) }}{{ rel(c.rel) }}</li>{% endfor %}</ol>
     {% if kids_note %}<p class="muted small">Children under 18 are shown as “Living child”, without their names; they appear by name from their 18th birthday. Each one opens in the research database, for family members who have the login.</p>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if evidence %}
+  <section class="evidence-card" id="evidence">
+    <h2>Evidence for this family</h2>
+    <p class="muted small">The sources for who belongs to this family, with how far each can be trusted and any caveats.</p>
+    {{ ladder(evidence) }}
   </section>
   {% endif %}
 

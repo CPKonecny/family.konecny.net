@@ -302,8 +302,16 @@ details.ev summary:hover { color: var(--ink); border-color: var(--ink); }
 .ladder .src { flex: 1 1 240px; min-width: 0; }
 .ladder .page { color: var(--muted); font-size: 0.9em; }
 .ladder .img, .ladder .hasnote { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--rule); border-radius: 2px; padding: 0 5px; }
-.conf { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; color: var(--muted); }
+.conf { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.12em; color: var(--muted); white-space: nowrap; }
 .nocite { color: var(--muted); font-style: italic; font-size: 0.95rem; margin: 4px 0 6px; }
+.conf .conflabel { letter-spacing: 0.04em; }
+.conf.unrated { font-style: italic; letter-spacing: 0.04em; border: 1px dashed var(--rule); border-radius: 2px; padding: 0 5px; }
+.caveat { flex-basis: 100%; margin: 2px 0 0; font-size: 0.9rem; color: var(--ink); border-left: 3px solid var(--rule); padding: 1px 0 1px 8px; }
+.caveat .cvlabel { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+.caveat .cvwho { color: var(--muted); font-size: 0.85em; }
+.fact .caveats { grid-column: 1 / -1; }
+@media (min-width: 640px) { .fact .caveats { grid-column: 2 / -1; } }
+section.caveats .caveat { font-size: 1rem; }
 .tier { font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
 .tier.t-none { color: var(--muted); }
 

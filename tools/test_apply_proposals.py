@@ -427,6 +427,7 @@ class Box:
         ap.APPROVALS = self.dir / "home" / "approved-proposals.txt"
         ap.LOCK = self.dir / "home" / "applier.lock"
         ap.BASE = BASE
+        ap.DIRECT_ROOT = "none"                # no direct line unless a test names whose
         os.environ["GRAMPS_USER"], os.environ["GRAMPS_PASS"] = USER, PASSWORD
         for d in (ap.INBOX, ap.APPLIED, ap.REJECTED, ap.VALID, ap.HELD, ap.UNDO):
             d.mkdir(parents=True, exist_ok=True)
@@ -437,7 +438,10 @@ class Box:
         self.n += 1
         name = name or f"{self.n:03d}-{action}"
         p = {"proposal_version": 1, "agent": "karel", "action": action, "reasoning": "test reason", "ancestry_attached": True}
+        if action in ap.CLAIMS and "citation" not in fields and "confidence" not in fields:
+            p["citation"] = cit()               # a claim needs a rating; tests that mean otherwise say citation=None
         p.update(fields)
+        p = {k: v for k, v in p.items() if not (k == "citation" and v is None)}
         (ap.INBOX / f"{name}.json").write_text(json.dumps(p, ensure_ascii=False), encoding="utf-8")
         return name
 
@@ -625,7 +629,12 @@ def test_rejections(w, b):
         b.file("add_person", person=new_person(anc_id(), "X", "Y"), relations={"father_ancestry_id": "555"}): "not in Gramps",
         b.file("add_person", person=new_person(anc_id(), "X", "Y", "Q"), relations={"father_ancestry_id": fa_anc}): "gender",
         b.file("add_person", person=new_person(anc_id(), "X", "Y"), relations={"father_ancestry_id": fa_anc, "father_rel": "Godfather"}): "father_rel",
-        b.file("add_event", subject={"ancestry_id": fa_anc}, event={"type": "Death", "date": "1900"}): "citation missing",
+        b.file("add_event", subject={"ancestry_id": fa_anc}, event={"type": "Death", "date": "1900"}, citation=None, confidence=2): "citation missing",
+        b.file("update_person", subject={"ancestry_id": fa_anc}, set={"nickname": "N"}, citation=None): "confidence missing",
+        b.file("add_event", subject={"ancestry_id": fa_anc}, event={"type": "Death", "date": "1900"}, citation=cit(), confidence=3): "two ratings",
+        b.file("add_event", subject={"ancestry_id": fa_anc}, event={"type": "Death", "date": "1900"}, confidence=3,
+               citation={"source_title": "Test index", "page": "1", "tier": "index"}): "confidence 3 too high for tier index",
+        b.file("add_event", subject={"ancestry_id": fa_anc}, event={"type": "Death", "date": "1900"}, citation=cit(), confidence=7): "whole number from 0",
         b.file("add_event", subject={"ancestry_id": "777"}, event={"type": "Death"}, citation=cit()): "subject not found",
         b.file("add_event", subject={"ancestry_id": fa_anc}, event={"type": "Death"}, citation=cit(tier="record", confidence=4)): "requires an image",
         b.file("add_note", subject={"ancestry_id": fa_anc}): "note missing",
@@ -704,7 +713,7 @@ def test_dry_run_writes_nothing(w, b):
     before = json.dumps(w.get("people", fa), sort_keys=True)
     name = b.file("add_person", person=new_person(anc_id(), "Kid", "Run", birth={"date": "1880"}), relations={"father_ancestry_id": fa_anc}, citation=cit())
     b.file("add_event", subject={"ancestry_id": fa_anc}, event={"type": "Death", "date": "1900"}, citation=cit())
-    held = b.file("update_person", subject={"ancestry_id": fa_anc}, set={"surname": "Ran"})
+    held = b.file("update_person", subject={"ancestry_id": fa_anc}, set={"surname": "Ran"}, citation=cit(confidence=1))
     out = b.run("--dry-run")
     eq(out.count("WOULD APPLY"), 2, out); has(out, "WOULD HOLD"); has(out, "planned")
     eq(json.dumps(w.get("people", fa), sort_keys=True), before)
@@ -874,10 +883,21 @@ def test_a_child_is_tagged_the_moment_it_is_added(w, b):
 
 # ---------------------------------------------------------------- the approval gate
 def test_changes_wait_for_approval(w, b):
+    """0.4.0: a change rated 2 or more goes in at once, with its caveat and an undo; one rated 0 or 1 waits."""
     per, anc = w.person("Joann", "Unknown", "F", born=1834, died=1918)
-    name = b.file("update_person", subject={"ancestry_id": anc}, set={"first_name": "JoAnn", "surname": "LaMotte", "married_surname": "Wood"})
+    other, other_anc = w.person("Quick", "Change", "M", born=1834, died=1900)
+    now = b.file("update_person", subject={"ancestry_id": other_anc}, set={"nickname": "Q"}, citation=cit(page="p. 9"),
+                 caveats="Only the 1880 census gives the nickname.")
+    name = b.file("update_person", subject={"ancestry_id": anc}, set={"first_name": "JoAnn", "surname": "LaMotte", "married_surname": "Wood"},
+                  citation=cit(confidence=1))
     out = b.run()
-    has(out, "HOLD"); eq(b.where(name), "held")
+    eq(b.where(now), "applied", out); eq(w.get("people", other)["primary_name"]["nick"], "Q")
+    assert (ap.UNDO / f"{now}.undo.json").exists()
+    c = w.get("citations", w.get("people", other)["citation_list"][0])
+    texts = [w.get("notes", h)["text"]["string"] for h in c["note_list"]]
+    assert any(t.startswith("Caveat (karel, ") and t.endswith("Only the 1880 census gives the nickname.") for t in texts), texts
+    eq(c["confidence"], 2)
+    has(out, "HOLD"); eq(b.where(name), "held"); has(out, "is rated 1 (low)")
     eq(w.get("people", per)["primary_name"]["first_name"], "Joann", "nothing changed yet")
     assert (ap.HELD / "_WAITING.txt").exists()
     lacks(b.run(), "HOLD")                                   # a later run does not repeat itself
@@ -885,6 +905,7 @@ def test_changes_wait_for_approval(w, b):
     has(b.run("--approve", "all"), "Nothing approved")       # 'all' means what --held showed, and it has shown nothing yet
     listing = b.run("--held")
     has(listing, "CHANGE PERSON"); has(listing, "Joann Unknown  →  JoAnn LaMotte"); has(listing, "adds the married name Wood")
+    has(listing, "rated 1 (low)")
     out = b.run("--approve", "all")
     has(out, "APPLIED"); eq(b.where(name), "applied")
     p = w.get("people", per)
@@ -896,7 +917,7 @@ def test_changes_wait_for_approval(w, b):
 
 def test_an_edit_after_approval_must_be_approved_again(w, b):
     per, anc = w.person("Edit", "After", "M", born=1834)
-    name = b.file("update_person", subject={"ancestry_id": anc}, set={"surname": "Before"})
+    name = b.file("update_person", subject={"ancestry_id": anc}, set={"surname": "Before"}, citation=cit(confidence=1))
     b.run(); b.run("--held")
     f = ap.HELD / f"{name}.json"
     ap.APPROVALS.parent.mkdir(parents=True, exist_ok=True)
@@ -910,7 +931,7 @@ def test_an_edit_after_approval_must_be_approved_again(w, b):
 
 def test_an_approval_is_for_one_file_and_ends_with_an_undo(w, b):
     per, anc = w.person("Once", "Only", "M", born=1834)
-    fields = dict(subject={"ancestry_id": anc}, set={"nickname": "Nick"})
+    fields = dict(subject={"ancestry_id": anc}, set={"nickname": "Nick"}, citation=cit(confidence=1))
     one = b.file("update_person", name="first", **fields)
     b.run(); b.approve_all()
     eq(b.where(one), "applied")
@@ -926,9 +947,9 @@ def test_an_approval_is_for_one_file_and_ends_with_an_undo(w, b):
 
 def test_new_arrivals_are_not_covered_by_approve_all(w, b):
     per, anc = w.person("Seen", "First", "M", born=1834)
-    one = b.file("update_person", subject={"ancestry_id": anc}, set={"surname": "One"})
+    one = b.file("update_person", subject={"ancestry_id": anc}, set={"surname": "One"}, citation=cit(confidence=1))
     b.run(); b.run("--held")
-    two = b.file("update_person", subject={"ancestry_id": anc}, set={"nickname": "Two"})
+    two = b.file("update_person", subject={"ancestry_id": anc}, set={"nickname": "Two"}, citation=cit(confidence=1))
     b.run()
     out = b.run("--approve", "all")
     has(out, "NOT approved"); eq(b.where(one), "applied"); eq(b.where(two), "held")
@@ -1019,59 +1040,162 @@ def test_people_with_no_birth_are_dated_by_any_event(w, b):
     out = b.run(); eq(b.where(kid), "applied", out)
 
 
-def test_a_child_with_no_parents_yet_goes_into_an_old_family_without_approval(w, b):
+def test_family_changes_go_in_unless_they_touch_the_living_or_are_rated_low(w, b):
     fa, _ = w.person("Karl", "Linker", "M", born=1854, died=1926)
     mo, _ = w.person("Rosa", "Linker", "F", born=1860, died=1930)
     sis, sis_anc = w.person("Ida", "Linker", "F", born=1884, died=1940)
     fam = w.family(fa, mo, [sis]); fid = w.gid("families", fam)
-    max_, max_anc = w.person("Otto", "Linker", "M", born=1901, died=1972)                # in the tree, no parents yet
-    undated, undated_anc = w.person("Undated", "Linker", "M", born=None)                 # dated only by these parents
-    placed, placed_anc = w.person("Has", "Parents", "M", born=1890, died=1950)
+    otto, otto_anc = w.person("Otto", "Linker", "M", born=1901, died=1972)                # in the tree, no parents yet
+    placed, placed_anc = w.person("Has", "Parents", "M", born=1890, died=1950)            # a second family for him
     w.family(w.person("Other", "Father", "M", born=1860, died=1920)[0], None, [placed])
+    lone, lone_anc = w.person("Lone", "Father", "M", born=1850, died=1910)
+    lone_fam = w.family(lone, None, [])
     yfa, _ = w.person("Young", "Father", "M", born=1950)
     ymo, _ = w.person("Young", "Mother", "F", born=1955)
     yfam = w.family(yfa, ymo, []); yfid = w.gid("families", yfam)
     ykid, ykid_anc = w.person("Undated", "Son", "M", born=None)
-    wed, _ = w.person("Emil", "Married", "M", born=None, died=None)
-    wed_fam = w.family(wed, None, [], event_ref_list=[{"_class": "EventRef", "ref": w.event("Marriage", (1910, 10, 3)),
-                                                       "role": "Family", "private": False}])
-    wkid, wkid_anc = w.person("Hugo", "Married", "M", born=None)
     pfam = w.family(w.person("Private", "Father", "M", born=1850, died=1920)[0], None, [], private=True)
     pkid, pkid_anc = w.person("Child", "Ofprivate", "M", born=1880, died=1950)
     priv_kid, priv_kid_anc = w.person("Private", "Child", "M", born=1890, died=1960, private=True)
-    ancestor, ancestor_anc = w.person("Has", "Children", "M", born=1899, died=1954)        # linking him adds a generation
-    w.family(ancestor, None, [w.person("His", "Daughter", "F", born=1926, died=2009)[0]])
+    low, low_anc = w.person("Low", "Rated", "M", born=1888, died=1950)
+    bare, bare_anc = w.person("No", "Source", "M", born=1889, died=1951)
     names = {
-        b.file("update_family", name="a-otto", family={"gramps_id": fid}, add_children=[{"ancestry_id": max_anc}], citation=cit()): "applied",
-        b.file("update_family", name="b-undated", family={"gramps_id": fid}, add_children=[{"ancestry_id": undated_anc}]): "applied",
-        b.file("update_family", name="c-correction", family={"gramps_id": fid}, add_children=[{"ancestry_id": sis_anc, "rel": "Adopted"}]): "held",
-        b.file("update_family", name="d-second-family", family={"gramps_id": fid}, add_children=[{"ancestry_id": placed_anc, "rel": "Adopted"}]): "held",
-        b.file("update_family", name="e-with-set", family={"gramps_id": yfid}, set={"type": "Married"}): "held",
-        b.file("update_family", name="f-young-parents", family={"gramps_id": yfid}, add_children=[{"ancestry_id": ykid_anc}]): "held",
-        b.file("update_family", name="g-married-1910", family={"gramps_id": w.gid("families", wed_fam)},
-               add_children=[{"ancestry_id": wkid_anc}]): "held",
-        b.file("update_family", name="h-private-family", family={"gramps_id": w.gid("families", pfam)},
+        b.file("update_family", name="a-otto", family={"gramps_id": fid}, add_children=[{"ancestry_id": otto_anc}], citation=cit()): "applied",
+        b.file("update_family", name="b-second-family", family={"gramps_id": fid}, add_children=[{"ancestry_id": placed_anc, "rel": "Adopted"}]): "applied",
+        b.file("update_family", name="c-correction", family={"gramps_id": fid}, add_children=[{"ancestry_id": sis_anc, "rel": "Adopted"}]): "applied",
+        b.file("update_family", name="d-with-set", family={"gramps_id": w.gid("families", lone_fam)}, set={"type": "Married"}): "applied",
+        b.file("update_family", name="e-young-parents", family={"gramps_id": yfid}, add_children=[{"ancestry_id": ykid_anc}]): "held",
+        b.file("update_family", name="f-private-family", family={"gramps_id": w.gid("families", pfam)},
                add_children=[{"ancestry_id": pkid_anc}]): "held",
-        b.file("update_family", name="i-private-child", family={"gramps_id": fid}, add_children=[{"ancestry_id": priv_kid_anc}]): "held",
-        b.file("update_family", name="j-has-children", family={"gramps_id": fid}, add_children=[{"ancestry_id": ancestor_anc}]): "held",
+        b.file("update_family", name="g-private-child", family={"gramps_id": fid}, add_children=[{"ancestry_id": priv_kid_anc}]): "held",
+        b.file("update_family", name="h-rated-low", family={"gramps_id": fid}, add_children=[{"ancestry_id": low_anc}],
+               citation=cit(confidence=1)): "held",
+        b.file("update_family", name="i-no-citation", family={"gramps_id": fid}, add_children=[{"ancestry_id": bare_anc}],
+               citation=None, confidence=2): "held",
     }
     out = b.run()
     for name, place in names.items():
         eq(b.where(name), place, f"{name}\n{out}")
     f = w.get("families", fam)
-    eq([c["ref"] for c in f["child_ref_list"]], [sis, max_, undated]); eq(len(f["citation_list"]), 1)
-    eq(w.get("people", max_)["parent_family_list"], [fam])
-    assert (ap.UNDO / "a-otto.undo.json").exists(), "an applied link can be undone like any change"
-    has(out, "c-correction.json: changes a record that is already in the tree")
-    has(out, "d-second-family.json: changes a record that is already in the tree")
-    has(out, f"f-young-parents.json: puts a child into {yfid}, where someone may be living (")
-    has(out, "g-married-1910.json: puts a child into F"); has(out, "Hugo Married, born 1968 or earlier)")
-    has(out, "h-private-family.json: puts a child into a private family")
-    has(out, "i-private-child.json: puts a child into"); has(out, "where someone is private (")
-    has(out, "j-has-children.json: changes a record that is already in the tree")
-    has(b.run("--undo", "b-undated"), ": undone")
-    eq([c["ref"] for c in w.get("families", fam)["child_ref_list"]], [sis, max_])
-    eq(w.get("people", undated)["parent_family_list"], [])
+    eq([c["ref"] for c in f["child_ref_list"]], [sis, otto, placed]); eq(len(f["citation_list"]), 3)
+    eq(next(c for c in f["child_ref_list"] if c["ref"] == sis)["frel"], "Adopted")
+    eq(w.get("families", lone_fam)["type"], "Married")
+    assert all((ap.UNDO / f"{n}.undo.json").exists() for n in ("a-otto", "b-second-family", "c-correction", "d-with-set"))
+    has(out, f"e-young-parents.json: about someone who may be living (")
+    has(out, "f-private-family.json: is about a private family"); has(out, "g-private-child.json: about a private record (")
+    has(out, "h-rated-low.json: is rated 1 (low)")
+    has(out, "i-no-citation.json: has no citation, so it stands on the Ancestry tree and is rated 1 (low) at most")
+    # approved, the one with no citation goes in cited to the Ancestry tree
+    b.run("--held"); b.run("--approve", "i-no-citation")
+    eq(b.where("i-no-citation"), "applied")
+    c = w.get("citations", w.get("families", fam)["citation_list"][-1])
+    eq((c["confidence"], c["page"][:19]), (1, "as shown on Ancestr"))
+    eq([a["value"] for a in c["attribute_list"] if a["type"] == "Tier"], ["tree"])
+    eq(w.get("sources", c["source_handle"])["title"], ap.TREE_SOURCE)
+    has(b.run("--undo", "i-no-citation"), ": undone")
+
+
+def test_chris_own_line_waits_for_him(w, b):
+    """Corrections to Chris's record or an ancestor's, and new parents for any of them, wait. Additions about them,
+    and brothers and sisters of his ancestors, go in."""
+    gg, gg_anc = w.person("Great", "Grandfather", "M", born=1850, died=1920)           # no parents in the tree yet
+    gm, gm_anc = w.person("Grand", "Mother", "F", born=1890, died=1960)
+    gp_fam = w.family(gg, None, [gm])
+    dad, dad_anc = w.person("Dad", "Line", "M", born=1920, died=1990)
+    w.family(None, gm, [dad])
+    me, me_anc = w.person("Me", "Line", "M", born=1990)
+    w.family(dad, None, [me])
+    ap.DIRECT_ROOT = w.gid("people", me)
+    old_fa, _ = w.person("Old", "Father", "M", born=1820, died=1890)
+    old_mo, _ = w.person("Old", "Mother", "F", born=1825, died=1895)
+    old_fam = w.family(old_fa, old_mo, []); ofid = w.gid("families", old_fam)
+    sibling, sib_anc = w.person("Great", "Uncle", "M", born=1852, died=1930)              # never anyone's ancestor
+    names = {
+        b.file("update_family", name="a-new-parents", family={"gramps_id": ofid}, add_children=[{"ancestry_id": gg_anc}]): "held",
+        b.file("update_person", name="b-correction", subject={"ancestry_id": gm_anc}, set={"nickname": "Gran"}): "held",
+        b.file("update_family", name="c-set-on-line", family={"gramps_id": w.gid("families", gp_fam)}, set={"type": "Married"}): "held",
+        b.file("update_event", name="d-event", subject={"ancestry_id": gg_anc}, event={"type": "Birth"}, set={"date": "1851"}): "held",
+        b.file("add_event", name="e-addition", subject={"ancestry_id": gg_anc}, event={"type": "Residence", "date": "1900"}): "applied",
+        b.file("update_family", name="f-sibling", family={"gramps_id": w.gid("families", gp_fam)}, add_children=[{"ancestry_id": sib_anc}]): "applied",
+        b.file("add_family", name="g-parents-for-dad", family={"father_ancestry_id": sib_anc, "children_ancestry_ids": [dad_anc]}): "held",
+    }
+    out = b.run()
+    for name, place in names.items():
+        eq(b.where(name), place, f"{name}\n{out}")
+    has(out, "a-new-parents.json: gives "); has(out, "Great Grandfather, on your direct line, new parents")
+    has(out, "b-correction.json: corrects a record on your direct line (")
+    has(out, "c-set-on-line.json: changes F"); has(out, ", a family on your direct line")
+    has(out, "d-event.json: corrects an event on your direct line (")
+    has(out, "g-parents-for-dad.json: gives "); has(out, "Dad Line, on your direct line, new parents")
+    has(b.run("--held"), "rated 2 (normal)")
+    out = b.run("--approve", "all")
+    for name in ("a-new-parents", "b-correction", "c-set-on-line", "d-event", "g-parents-for-dad"):
+        eq(b.where(name), "applied", out)
+
+
+def test_caveats_go_on_the_citation_and_a_family_can_be_cited(w, b):
+    fa, fa_anc = w.person("Cited", "Father", "M", born=1850, died=1920)
+    mo, _ = w.person("Cited", "Mother", "F", born=1852, died=1925)
+    fam = w.family(fa, mo, []); fid = w.gid("families", fam)
+    ev = b.file("add_event", subject={"ancestry_id": fa_anc}, event={"type": "Residence", "date": "1900"}, confidence=3,
+                citation={"source_title": "Test census", "page": "sheet 4", "tier": "compiled"}, caveats=["Ages are off by two.", "Street not legible."])
+    fc = b.file("add_citation", subject=None, family=fid, citation=cit(page="marriage index", confidence=2),
+                caveats="The index has no image.")
+    out = b.run()
+    eq(b.where(ev), "applied", out); eq(b.where(fc), "applied", out)
+    res = w.events_of(fa, "Residence")[0]
+    c = w.get("citations", res["citation_list"][0])
+    eq(c["confidence"], 3)
+    texts = [w.get("notes", h)["text"]["string"] for h in c["note_list"]]
+    assert any(t.startswith("Caveat (karel, ") and t.endswith("Ages are off by two.; Street not legible.") for t in texts), texts
+    eq(all(not w.get("notes", h)["private"] for h in c["note_list"]), True, "caveats are public notes")
+    fcit = w.get("citations", w.get("families", fam)["citation_list"][0])
+    eq(fcit["page"], "marriage index")
+    assert any(w.get("notes", h)["text"]["string"].endswith("The index has no image.") for h in fcit["note_list"])
+    listing = ap.describe(json.loads((ap.APPLIED / f"{ev}.json").read_text()), ap.Tree(ap.Api()))
+    has(listing, "rated 3 (high)"); has(listing, "caveats: Ages are off by two.; Street not legible.")
+
+
+def test_rate_gives_citations_a_tier_confidence_and_caveats(w, b):
+    per, anc = w.person("Rated", "Person", "M", born=1850, died=1910)
+    src = w.make("sources", {"_class": "Source", "title": "Imported index", "author": "", "pubinfo": "", "private": False, "tag_list": []})
+    def citation(page, conf=2, tier=None):
+        h = w.make("citations", {"_class": "Citation", "source_handle": src, "page": page, "confidence": conf, "private": False,
+                                 "tag_list": [], "note_list": [], "media_list": [],
+                                 "attribute_list": [ap.attr("Tier", tier, "SrcAttribute")] if tier else []})
+        p = w.get("people", per); p["citation_list"] = p.get("citation_list", []) + [h]; w.send("PUT", f"people/{per}", json=p)
+        return h
+    c1, c2, c3 = citation("entry 1"), citation("entry 2", tier="index"), citation("entry 3")
+    (ap.INBOX / "scan.png").write_bytes(b"\x89PNG fake")
+    g = lambda h: w.gid("citations", h)
+    good = b.file("rate", ancestry_attached=None, ratings=[
+        {"citation": g(c1), "tier": "index", "confidence": 1, "caveats": "Common name; nothing ties it to him."},
+        {"citation": g(c2), "tier": "record", "confidence": 4, "image": "scan.png", "transcription": "Rated Person, died 1910",
+         "reasoning": "The image shows his name, his wife and the farm."}])
+    bad = {
+        b.file("rate", ratings=[{"citation": "C9999", "tier": "index", "confidence": 2}]): "not found",
+        b.file("rate", ratings=[{"citation": g(c3), "tier": "index", "confidence": 3}]): "too high for tier index",
+        b.file("rate", ratings=[{"citation": g(c3), "tier": "record", "confidence": 4}]): "needs the record's image",
+        b.file("rate", ratings=[{"citation": g(c3), "tier": "index", "confidence": 2}, {"citation": g(c3), "tier": "index", "confidence": 1}]): "rated twice",
+        b.file("rate", ratings=[]): "ratings must be a list",
+        b.file("rate", ratings=[{"citation": g(c3), "tier": "guess", "confidence": 1}]): "tier must be one of",
+    }
+    out = b.run()
+    eq(b.where(good), "applied", out)
+    for name, why in bad.items():
+        eq(b.where(name), "rejected", f"{name}\n{out}"); has(b.reason(name), why)
+    one, two = w.get("citations", c1), w.get("citations", c2)
+    eq((one["confidence"], [a["value"] for a in one["attribute_list"] if a["type"] == "Tier"]), (1, ["index"]))
+    eq((two["confidence"], [a["value"] for a in two["attribute_list"] if a["type"] == "Tier"]), (4, ["record"]))
+    eq(len(two["media_list"]), 1)
+    t1 = [w.get("notes", h)["text"]["string"] for h in one["note_list"]]
+    assert any("rated index, 1 (low). test reason" in t for t in t1) and any(t.endswith("nothing ties it to him.") for t in t1), t1
+    t2 = [w.get("notes", h)["text"]["string"] for h in two["note_list"]]
+    assert any("The image shows his name" in t for t in t2) and any(t.startswith("Transcription (as written)") for t in t2), t2
+    has(out, "rate for 2 citation(s)"); assert (ap.APPLIED / "scan.png").exists()
+    has(b.run("--undo", good), ": undone")
+    eq((w.get("citations", c1)["confidence"], w.get("citations", c2)["confidence"]), (2, 2))
+    eq([a["value"] for a in w.get("citations", c2)["attribute_list"] if a["type"] == "Tier"], ["index"])
 
 
 def test_what_depends_on_a_waiting_person_waits_too(w, b):
@@ -1129,9 +1253,9 @@ def test_refusing_a_proposal(w, b):
 
 def test_a_corrected_file_replaces_the_held_one(w, b):
     per, anc = w.person("Correct", "Me", "M", born=1834)
-    name = b.file("update_person", name="fix-name", subject={"ancestry_id": anc}, set={"surname": "Wrnog"})
+    name = b.file("update_person", name="fix-name", subject={"ancestry_id": anc}, set={"surname": "Wrnog"}, citation=cit(confidence=1))
     b.run(); b.run("--held")
-    b.file("update_person", name="fix-name", subject={"ancestry_id": anc}, set={"surname": "Right"})
+    b.file("update_person", name="fix-name", subject={"ancestry_id": anc}, set={"surname": "Right"}, citation=cit(confidence=1))
     out = b.run("--approve", "all")                         # the approval was for the old text
     lacks(out, "APPLIED"); eq(b.where(name), "held")
     has(b.run("--held"), "Correct Me  →  Correct Right")
@@ -1188,7 +1312,7 @@ def test_update_family(w, b):
     fam = w.family(fa, None, [k1])
     fid = w.gid("families", fam)
     name = b.file("update_family", family={"gramps_id": fid}, set={"mother": {"ancestry_id": mo_anc}, "type": "Married"},
-                  add_children=[{"ancestry_id": a2}], citation=cit())
+                  add_children=[{"ancestry_id": a2}], citation=cit(confidence=1))
     out = b.run(); eq(b.where(name), "held", out)
     listing = b.run("--held")
     has(listing, f"CHANGE FAMILY  {fid}"); has(listing, "mother: "); has(listing, "Anna Suchomel"); has(listing, "Caroline Wacek (1899–)  (by birth)")
@@ -1201,7 +1325,8 @@ def test_update_family(w, b):
 
     # swap father and mother; a parent is never replaced
     stranger, st_anc = w.person("Some", "Stranger", "M", born=1860)
-    swap = b.file("update_family", family={"gramps_id": fid}, set={"father": {"ancestry_id": mo_anc}, "mother": {"ancestry_id": fa_anc}})
+    swap = b.file("update_family", family={"gramps_id": fid}, set={"father": {"ancestry_id": mo_anc}, "mother": {"ancestry_id": fa_anc}},
+                  citation=cit(confidence=1))
     replace = b.file("update_family", family={"gramps_id": fid}, set={"father": {"ancestry_id": st_anc}})
     half = b.file("update_family", family={"gramps_id": fid}, set={"mother": {"ancestry_id": fa_anc}})
     as_child = b.file("update_family", family={"gramps_id": fid}, add_children=[{"ancestry_id": fa_anc}])
@@ -1448,7 +1573,7 @@ def test_update_event(w, b):
     gid = {"gramps_id": w.gid("people", per)}
     was = snapshot(w, [per], [fam], [birth, res1, res2, wedding])
     bad = {
-        b.file("update_event", subject=gid, event={"type": "Birth"}, set={"date": "1866-05-30"}): "citation missing",
+        b.file("update_event", subject=gid, event={"type": "Birth"}, set={"date": "1866-05-30"}, citation=None, confidence=2): "citation missing",
         b.file("update_event", subject=gid, event={"type": "Residence"}, set={"description": "x"}): "has 2 Residence events",
         b.file("update_event", subject=gid, event={"type": "Burial"}, set={"description": "x"}): "has no Burial event",
         b.file("update_event", subject=gid, event="E99999", set={"description": "x"}): "not found",
@@ -1460,11 +1585,11 @@ def test_update_event(w, b):
         b.file("update_event", subject=gid, set={"description": "x"}): "give its Gramps ID",
     }
     main = b.file("update_event", name="100-birth", subject=gid, event={"type": "Birth"},
-                  set={"date": "1866-05-30", "place": "Kutná Hora, Bohemia"}, citation=cit(page="death record"))
+                  set={"date": "1866-05-30", "place": "Kutná Hora, Bohemia"}, citation=cit(page="death record", confidence=1))
     second = b.file("update_event", name="101-residence", subject=gid, event={"type": "Residence", "date": "1910"},
                     set={"description": "on the farm", "private": True})
     third = b.file("update_event", name="102-wedding", family={"gramps_id": w.gid("families", fam)}, event={"type": "Marriage"},
-                   set={"date": "1890-02-11", "date_quality": "about"}, citation=cit(page="register"))
+                   set={"date": "1890-02-11", "date_quality": "about"}, citation=cit(page="register", confidence=1))
     out = b.run()
     for name, why in bad.items():
         eq(b.where(name), "rejected", f"{name}\n{out}"); has(b.reason(name), why)
@@ -1493,7 +1618,7 @@ def test_update_event(w, b):
     # the same again changes nothing and adds no second citation
     again = b.file("update_event", subject=gid, event={"type": "Birth"}, set={"date": "1866-05-30", "place": "Kutná Hora, Bohemia"},
                    citation=cit(page="death record"))
-    b.run(); out = b.approve_all()
+    out = b.run()                                               # rated 2: goes in at once
     has(out, "nothing (already so)"); eq(len(w.get("events", birth)["citation_list"]), 1)
     # and each can be put back
     for name in (again, third, second, main):
@@ -1566,7 +1691,8 @@ def test_add_family_with_the_marriage(w, b):
                                        "marriage": {"date": "1875-12-27", "place": "Manitowoc, Wisconsin"}}, citation=cit())
     bad = {
         b.file("add_family", family={"father_ancestry_id": hu_anc, "marriage": {"date": "1875-12-27"}}, citation=cit()): "needs both partners",
-        b.file("add_family", family={"father_ancestry_id": hu_anc, "mother_ancestry_id": wi_anc, "marriage": {"date": "1875-12-27"}}): "citation missing",
+        b.file("add_family", family={"father_ancestry_id": hu_anc, "mother_ancestry_id": wi_anc, "marriage": {"date": "1875-12-27"}},
+               citation=None, confidence=2): "citation missing",
         b.file("add_family", family={"father_ancestry_id": hu_anc, "mother_ancestry_id": wi_anc, "marriage": {}}, citation=cit()): "needs a date or a place",
         b.file("add_family", family={"father_ancestry_id": hu_anc, "mother_ancestry_id": wi_anc, "marriage": "1875"}, citation=cit()): "must be an object",
     }
@@ -1712,7 +1838,8 @@ def test_a_failed_change_is_rolled_back(w, b):
     k1, k1_anc = w.person("Kid", "Fail", "F", born=1895)
     fam = w.family(fa, None)
     was = snapshot(w, [fa, mo, k1], [fam])
-    name = b.file("update_family", family=w.gid("families", fam), set={"mother": {"ancestry_id": mo_anc}}, add_children=[{"ancestry_id": k1_anc}], citation=cit())
+    name = b.file("update_family", family=w.gid("families", fam), set={"mother": {"ancestry_id": mo_anc}}, add_children=[{"ancestry_id": k1_anc}],
+                  citation=cit(confidence=1))
     b.run(); b.run("--held")
     FAULTS.append(("GET", f"people/{k1}", 500, "boom", 0))  # fails after the family was changed, while the applier checks the result
     out = b.run("--approve", "all")

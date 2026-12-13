@@ -18,6 +18,14 @@
 {% if d and d.text %}<time{% if d.iso %} datetime="{{ d.iso }}"{% endif %}>{{ d.text }}</time>{% else %}<span class="nodate">date unknown</span>{% endif %}
 {%- endmacro %}
 
+{% macro rating(r) -%}
+{% if r.rated %}<span class="conf" title="confidence: {{ r.conf_label }}">{{ r.confidence|dots }} <span class="conflabel">{{ r.conf_label }}</span></span>{% else %}<span class="conf unrated" title="Imported from the family's Ancestry tree; nobody has rated this source yet">not rated yet</span>{% endif %}
+{%- endmacro %}
+
+{% macro caveat(c) -%}
+<p class="caveat"><span class="cvlabel">Caveat</span> {{ c.text|typo }}{% if c.when %} <span class="cvwho">— {{ c.who|capitalize }}, {{ c.when }}</span>{% endif %}</p>
+{%- endmacro %}
+
 {% macro ladder(rows) -%}
 {% if rows %}
 <ol class="ladder">
@@ -25,10 +33,11 @@
   <li class="t-{{ r.tier or 'none' }}">
     <span class="tier">{{ r.tier_label }}</span>
     <span class="src"><a href="/citation/{{ r.citation.id }}/">{% if r.source %}{{ r.source.title }}{% else %}Citation {{ r.citation.id }}{% endif %}</a>{% if r.citation.page %} <span class="page">{{ r.citation.page|typo }}</span>{% endif %}</span>
-    <span class="conf" title="confidence: {{ r.conf_label }}">{{ r.confidence|dots }}</span>
+    {{ rating(r) }}
     {{ stamp(r.citation) }}
     {% if r.has_image %}<span class="img">{% if r.public_image %}image{% else %}image · family login{% endif %}</span>{% endif %}
     {% if r.notes %}<span class="hasnote">{{ r.notes|length }} note{{ 's' if r.notes|length != 1 }}</span>{% endif %}
+    {% for c in r.caveats %}{{ caveat(c) }}{% endfor %}
   </li>
   {% endfor %}
 </ol>
@@ -47,10 +56,11 @@
   <div class="mark">{{ stamp(f.event) }}</div>
   {% if f.citations %}
   {% set top = f.citations[0] %}
-  <div class="topsrc"><span class="tier">{{ top.tier_label }}</span> <a href="/citation/{{ top.citation.id }}/">{% if top.source %}{{ top.source.title|typo }}{% else %}Citation {{ top.citation.id }}{% endif %}</a></div>
+  <div class="topsrc"><span class="tier">{{ top.tier_label }}</span> <a href="/citation/{{ top.citation.id }}/">{% if top.source %}{{ top.source.title|typo }}{% else %}Citation {{ top.citation.id }}{% endif %}</a> {{ rating(top) }}</div>
   {% else %}
-  <div class="topsrc none">No source attached yet</div>
+  <div class="topsrc none">No source attached yet · not rated</div>
   {% endif %}
+  {% if f.caveats %}<div class="caveats">{% for c in f.caveats %}{{ caveat(c) }}{% endfor %}</div>{% endif %}
   {% if f.citations|length > 1 or f.notes or f.media or (f.citations and f.citations[0].notes) %}
   <details class="ev">
     <summary>All evidence · {{ f.citations|length }} source{{ 's' if f.citations|length != 1 }}{% if f.notes %} · {{ f.notes|length }} note{{ 's' if f.notes|length != 1 }}{% endif %}</summary>

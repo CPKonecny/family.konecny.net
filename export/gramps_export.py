@@ -54,8 +54,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-VERSION = "0.4.1"
-SCHEMA_VERSION = "0.4"
+VERSION = "0.5.0"
+SCHEMA_VERSION = "0.5"
+CAVEAT_RE = re.compile(r"^Caveat \(")      # the applier's caveat notes (applier 0.4.0): shown beside the fact
 
 TABLES = [
     "people", "families", "events", "places", "citations",
@@ -1707,6 +1708,8 @@ class Exporter:
                    "text": plain_text(text), "html": styled_to_html(text if isinstance(text, dict) else plain_text(text)),
                    "preformatted": bool(n.get("format")),
                    "change": n.get("change")}
+            if CAVEAT_RE.match(rec["text"]):
+                rec["caveat"] = True
             rec.update(review_of(idx.tags_of(n)))
             rec["tags"] = idx.tags_of(n)
             B["notes"][g] = rec

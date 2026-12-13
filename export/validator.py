@@ -39,11 +39,12 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gramps_export import (Api, ApiError, TABLES, date_obj, name_of, plain_text, tag_names, typestr)  # noqa: E402
 
-VERSION = "0.5.0"
+VERSION = "0.5.1"
 DONE_TAGS = {"reviewed", "ai-validated", "needs-human"}
 QUEUE_TAGS = {"unreviewed", "agent-proposed"}
 VERDICTS = ("supports", "consistent", "partial", "contradicts", "unreadable", "irrelevant")
 TIERS = ("record", "index", "compiled", "tree", "oral", "ai-draft")
+TIER_CAP = {"record": 4, "compiled": 3, "index": 2, "oral": 2, "tree": 1, "ai-draft": 0}   # as the applier: the most each tier may claim
 API_URL = "https://api.anthropic.com/v1"
 # approximate list prices per million tokens, for the running estimate only
 PRICES = {"sonnet": (3.0, 15.0), "haiku": (1.0, 5.0), "opus": (15.0, 75.0)}
@@ -806,6 +807,10 @@ def apply_verdict(api: Api, tree: Tree, c: dict, claims: list, rec: dict, tags: 
     has_tier = any(typestr(a.get("type")) == "Tier" for a in cit.get("attribute_list") or [])
     if rec["tier_suggested"] and not has_tier:
         cit.setdefault("attribute_list", []).append({"type": "Tier", "value": rec["tier_suggested"], "private": False})
+        if rec.get("confidence_suggested") is not None:
+            # nobody had rated it (no tier: an import with Gramps' default confidence), so the validator's rating stands;
+            # a citation Karel rated keeps his rating, and the validator's view of it is in the note above
+            cit["confidence"] = min(int(rec["confidence_suggested"]), TIER_CAP.get(rec["tier_suggested"], 4))
     api.send("PUT", f"citations/{c['handle']}", cit)
     for cl in claims:
         if cl["kind"] == "event":

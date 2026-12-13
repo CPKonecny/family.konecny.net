@@ -5,7 +5,7 @@ Nothing is typed into Gramps by an agent. A researcher writes one JSON file per 
 rejects it, or holds it for Chris. This page is the reference for those files. The applier is the
 judge: if this page and the applier disagree, tell Claude.
 
-Version: applier 0.3.4, 13 December 2026.
+Version: applier 0.4.0, 13 December 2026.
 
 ## Where a file goes, and when
 
@@ -22,28 +22,28 @@ A file in `applied/` is in Gramps at once. The public site shows it after the ni
 
 A file filed again under the same name replaces the one in `held/` and has to be approved again.
 
-## What waits for Chris
+## What goes in, and what waits for Chris
 
-Applied without asking: additions about people born more than 100 years ago or who have died (unless
-they died young: point 3), and putting someone with no parents or children in the tree yet into a family
-of such people.
+Everything goes in at once, with its rating and its caveats written onto the record, except:
 
-Held until Chris approves, however good the source:
-
-1. every **change** to something already in the tree (`update_person`, `update_family`,
-   `update_event`, `merge_family`, `merge_event`, `set_private`), with one exception: an
-   `update_family` that only adds children, when each child has neither parents nor children of their
-   own in the tree yet, and nobody in the family is private or held under point 2 or 3. A child who
-   already has parents, or a correction to a child who is there, still waits; so does a link that gives
-   someone's descendants new ancestors (it extends a line, perhaps Chris's own);
-2. anything about a **private** person, or someone who **may be living**: no death, burial or
-   cremation in the tree (an undated one counts), and born in the last 100 years. With no birth date the
-   applier works out the latest year they can have been born from any dated event of their own, of a
+1. **Living people.** Anything about a private person, or someone who may be living: no death, burial
+   or cremation in the tree (an undated one counts), and born in the last 100 years. With no birth date
+   the applier works out the latest year they can have been born from any dated event of their own, of a
    family they head, of their children, partner or parents (research notes do not count); with nothing
-   to go on, they count as living;
-3. anything about someone born in the last 100 years who **died before 50**: Chris decides on young
-   deaths. File them `"private": true` as before (see the rules below); this is the backstop;
-4. anything that depends on a person whose own `add_person` is waiting.
+   to go on, they count as living. Also anyone born in the last 100 years who died before 50 (Chris
+   decides on young deaths; file them `"private": true` as before, this is the backstop), anything that
+   makes a record private or public (`set_private`, `"private"` in a `set`), and a private person or
+   family filed new.
+2. **Low confidence.** A claim rated 0 (very low) or 1 (low). A claim with no `citation` stands on the
+   Ancestry tree and counts as 1 at most, so it always waits; approved, it goes in cited to the source
+   "Konecny Family Tree (Ancestry)", tier `tree`. Evidence for a fact that is already there
+   (`add_citation`, `add_media`, `add_note`) and `rate` do not wait for being low: they add no claim.
+3. **Merges**: `merge_family`, `merge_event`.
+4. **Chris's own line** (him and every ancestor of his in the tree): a correction to a record of his or
+   an ancestor's (`update_person`, `update_event`, `update_family` with `set`), and anything that gives
+   him or an ancestor new parents (`add_children` or `add_family` with an ancestor as the child).
+   Additions about them go in: events, citations, notes, and their brothers, sisters and other marriages.
+5. Anything that depends on a person whose own `add_person` is waiting.
 
 The applier looks at held files again at every run, so a file that no longer needs Chris is applied at
 the next run without his approval.
@@ -67,6 +67,8 @@ Proposals that change the same record are marked there to be read together.
 | keep a person, family, event or note off the public site (`set_private`) | `set_private`; for something new, `"private": true` in the `add_…` file |
 | show a child under 18 without their name | nothing: give their birth year, and the applier tags them `minor` |
 | record a marriage | `family.marriage` in `add_family`, or `add_event` with type `Marriage` |
+| rate a citation that is there, or correct its tier (`rate_citation`, `set_confidence`) | `rate` |
+| cite who belongs to a family (the source for the links) | `add_citation` with `family` |
 
 Two things cannot be asked for: taking a parent out of a family, and deleting a person. Write those to
 Chris as a question.
@@ -80,9 +82,23 @@ Chris as a question.
   "action": "add_event",
   "ancestry_attached": true,
   "reasoning": "What the record says and why it is this person.",
+  "confidence": 2,
+  "caveats": "What could make this wrong, in a sentence or two (optional).",
   "conflicts": "Optional: what disagrees with it."
 }
 ```
+
+**Every claim is rated.** `add_person`, `add_family`, `add_event`, `update_person`, `update_family` and
+`update_event` carry a confidence, 0-4, how sure you are of the claim as a whole (the record and that it
+is this person): 0 very low, 1 low, 2 normal, 3 high, 4 very high. Give it once: as `confidence` on the
+file, or as the citation's `confidence` (if both are given they must agree). It may not be higher than
+the citation's tier allows (below). A claim with no rating is rejected.
+
+**Caveats** are what a reader should know before relying on it: a name spelled differently, an age that
+is off, a household that could be a different family, a link that rests on one record. They are written
+onto the citation as a public note beginning "Caveat" and shown beside the fact on the public site, so
+write them for the family: plain words, no names of living people (a caveat that names one is held back
+from the site, like any note). `caveats` may be one text or a list of texts.
 
 `ancestry_attached` must be `true`: the Ancestry tree already shows what the file asks for. For a
 repair of something that is wrong only in Gramps, `true` means Ancestry already shows it correctly.
@@ -213,6 +229,7 @@ one is made. With no children listed, the file simply records the couple and the
 
 ```json
 {"action": "add_citation", "subject": {"ancestry_id": "…"}, "event_gramps_id": "E1556", "citation": { }}
+{"action": "add_citation", "family": "F0155", "citation": { }, "caveats": "…"}
 ```
 
 ```json
@@ -224,11 +241,32 @@ one is made. With no children listed, the file simply records the couple and the
 {"action": "add_media", "subject": {"ancestry_id": "…"}, "citation": {"image": "stone.png", "…": "…"}}
 ```
 
-Without `event_gramps_id` the citation goes on the person. `note` may also be plain text. A research
+Without `event_gramps_id` the citation goes on the person; with `family` (and no subject) it goes on
+the family: the source for who belongs to it. `note` may also be plain text. A research
 note with `"tier": "ai-draft"` and no citation, event or media is the one kind of file that may have
 `"ancestry_attached": false`.
 
-## Changes (held for Chris, except plain child links: see above)
+## Changes
+
+A change goes in at once like anything else, unless it falls under one of the points above, and leaves
+`undo/NAME.undo.json` so that Chris can put it back.
+
+### rate
+
+A new tier, confidence and caveats for citations that are already in the tree: the rating pass. Up to
+100 in one file; it never waits for Chris, because it claims nothing.
+
+```json
+{"action": "rate", "reasoning": "Why, for all of them (each may give its own).", "ratings": [
+  {"citation": "C0001", "tier": "index", "confidence": 2, "caveats": "Index only; no image seen."},
+  {"citation": "C0002", "tier": "record", "confidence": 4, "image": "c0002.png",
+   "transcription": "the words as written", "reasoning": "The image names him, his wife and the farm."}]}
+```
+
+`tier` and `confidence` follow the same table as a citation's. `record` needs the record's image: on
+the citation already, or as `image` (a file in the inbox beside the proposal). A transcription or an
+image also lets the validator check the citation. `ancestry_attached` is not needed.
+
 
 ### update_person
 
@@ -377,6 +415,22 @@ Gramps IDs; a person may also be given as `{"ancestry_id": "…"}`. Only what is
   anything in `content/`. The export holds back Gramps text that names one, and the site leaves out
   a story section or research card that does.
 * One batch per household, so that Chris can read what he is approving.
+
+## The rating pass (from 13 December 2026, before new research)
+
+Every entry on the site is to carry a rating. `python3 tools/rating_worklist.py --csv worklist.csv`
+lists what has none, Chris's own line first, nearest generation first:
+
+* `rate`: a citation with no tier, imported from the Ancestry tree with Gramps' default confidence.
+  Open the record on Ancestry and rate it in a `rate` file, with the transcription, and the image when
+  the tier is `record`.
+* `cite-fact`: a fact on the site with no citation. `add_citation` on its event with the record that
+  shows it; with no record, the Ancestry tree itself (`"tier": "tree"`, confidence 1 at most) and a
+  caveat that says so.
+* `cite-family`: a family with no source for who belongs to it. `add_citation` with `family`.
+
+Citations that already have a tier and an image or transcription are the validator's: Chris runs it
+over them, and it rates those nobody had rated.
 
 ## Checking the tree
 
