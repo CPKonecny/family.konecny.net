@@ -939,13 +939,20 @@ def test_living_or_recent_people_wait_and_old_ones_do_not(w, b):
     nodates, nodates_anc = w.person("No", "Dates", "F", born=None)
     kid_of_nodates, _ = w.person("Child", "Dates", "M", born=1890)
     w.family(None, nodates, [kid_of_nodates])
-    recent, recent_anc = w.person("Born", "Lately", "F", born=1958, died=2018)
+    lately, lately_anc = w.person("Died", "Lately", "F", born=1958, died=2018)       # died at 60: no longer waits
+    alive, alive_anc = w.person("Born", "Lately", "M", born=1958)                     # no death in the tree: may be living
+    young, young_anc = w.person("Died", "Young", "F", born=1984, died=2002)          # died at 18: Chris decides
     priv, priv_anc = w.person("Private", "Person", "M", born=1800, private=True)
     undated, undated_anc = w.person("Nothing", "Known", "M", born=None)
+    gp, gp_anc = w.person("Grand", "Parent", "M", born=1900, died=1970)
     names = {
         b.file("add_event", subject={"ancestry_id": old_anc}, event={"type": "Death", "date": "1910"}, citation=cit()): "applied",
         b.file("add_event", subject={"ancestry_id": nodates_anc}, event={"type": "Death", "date": "1925"}, citation=cit()): "applied",
-        b.file("add_event", subject={"ancestry_id": recent_anc}, event={"type": "Burial", "date": "2018"}, citation=cit()): "held",
+        b.file("add_event", subject={"ancestry_id": lately_anc}, event={"type": "Burial", "date": "2018"}, citation=cit()): "applied",
+        b.file("add_note", subject={"ancestry_id": alive_anc}, note="x"): "held",
+        # a death for someone the site shows as living: Chris sees it first, because it puts them on the site in full
+        b.file("add_event", subject={"ancestry_id": alive_anc}, event={"type": "Death", "date": "2020"}, citation=cit()): "held",
+        b.file("add_note", subject={"ancestry_id": young_anc}, note="x"): "held",
         b.file("add_note", subject={"ancestry_id": priv_anc}, note="x"): "held",
         b.file("add_note", subject={"ancestry_id": undated_anc}, note="x"): "held",
         b.file("add_person", person=new_person(anc_id(), "Grand", "Child", birth={"date": "1990"}),
@@ -953,7 +960,14 @@ def test_living_or_recent_people_wait_and_old_ones_do_not(w, b):
         b.file("add_person", person=new_person(anc_id(), "Old", "Child", birth={"date": "1880"}),
                relations={"father_ancestry_id": old_anc}): "applied",
         b.file("add_person", person=new_person(anc_id(), "Undated", "Child"), relations={"father_ancestry_id": old_anc}): "applied",
-        b.file("add_person", person=new_person(anc_id(), "Undated", "Spouse", "F"), relations={"spouse_ancestry_id": recent_anc}): "held",
+        b.file("add_person", person=new_person(anc_id(), "Undated", "Spouse", "F"), relations={"spouse_ancestry_id": lately_anc}): "held",
+        # new people who have died: born 1931, died 2004 goes in; died at 15 waits; a death with no birth goes in
+        b.file("add_person", person=new_person(anc_id(), "Died", "Old", birth={"date": "1931"}, death={"date": "2004-03-02"}),
+               relations={"father_ancestry_id": gp_anc}): "applied",
+        b.file("add_person", person=new_person(anc_id(), "Died", "Child", birth={"date": "1990"}, death={"date": "2005"}),
+               relations={"father_ancestry_id": lately_anc}): "held",
+        b.file("add_person", person=new_person(anc_id(), "Death", "Only", death={"date": "1995", "place": "Two Rivers"}),
+               relations={"father_ancestry_id": gp_anc}): "applied",
     }
     # someone with no dates and no relatives yet, filed as the mother of people born in the 1880s, is not recent …
     mary, mary_anc = w.person("Mary", "Weihler", "F", born=None)
@@ -969,7 +983,95 @@ def test_living_or_recent_people_wait_and_old_ones_do_not(w, b):
     out = b.run()
     for name, place in names.items():
         eq(b.where(name), place, f"{name}\n{out}")
-    has(out, "about someone living or recent"); has(out, "about a private record"); has(out, "adds someone living or recent")
+    has(out, "about someone who may be living (I"); has(out, "Born Lately, born 1958)")
+    has(out, "about someone who died young ("); has(out, "Died Young, 1984–2002)")
+    has(out, "about someone who may be living: nothing dates them ("); has(out, "about a private record")
+    has(out, "adds someone who may be living (Grand Child, born 1990)"); has(out, "adds someone who died young (Died Child, 1990–2005)")
+
+
+def test_people_with_no_birth_are_dated_by_any_event(w, b):
+    """Parents with no dates of their own whose son has only an occupation in 1840 and a death in 1870 are not
+    recent; nor is someone with only a census of 1920, or a man whose family has a residence of 1915. "After 1920"
+    may be 1930, and a research note dates nobody."""
+    adam, adam_anc = w.person("Adam", "Oldline", "M", born=None)
+    eva, eva_anc = w.person("Eva", "Oldline", "F", born=None)
+    son, _ = w.person("Jan", "Oldline", "M", born=None, died=1870, events=[w.event("Occupation", (1840,))])
+    w.family(adam, eva, [son])
+    census, census_anc = w.person("Census", "Only", "F", born=None, events=[w.event("Residence", (1920, 4, 1))])
+    after, after_anc = w.person("After", "Twenty", "F", born=None, events=[w.event("Residence", (1920,), modifier=2)])
+    noted, noted_anc = w.person("Research", "Only", "M", born=None, events=[w.event("Research Note", (1900,))])
+    head, head_anc = w.person("Family", "Head", "M", born=None)
+    w.family(head, None, [], event_ref_list=[{"_class": "EventRef", "ref": w.event("Residence", (1915,)), "role": "Family", "private": False}])
+    old_dead, old_dead_anc = w.person("Undated", "Death", "M", born=1930, events=[w.event("Death")])     # died, we don't know when
+    young_dead, young_dead_anc = w.person("Undated", "Young", "F", born=2000, events=[w.event("Death")])  # young, whenever it was
+    names = {
+        b.file("add_note", subject={"ancestry_id": a}, note="x"): place for a, place in (
+            (adam_anc, "applied"), (eva_anc, "applied"), (census_anc, "applied"), (head_anc, "applied"),
+            (old_dead_anc, "applied"), (after_anc, "held"), (noted_anc, "held"), (young_dead_anc, "held"))
+    }
+    out = b.run()
+    for name, place in names.items():
+        eq(b.where(name), place, f"{name}\n{out}")
+    has(out, "After Twenty, born 1930 or earlier)"); has(out, "Research Only)"); has(out, "Undated Young, 2000–?)")
+    # a new child of the undated couple, with no dates of their own: dated through the brother as well
+    kid = b.file("add_person", person=new_person(anc_id(), "Lena", "Oldline", "F"),
+                 relations={"father_ancestry_id": adam_anc, "mother_ancestry_id": eva_anc})
+    out = b.run(); eq(b.where(kid), "applied", out)
+
+
+def test_a_child_with_no_parents_yet_goes_into_an_old_family_without_approval(w, b):
+    fa, _ = w.person("Karl", "Linker", "M", born=1854, died=1926)
+    mo, _ = w.person("Rosa", "Linker", "F", born=1860, died=1930)
+    sis, sis_anc = w.person("Ida", "Linker", "F", born=1884, died=1940)
+    fam = w.family(fa, mo, [sis]); fid = w.gid("families", fam)
+    max_, max_anc = w.person("Otto", "Linker", "M", born=1901, died=1972)                # in the tree, no parents yet
+    undated, undated_anc = w.person("Undated", "Linker", "M", born=None)                 # dated only by these parents
+    placed, placed_anc = w.person("Has", "Parents", "M", born=1890, died=1950)
+    w.family(w.person("Other", "Father", "M", born=1860, died=1920)[0], None, [placed])
+    yfa, _ = w.person("Young", "Father", "M", born=1950)
+    ymo, _ = w.person("Young", "Mother", "F", born=1955)
+    yfam = w.family(yfa, ymo, []); yfid = w.gid("families", yfam)
+    ykid, ykid_anc = w.person("Undated", "Son", "M", born=None)
+    wed, _ = w.person("Emil", "Married", "M", born=None, died=None)
+    wed_fam = w.family(wed, None, [], event_ref_list=[{"_class": "EventRef", "ref": w.event("Marriage", (1910, 10, 3)),
+                                                       "role": "Family", "private": False}])
+    wkid, wkid_anc = w.person("Hugo", "Married", "M", born=None)
+    pfam = w.family(w.person("Private", "Father", "M", born=1850, died=1920)[0], None, [], private=True)
+    pkid, pkid_anc = w.person("Child", "Ofprivate", "M", born=1880, died=1950)
+    priv_kid, priv_kid_anc = w.person("Private", "Child", "M", born=1890, died=1960, private=True)
+    ancestor, ancestor_anc = w.person("Has", "Children", "M", born=1899, died=1954)        # linking him adds a generation
+    w.family(ancestor, None, [w.person("His", "Daughter", "F", born=1926, died=2009)[0]])
+    names = {
+        b.file("update_family", name="a-otto", family={"gramps_id": fid}, add_children=[{"ancestry_id": max_anc}], citation=cit()): "applied",
+        b.file("update_family", name="b-undated", family={"gramps_id": fid}, add_children=[{"ancestry_id": undated_anc}]): "applied",
+        b.file("update_family", name="c-correction", family={"gramps_id": fid}, add_children=[{"ancestry_id": sis_anc, "rel": "Adopted"}]): "held",
+        b.file("update_family", name="d-second-family", family={"gramps_id": fid}, add_children=[{"ancestry_id": placed_anc, "rel": "Adopted"}]): "held",
+        b.file("update_family", name="e-with-set", family={"gramps_id": yfid}, set={"type": "Married"}): "held",
+        b.file("update_family", name="f-young-parents", family={"gramps_id": yfid}, add_children=[{"ancestry_id": ykid_anc}]): "held",
+        b.file("update_family", name="g-married-1910", family={"gramps_id": w.gid("families", wed_fam)},
+               add_children=[{"ancestry_id": wkid_anc}]): "held",
+        b.file("update_family", name="h-private-family", family={"gramps_id": w.gid("families", pfam)},
+               add_children=[{"ancestry_id": pkid_anc}]): "held",
+        b.file("update_family", name="i-private-child", family={"gramps_id": fid}, add_children=[{"ancestry_id": priv_kid_anc}]): "held",
+        b.file("update_family", name="j-has-children", family={"gramps_id": fid}, add_children=[{"ancestry_id": ancestor_anc}]): "held",
+    }
+    out = b.run()
+    for name, place in names.items():
+        eq(b.where(name), place, f"{name}\n{out}")
+    f = w.get("families", fam)
+    eq([c["ref"] for c in f["child_ref_list"]], [sis, max_, undated]); eq(len(f["citation_list"]), 1)
+    eq(w.get("people", max_)["parent_family_list"], [fam])
+    assert (ap.UNDO / "a-otto.undo.json").exists(), "an applied link can be undone like any change"
+    has(out, "c-correction.json: changes a record that is already in the tree")
+    has(out, "d-second-family.json: changes a record that is already in the tree")
+    has(out, f"f-young-parents.json: puts a child into {yfid}, where someone may be living (")
+    has(out, "g-married-1910.json: puts a child into F"); has(out, "Hugo Married, born 1968 or earlier)")
+    has(out, "h-private-family.json: puts a child into a private family")
+    has(out, "i-private-child.json: puts a child into"); has(out, "where someone is private (")
+    has(out, "j-has-children.json: changes a record that is already in the tree")
+    has(b.run("--undo", "b-undated"), ": undone")
+    eq([c["ref"] for c in w.get("families", fam)["child_ref_list"]], [sis, max_])
+    eq(w.get("people", undated)["parent_family_list"], [])
 
 
 def test_what_depends_on_a_waiting_person_waits_too(w, b):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""apply_proposals.py  v0.3.3  (2026-11-23)
+"""apply_proposals.py  v0.3.4  (2026-12-13)
 
 Promotes Karel's proposal files into the Gramps master, and applies validator verdicts.
 
@@ -25,8 +25,12 @@ Changes to what is already in the tree: update_person, update_family, update_eve
 set_private.
 
 What is never applied without Chris's approval (it goes to held/ and waits):
-  * every change action;
-  * anything about a private person, or a person who is living or was born in the last 100 years;
+  * every change action, except an update_family that only puts people who have neither parents nor children
+    in the tree yet into a family that is there, when nobody in that family is private or held by the next points;
+  * anything about a private person, or someone who may be living: no death, burial or cremation in the tree,
+    and born in the last 100 years or with nothing at all to date them (any dated event of their own, of a family
+    they head, of their children, partner or parents counts);
+  * anything about someone born in the last 100 years who died before 50 (Chris decides on young deaths);
   * anything that depends on a person whose own proposal is waiting.
 An approval is tied to the exact content of the file and is kept outside the proposals folder, so a
 proposal that is edited after it was approved has to be approved again.
@@ -72,13 +76,15 @@ from pathlib import Path
 
 import requests
 
-VERSION = "0.3.3"
+VERSION = "0.3.4"
 BASE = os.environ.get("GRAMPS_API", "http://127.0.0.1:5055/api")
 HERE = Path(__file__).resolve().parent
 APPROVALS = Path(os.environ.get("APPLIER_APPROVALS", os.path.expanduser("~/.config/family-site/approved-proposals.txt")))
 LOCK = Path(os.environ.get("APPLIER_LOCK", os.path.expanduser("~/.cache/family-site/applier.lock")))
 DRY = ONE = False
-RECENT_YEARS = 100          # born this recently (or with nothing to date them): Chris approves first
+RECENT_YEARS = 100          # born this recently and no death in the tree (or nothing to date them): Chris approves first
+YOUNG_DEATH_AGE = 50        # born within RECENT_YEARS and died before this age: Chris approves first too
+NOT_A_LIFE_EVENT = re.compile(r"(?i)research|note|^_")      # event types that say nothing about when someone lived
 
 AGENT_TAGS = {"karel": ["agent-karel", "agent-proposed"], "validator": ["agent-validator"]}
 MINOR_TAG = "minor"         # set by the applier from birth dates; the export shows these people as "Living child"
@@ -517,36 +523,83 @@ class Tree:
                 out.append(event_ymd(ev)[0])
         return out
 
+    def lived_by(self, obj):
+        """For each dated life event of a person or family (any type but research notes and the like), the latest
+        year its date allows: whoever it belongs to was born by then. "About" allows two years more, "after" ten."""
+        out = []
+        for ref in obj.get("event_ref_list", []):
+            ev = self.events_h.get(ref["ref"])
+            if not ev or NOT_A_LIFE_EVENT.search(tname(ev)):
+                continue
+            day = latest_birth_of(ev.get("date"))
+            if day:
+                out.append(day.year)
+        return out
+
+    def own(self, person, kinds):
+        """Years of the person's own events of these types (role Primary, as the site and the minors rule count
+        them), and whether there is any such event, dated or not."""
+        years, found = [], False
+        for ref in person.get("event_ref_list") or []:
+            if tname({"type": ref.get("role")}) not in ("", "Primary"):
+                continue
+            ev = self.events_h.get(ref.get("ref"))
+            if ev and tname(ev) in kinds:
+                found = True
+                if event_ymd(ev)[0]:
+                    years.append(event_ymd(ev)[0])
+        return years, found
+
     def latest_birth(self, person, also=()):
         """The latest year this person can have been born in, from their own dates or their nearest relatives';
         None if there is nothing to go on. also: further limits that the proposal in hand implies."""
         born = self.years(person, {"Birth", "Baptism", "Christening"})
         if born:
             return min(born)
-        limits = list(also) + self.years(person, {"Death", "Burial", "Cremation", "Probate"})
+        limits = list(also) + self.years(person, {"Death", "Burial", "Cremation", "Probate"}) + self.lived_by(person)
         for fh in person.get("family_list", []):
             fam = self.fam_h.get(fh) or {}
             limits += [y - 12 for y in self.years(fam, {"Marriage", "Marriage Banns", "Marriage License", "Engagement", "Divorce"})]
+            limits += self.lived_by(fam)                # any other dated event of the family: they were alive then
             for c in fam.get("child_ref_list", []):
                 kid = self.people_h.get(c["ref"]) or {}
-                limits += [y - 12 for y in self.years(kid, {"Birth", "Baptism", "Christening"})]
+                limits += [y - 12 for y in self.years(kid, {"Birth", "Baptism", "Christening"}) + self.lived_by(kid)]
             for h in (fam.get("father_handle"), fam.get("mother_handle")):
                 if h and h != person["handle"]:
-                    limits += [y + 40 for y in self.years(self.people_h.get(h) or {}, {"Birth", "Baptism", "Christening"})]
+                    other = self.people_h.get(h) or {}
+                    limits += [y + 40 for y in self.years(other, {"Birth", "Baptism", "Christening"}) + self.lived_by(other)]
         for fh in person.get("parent_family_list", []):
             fam = self.fam_h.get(fh) or {}
             for h in (fam.get("father_handle"), fam.get("mother_handle")):
                 par = self.people_h.get(h) or {}
-                limits += [y + 70 for y in self.years(par, {"Birth", "Baptism", "Christening"})]
+                limits += [y + 70 for y in self.years(par, {"Birth", "Baptism", "Christening"}) + self.lived_by(par)]
                 limits += [y + 1 for y in self.years(par, {"Death", "Burial", "Cremation"})]
         return min(limits) if limits else None
 
-    def recent(self, person, also=()):
-        """True for someone Chris may know or know of: private, or possibly born in the last RECENT_YEARS years."""
+    def why_recent(self, person, also=()):
+        """Why a proposal about this person waits for Chris, in words that follow "someone who", or None.
+        Private; may be living (no death, burial or cremation in the tree, and born in the last RECENT_YEARS years
+        or nothing to date them); or born in the last RECENT_YEARS years and died before YOUNG_DEATH_AGE."""
+        label = person_label(person)
         if person.get("private"):
-            return True
+            return f"is private ({label})"
+        cutoff = date.today().year - RECENT_YEARS
+        died, dead = self.own(person, DEATHLIKE)
+        if dead:                                        # dated or not, as Gramps and the public site count it
+            born, _ = self.own(person, BIRTHLIKE)
+            if born and min(born) >= cutoff and (min(died) if died else date.today().year) - min(born) < YOUNG_DEATH_AGE:
+                return f"died young ({label}, {min(born)}–{min(died) if died else '?'})"
+            return None
         born = self.latest_birth(person, also)
-        return born is None or born >= date.today().year - RECENT_YEARS
+        if born is None:
+            return f"may be living: nothing dates them ({label})"
+        if born >= cutoff:
+            return f"may be living ({label}, born {born}{'' if self.years(person, set(BIRTHLIKE)) else ' or earlier'})"
+        return None
+
+    def recent(self, person, also=()):
+        """True for someone Chris approves proposals about first (see why_recent)."""
+        return bool(self.why_recent(person, also))
 
     def place_text(self, handle):
         return self.place_names.get(handle, "") if handle else ""
@@ -1288,21 +1341,33 @@ def validate(p, tree, batch_ids=None, batch_links=frozenset()):
 
 # ---------- approval ----------
 def new_person_recent(p, tree):
-    """The same question as Tree.recent, for a person who is not in the tree yet."""
+    """The same question as Tree.why_recent, for a person who is not in the tree yet: why the proposal waits for
+    Chris, in words that follow "someone who", or None."""
     pe, rel = p.get("person") or {}, p.get("relations") or {}
+    name = " ".join(str(x) for x in (pe.get("first_name"), pe.get("surname") or pe.get("married_surname")) if x)
     if pe.get("private"):
-        return True
+        return f"is private ({name})"
+    cutoff = date.today().year - RECENT_YEARS
     born = (date_key((pe.get("birth") or {}).get("date")) or (0,))[0]
+    death = pe.get("death") or {}
+    if death.get("date") or death.get("place"):         # the applier will make a death event: they have died
+        died = (date_key(death.get("date")) or (0,))[0]
+        if born and born >= cutoff and (died or date.today().year) - born < YOUNG_DEATH_AGE:
+            return f"died young ({name}, {born}–{died or '?'})"
+        return None
     if born:
-        return born >= date.today().year - RECENT_YEARS
-    limits = [y for y in ((date_key((pe.get("death") or {}).get("date")) or (0,))[0],) if y]
+        return f"may be living ({name}, born {born})" if born >= cutoff else None
+    limits = []
     for k, add in (("father_ancestry_id", 70), ("mother_ancestry_id", 70), ("spouse_ancestry_id", 40)):
         other = tree.find(str(rel.get(k) or ""))
         if other:
-            limits += [y + add for y in tree.years(other, {"Birth", "Baptism", "Christening"})]
+            latest = tree.latest_birth(other)
+            limits += [latest + add] if latest else []
             if add == 70:
                 limits += [y + 1 for y in tree.years(other, {"Death", "Burial", "Cremation"})]
-    return not limits or min(limits) >= date.today().year - RECENT_YEARS
+    if not limits:
+        return f"may be living: nothing dates them ({name})"
+    return f"may be living ({name}, born {min(limits)} or earlier)" if min(limits) >= cutoff else None
 
 
 def people_touched(p, tree):
@@ -1334,19 +1399,59 @@ def people_touched(p, tree):
     return out
 
 
+def plain_child_link(p, tree):
+    """For an update_family that does nothing but put people who have neither parents nor children in the tree
+    yet into a family that is there: (the family, its people with the limits on their year of birth that the
+    link implies). None for any other change, which always waits for Chris: a parent filled in or swapped,
+    privacy or type, a relationship corrected, a second family for someone, merges, and a link that gives
+    someone's descendants new ancestors (it extends a line, perhaps Chris's own)."""
+    if p.get("action") != "update_family" or p.get("set") or not p.get("add_children"):
+        return None
+    fam, _ = tree.find_family(p.get("family"))
+    kids = [tree.find(c) for c in p["add_children"]]
+    if not fam or not all(kids):
+        return None
+    have = {r["ref"] for r in fam.get("child_ref_list", [])}
+    has_children = lambda x: any((tree.fam_h.get(fh) or {}).get("child_ref_list") for fh in x.get("family_list", []))
+    if any(k["handle"] in have or k.get("parent_family_list") or has_children(k) for k in kids):
+        return None
+    parents = [x for x in (tree.people_h.get(h) for h in (fam.get("father_handle"), fam.get("mother_handle")) if h) if x]
+    others = [x for x in (tree.people_h.get(h) for h in have) if x]
+    out = [(par, [y - 12 for k in kids for y in tree.years(k, {"Birth", "Baptism", "Christening"}) + tree.lived_by(k)])
+           for par in parents]
+    for k in kids:
+        lim = [b + 70 for b in (tree.latest_birth(par) for par in parents) if b]
+        lim += [y + 1 for par in parents for y in tree.years(par, {"Death", "Burial", "Cremation"})]
+        out.append((k, lim))
+    return fam, out + [(x, []) for x in others]
+
+
 def needs_approval(p, tree):
     """Why Chris has to approve this proposal first, or None if it may be applied as it is."""
     if p.get("action") in CHANGES:
-        return "changes a record that is already in the tree"
+        link = plain_child_link(p, tree)
+        if not link:
+            return "changes a record that is already in the tree"
+        fam, people = link
+        if fam.get("private"):
+            return f"puts a child into a private family ({fam.get('gramps_id')})"
+        for person, limits in people:
+            why = tree.why_recent(person, limits)
+            if why:
+                return f"puts a child into {fam.get('gramps_id')}, where someone {why}"
+        return None
     if p.get("action") == "add_person" and (p.get("person") or {}).get("private"):
         return "adds a private person"
     for person, limits in people_touched(p, tree):
         if person.get("private"):
             return f"about a private record ({person_label(person)})"
-        if tree.recent(person, limits):
-            return f"about someone living or recent ({person_label(person)})"
-    if p.get("action") == "add_person" and new_person_recent(p, tree):
-        return "adds someone living or recent"
+        why = tree.why_recent(person, limits)
+        if why:
+            return f"about someone who {why}"
+    if p.get("action") == "add_person":
+        why = new_person_recent(p, tree)
+        if why:
+            return f"adds someone who {why}"
     return None
 
 

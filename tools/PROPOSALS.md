@@ -5,7 +5,7 @@ Nothing is typed into Gramps by an agent. A researcher writes one JSON file per 
 rejects it, or holds it for Chris. This page is the reference for those files. The applier is the
 judge: if this page and the applier disagree, tell Claude.
 
-Version: applier 0.3.3, 23 November 2026.
+Version: applier 0.3.4, 13 December 2026.
 
 ## Where a file goes, and when
 
@@ -24,16 +24,29 @@ A file filed again under the same name replaces the one in `held/` and has to be
 
 ## What waits for Chris
 
-Applied without asking: additions about people who are long dead.
+Applied without asking: additions about people born more than 100 years ago or who have died (unless
+they died young: point 3), and putting someone with no parents or children in the tree yet into a family
+of such people.
 
 Held until Chris approves, however good the source:
 
 1. every **change** to something already in the tree (`update_person`, `update_family`,
-   `update_event`, `merge_family`, `merge_event`, `set_private`);
-2. anything about a **private** person, or a person who is **living or was born in the last 100
-   years**. With no birth date the applier estimates from the death date and from the dates of
-   parents, partner, children and marriage; with nothing to go on, the person counts as recent;
-3. anything that depends on a person whose own `add_person` is waiting.
+   `update_event`, `merge_family`, `merge_event`, `set_private`), with one exception: an
+   `update_family` that only adds children, when each child has neither parents nor children of their
+   own in the tree yet, and nobody in the family is private or held under point 2 or 3. A child who
+   already has parents, or a correction to a child who is there, still waits; so does a link that gives
+   someone's descendants new ancestors (it extends a line, perhaps Chris's own);
+2. anything about a **private** person, or someone who **may be living**: no death, burial or
+   cremation in the tree (an undated one counts), and born in the last 100 years. With no birth date the
+   applier works out the latest year they can have been born from any dated event of their own, of a
+   family they head, of their children, partner or parents (research notes do not count); with nothing
+   to go on, they count as living;
+3. anything about someone born in the last 100 years who **died before 50**: Chris decides on young
+   deaths. File them `"private": true` as before (see the rules below); this is the backstop;
+4. anything that depends on a person whose own `add_person` is waiting.
+
+The applier looks at held files again at every run, so a file that no longer needs Chris is applied at
+the next run without his approval.
 
 Chris sees a description that the applier writes from the file and from Gramps, not the researcher's
 summary. Never describe to Chris what a held proposal does from memory: quote `held/_WAITING.txt`.
@@ -215,7 +228,7 @@ Without `event_gramps_id` the citation goes on the person. `note` may also be pl
 note with `"tier": "ai-draft"` and no citation, event or media is the one kind of file that may have
 `"ancestry_attached": false`.
 
-## Changes (always held for Chris)
+## Changes (held for Chris, except plain child links: see above)
 
 ### update_person
 

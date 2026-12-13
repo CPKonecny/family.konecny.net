@@ -3,6 +3,7 @@
 
     cd ~/gramps-tools/family-site
     python3 tools/apply_update.py site-update-10          # finds site-update-10.bundle on the Backup share
+                                                          # (family-history/_archive/site-updates first, then the root)
     python3 tools/apply_update.py /path/to/update.bundle
     python3 tools/apply_update.py site-update-10 --no-push
 
@@ -22,7 +23,8 @@ import os
 import subprocess
 import sys
 
-SEARCH = ["/mnt/bulk8/Archive/Backup", "/mnt/bulk8/Archive", os.path.expanduser("~")]
+SEARCH = ["/mnt/bulk8/Archive/Backup/family-history/_archive/site-updates",      # where bundles are saved from 28 Nov 2026
+          "/mnt/bulk8/Archive/Backup", "/mnt/bulk8/Archive", os.path.expanduser("~")]
 DEPLOY_KEY = os.path.expanduser("~/.ssh/family_site_deploy")
 
 
