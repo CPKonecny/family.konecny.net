@@ -52486,6 +52486,942 @@
    ],
    "tier": "record",
    "url": "https://www.portafontium.eu/iipimage/30061454/drahonuv-ujezd-07_3650-o"
+  },
+  "C1654": {
+   "ancestry_record_id": "",
+   "change": 1797278402,
+   "cited_by": [
+    {
+     "id": "E1455",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 13,
+    "iso": "1948-08-13",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2432777,
+    "text": "13 August 1948",
+    "year": 1948
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6854af7e5d40793117ac38",
+   "id": "C1654",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0395"
+    }
+   ],
+   "notes": [
+    "N2686",
+    "N2687"
+   ],
+   "page": "Fri 13 Aug 1948, p. 3, Albert Lea, Minnesota, \"Hansen-Toepel Vows Exchanged At First Lutheran\"; Newspapers.com image 1025097593; clipping 212134724 (private)",
+   "proposal_file": "2026-12-14_150000_toepel-richard_x_hansen-dorothy_wedding-1948.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0340",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025097593/"
+  },
+  "C1655": {
+   "ancestry_record_id": "",
+   "change": 1797278403,
+   "cited_by": [
+    {
+     "id": "E1514",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 5,
+    "iso": "1937-07-05",
+    "modifier": null,
+    "month": 7,
+    "quality": null,
+    "sort": 2428720,
+    "text": "5 July 1937",
+    "year": 1937
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6878843d531bd9f97a7712",
+   "id": "C1655",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0396"
+    }
+   ],
+   "notes": [
+    "N2688",
+    "N2689"
+   ],
+   "page": "Mon 5 Jul 1937, p. 10, Superior, Wisconsin, \"Vows Repeated by Isabelle M. Toepel, Richard S. French\"; Newspapers.com image 1241101406; clipping 212135857 (private)",
+   "proposal_file": "2026-12-14_150002_french-richard_x_toepel-isabelle_wedding-1937.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0341",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1241101406/"
+  },
+  "C1656": {
+   "ancestry_record_id": "",
+   "change": 1797278404,
+   "cited_by": [
+    {
+     "id": "E1786",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 2,
+    "iso": "1914-05-02",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2420255,
+    "text": "2 May 1914",
+    "year": 1914
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6899ef1f3637d33f852e41",
+   "id": "C1656",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0397"
+    }
+   ],
+   "notes": [
+    "N2690",
+    "N2691"
+   ],
+   "page": "Sat 2 May 1914, p. 8, Superior, Wisconsin, Ashland column (dateline \"ASHLAND, May 2\"); Newspapers.com image 1240454880; clipping 212147988 (private)",
+   "proposal_file": "2026-12-14_150004_toepel-alfred_x_everest-mabel_marriage-1914.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0341",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1240454880/"
+  },
+  "C1657": {
+   "ancestry_record_id": "",
+   "change": 1797278405,
+   "cited_by": [
+    {
+     "id": "E1379",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 22,
+    "iso": "1963-04-22",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2438142,
+    "text": "22 April 1963",
+    "year": 1963
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d68b3f44c8f7b0fa048c6fb",
+   "id": "C1657",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0398"
+    }
+   ],
+   "notes": [
+    "N2692",
+    "N2693"
+   ],
+   "page": "Mon 22 Apr 1963, p. 3, Albert Lea, Minnesota, \"Mrs. O. Toepel Dies at Age 81\"; Newspapers.com image 1025042243; clipping 212147383 (private)",
+   "proposal_file": "2026-12-14_150006_toepel-alice_obit-albert-lea-tribune-1963.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025042243/"
+  },
+  "C1658": {
+   "ancestry_record_id": "",
+   "change": 1797278405,
+   "cited_by": [
+    {
+     "id": "E1787",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 22,
+    "iso": "1963-04-22",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2438142,
+    "text": "22 April 1963",
+    "year": 1963
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d68cac7d24a83307dbf142",
+   "id": "C1658",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0399"
+    }
+   ],
+   "notes": [
+    "N2694",
+    "N2695"
+   ],
+   "page": "Mon 22 Apr 1963, p. 3, Albert Lea, Minnesota, \"Mrs. O. Toepel Dies at Age 81\"; Newspapers.com image 1025042243; clipping 212147383 (private)",
+   "proposal_file": "2026-12-14_150008_toepel-alice_burial-graceland-1963.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025042243/"
+  },
+  "C1659": {
+   "ancestry_record_id": "",
+   "change": 1797278406,
+   "cited_by": [
+    {
+     "id": "E1606",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 17,
+    "iso": "1946-01-17",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2431838,
+    "text": "17 January 1946",
+    "year": 1946
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d68f6a72271220f0bd49ab",
+   "id": "C1659",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0400"
+    }
+   ],
+   "notes": [
+    "N2696",
+    "N2697"
+   ],
+   "page": "Thu 17 Jan 1946, p. 13, Minneapolis, Minnesota, DEATHS, \"MRS. MABEL TOEPEL\"; Newspapers.com image 187525000; clipping 212148219 (private)",
+   "proposal_file": "2026-12-14_150010_toepel-mabel_death-notice-1946.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0310",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/187525000/"
+  },
+  "C1660": {
+   "ancestry_record_id": "",
+   "change": 1797278407,
+   "cited_by": [
+    {
+     "id": "E1788",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 17,
+    "iso": "1946-01-17",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2431838,
+    "text": "17 January 1946",
+    "year": 1946
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6915b152db2e1fe60980e2",
+   "id": "C1660",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0401"
+    }
+   ],
+   "notes": [
+    "N2698",
+    "N2699"
+   ],
+   "page": "Thu 17 Jan 1946, p. 13, Minneapolis, Minnesota, DEATHS, \"MRS. MABEL TOEPEL\"; Newspapers.com image 187525000; clipping 212148219 (private)",
+   "proposal_file": "2026-12-14_150012_toepel-mabel_burial-lakewood-1946.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0310",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/187525000/"
+  },
+  "C1662": {
+   "ancestry_record_id": "",
+   "change": 1797278409,
+   "cited_by": [
+    {
+     "id": "E1790",
+     "type": "event"
+    }
+   ],
+   "confidence": 4,
+   "date": {
+    "day": 13,
+    "iso": "1759-10-13",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2363807,
+    "text": "13 October 1759",
+    "year": 1759
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6952a5af70e080b787556",
+   "id": "C1662",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0403"
+    }
+   ],
+   "notes": [
+    "N2702",
+    "N2703"
+   ],
+   "page": "snímek 0590-n, right page, p.109, baptism of Georgius, 13 Oct 1759, Mostiště",
+   "proposal_file": "2026-12-14_150026_taubr-jiri_baptism-1759.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0342",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.portafontium.eu/iipimage/30067789/radnice-ro-03_0590-n"
+  },
+  "C1663": {
+   "ancestry_record_id": "",
+   "change": 1797278409,
+   "cited_by": [
+    {
+     "id": "E0135",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 5,
+    "iso": "1917-06-05",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2421385,
+    "text": "5 June 1917",
+    "year": 1917
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d69711725ecdd9efe6c0698",
+   "id": "C1663",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0404"
+    }
+   ],
+   "notes": [
+    "N2704",
+    "N2705"
+   ],
+   "page": "Registration State: Wisconsin; Registration County: Wood County; record 16948840; image 005252583_02556",
+   "proposal_file": "2026-12-14_150028_wood-george-jr_wwi-draft-1917.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0343",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/16948840:6482"
+  },
+  "C1664": {
+   "ancestry_record_id": "",
+   "change": 1797278410,
+   "cited_by": [
+    {
+     "id": "E0135",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 27,
+    "iso": "1942-04-27",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2430477,
+    "text": "27 April 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6989f7764839a7b1864576",
+   "id": "C1664",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0405"
+    }
+   ],
+   "notes": [
+    "N2706",
+    "N2707"
+   ],
+   "page": "National Archives at St. Louis; St Louis, MO, USA; World War II Draft Cards (Fourth Registration) For the State of Wisconsin; Record Group 147; Series M2126; Box or Roll Number: 344; record 10781150",
+   "proposal_file": "2026-12-14_150030_wood-george-jr_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0344",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/10781150:1002"
+  },
+  "C1665": {
+   "ancestry_record_id": "",
+   "change": 1797278411,
+   "cited_by": [
+    {
+     "id": "E1512",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 5,
+    "iso": "1921-12-05",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2423029,
+    "text": "5 December 1921",
+    "year": 1921
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d699ec56cc92b9fd2c46351",
+   "id": "C1665",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0406"
+    }
+   ],
+   "notes": [
+    "N2708",
+    "N2709"
+   ],
+   "page": "Mon 5 Dec 1921, p. 3, Albert Lea, Minnesota, \"Married Sunday.\"; Newspapers.com image 1024113471; clipping 212179334 (private)",
+   "proposal_file": "2026-12-14_150032_hansen-ervin_x_anderson-edith_wedding-1921.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/article/212179334/"
+  },
+  "C1666": {
+   "ancestry_record_id": "",
+   "change": 1797278411,
+   "cited_by": [
+    {
+     "id": "E1512",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 7,
+    "iso": "1921-12-07",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2423031,
+    "text": "7 December 1921",
+    "year": 1921
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d69bd3873cf4d64a9b6e961",
+   "id": "C1666",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0407"
+    }
+   ],
+   "notes": [
+    "N2710",
+    "N2711"
+   ],
+   "page": "Wed 7 Dec 1921, p. 3, Albert Lea, Minnesota, \"Marriage Licenses.\"; Newspapers.com image 1025668899; clipping 212180547 (private)",
+   "proposal_file": "2026-12-14_150034_hansen-ervin_x_anderson-edith_marriage-licence-1921.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0345",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/article/212180547/"
+  },
+  "C1667": {
+   "ancestry_record_id": "",
+   "change": 1797278412,
+   "cited_by": [
+    {
+     "id": "E1767",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 20,
+    "iso": "1938-10-20",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2429192,
+    "text": "20 October 1938",
+    "year": 1938
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d69d8f083f577ef0f7169a",
+   "id": "C1667",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0408"
+    }
+   ],
+   "notes": [
+    "N2712",
+    "N2713"
+   ],
+   "page": "Thu 20 Oct 1938, p. 7, Albert Lea, Minnesota, \"HANSEN-ADAIR\"; Newspapers.com image 1024093813; clipping 212180801 (private)",
+   "proposal_file": "2026-12-14_150036_adair-floyd_x_hansen-florence_wedding-1938.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0346",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/article/212180801/"
+  },
+  "C1668": {
+   "ancestry_record_id": "",
+   "change": 1797278413,
+   "cited_by": [
+    {
+     "id": "E1791",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 5,
+    "iso": "1935-08-05",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2428020,
+    "text": "5 August 1935",
+    "year": 1935
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d69ee8e5b995f9ae92d9421",
+   "id": "C1668",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0409"
+    }
+   ],
+   "notes": [
+    "N2714",
+    "N2715"
+   ],
+   "page": "Mon 5 Aug 1935, p. 3, Albert Lea, Minnesota, \"MARRIAGE LICENSES ISSUED HERE\"; Newspapers.com image 1024102312; clipping 212180986 (private)",
+   "proposal_file": "2026-12-14_150038_sodergren-vernon_x_anderson-ina_marriage-licence-1935.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/article/212180986/"
+  },
+  "C1669": {
+   "ancestry_record_id": "",
+   "change": 1797278414,
+   "cited_by": [
+    {
+     "id": "I0423",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 20,
+    "iso": "1935-08-20",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2428035,
+    "text": "20 August 1935",
+    "year": 1935
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6a0e9770d0d1bf53f0b9be",
+   "id": "C1669",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0410"
+    }
+   ],
+   "notes": [
+    "N2716",
+    "N2717"
+   ],
+   "page": "Tue 20 Aug 1935, p. 7, Albert Lea, Minnesota, \"DEZELL-HAHLEN\" wedding; Newspapers.com image 1024104398; clipping 212181096 (private)",
+   "proposal_file": "2026-12-14_150040_sodergren-vernon_x_anderson-ina_attendants-1935.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/article/212181096/"
+  },
+  "C1670": {
+   "ancestry_record_id": "",
+   "change": 1797278414,
+   "cited_by": [
+    {
+     "id": "I0352",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 24,
+    "iso": "1952-12-24",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2434371,
+    "text": "24 December 1952",
+    "year": 1952
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6a2f794d3f3dc2aece072c",
+   "id": "C1670",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0411"
+    }
+   ],
+   "notes": [
+    "N2718",
+    "N2719"
+   ],
+   "page": "Wed 24 Dec 1952, p. 5, Albert Lea, Minnesota, \"Mary Ann Hansen Becomes Bride of Stanley Foley\"; Newspapers.com image 1025132713; clipping 212188052 (private)",
+   "proposal_file": "2026-12-14_150042_hansen-ervin_mary-ann-folie-wedding-1952.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/article/212188052/"
+  },
+  "C1671": {
+   "ancestry_record_id": "",
+   "change": 1797278415,
+   "cited_by": [
+    {
+     "id": "I0352",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 4,
+    "iso": "1945-09-04",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2431703,
+    "text": "4 September 1945",
+    "year": 1945
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6a5397269336c135764285",
+   "id": "C1671",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0412"
+    }
+   ],
+   "notes": [
+    "N2720",
+    "N2721"
+   ],
+   "page": "Tue 4 Sep 1945, p. 2, Albert Lea, Minnesota, \"Weekend Guests\"; Newspapers.com image 1024961870; clipping 212187948 (private)",
+   "proposal_file": "2026-12-14_150044_hansen-ervin_dorothy-weekend-guests-1945.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/article/212187948/"
+  },
+  "C1672": {
+   "ancestry_record_id": "",
+   "change": 1797278416,
+   "cited_by": [
+    {
+     "id": "I0352",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 19,
+    "iso": "1946-08-19",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2432052,
+    "text": "19 August 1946",
+    "year": 1946
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6a75e573fcae1034333a39",
+   "id": "C1672",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0413"
+    }
+   ],
+   "notes": [
+    "N2722",
+    "N2723"
+   ],
+   "page": "Mon 19 Aug 1946, p. 2, Albert Lea, Minnesota, \"Vacationing Here\"; Newspapers.com image 1025030973; clipping 212187734 (private)",
+   "proposal_file": "2026-12-14_150046_hansen-ervin_dorothy-vacationing-1946.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/article/212187734/"
   }
  },
  "events": {
@@ -56875,7 +57811,7 @@
   },
   "E0135": {
    "attributes": [],
-   "change": 1796760008,
+   "change": 1797278410,
    "citations": [
     "C0202",
     "C0203",
@@ -56886,7 +57822,9 @@
     "C0208",
     "C0209",
     "C0210",
-    "C1591"
+    "C1591",
+    "C1663",
+    "C1664"
    ],
    "date": {
     "day": 30,
@@ -96668,11 +97606,12 @@
   },
   "E1379": {
    "attributes": [],
-   "change": 1796484607,
+   "change": 1797278405,
    "citations": [
     "C1085",
     "C1086",
-    "C1556"
+    "C1556",
+    "C1657"
    ],
    "date": {
     "day": 20,
@@ -98732,9 +99671,10 @@
   },
   "E1455": {
    "attributes": [],
-   "change": 1793041179,
+   "change": 1797278402,
    "citations": [
-    "C1135"
+    "C1135",
+    "C1654"
    ],
    "date": {
     "day": 11,
@@ -98746,14 +99686,16 @@
     "text": "11 August 1948",
     "year": 1948
    },
-   "description": "",
+   "description": "Newspaper: married Wednesday evening (11 Aug 1948) at the First Lutheran church, Albert Lea; Rev. T. M. Boe officiated.",
    "families": [
     {
      "family": "F0039",
      "role": "Family"
     }
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54cb092a60ca9e96ddeb8",
    "id": "E1455",
    "media": [],
@@ -98761,12 +99703,16 @@
    "participants": [],
    "place": "P0094",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Marriage"
   },
@@ -100810,9 +101756,11 @@
   },
   "E1512": {
    "attributes": [],
-   "change": 1793041192,
+   "change": 1797278412,
    "citations": [
-    "C1165"
+    "C1165",
+    "C1665",
+    "C1666"
    ],
    "date": {
     "day": 4,
@@ -100824,14 +101772,16 @@
     "text": "4 December 1921",
     "year": 1921
    },
-   "description": "",
+   "description": "Newspaper: married Sunday afternoon (4 Dec 1921) at the home of Rev. Martin Anderson, pastor of the First Lutheran church, Albert Lea.",
    "families": [
     {
      "family": "F0155",
      "role": "Family"
     }
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54cdba78aeb5b98554a38e",
    "id": "E1512",
    "media": [],
@@ -100839,12 +101789,16 @@
    "participants": [],
    "place": "P0094",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Marriage"
   },
@@ -100888,8 +101842,10 @@
   },
   "E1514": {
    "attributes": [],
-   "change": 1793041192,
-   "citations": [],
+   "change": 1797278403,
+   "citations": [
+    "C1655"
+   ],
    "date": {
     "day": 3,
     "iso": "1937-07-03",
@@ -100900,27 +101856,33 @@
     "text": "3 July 1937",
     "year": 1937
    },
-   "description": "",
+   "description": "Newspaper: married Saturday (3 Jul 1937) at 11 a.m. at the Hammond Avenue Presbyterian church in Superior; Rev. J. George Senty read the rites.",
    "families": [
     {
      "family": "F0158",
      "role": "Family"
     }
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54cdcd3e4447b6fb39a6ef",
    "id": "E1514",
    "media": [],
    "notes": [],
    "participants": [],
-   "place": null,
+   "place": "P0382",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Marriage"
   },
@@ -104387,9 +105349,10 @@
   },
   "E1606": {
    "attributes": [],
-   "change": 1794846602,
+   "change": 1797278407,
    "citations": [
-    "C1307"
+    "C1307",
+    "C1659"
    ],
    "date": {
     "day": 16,
@@ -108423,9 +109386,10 @@
   },
   "E1767": {
    "attributes": [],
-   "change": 1796657405,
+   "change": 1797278412,
    "citations": [
-    "C1569"
+    "C1569",
+    "C1667"
    ],
    "date": {
     "day": 20,
@@ -109174,6 +110138,203 @@
     "agent-proposed"
    ],
    "type": "Marriage"
+  },
+  "E1786": {
+   "attributes": [],
+   "change": 1797278404,
+   "citations": [
+    "C1656"
+   ],
+   "date": {
+    "day": 28,
+    "iso": "1914-04-28",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2420251,
+    "text": "28 April 1914",
+    "year": 1914
+   },
+   "description": "Newspaper: married Tuesday afternoon (28 Apr 1914) at the residence of the bride's mother, West Front street; Rev. C. L. Koons performed the ceremony.",
+   "families": [
+    {
+     "family": "F0192",
+     "role": "Family"
+    }
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d689e371528daedc9e3a2ee",
+   "id": "E1786",
+   "media": [],
+   "notes": [],
+   "participants": [],
+   "place": "P0281",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Marriage"
+  },
+  "E1787": {
+   "attributes": [],
+   "change": 1797278405,
+   "citations": [
+    "C1658"
+   ],
+   "date": null,
+   "description": "\"Interment will be in Graceland Cemetery\" (services 11 a.m. Tuesday in Christ Episcopal Church); burial date not stated.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d68d286382810c41092550f",
+   "id": "E1787",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0351",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0376",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Burial"
+  },
+  "E1788": {
+   "attributes": [],
+   "change": 1797278407,
+   "citations": [
+    "C1660"
+   ],
+   "date": null,
+   "description": "\"Services 3 p.m., Friday at Lakewood chapel. Burial Lakewood.\" Burial date not stated.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d691e3d1806d0b8eda1279d",
+   "id": "E1788",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0413",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0383",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Burial"
+  },
+  "E1790": {
+   "attributes": [],
+   "change": 1797278409,
+   "citations": [
+    "C1662"
+   ],
+   "date": {
+    "day": 13,
+    "iso": "1759-10-13",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2363807,
+    "text": "13 October 1759",
+    "year": 1759
+   },
+   "description": "Baptism of Georgius, son of Franciscus Tauber and Margaretha, Mostiště; Radnice RO03 p.109.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6956916fb441d9f20fcfd2",
+   "id": "E1790",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0387",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0177",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Baptism"
+  },
+  "E1791": {
+   "attributes": [],
+   "change": 1797278413,
+   "citations": [
+    "C1668"
+   ],
+   "date": {
+    "day": 4,
+    "iso": "1935-08-04",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2428019,
+    "text": "4 August 1935",
+    "year": 1935
+   },
+   "description": "\"A license was issued yesterday to Ina J. Anderson of Freeborn county and Vernon J. Sodergren of Mower county.\" (Albert Lea Tribune, Mon 5 Aug 1935; yesterday = 4 Aug 1935).",
+   "families": [
+    {
+     "family": "F0197",
+     "role": "Family"
+    }
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d69f2b4198cd04008bae555",
+   "id": "E1791",
+   "media": [],
+   "notes": [],
+   "participants": [],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Marriage License"
   }
  },
  "families": {
@@ -110616,7 +111777,7 @@
   },
   "F0039": {
    "attributes": [],
-   "change": 1793040853,
+   "change": 1797278402,
    "children": [
     {
      "ref": "I0356"
@@ -110639,7 +111800,9 @@
     }
    ],
    "father": "I0072",
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54a2e329f16bf5f61f920",
    "id": "F0039",
    "marriage": {
@@ -110661,13 +111824,17 @@
    "mother": "I0073",
    "notes": [],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Married"
   },
@@ -114704,7 +115871,7 @@
   },
   "F0155": {
    "attributes": [],
-   "change": 1793040827,
+   "change": 1797278411,
    "children": [
     {
      "ref": "I0073"
@@ -114718,7 +115885,9 @@
     }
    ],
    "father": "I0352",
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54a9813df882a73dea8736",
    "id": "F0155",
    "marriage": {
@@ -114740,13 +115909,17 @@
    "mother": "I0353",
    "notes": [],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Married"
   },
@@ -114842,7 +116015,7 @@
   },
   "F0158": {
    "attributes": [],
-   "change": 1793040826,
+   "change": 1797278404,
    "children": [],
    "citations": [],
    "events": [
@@ -114852,7 +116025,9 @@
     }
    ],
    "father": "I0362",
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54c9635acf82cac69e97d7",
    "id": "F0158",
    "marriage": {
@@ -114867,20 +116042,24 @@
      "year": 1937
     },
     "event": "E1514",
-    "place": null,
+    "place": "P0382",
     "year": 1937
    },
    "media": [],
    "mother": "I0361",
    "notes": [],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Married"
   },
@@ -115727,7 +116906,7 @@
   },
   "F0192": {
    "attributes": [],
-   "change": 1794846610,
+   "change": 1797278404,
    "children": [
     {
      "ref": "I0414"
@@ -115739,13 +116918,33 @@
    "citations": [
     "C1313"
    ],
-   "events": [],
+   "events": [
+    {
+     "ref": "E1786",
+     "role": "Family"
+    }
+   ],
    "father": "I0408",
    "flags": [
     "agent-proposed"
    ],
    "handle": "1052f3f22cfa770dce11bf0bdb27",
    "id": "F0192",
+   "marriage": {
+    "date": {
+     "day": 28,
+     "iso": "1914-04-28",
+     "modifier": null,
+     "month": 4,
+     "quality": null,
+     "sort": 2420251,
+     "text": "28 April 1914",
+     "year": 1914
+    },
+    "event": "E1786",
+    "place": "P0281",
+    "year": 1914
+   },
    "media": [],
    "mother": "I0413",
    "notes": [],
@@ -115945,10 +117144,15 @@
   },
   "F0197": {
    "attributes": [],
-   "change": 1795275005,
+   "change": 1797278413,
    "children": [],
    "citations": [],
-   "events": [],
+   "events": [
+    {
+     "ref": "E1791",
+     "role": "Family"
+    }
+   ],
    "father": "I0423",
    "flags": [
     "agent-proposed"
@@ -130007,6 +131211,600 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0395": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1654",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150000_toepel-richard_x_hansen-dorothy_wedding-1948.jpg"
+   },
+   "checksum": "0e85b517ad7c9aba0378ebf9c4708191",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune (Evening Tribune) — Fri 13 Aug 1948, p. 3, Albert Lea, Minnesota, \"Hansen-Toepel Vows Exchanged At First Lutheran\"; Newspapers.com image 1025097593; clipping 212134724 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d684cee49cfc1546a2c65e2",
+   "id": "O0395",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0395",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0396": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1655",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150002_french-richard_x_toepel-isabelle_wedding-1937.jpg"
+   },
+   "checksum": "54ad9759f892ff6c193b4604efd37a2a",
+   "citations": [],
+   "date": null,
+   "desc": "The Evening Telegram (Superior, Wis.) — Mon 5 Jul 1937, p. 10, Superior, Wisconsin, \"Vows Repeated by Isabelle M. Toepel, Richard S. French\"; Newspapers.com image 1241101406; clipping 212135857 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d686f20721129753774f2cc",
+   "id": "O0396",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0396",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0397": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1656",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150004_toepel-alfred_x_everest-mabel_marriage-1914.jpg"
+   },
+   "checksum": "1da458f4a2b717dfdc31d9d9aeadb8d4",
+   "citations": [],
+   "date": null,
+   "desc": "The Evening Telegram (Superior, Wis.) — Sat 2 May 1914, p. 8, Superior, Wisconsin, Ashland column (dateline \"ASHLAND, May 2\"); Newspapers.com image 1240454880; clipping 212147988 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d68935e4f3aeede5b7ad615",
+   "id": "O0397",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0397",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0398": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1657",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150006_toepel-alice_obit-albert-lea-tribune-1963.jpg"
+   },
+   "checksum": "279b0fc95b376aac8c8657e2dbf6f32c",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Mon 22 Apr 1963, p. 3, Albert Lea, Minnesota, \"Mrs. O. Toepel Dies at Age 81\"; Newspapers.com image 1025042243; clipping 212147383 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d68ad2164efb83ca2c97490",
+   "id": "O0398",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0398",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0399": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1658",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150008_toepel-alice_burial-graceland-1963.jpg"
+   },
+   "checksum": "279b0fc95b376aac8c8657e2dbf6f32c",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Mon 22 Apr 1963, p. 3, Albert Lea, Minnesota, \"Mrs. O. Toepel Dies at Age 81\"; Newspapers.com image 1025042243; clipping 212147383 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d68c2127650b0df69ac9eef",
+   "id": "O0399",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0399",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0400": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1659",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150010_toepel-mabel_death-notice-1946.jpg"
+   },
+   "checksum": "1cbf7e18aa4a829d4ea95146f6684bf7",
+   "citations": [],
+   "date": null,
+   "desc": "The Minneapolis Star — Thu 17 Jan 1946, p. 13, Minneapolis, Minnesota, DEATHS, \"MRS. MABEL TOEPEL\"; Newspapers.com image 187525000; clipping 212148219 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d68ebae445630c694ae31c2",
+   "id": "O0400",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0400",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0401": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1660",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150012_toepel-mabel_burial-lakewood-1946.jpg"
+   },
+   "checksum": "1cbf7e18aa4a829d4ea95146f6684bf7",
+   "citations": [],
+   "date": null,
+   "desc": "The Minneapolis Star — Thu 17 Jan 1946, p. 13, Minneapolis, Minnesota, DEATHS, \"MRS. MABEL TOEPEL\"; Newspapers.com image 187525000; clipping 212148219 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d690e0b43bf377b61b7f57e",
+   "id": "O0401",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0401",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0403": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1662",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150026_taubr-jiri_baptism-1759.jpg"
+   },
+   "checksum": "4e7feb4dbd301f456d9ed988cc4ae9b9",
+   "citations": [],
+   "date": null,
+   "desc": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO03 baptisms, vol 30067789 — snímek 0590-n, right page, p.109, baptism of Georgius, 13 Oct 1759, Mostiště",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d694bea76c7c1c8ea3587e2",
+   "id": "O0403",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0403",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0404": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1663",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150028_wood-george-jr_wwi-draft-1917.jpg"
+   },
+   "checksum": "68fdd02394f08694dc17cb19cc72cee7",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War I Draft Registration Cards, 1917-1918 (Ancestry 6482) — Registration State: Wisconsin; Registration County: Wood County; record 16948840; image 005252583_02556",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d696a6e76055cfc56909e9d",
+   "id": "O0404",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0404",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0405": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1664",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150030_wood-george-jr_wwii-draft-1942.jpg"
+   },
+   "checksum": "7abff2c422a9936aca1b3ab5bf96fd04",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Registration Cards, 1942 (Ancestry 1002) — National Archives at St. Louis; St Louis, MO, USA; World War II Draft Cards (Fourth Registration) For the State of Wisconsin; Record Group 147; Series M2126; Box or Roll Number: 344; record 10781150",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d69839c3ceb0ea3ce769fb9",
+   "id": "O0405",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0405",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0406": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1665",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150032_hansen-ervin_x_anderson-edith_wedding-1921.jpg"
+   },
+   "checksum": "e329fcc64ab4d0053146490c89771f04",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Mon 5 Dec 1921, p. 3, Albert Lea, Minnesota, \"Married Sunday.\"; Newspapers.com image 1024113471; clipping 212179334 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d699882547f1f07831bc347",
+   "id": "O0406",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0406",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0407": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1666",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150034_hansen-ervin_x_anderson-edith_marriage-licence-1921.jpg"
+   },
+   "checksum": "17ae558258e0e4ca3b1731156b10e70b",
+   "citations": [],
+   "date": null,
+   "desc": "The Times-Enterprise (Albert Lea) — Wed 7 Dec 1921, p. 3, Albert Lea, Minnesota, \"Marriage Licenses.\"; Newspapers.com image 1025668899; clipping 212180547 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d69b629203ec0c248761a22",
+   "id": "O0407",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0407",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0408": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1667",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150036_adair-floyd_x_hansen-florence_wedding-1938.jpg"
+   },
+   "checksum": "12fd406867ac45fd42e537a2ac415647",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune (The Evening Tribune) — Thu 20 Oct 1938, p. 7, Albert Lea, Minnesota, \"HANSEN-ADAIR\"; Newspapers.com image 1024093813; clipping 212180801 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d69d18857a250c0f1a1d8b",
+   "id": "O0408",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0408",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0409": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1668",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150038_sodergren-vernon_x_anderson-ina_marriage-licence-1935.jpg"
+   },
+   "checksum": "11efd503068cc647d0db1268a7c6e6e3",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Mon 5 Aug 1935, p. 3, Albert Lea, Minnesota, \"MARRIAGE LICENSES ISSUED HERE\"; Newspapers.com image 1024102312; clipping 212180986 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d69e7f662f83d95925459de",
+   "id": "O0409",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0409",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0410": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1669",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150040_sodergren-vernon_x_anderson-ina_attendants-1935.jpg"
+   },
+   "checksum": "4eb4b0754f2708189fbf4e7e24b23d5b",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Tue 20 Aug 1935, p. 7, Albert Lea, Minnesota, \"DEZELL-HAHLEN\" wedding; Newspapers.com image 1024104398; clipping 212181096 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6a056a2d7ad8b8ed1ae35e",
+   "id": "O0410",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0410",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0411": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1670",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150042_hansen-ervin_mary-ann-folie-wedding-1952.jpg"
+   },
+   "checksum": "866fa91fe6bc324d2be16611d456b4f0",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Wed 24 Dec 1952, p. 5, Albert Lea, Minnesota, \"Mary Ann Hansen Becomes Bride of Stanley Foley\"; Newspapers.com image 1025132713; clipping 212188052 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6a25497fbfbccb5dcffca",
+   "id": "O0411",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0411",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0412": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1671",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150044_hansen-ervin_dorothy-weekend-guests-1945.jpg"
+   },
+   "checksum": "8b12e4a32701b317d6d36761788af537",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Tue 4 Sep 1945, p. 2, Albert Lea, Minnesota, \"Weekend Guests\"; Newspapers.com image 1024961870; clipping 212187948 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6a49e2796d398fd8696089",
+   "id": "O0412",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0412",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0413": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1672",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150046_hansen-ervin_dorothy-vacationing-1946.jpg"
+   },
+   "checksum": "d442952cc1aba22ba3387cbfb9440e02",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Mon 19 Aug 1946, p. 2, Albert Lea, Minnesota, \"Vacationing Here\"; Newspapers.com image 1025030973; clipping 212187734 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6a6b045126a7fc5c167c38",
+   "id": "O0413",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0413",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -130018,21 +131816,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1484,
-   "events": 1548,
+   "citations": 1502,
+   "events": 1553,
    "families": 223,
-   "media": 378,
-   "notes": 1838,
+   "media": 396,
+   "notes": 1874,
    "people": 525,
-   "places": 356,
+   "places": 358,
    "repositories": 77,
-   "sources": 330
+   "sources": 337
   },
   "counts_people": {
    "full": 381,
    "living": 144
   },
-  "generated": "2026-12-14T08:17:03+00:00",
+  "generated": "2026-12-15T08:17:03+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -130057,7 +131855,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-14",
+  "today": "2026-12-15",
   "tree": "Konecny"
  },
  "notes": {
@@ -168346,6 +170144,690 @@
    "tags": [],
    "text": "2026-12-13 (karel): T-ADD H169 (Ancestry entered 13 Dec 2026 AM): marriage 5 Nov 1786 Drahoňův Újezd added on Jiří 212811645089 and Josefa 212811645115 with source 'Drahoňův Újezd 07, Porta fontium' (vol 30061454 snímek 3650-o) and 2 media (row + full page). Annie STEP 14 (12 Dec 2026), confirming Parish STEP 16/17. Existing family F0180 (I0387 x I0388) has no marriage event (10 Dec 2026 export). Supersedes the held-back part of research note 2026-12-12_172000.\nConflicts: [\"The 7 Nov 2026 add_person note on I0387 calls identity with the Jiří who married Josefa on 5 Nov 1786 'a hypothesis, not asserted here'; this packet treats them as the same man. Flagged, not changed.\", 'House 18 in the 1786 row vs other house numbers elsewhere; house numbers not used.']",
    "type": "Research"
+  },
+  "N2686": {
+   "attached_to": [
+    {
+     "id": "C1654",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278402,
+   "flags": [],
+   "handle": "10589d684798f8f8d55fd0449d7",
+   "html": "<p>Transcription (as written): &quot;Hansen-Toepel Vows Exchanged At First Lutheran. ... Mr. and Mrs. Richard Toepel. Dorothy Jean Hansen, daughter(?) of Mr. and Mrs. E. W. Hansen, 32[?] W. College street, became the bride of Richard O. Toepel, son of Mr. and Mrs. Oscar Toepel, Wate[r?] street, Wednesday evening at [?] candlelight ceremony at the First Lutheran church. The Rev. T. M[.] Boe officiated at the double-ring service. ... Immediately following the ceremony the bridal party and immediate families held a reception at the clubroom of the Hotel Albert. Mr. and Mrs. Toepel left on a wedding trip to northern Minnesota. Upon their return the couple will reside in Albert Lea.&quot; ([?] = cut off at the clip edge; transcription from the 13d report)</p>",
+   "id": "N2686",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Hansen-Toepel Vows Exchanged At First Lutheran. ... Mr. and Mrs. Richard Toepel. Dorothy Jean Hansen, daughter(?) of Mr. and Mrs. E. W. Hansen, 32[?] W. College street, became the bride of Richard O. Toepel, son of Mr. and Mrs. Oscar Toepel, Wate[r?] street, Wednesday evening at [?] candlelight ceremony at the First Lutheran church. The Rev. T. M[.] Boe officiated at the double-ring service. ... Immediately following the ceremony the bridal party and immediate families held a reception at the clubroom of the Hotel Albert. Mr. and Mrs. Toepel left on a wedding trip to northern Minnesota. Upon their return the couple will reside in Albert Lea.\" ([?] = cut off at the clip edge; transcription from the 13d report)",
+   "type": "Transcript"
+  },
+  "N2687": {
+   "attached_to": [
+    {
+     "id": "C1654",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278402,
+   "flags": [],
+   "handle": "10589d684a1c49abced6583fc3cb",
+   "html": "<p>2026-12-14 (karel): Harvest job H054 (13 Dec 2026 5:59 PM, batch 13e). Wedding article for F0039 (I0072 x I0073). Gramps E1455 Marriage 11 August 1948, Freeborn, Minnesota (MOMS), so the same date: the applier adds this citation to E1455 and makes no second event. The article names the First Lutheran church, Albert Lea (church recorded in the description only, place not changed). Clipping uploaded to I0072&#x27;s Ancestry Gallery 212799248447, confirmed 13e.<br>Conflicts: [&quot;New detail, not filed as a change: the article gives the First Lutheran church, Albert Lea; E1455 place is &#x27;Freeborn, Minnesota, USA&#x27;.&quot;]</p>",
+   "id": "N2687",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): Harvest job H054 (13 Dec 2026 5:59 PM, batch 13e). Wedding article for F0039 (I0072 x I0073). Gramps E1455 Marriage 11 August 1948, Freeborn, Minnesota (MOMS), so the same date: the applier adds this citation to E1455 and makes no second event. The article names the First Lutheran church, Albert Lea (church recorded in the description only, place not changed). Clipping uploaded to I0072's Ancestry Gallery 212799248447, confirmed 13e.\nConflicts: [\"New detail, not filed as a change: the article gives the First Lutheran church, Albert Lea; E1455 place is 'Freeborn, Minnesota, USA'.\"]",
+   "type": "Research"
+  },
+  "N2688": {
+   "attached_to": [
+    {
+     "id": "C1655",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278403,
+   "flags": [],
+   "handle": "10589d6866e9126726311a05e839",
+   "html": "<p>Transcription (as written): &quot;Vows Repeated by Isabelle M. Toepel, Richard S. French. (Special to The Telegram.) ASHLAND.—The wedding of Miss Isabelle Mary Toepel, daughter of Mr. and Mrs. Oscar Toepel, Ashland, to Richard S. French, son of Mr. and Mrs. Fred French was solemnized at the Hammond Avenue Presbyterian church in Superior Saturday at 11 a. m. The marriage rites were read by the Rev. J. George Senty. The couple will reside in Ashland.&quot;</p>",
+   "id": "N2688",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Vows Repeated by Isabelle M. Toepel, Richard S. French. (Special to The Telegram.) ASHLAND.—The wedding of Miss Isabelle Mary Toepel, daughter of Mr. and Mrs. Oscar Toepel, Ashland, to Richard S. French, son of Mr. and Mrs. Fred French was solemnized at the Hammond Avenue Presbyterian church in Superior Saturday at 11 a. m. The marriage rites were read by the Rev. J. George Senty. The couple will reside in Ashland.\"",
+   "type": "Transcript"
+  },
+  "N2689": {
+   "attached_to": [
+    {
+     "id": "C1655",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278403,
+   "flags": [],
+   "handle": "10589d6869b42a6442de3e149462",
+   "html": "<p>2026-12-14 (karel): Harvest job H054 (13e). Wedding article for F0158 (I0362 x I0361). Gramps E1514 Marriage 3 July 1937 with no place, so the same date: the applier adds this citation to E1514 and fills its empty place with the church named in the article (a new sourced place, no conflict). Clipping uploaded to I0362&#x27;s Ancestry Gallery, confirmed 13d/13e.</p>",
+   "id": "N2689",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): Harvest job H054 (13e). Wedding article for F0158 (I0362 x I0361). Gramps E1514 Marriage 3 July 1937 with no place, so the same date: the applier adds this citation to E1514 and fills its empty place with the church named in the article (a new sourced place, no conflict). Clipping uploaded to I0362's Ancestry Gallery, confirmed 13d/13e.",
+   "type": "Research"
+  },
+  "N2690": {
+   "attached_to": [
+    {
+     "id": "C1656",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278404,
+   "flags": [],
+   "handle": "10589d688deb63ee39316cfe431d",
+   "html": "<p>Transcription (as written): &quot;Miss Mabel Everest and Alfred Toepel were married Tuesday afternoon at the residence of the bride&#x27;s mother, on West Front street. Rev. C. L. Koons performed the ceremony. They left on the afternoon train for Minneapolis, where they will spend a brief honeymoon.&quot; (Tuesday = 28 Apr 1914)</p>",
+   "id": "N2690",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Miss Mabel Everest and Alfred Toepel were married Tuesday afternoon at the residence of the bride's mother, on West Front street. Rev. C. L. Koons performed the ceremony. They left on the afternoon train for Minneapolis, where they will spend a brief honeymoon.\" (Tuesday = 28 Apr 1914)",
+   "type": "Transcript"
+  },
+  "N2691": {
+   "attached_to": [
+    {
+     "id": "C1656",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278404,
+   "flags": [],
+   "handle": "10589d68908d5c4e8dfe5e812712",
+   "html": "<p>2026-12-14 (karel): Harvest job H054 (13e). NEW fact: F0192 (I0408 Alfred x I0413 Mabel) has no marriage event in Gramps (13 Dec 2026 bundle). Evening Telegram 2 May 1914, Ashland column: married Tuesday afternoon = 28 Apr 1914 at the residence of the bride&#x27;s mother on West Front street, Ashland. Clipping uploaded to both galleries (Alfred 212815367550, Mabel 212815726200).</p>",
+   "id": "N2691",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): Harvest job H054 (13e). NEW fact: F0192 (I0408 Alfred x I0413 Mabel) has no marriage event in Gramps (13 Dec 2026 bundle). Evening Telegram 2 May 1914, Ashland column: married Tuesday afternoon = 28 Apr 1914 at the residence of the bride's mother on West Front street, Ashland. Clipping uploaded to both galleries (Alfred 212815367550, Mabel 212815726200).",
+   "type": "Research"
+  },
+  "N2692": {
+   "attached_to": [
+    {
+     "id": "C1657",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278404,
+   "flags": [],
+   "handle": "10589d68a7da43ccde12efe27407",
+   "html": "<p>Transcription (as written): &quot;Services for Mrs. Oscar (Alice M. (Toepel, 81, will be at 11 a. m. Tuesday in Christ Episcopal Church, Albert Lea. Interment will be in Graceland Cemetery.&quot; &quot;Mrs. Toepel, a daughter of the late Mr. and Mrs. Samuel Morris was born July 1, 1881, at Toronto, Canada. She had also lived at Ashland, Wis., and Minneapolis, before coming to Albert Lea 25 years ago.&quot; &quot;Mrs. Toepel died at 1:10 p.m. Saturday in Naeve Hospital.&quot; (Saturday = 20 Apr 1963) &quot;She was married to Oscar Toepel Feb. 12, 1907, at Ashland. He died Feb. 11, 1963.&quot; (survivors: two sons, two daughters, 12 grandchildren)</p>",
+   "id": "N2692",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Services for Mrs. Oscar (Alice M. (Toepel, 81, will be at 11 a. m. Tuesday in Christ Episcopal Church, Albert Lea. Interment will be in Graceland Cemetery.\" \"Mrs. Toepel, a daughter of the late Mr. and Mrs. Samuel Morris was born July 1, 1881, at Toronto, Canada. She had also lived at Ashland, Wis., and Minneapolis, before coming to Albert Lea 25 years ago.\" \"Mrs. Toepel died at 1:10 p.m. Saturday in Naeve Hospital.\" (Saturday = 20 Apr 1963) \"She was married to Oscar Toepel Feb. 12, 1907, at Ashland. He died Feb. 11, 1963.\" (survivors: two sons, two daughters, 12 grandchildren)",
+   "type": "Transcript"
+  },
+  "N2693": {
+   "attached_to": [
+    {
+     "id": "C1657",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278404,
+   "flags": [],
+   "handle": "10589d68aa731c90514e8eb470f7",
+   "html": "<p>2026-12-14 (karel): Harvest job H054 (13e). Alice&#x27;s obituary in the Albert Lea Tribune, 22 Apr 1963 p3, cited on her Death E1379 (20 April 1963, agrees). Gramps E1379 already cites the Stevens Point Journal 22 Apr 1963 p8 notice (C1556), a different paper. Clipping uploaded to Alice&#x27;s Ancestry Gallery 212807148915, confirmed 13e.<br>Conflicts: [&quot;Marriage year: this obituary says married 12 Feb 1907 at Ashland (agrees with Gramps F0154 E1511 12 February 1907); Oscar&#x27;s obituary says 12 Feb 1910. Flag only; no change.&quot;, &quot;Birthplace: &#x27;born July 1, 1881, at Toronto, Canada&#x27;; Gramps E1375 place is &#x27;Canada&#x27; (consistent, more specific). Not filed as a change.&quot;]</p>",
+   "id": "N2693",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): Harvest job H054 (13e). Alice's obituary in the Albert Lea Tribune, 22 Apr 1963 p3, cited on her Death E1379 (20 April 1963, agrees). Gramps E1379 already cites the Stevens Point Journal 22 Apr 1963 p8 notice (C1556), a different paper. Clipping uploaded to Alice's Ancestry Gallery 212807148915, confirmed 13e.\nConflicts: [\"Marriage year: this obituary says married 12 Feb 1907 at Ashland (agrees with Gramps F0154 E1511 12 February 1907); Oscar's obituary says 12 Feb 1910. Flag only; no change.\", \"Birthplace: 'born July 1, 1881, at Toronto, Canada'; Gramps E1375 place is 'Canada' (consistent, more specific). Not filed as a change.\"]",
+   "type": "Research"
+  },
+  "N2694": {
+   "attached_to": [
+    {
+     "id": "C1658",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278405,
+   "flags": [],
+   "handle": "10589d68bbd555ff997e2f2029ea",
+   "html": "<p>Transcription (as written): &quot;Services for Mrs. Oscar (Alice M. (Toepel, 81, will be at 11 a. m. Tuesday in Christ Episcopal Church, Albert Lea. Interment will be in Graceland Cemetery.&quot; &quot;Mrs. Toepel, a daughter of the late Mr. and Mrs. Samuel Morris was born July 1, 1881, at Toronto, Canada. She had also lived at Ashland, Wis., and Minneapolis, before coming to Albert Lea 25 years ago.&quot; &quot;Mrs. Toepel died at 1:10 p.m. Saturday in Naeve Hospital.&quot; (Saturday = 20 Apr 1963) &quot;She was married to Oscar Toepel Feb. 12, 1907, at Ashland. He died Feb. 11, 1963.&quot; (survivors: two sons, two daughters, 12 grandchildren)</p>",
+   "id": "N2694",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Services for Mrs. Oscar (Alice M. (Toepel, 81, will be at 11 a. m. Tuesday in Christ Episcopal Church, Albert Lea. Interment will be in Graceland Cemetery.\" \"Mrs. Toepel, a daughter of the late Mr. and Mrs. Samuel Morris was born July 1, 1881, at Toronto, Canada. She had also lived at Ashland, Wis., and Minneapolis, before coming to Albert Lea 25 years ago.\" \"Mrs. Toepel died at 1:10 p.m. Saturday in Naeve Hospital.\" (Saturday = 20 Apr 1963) \"She was married to Oscar Toepel Feb. 12, 1907, at Ashland. He died Feb. 11, 1963.\" (survivors: two sons, two daughters, 12 grandchildren)",
+   "type": "Transcript"
+  },
+  "N2695": {
+   "attached_to": [
+    {
+     "id": "C1658",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278405,
+   "flags": [],
+   "handle": "10589d68befebd3ed54ec01ec5c",
+   "html": "<p>2026-12-14 (karel): Harvest job H054 (13e). Alice&#x27;s obituary gives interment in Graceland Cemetery. Gramps has no burial event for I0351 (13 Dec 2026 bundle). No burial date is filed because the obituary gives only weekdays. Same cemetery as Oscar&#x27;s burial E1762.</p>",
+   "id": "N2695",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): Harvest job H054 (13e). Alice's obituary gives interment in Graceland Cemetery. Gramps has no burial event for I0351 (13 Dec 2026 bundle). No burial date is filed because the obituary gives only weekdays. Same cemetery as Oscar's burial E1762.",
+   "type": "Research"
+  },
+  "N2696": {
+   "attached_to": [
+    {
+     "id": "C1659",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278406,
+   "flags": [],
+   "handle": "10589d68e1903db6feaeb692d349",
+   "html": "<p>Transcription (as written): &quot;MRS. MABEL TOEPEL, 53, 4445 Zenith avenue S., died Wednesday. Mrs. Toepel was a past regent of John Prescott chapter, DAR. She is survived by her husband, Alfred L.; a daughter, Mrs. Marshall S. Pratt; a son, Lt. James E.; a sister, Mrs. Latham Davies, Wauwatosa, Wis., and one granddaughter. Services 3 p.m., Friday at Lakewood chapel. Burial Lakewood.&quot; (Wednesday = 16 Jan 1946)</p>",
+   "id": "N2696",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"MRS. MABEL TOEPEL, 53, 4445 Zenith avenue S., died Wednesday. Mrs. Toepel was a past regent of John Prescott chapter, DAR. She is survived by her husband, Alfred L.; a daughter, Mrs. Marshall S. Pratt; a son, Lt. James E.; a sister, Mrs. Latham Davies, Wauwatosa, Wis., and one granddaughter. Services 3 p.m., Friday at Lakewood chapel. Burial Lakewood.\" (Wednesday = 16 Jan 1946)",
+   "type": "Transcript"
+  },
+  "N2697": {
+   "attached_to": [
+    {
+     "id": "C1659",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278406,
+   "flags": [],
+   "handle": "10589d68e60fe1a56b5f90be587",
+   "html": "<p>2026-12-14 (karel): Harvest job H054 (13e). Mabel&#x27;s death notice, Minneapolis Star 17 Jan 1946 p13: died Wednesday = 16 Jan 1946, which agrees with Gramps E1606 (16 January 1946, cited so far only to the MN death index). Clipping uploaded to Mabel&#x27;s Ancestry Gallery 212815726200, confirmed 13e.</p>",
+   "id": "N2697",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): Harvest job H054 (13e). Mabel's death notice, Minneapolis Star 17 Jan 1946 p13: died Wednesday = 16 Jan 1946, which agrees with Gramps E1606 (16 January 1946, cited so far only to the MN death index). Clipping uploaded to Mabel's Ancestry Gallery 212815726200, confirmed 13e.",
+   "type": "Research"
+  },
+  "N2698": {
+   "attached_to": [
+    {
+     "id": "C1660",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278407,
+   "flags": [],
+   "handle": "10589d69044e744909cfa0288c03",
+   "html": "<p>Transcription (as written): &quot;MRS. MABEL TOEPEL, 53, 4445 Zenith avenue S., died Wednesday. Mrs. Toepel was a past regent of John Prescott chapter, DAR. She is survived by her husband, Alfred L.; a daughter, Mrs. Marshall S. Pratt; a son, Lt. James E.; a sister, Mrs. Latham Davies, Wauwatosa, Wis., and one granddaughter. Services 3 p.m., Friday at Lakewood chapel. Burial Lakewood.&quot; (Wednesday = 16 Jan 1946)</p>",
+   "id": "N2698",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"MRS. MABEL TOEPEL, 53, 4445 Zenith avenue S., died Wednesday. Mrs. Toepel was a past regent of John Prescott chapter, DAR. She is survived by her husband, Alfred L.; a daughter, Mrs. Marshall S. Pratt; a son, Lt. James E.; a sister, Mrs. Latham Davies, Wauwatosa, Wis., and one granddaughter. Services 3 p.m., Friday at Lakewood chapel. Burial Lakewood.\" (Wednesday = 16 Jan 1946)",
+   "type": "Transcript"
+  },
+  "N2699": {
+   "attached_to": [
+    {
+     "id": "C1660",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278407,
+   "flags": [],
+   "handle": "10589d6908fd492ce0d0fc36aeb6",
+   "html": "<p>2026-12-14 (karel): Harvest job H054 (13e). Mabel&#x27;s death notice says &#x27;Burial Lakewood&#x27;. Gramps has no burial event for I0413 (13 Dec 2026 bundle). Place written as printed (&#x27;Lakewood&#x27;); Gramps has &#x27;Lakewood Cemetery, Minneapolis, Hennepin, Minnesota, USA&#x27; for Alfred&#x27;s burial E1761, but this notice does not say &#x27;Cemetery&#x27;, so it is not expanded. No burial date filed.</p>",
+   "id": "N2699",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): Harvest job H054 (13e). Mabel's death notice says 'Burial Lakewood'. Gramps has no burial event for I0413 (13 Dec 2026 bundle). Place written as printed ('Lakewood'); Gramps has 'Lakewood Cemetery, Minneapolis, Hennepin, Minnesota, USA' for Alfred's burial E1761, but this notice does not say 'Cemetery', so it is not expanded. No burial date filed.",
+   "type": "Research"
+  },
+  "N2702": {
+   "attached_to": [
+    {
+     "id": "C1662",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278408,
+   "flags": [],
+   "handle": "10589d69464e6e8cee5c17214139",
+   "html": "<p>Transcription (as written): RO03 30067789 snímek 0590-n, right page, p.109: &quot;Mostiste 13 Octob. … Georgius … Franciscus Tauber M: Margaretha&quot; (year from the page header &quot;A. 1759&quot;).</p>",
+   "id": "N2702",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): RO03 30067789 snímek 0590-n, right page, p.109: \"Mostiste 13 Octob. … Georgius … Franciscus Tauber M: Margaretha\" (year from the page header \"A. 1759\").",
+   "type": "Transcript"
+  },
+  "N2703": {
+   "attached_to": [
+    {
+     "id": "C1662",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278408,
+   "flags": [],
+   "handle": "10589d6948e01f9d2d692e375b54",
+   "html": "<p>2026-12-14 (karel): T-ADD H173 (14 Dec 2026 AM, batch 14a): Ancestry Baptism 13 Oct 1759, Mostiště, added on Jiří 212811645089 (no prior birth or baptism fact), cited to RO03 vol 30067789 snímek 0590-n R p.109, row crop on the fact. Gramps I0387 has no events at all (13 Dec 2026 bundle), so no conflict. Parish STEP 17 #4a, LOCK. Mother link Margaretha -&gt; I0387 is a hand link (see HAND-LINK-ADDITIONS.md), not filed.<br>Conflicts: [&quot;I0387 has no birth, death or burial in Gramps, so the applier will probably hold this as &#x27;may be living: nothing dates them&#x27;. Not a data conflict.&quot;]</p>",
+   "id": "N2703",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): T-ADD H173 (14 Dec 2026 AM, batch 14a): Ancestry Baptism 13 Oct 1759, Mostiště, added on Jiří 212811645089 (no prior birth or baptism fact), cited to RO03 vol 30067789 snímek 0590-n R p.109, row crop on the fact. Gramps I0387 has no events at all (13 Dec 2026 bundle), so no conflict. Parish STEP 17 #4a, LOCK. Mother link Margaretha -> I0387 is a hand link (see HAND-LINK-ADDITIONS.md), not filed.\nConflicts: [\"I0387 has no birth, death or burial in Gramps, so the applier will probably hold this as 'may be living: nothing dates them'. Not a data conflict.\"]",
+   "type": "Research"
+  },
+  "N2704": {
+   "attached_to": [
+    {
+     "id": "C1663",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278409,
+   "flags": [],
+   "handle": "10589d69649e35314cba35c5365e",
+   "html": "<p>Transcription (as written): &quot;George S. Wood Jr., 25, Arlington Ave, Marshfield; born July 30, 1891, Ridgefield, New Jersey; Candidate for Commission in O.R.C., Ft. Sheridan; married; prior service Sergeant Infantry 5 1/2 yrs Wisconsin; dependents wife and 3 children; registered June 5, 1917.&quot;</p>",
+   "id": "N2704",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"George S. Wood Jr., 25, Arlington Ave, Marshfield; born July 30, 1891, Ridgefield, New Jersey; Candidate for Commission in O.R.C., Ft. Sheridan; married; prior service Sergeant Infantry 5 1/2 yrs Wisconsin; dependents wife and 3 children; registered June 5, 1917.\"",
+   "type": "Transcript"
+  },
+  "N2705": {
+   "attached_to": [
+    {
+     "id": "C1663",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278409,
+   "flags": [],
+   "handle": "10589d69674f7e2c408b9f8886a3",
+   "html": "<p>2026-12-14 (karel): Harvest job H076 (14a). George&#x27;s WWI draft card, newly attached on Ancestry (saved to the existing person, source only). It gives born July 30, 1891, Ridgefield, New Jersey, which agrees with Gramps E0135 Birth 30 July 1891, Ridgefield, Bergen, New Jersey; cited there. Gramps has no draft citation for I0035.</p>",
+   "id": "N2705",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): Harvest job H076 (14a). George's WWI draft card, newly attached on Ancestry (saved to the existing person, source only). It gives born July 30, 1891, Ridgefield, New Jersey, which agrees with Gramps E0135 Birth 30 July 1891, Ridgefield, Bergen, New Jersey; cited there. Gramps has no draft citation for I0035.",
+   "type": "Research"
+  },
+  "N2706": {
+   "attached_to": [
+    {
+     "id": "C1664",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278410,
+   "flags": [],
+   "handle": "10589d697d463b79e7ef1c3428f6",
+   "html": "<p>Transcription (as written): &quot;Serial U 00572, George Slack Wood, 406 W. 5th St, Marshfield; age 50, born July 30, 1891, Ridgefield NJ; contact Mrs. George Wood; self-employed.&quot; Back: &quot;white, 5&#x27;8 1/2, 187 lb, brown eyes, black hair, dark complexion, scar right foot; registrar Marie E. Skarrett, Local Board 2, Wood Co.&quot;</p>",
+   "id": "N2706",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Serial U 00572, George Slack Wood, 406 W. 5th St, Marshfield; age 50, born July 30, 1891, Ridgefield NJ; contact Mrs. George Wood; self-employed.\" Back: \"white, 5'8 1/2, 187 lb, brown eyes, black hair, dark complexion, scar right foot; registrar Marie E. Skarrett, Local Board 2, Wood Co.\"",
+   "type": "Transcript"
+  },
+  "N2707": {
+   "attached_to": [
+    {
+     "id": "C1664",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278410,
+   "flags": [],
+   "handle": "10589d69804e72700605da3d439f",
+   "html": "<p>2026-12-14 (karel): Harvest job H076 (14a). George&#x27;s WWII 1942 draft card (front and back), newly attached on Ancestry (source only). It gives born July 30, 1891, Ridgefield NJ, which agrees with Gramps E0135; cited there. Image staged: front of the card.</p>",
+   "id": "N2707",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): Harvest job H076 (14a). George's WWII 1942 draft card (front and back), newly attached on Ancestry (source only). It gives born July 30, 1891, Ridgefield NJ, which agrees with Gramps E0135; cited there. Image staged: front of the card.",
+   "type": "Research"
+  },
+  "N2708": {
+   "attached_to": [
+    {
+     "id": "C1665",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278410,
+   "flags": [],
+   "handle": "10589d6993a87cd6c5a03240b31c",
+   "html": "<p>Transcription (as written): &quot;Married Sunday.—Miss Edith Anderson, 227 Court Street, was married to Irvin Hansen, 105 First Avenue, at the home of Rev. Martin Anderson, pastor of the First Lutheran church, Sunday afternoon. The groom was attended by his brother, Russell, and the bride by Miss Loraine Lucken. The groom is employed at the Family Shoe Store. They will reside in the Reynolds flats.&quot; (Sunday = 4 Dec 1921)</p>",
+   "id": "N2708",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Married Sunday.—Miss Edith Anderson, 227 Court Street, was married to Irvin Hansen, 105 First Avenue, at the home of Rev. Martin Anderson, pastor of the First Lutheran church, Sunday afternoon. The groom was attended by his brother, Russell, and the bride by Miss Loraine Lucken. The groom is employed at the Family Shoe Store. They will reside in the Reynolds flats.\" (Sunday = 4 Dec 1921)",
+   "type": "Transcript"
+  },
+  "N2709": {
+   "attached_to": [
+    {
+     "id": "C1665",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278410,
+   "flags": [],
+   "handle": "10589d6995cd4b865c84bb762519",
+   "html": "<p>2026-12-14 (karel): Harvest job H056 (14b/14c). Wedding article for F0155 (I0352 x I0353). Gramps E1512 Marriage 4 December 1921, Freeborn (MOMS), so the same date: the citation is added to E1512. Uploaded to Ervin&#x27;s Ancestry Gallery 212807149623 and linked to Edith, confirmed.<br>Conflicts: [&quot;Spelling only: paper &#x27;Irvin&#x27; vs Gramps &#x27;Ervin&#x27;.&quot;]</p>",
+   "id": "N2709",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): Harvest job H056 (14b/14c). Wedding article for F0155 (I0352 x I0353). Gramps E1512 Marriage 4 December 1921, Freeborn (MOMS), so the same date: the citation is added to E1512. Uploaded to Ervin's Ancestry Gallery 212807149623 and linked to Edith, confirmed.\nConflicts: [\"Spelling only: paper 'Irvin' vs Gramps 'Ervin'.\"]",
+   "type": "Research"
+  },
+  "N2710": {
+   "attached_to": [
+    {
+     "id": "C1666",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278411,
+   "flags": [],
+   "handle": "10589d69b0107ee236c54c1f8d39",
+   "html": "<p>Transcription (as written): &quot;Marriage Licenses.—Ernest G. Sho-deen and Miss Amanda Ottilia Carl-son, both of Freeborn county, and El-vin William Hansen and Miss Edith Marvel Anderson, also of Freeborn county were granted marriage licenses by the clerk of court.&quot;</p>",
+   "id": "N2710",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Marriage Licenses.—Ernest G. Sho-deen and Miss Amanda Ottilia Carl-son, both of Freeborn county, and El-vin William Hansen and Miss Edith Marvel Anderson, also of Freeborn county were granted marriage licenses by the clerk of court.\"",
+   "type": "Transcript"
+  },
+  "N2711": {
+   "attached_to": [
+    {
+     "id": "C1666",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278411,
+   "flags": [],
+   "handle": "10589d69b2cf30b862c2553bf6cf",
+   "html": "<p>2026-12-14 (karel): Harvest job H056 (14b/14c). Licence list for F0155, cited on the existing Marriage E1512 (4 December 1921). Filed as a citation on E1512 through an add_event with the same type and date, so no separate Marriage License event is created. Uploaded to Ervin&#x27;s Ancestry Gallery and linked to Edith (link confirmed 14c).<br>Conflicts: [&quot;Spelling only: paper &#x27;El-vin&#x27; and &#x27;Marvel&#x27; vs Gramps &#x27;Ervin&#x27; and &#x27;Marvyl&#x27;.&quot;]</p>",
+   "id": "N2711",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): Harvest job H056 (14b/14c). Licence list for F0155, cited on the existing Marriage E1512 (4 December 1921). Filed as a citation on E1512 through an add_event with the same type and date, so no separate Marriage License event is created. Uploaded to Ervin's Ancestry Gallery and linked to Edith (link confirmed 14c).\nConflicts: [\"Spelling only: paper 'El-vin' and 'Marvel' vs Gramps 'Ervin' and 'Marvyl'.\"]",
+   "type": "Research"
+  },
+  "N2712": {
+   "attached_to": [
+    {
+     "id": "C1667",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278412,
+   "flags": [],
+   "handle": "10589d69cb18ec2ca3eace4714b",
+   "html": "<p>Transcription (as written): &quot;HANSEN-ADAIR. MISS Florence M. Hansen, daughter of Mr. and Mrs. C. C. Hansen of 105 First Avenue West, and Mr. Floyd C. Adair, the son of Mrs. Emma Adair of the Tribune apartments were united in marriage at the home of the bride&#x27;s parents, Thursday morning, Oct. 20, at 10:00 o&#x27;clock. The ceremony consisted of the single ring exchange, and Dr. S. P. Fogdall of Clarks Grove, officiated. Fifteen of the immediate members of the family were present. ...&quot;</p>",
+   "id": "N2712",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"HANSEN-ADAIR. MISS Florence M. Hansen, daughter of Mr. and Mrs. C. C. Hansen of 105 First Avenue West, and Mr. Floyd C. Adair, the son of Mrs. Emma Adair of the Tribune apartments were united in marriage at the home of the bride's parents, Thursday morning, Oct. 20, at 10:00 o'clock. The ceremony consisted of the single ring exchange, and Dr. S. P. Fogdall of Clarks Grove, officiated. Fifteen of the immediate members of the family were present. ...\"",
+   "type": "Transcript"
+  },
+  "N2713": {
+   "attached_to": [
+    {
+     "id": "C1667",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278412,
+   "flags": [],
+   "handle": "10589d69ce716cff4662852a98dd",
+   "html": "<p>2026-12-14 (karel): Harvest job H056 (14b). Wedding article for F0196 (I0422 x I0410). Gramps E1767 Marriage 20 October 1938, Albert Lea (from Floyd&#x27;s 1990 obituary, applied 2026-12-07_100006), so the same date: the citation is added to E1767. Uploaded to Floyd&#x27;s Ancestry Gallery and linked to Florence.</p>",
+   "id": "N2713",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): Harvest job H056 (14b). Wedding article for F0196 (I0422 x I0410). Gramps E1767 Marriage 20 October 1938, Albert Lea (from Floyd's 1990 obituary, applied 2026-12-07_100006), so the same date: the citation is added to E1767. Uploaded to Floyd's Ancestry Gallery and linked to Florence.",
+   "type": "Research"
+  },
+  "N2714": {
+   "attached_to": [
+    {
+     "id": "C1668",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278412,
+   "flags": [],
+   "handle": "10589d69e2e27734f68c4e575f6b",
+   "html": "<p>Transcription (as written): &quot;MARRIAGE LICENSES ISSUED HERE. ... A license was issued yesterday to Ina J. Anderson of Freeborn county and Vernon J. Sodergren of Mower county.&quot; (yesterday = 4 Aug 1935)</p>",
+   "id": "N2714",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"MARRIAGE LICENSES ISSUED HERE. ... A license was issued yesterday to Ina J. Anderson of Freeborn county and Vernon J. Sodergren of Mower county.\" (yesterday = 4 Aug 1935)",
+   "type": "Transcript"
+  },
+  "N2715": {
+   "attached_to": [
+    {
+     "id": "C1668",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278412,
+   "flags": [],
+   "handle": "10589d69e511e75d1a6c01d9cdb",
+   "html": "<p>2026-12-14 (karel): Harvest job H056 (14b/14c). F0197 (I0423 x I0411) has no marriage event in Gramps (13 Dec 2026 bundle). The licence list gives the licence date (4 Aug 1935), not a marriage date; the marriage itself is only bounded (after the licence, and it &#x27;recently took place&#x27; by 20 Aug 1935), which the applier cannot express (&#x27;between&#x27; not supported). So a Marriage License event is filed, not a Marriage. Uploaded to Vernon&#x27;s Ancestry Gallery, linked to Ina (completed 14c).<br>Conflicts: [&quot;Name only: licence &#x27;Vernon J.&#x27; vs Gramps &#x27;Vernon Alfred&#x27;.&quot;, &#x27;No marriage date known: marriage between 4 and 18 Aug 1935; no Marriage event filed.&#x27;]</p>",
+   "id": "N2715",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): Harvest job H056 (14b/14c). F0197 (I0423 x I0411) has no marriage event in Gramps (13 Dec 2026 bundle). The licence list gives the licence date (4 Aug 1935), not a marriage date; the marriage itself is only bounded (after the licence, and it 'recently took place' by 20 Aug 1935), which the applier cannot express ('between' not supported). So a Marriage License event is filed, not a Marriage. Uploaded to Vernon's Ancestry Gallery, linked to Ina (completed 14c).\nConflicts: [\"Name only: licence 'Vernon J.' vs Gramps 'Vernon Alfred'.\", 'No marriage date known: marriage between 4 and 18 Aug 1935; no Marriage event filed.']",
+   "type": "Research"
+  },
+  "N2716": {
+   "attached_to": [
+    {
+     "id": "C1669",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278413,
+   "flags": [],
+   "handle": "10589d69fca02a58bc72741d11de",
+   "html": "<p>Transcription (as written): &quot;DEZELL-HAHLEN ... Mr. and Mrs. Vernon Sodergren (Ina Anderson) were their only attendants. ... Mrs. Sodergren, whose marriage also recently took place, wore a navy blue ensemble.&quot;</p>",
+   "id": "N2716",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"DEZELL-HAHLEN ... Mr. and Mrs. Vernon Sodergren (Ina Anderson) were their only attendants. ... Mrs. Sodergren, whose marriage also recently took place, wore a navy blue ensemble.\"",
+   "type": "Transcript"
+  },
+  "N2717": {
+   "attached_to": [
+    {
+     "id": "C1669",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278413,
+   "flags": [],
+   "handle": "10589d6a006acde9480da52dddc",
+   "html": "<p>2026-12-14 (karel): Harvest job H056 (14c). Attendants item showing Vernon and Ina married (&#x27;Mrs. Sodergren, whose marriage also recently took place&#x27;). Filed as a citation on Vernon I0423, because no marriage date is given. Uploaded to Vernon&#x27;s Ancestry Gallery and linked to Ina.</p>",
+   "id": "N2717",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): Harvest job H056 (14c). Attendants item showing Vernon and Ina married ('Mrs. Sodergren, whose marriage also recently took place'). Filed as a citation on Vernon I0423, because no marriage date is given. Uploaded to Vernon's Ancestry Gallery and linked to Ina.",
+   "type": "Research"
+  },
+  "N2718": {
+   "attached_to": [
+    {
+     "id": "C1670",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278414,
+   "flags": [],
+   "handle": "10589d6a1cad4994b096797b0956",
+   "html": "<p>Transcription (as written): &quot;Mary Ann Hansen, daughter of Mr. and Mrs. Ervin W. Hansen, 504 St. Thomas avenue, became the bride of Stanley L. Folie, son of Mr. and Mrs. Ole Folie, Route 2, Dec. 13. ... Mrs. R. O. Toepel, 318 W. William street, sister of the bride, was matron of honor.&quot;</p>",
+   "id": "N2718",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Mary Ann Hansen, daughter of Mr. and Mrs. Ervin W. Hansen, 504 St. Thomas avenue, became the bride of Stanley L. Folie, son of Mr. and Mrs. Ole Folie, Route 2, Dec. 13. ... Mrs. R. O. Toepel, 318 W. William street, sister of the bride, was matron of honor.\"",
+   "type": "Transcript"
+  },
+  "N2719": {
+   "attached_to": [
+    {
+     "id": "C1670",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278414,
+   "flags": [],
+   "handle": "10589d6a20a74b3ffccef53250a",
+   "html": "<p>2026-12-14 (karel): Harvest job H056 (14c). Wedding of Ervin and Edith&#x27;s daughter Mary Ann Hansen to Stanley L. Folie, 13 Dec 1952. Neither bride nor groom is in Gramps (13 Dec 2026 bundle), and their Ancestry IDs are not known, so no add_person. Cited on the father Ervin I0352 (the gallery it was uploaded to; linked to Edith). Full page staged because the clipping&#x27;s left edge is cut. Uploaded to Ervin&#x27;s Ancestry Gallery, linked to Edith.<br>Conflicts: [&quot;Headline spells &#x27;Foley&#x27;, text &#x27;Folie&#x27;.&quot;]</p>",
+   "id": "N2719",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): Harvest job H056 (14c). Wedding of Ervin and Edith's daughter Mary Ann Hansen to Stanley L. Folie, 13 Dec 1952. Neither bride nor groom is in Gramps (13 Dec 2026 bundle), and their Ancestry IDs are not known, so no add_person. Cited on the father Ervin I0352 (the gallery it was uploaded to; linked to Edith). Full page staged because the clipping's left edge is cut. Uploaded to Ervin's Ancestry Gallery, linked to Edith.\nConflicts: [\"Headline spells 'Foley', text 'Folie'.\"]",
+   "type": "Research"
+  },
+  "N2720": {
+   "attached_to": [
+    {
+     "id": "C1671",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278415,
+   "flags": [],
+   "handle": "10589d6a3e394d5ba921dcccb978",
+   "html": "<p>Transcription (as written): &quot;Weekend Guests. Miss Dorothy Rogge, daughter of Mr. and Mrs. Clarence Rogge, 1220 St. Joseph avenue, and Miss Dorothy Hansen, daughter of Mr. and Mrs. Ervin Hansen, Court street, spent the weekend at their parental homes. They are employed on the campus of the University of Minnesota.&quot;</p>",
+   "id": "N2720",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Weekend Guests. Miss Dorothy Rogge, daughter of Mr. and Mrs. Clarence Rogge, 1220 St. Joseph avenue, and Miss Dorothy Hansen, daughter of Mr. and Mrs. Ervin Hansen, Court street, spent the weekend at their parental homes. They are employed on the campus of the University of Minnesota.\"",
+   "type": "Transcript"
+  },
+  "N2721": {
+   "attached_to": [
+    {
+     "id": "C1671",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278415,
+   "flags": [],
+   "handle": "10589d6a42471e479af50a0d278b",
+   "html": "<p>2026-12-14 (karel): Harvest job H056 (14c). Social item naming Mr. and Mrs. Ervin (W.) Hansen as parents of Dorothy (I0073). Cited on Ervin I0352 (uploaded to his Ancestry Gallery, linked to Edith). Full page staged because the 1945 clipping&#x27;s right edge is cut.</p>",
+   "id": "N2721",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): Harvest job H056 (14c). Social item naming Mr. and Mrs. Ervin (W.) Hansen as parents of Dorothy (I0073). Cited on Ervin I0352 (uploaded to his Ancestry Gallery, linked to Edith). Full page staged because the 1945 clipping's right edge is cut.",
+   "type": "Research"
+  },
+  "N2722": {
+   "attached_to": [
+    {
+     "id": "C1672",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278416,
+   "flags": [],
+   "handle": "10589d6a6248d0e095df65a0501",
+   "html": "<p>Transcription (as written): &quot;Vacationing Here. Miss Dorothy Hansen, daughter of Mr. and Mrs. Ervin W. Hansen, 320 Court street, and Miss Dorothy Rogge, daughter of Mr. and Mrs. Clarence Rogge, 1220 St. Joseph avenue, are vacationing here this week. They are employed at the University of Minnesota, Minneapolis.&quot;</p>",
+   "id": "N2722",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Vacationing Here. Miss Dorothy Hansen, daughter of Mr. and Mrs. Ervin W. Hansen, 320 Court street, and Miss Dorothy Rogge, daughter of Mr. and Mrs. Clarence Rogge, 1220 St. Joseph avenue, are vacationing here this week. They are employed at the University of Minnesota, Minneapolis.\"",
+   "type": "Transcript"
+  },
+  "N2723": {
+   "attached_to": [
+    {
+     "id": "C1672",
+     "type": "citation"
+    }
+   ],
+   "change": 1797278416,
+   "flags": [],
+   "handle": "10589d6a661f4f1173c5db806206",
+   "html": "<p>2026-12-14 (karel): Harvest job H056 (14c). Social item naming Mr. and Mrs. Ervin (W.) Hansen as parents of Dorothy (I0073). Cited on Ervin I0352 (uploaded to his Ancestry Gallery, linked to Edith). Full page staged because the 1945 clipping&#x27;s right edge is cut.</p>",
+   "id": "N2723",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-14 (karel): Harvest job H056 (14c). Social item naming Mr. and Mrs. Ervin (W.) Hansen as parents of Dorothy (I0073). Cited on Ervin I0352 (uploaded to his Ancestry Gallery, linked to Edith). Full page staged because the 1945 clipping's right edge is cut.",
+   "type": "Research"
   }
  },
  "people": {
@@ -196461,7 +198943,7 @@
     "type": "Birth",
     "year": 1881
    },
-   "change": 1796398204,
+   "change": 1797278406,
    "citations": [
     "C1512",
     "C1548"
@@ -196505,6 +198987,10 @@
     },
     {
      "ref": "E1379",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1787",
      "role": "Primary"
     }
    ],
@@ -196575,8 +199061,12 @@
     "type": "Birth",
     "year": 1899
    },
-   "change": 1796398208,
-   "citations": [],
+   "change": 1797278416,
+   "citations": [
+    "C1670",
+    "C1671",
+    "C1672"
+   ],
    "death": {
     "date": {
      "day": 31,
@@ -198863,11 +201353,32 @@
   "I0387": {
    "alt_names": [],
    "attributes": [],
-   "change": 1797199210,
+   "birth": {
+    "date": {
+     "day": 13,
+     "iso": "1759-10-13",
+     "modifier": null,
+     "month": 10,
+     "quality": null,
+     "sort": 2363807,
+     "text": "13 October 1759",
+     "year": 1759
+    },
+    "event": "E1790",
+    "place": "P0177",
+    "type": "Baptism",
+    "year": 1759
+   },
+   "change": 1797278409,
    "citations": [
     "C1253"
    ],
-   "events": [],
+   "events": [
+    {
+     "ref": "E1790",
+     "role": "Primary"
+    }
+   ],
    "families": [
     "F0180"
    ],
@@ -201029,7 +203540,7 @@
     "type": "Birth",
     "year": 1893
    },
-   "change": 1794846613,
+   "change": 1797278408,
    "citations": [
     "C1307",
     "C1316"
@@ -201057,6 +203568,10 @@
     },
     {
      "ref": "E1606",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1788",
      "role": "Primary"
     }
    ],
@@ -201971,10 +204486,11 @@
     "type": "Birth",
     "year": 1907
    },
-   "change": 1795275006,
+   "change": 1797278414,
    "citations": [
     "C1322",
-    "C1324"
+    "C1324",
+    "C1669"
    ],
    "death": {
     "date": {
@@ -216477,6 +218993,70 @@
    ],
    "type": "Unknown",
    "urls": []
+  },
+  "P0382": {
+   "alt_names": [],
+   "citations": [],
+   "code": "",
+   "display": "Hammond Avenue Presbyterian church, Superior, Wisconsin, USA",
+   "enclosed_by": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d687f996933c2e6dcc60814",
+   "hierarchy": [
+    "P0382"
+   ],
+   "id": "P0382",
+   "lat": null,
+   "long": null,
+   "media": [],
+   "name": "Hammond Avenue Presbyterian church, Superior, Wisconsin, USA",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed",
+    "needs-place"
+   ],
+   "type": "Unknown",
+   "urls": []
+  },
+  "P0383": {
+   "alt_names": [],
+   "citations": [],
+   "code": "",
+   "display": "Lakewood",
+   "enclosed_by": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6919f41770fe9ae0b446da",
+   "hierarchy": [
+    "P0383"
+   ],
+   "id": "P0383",
+   "lat": null,
+   "long": null,
+   "media": [],
+   "name": "Lakewood",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed",
+    "needs-place"
+   ],
+   "type": "Unknown",
+   "urls": []
   }
  },
  "repositories": {
@@ -226968,7 +229548,9 @@
    "author": "",
    "citations": [
     "C1553",
-    "C1554"
+    "C1554",
+    "C1659",
+    "C1660"
    ],
    "flags": [
     "agent-proposed"
@@ -227184,7 +229766,15 @@
     "C1581",
     "C1637",
     "C1649",
-    "C1650"
+    "C1650",
+    "C1657",
+    "C1658",
+    "C1665",
+    "C1668",
+    "C1669",
+    "C1670",
+    "C1671",
+    "C1672"
    ],
    "flags": [
     "agent-proposed"
@@ -228011,6 +230601,238 @@
     "agent-proposed"
    ],
    "title": "Drahoňův Újezd Roman Catholic parish register, marriages (Porta fontium), Drahoňův Újezd 07, vol 30061454"
+  },
+  "S0340": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1654"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6843aa6e1ffdca1acf56aa",
+   "id": "S0340",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Albert Lea Tribune (Evening Tribune)"
+  },
+  "S0341": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1655",
+    "C1656"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d68634c272ef89e60c288a0",
+   "id": "S0341",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "The Evening Telegram (Superior, Wis.)"
+  },
+  "S0342": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1662"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6942d879804a8256a4f4cd",
+   "id": "S0342",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0007"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO03 baptisms, vol 30067789"
+  },
+  "S0343": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1663"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d6961231503124a70a710ab",
+   "id": "S0343",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0001"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., World War I Draft Registration Cards, 1917-1918 (Ancestry 6482)"
+  },
+  "S0344": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1664"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d697972c413288176555b7",
+   "id": "S0344",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0001"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., World War II Draft Registration Cards, 1942 (Ancestry 1002)"
+  },
+  "S0345": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1666"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d69ac6116d7f250a0bd0f73",
+   "id": "S0345",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "The Times-Enterprise (Albert Lea)"
+  },
+  "S0346": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1667"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10589d69c7372ff7fe20a5c20515",
+   "id": "S0346",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Albert Lea Tribune (The Evening Tribune)"
   }
  }
 }
