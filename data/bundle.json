@@ -53422,6 +53422,994 @@
    ],
    "tier": "record",
    "url": "https://www.newspapers.com/article/212187734/"
+  },
+  "C1673": {
+   "ancestry_record_id": "",
+   "change": 1797366602,
+   "cited_by": [
+    {
+     "id": "E1701",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 13,
+    "iso": "1916-09-13",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421120,
+    "text": "13 September 1916",
+    "year": 1916
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fa9c136734ac646d827404",
+   "id": "C1673",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0414"
+    }
+   ],
+   "notes": [
+    "N2724",
+    "N2725"
+   ],
+   "page": "Wed 13 Sep 1916, p. 4, Albert Lea, Minnesota, \"OBITUARY.\" (Thos. Voris Shinofield); Newspapers.com image 1025167623; clipping 212213200 (private)",
+   "proposal_file": "2026-12-15_150000_shinofield-thomas_obit-times-enterprise-1916-09-13.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0345",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025167623/"
+  },
+  "C1674": {
+   "ancestry_record_id": "",
+   "change": 1797366603,
+   "cited_by": [
+    {
+     "id": "E1792",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 13,
+    "iso": "1916-09-13",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421120,
+    "text": "13 September 1916",
+    "year": 1916
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fab1e61b07cd2b35979fb5",
+   "id": "C1674",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0415"
+    }
+   ],
+   "notes": [
+    "N2726",
+    "N2727"
+   ],
+   "page": "Wed 13 Sep 1916, p. 4, Albert Lea, Minnesota, \"OBITUARY.\" (Thos. Voris Shinofield); Newspapers.com image 1025167623; clipping 212213200 (private)",
+   "proposal_file": "2026-12-15_150002_shinofield-thomas_burial-graceland-1916.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0345",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025167623/"
+  },
+  "C1675": {
+   "ancestry_record_id": "",
+   "change": 1797366604,
+   "cited_by": [
+    {
+     "id": "E1701",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 11,
+    "iso": "1916-09-11",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421118,
+    "text": "11 September 1916",
+    "year": 1916
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fad9c5186685d8ad22f5b3",
+   "id": "C1675",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0416"
+    }
+   ],
+   "notes": [
+    "N2728",
+    "N2729"
+   ],
+   "page": "Mon 11 Sep 1916, p. 1, Albert Lea, Minnesota, \"OBITUARY T. V. SHINOFIELD\"; Newspapers.com image 1025137568; clipping 212212708 (private)",
+   "proposal_file": "2026-12-15_150004_shinofield-thomas_obit-freeborn-county-standard-1916-09-11.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0347",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025137568/"
+  },
+  "C1676": {
+   "ancestry_record_id": "",
+   "change": 1797366605,
+   "cited_by": [
+    {
+     "id": "E1701",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 11,
+    "iso": "1916-09-11",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421118,
+    "text": "11 September 1916",
+    "year": 1916
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1faefeef94827167d83742",
+   "id": "C1676",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0417"
+    }
+   ],
+   "notes": [
+    "N2730",
+    "N2731"
+   ],
+   "page": "Mon 11 Sep 1916, p. 4, Albert Lea, Minnesota, \"DIED AT OSKALOOSA\"; Newspapers.com image 1023567319; clipping 212212904 (private)",
+   "proposal_file": "2026-12-15_150006_shinofield-thomas_obit-albert-lea-tribune-1916-09-11.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1023567319/"
+  },
+  "C1677": {
+   "ancestry_record_id": "",
+   "change": 1797366605,
+   "cited_by": [
+    {
+     "id": "E1701",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1916-09-12",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421119,
+    "text": "12 September 1916",
+    "year": 1916
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fb104777429738131b97c0",
+   "id": "C1677",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0418"
+    }
+   ],
+   "notes": [
+    "N2732",
+    "N2733"
+   ],
+   "page": "Tue 12 Sep 1916, p. 5, Albert Lea, Minnesota, obituary of Thomas Shinofield (continuation column); Newspapers.com image 1023567346; clipping 212213013 (private)",
+   "proposal_file": "2026-12-15_150008_shinofield-thomas_obit-albert-lea-tribune-1916-09-12-p5.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1023567346/"
+  },
+  "C1678": {
+   "ancestry_record_id": "",
+   "change": 1797366606,
+   "cited_by": [
+    {
+     "id": "E1701",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1916-09-12",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421119,
+    "text": "12 September 1916",
+    "year": 1916
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fb30a93ff172462fb431d",
+   "id": "C1678",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0419"
+    }
+   ],
+   "notes": [
+    "N2734",
+    "N2735"
+   ],
+   "page": "Tue 12 Sep 1916, p. 3, Albert Lea, Minnesota, funeral notice of T. V. Shinofield; Newspapers.com image 1023567337; clipping 212213079 (private)",
+   "proposal_file": "2026-12-15_150010_shinofield-thomas_funeral-notice-albert-lea-tribune-1916-09-12-p3.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1023567337/"
+  },
+  "C1679": {
+   "ancestry_record_id": "",
+   "change": 1797366607,
+   "cited_by": [
+    {
+     "id": "E1701",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 13,
+    "iso": "1916-09-13",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421120,
+    "text": "13 September 1916",
+    "year": 1916
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fb529141ce7217adb56bd6",
+   "id": "C1679",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0420"
+    }
+   ],
+   "notes": [
+    "N2736",
+    "N2737"
+   ],
+   "page": "Wed 13 Sep 1916, p. 1, Albert Lea, Minnesota, \"DIED AT OSKALOOSA\"; Newspapers.com image 1025167607; clipping 212213279 (private)",
+   "proposal_file": "2026-12-15_150012_shinofield-thomas_death-notice-times-enterprise-1916-09-13-p1.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0345",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025167607/"
+  },
+  "C1680": {
+   "ancestry_record_id": "",
+   "change": 1797366608,
+   "cited_by": [
+    {
+     "id": "E1701",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 14,
+    "iso": "1916-09-14",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421121,
+    "text": "14 September 1916",
+    "year": 1916
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fb74627739a1251ac06ec8",
+   "id": "C1680",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0421"
+    }
+   ],
+   "notes": [
+    "N2738",
+    "N2739"
+   ],
+   "page": "Thu 14 Sep 1916, p. 3, Albert Lea, Minnesota, Northwood Anchor reprint (funeral of Thomas Shinofield); Newspapers.com image 1023567396; clipping 212213348 (private)",
+   "proposal_file": "2026-12-15_150014_shinofield-thomas_funeral-northwood-anchor-1916-09-14.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1023567396/"
+  },
+  "C1681": {
+   "ancestry_record_id": "",
+   "change": 1797366609,
+   "cited_by": [
+    {
+     "id": "I0505",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 16,
+    "iso": "1916-09-16",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421123,
+    "text": "16 September 1916",
+    "year": 1916
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fb96e97a07e5eef1fc961f",
+   "id": "C1681",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0422"
+    }
+   ],
+   "notes": [
+    "N2740",
+    "N2741"
+   ],
+   "page": "Sat 16 Sep 1916, p. 4, Albert Lea, Minnesota, \"CARD OF THANKS\" (Mrs. T. V. Shinofield, Mr. and Mrs. J. G. Shinofield); Newspapers.com image 1023567467; clipping 212213491 (private)",
+   "proposal_file": "2026-12-15_150016_shinofield-thomas_card-of-thanks-1916-09-16.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1023567467/"
+  },
+  "C1682": {
+   "ancestry_record_id": "",
+   "change": 1797366610,
+   "cited_by": [
+    {
+     "id": "I0505",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 10,
+    "iso": "1911-05-10",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2419167,
+    "text": "10 May 1911",
+    "year": 1911
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fbb986453985644cbe09c4",
+   "id": "C1682",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0423"
+    }
+   ],
+   "notes": [
+    "N2742",
+    "N2743"
+   ],
+   "page": "Wed 10 May 1911, p. 3, Albert Lea, Minnesota, local item (Mr. and Mrs. T. V. Shinofield of Charles City); Newspapers.com image 1025323961; clipping 212214048 (private)",
+   "proposal_file": "2026-12-15_150018_shinofield-thomas_edna_visit-charles-city-1911-05-10.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0345",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025323961/"
+  },
+  "C1683": {
+   "ancestry_record_id": "",
+   "change": 1797366611,
+   "cited_by": [
+    {
+     "id": "I0505",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 9,
+    "iso": "1911-05-09",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2419166,
+    "text": "9 May 1911",
+    "year": 1911
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fbdc0e5ab5e1843308a09f",
+   "id": "C1683",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0424"
+    }
+   ],
+   "notes": [
+    "N2744",
+    "N2745"
+   ],
+   "page": "Tue 9 May 1911, p. 3, Albert Lea, Minnesota, local item (Mr. and Mrs. T. V. Shinofield of Charles City); Newspapers.com image 1023639112; clipping 212214733 (private)",
+   "proposal_file": "2026-12-15_150020_shinofield-thomas_edna_visit-charles-city-1911-05-09.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1023639112/"
+  },
+  "C1684": {
+   "ancestry_record_id": "",
+   "change": 1797366611,
+   "cited_by": [
+    {
+     "id": "I0409",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 24,
+    "iso": "1913-12-24",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2420126,
+    "text": "24 December 1913",
+    "year": 1913
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fbf974480541c34c819671",
+   "id": "C1684",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0425"
+    }
+   ],
+   "notes": [
+    "N2746",
+    "N2747"
+   ],
+   "page": "Wed 24 Dec 1913, p. 3, Albert Lea, Minnesota, local item (T. V. Shinofield of Minneapolis); Newspapers.com image 1025262978; clipping 212214934 (private)",
+   "proposal_file": "2026-12-15_150022_shinofield-edna_visit-minneapolis-1913-12-24.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0345",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025262978/"
+  },
+  "C1685": {
+   "ancestry_record_id": "",
+   "change": 1797366612,
+   "cited_by": [
+    {
+     "id": "I0505",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 7,
+    "iso": "1914-10-07",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2420413,
+    "text": "7 October 1914",
+    "year": 1914
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fc14ab2a75b9e7c24e7417",
+   "id": "C1685",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0426"
+    }
+   ],
+   "notes": [
+    "N2748",
+    "N2749"
+   ],
+   "page": "Wed 7 Oct 1914, p. 13, Albert Lea, Minnesota, local item (baby girl born to Mr. and Mrs. T. V. Shinofield); Newspapers.com image 1025305613; clipping 212214831 (private)",
+   "proposal_file": "2026-12-15_150024_shinofield-thomas_edna_baby-girl-1914-10-07.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0345",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025305613/"
+  },
+  "C1686": {
+   "ancestry_record_id": "",
+   "change": 1797366613,
+   "cited_by": [
+    {
+     "id": "I0409",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 27,
+    "iso": "1922-01-27",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2423082,
+    "text": "27 January 1922",
+    "year": 1922
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fc2bb3777f136253b78a5e",
+   "id": "C1686",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0427"
+    }
+   ],
+   "notes": [
+    "N2750",
+    "N2751"
+   ],
+   "page": "Fri 27 Jan 1922, p. 4, Albert Lea, Minnesota, \"FORMER LOCAL MAN PINNED UNDER HIS CAR\"; Newspapers.com image 1024124298; clipping 212214334 (private)",
+   "proposal_file": "2026-12-15_150026_shinofield-edna_jg-shinofield-accident-1922-01-27.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1024124298/"
+  },
+  "C1687": {
+   "ancestry_record_id": "",
+   "change": 1797366613,
+   "cited_by": [
+    {
+     "id": "E1768",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 15,
+    "iso": "1910-06-15",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2418838,
+    "text": "15 June 1910",
+    "year": 1910
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fc419666a40c88435d3c23",
+   "id": "C1687",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0428"
+    }
+   ],
+   "notes": [
+    "N2752",
+    "N2753"
+   ],
+   "page": "Wed 15 Jun 1910, p. 6, Albert Lea, Minnesota, shower for Miss Edna Hanson (right edge cut off); Newspapers.com image 1025293796; clipping 212240507 (private)",
+   "proposal_file": "2026-12-15_150028_shinofield-thomas_x_hansen-edna_shower-marriage-1910-06-15.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0345",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025293796/"
+  },
+  "C1688": {
+   "ancestry_record_id": "",
+   "change": 1797366614,
+   "cited_by": [
+    {
+     "id": "I0040",
+     "type": "person"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": 30,
+    "iso": "1891-06-30",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2411914,
+    "text": "30 June 1891",
+    "year": 1891
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fc599df5188fd00350a19",
+   "id": "C1688",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0429"
+    }
+   ],
+   "notes": [
+    "N2754",
+    "N2755"
+   ],
+   "page": "NARA T288 roll 533; index card for Wood, Samuel F., service L, 2 Ill. L.A.; record 1678152; image 32959_033198-01913 (1914/4000)",
+   "proposal_file": "2026-12-15_150034_wood-samuel-franklin_civil-war-pension-index-1891.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0348",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "index",
+   "url": "https://www.ancestry.com/discoveryui-content/view/1678152:4654"
+  },
+  "C1689": {
+   "ancestry_record_id": "",
+   "change": 1797366614,
+   "cited_by": [
+    {
+     "id": "E0578",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 5,
+    "iso": "1917-06-05",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2421385,
+    "text": "5 June 1917",
+    "year": 1917
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fc70cf2e9779c14f8c3a96",
+   "id": "C1689",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0430"
+    }
+   ],
+   "notes": [
+    "N2756",
+    "N2757"
+   ],
+   "page": "Registration State: Wisconsin; Registration County: Milwaukee; record 17402029; image 005252574_04266",
+   "proposal_file": "2026-12-15_150036_konecny-frantisek_wwi-draft-1917.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0343",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/17402029:6482"
+  },
+  "C1690": {
+   "ancestry_record_id": "",
+   "change": 1797366615,
+   "cited_by": [
+    {
+     "id": "E1793",
+     "type": "event"
+    }
+   ],
+   "confidence": 4,
+   "date": {
+    "day": null,
+    "iso": "1826-01",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2387993,
+    "text": "January 1826",
+    "year": 1826
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fc8ae8563243868180b350",
+   "id": "C1690",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0431"
+    }
+   ],
+   "notes": [
+    "N2758",
+    "N2759"
+   ],
+   "page": "snímek 1970-z, p.227, heading Anno 1826, January 1826, house 10, death of Josef, son of Kateřina Taubrová, daughter of the late Jiří Taubr, smith of Mostiště",
+   "proposal_file": "2026-12-15_150038_taubr-jiri_death-before-1826.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0349",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.portafontium.eu/iipimage/30067800/radnice-ro-14_1970-z"
+  },
+  "C1691": {
+   "ancestry_record_id": "",
+   "change": 1797366616,
+   "cited_by": [
+    {
+     "id": "E1794",
+     "type": "event"
+    }
+   ],
+   "confidence": 4,
+   "date": {
+    "day": null,
+    "iso": "1826-01",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2387993,
+    "text": "January 1826",
+    "year": 1826
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fca58b2574b518f064c916",
+   "id": "C1691",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0432"
+    }
+   ],
+   "notes": [
+    "N2760",
+    "N2761"
+   ],
+   "page": "snímek 1970-z, p.227, heading Anno 1826, January 1826, house 10, death of Josef, son of Kateřina Taubrová, daughter of the late Jiří Taubr, smith of Mostiště",
+   "proposal_file": "2026-12-15_150040_taubr-jiri_occupation-blacksmith.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0349",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.portafontium.eu/iipimage/30067800/radnice-ro-14_1970-z"
   }
  },
  "events": {
@@ -72685,7 +73673,7 @@
   },
   "E0578": {
    "attributes": [],
-   "change": 1793220269,
+   "change": 1797366615,
    "citations": [
     "C0668",
     "C0669",
@@ -72693,7 +73681,8 @@
     "C0671",
     "C0672",
     "C0673",
-    "C0674"
+    "C0674",
+    "C1689"
    ],
    "date": {
     "day": 20,
@@ -72707,7 +73696,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54b50e62e1c9cba9565be9",
    "id": "E0578",
    "media": [],
@@ -72720,6 +73711,8 @@
    ],
    "place": "P0163",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "agent-validator",
     "import-ancestry-2026-10-25"
    ],
@@ -72727,7 +73720,9 @@
    "tags": [
     "import-ancestry-2026-10-25",
     "agent-validator",
-    "ai-validated"
+    "ai-validated",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Birth"
   },
@@ -106648,9 +107643,16 @@
   },
   "E1701": {
    "attributes": [],
-   "change": 1795446004,
+   "change": 1797366608,
    "citations": [
-    "C1455"
+    "C1455",
+    "C1673",
+    "C1675",
+    "C1676",
+    "C1677",
+    "C1678",
+    "C1679",
+    "C1680"
    ],
    "date": {
     "day": 10,
@@ -109430,9 +110432,10 @@
   },
   "E1768": {
    "attributes": [],
-   "change": 1796657409,
+   "change": 1797366613,
    "citations": [
-    "C1574"
+    "C1574",
+    "C1687"
    ],
    "date": {
     "day": 22,
@@ -110335,6 +111338,117 @@
     "agent-proposed"
    ],
    "type": "Marriage License"
+  },
+  "E1792": {
+   "attributes": [],
+   "change": 1797366603,
+   "citations": [
+    "C1674"
+   ],
+   "date": null,
+   "description": "\"Interment will be made at Graceland cemetery\" (Albert Lea services Wednesday afternoon, 13 Sep 1916, from the C. C. Hanson home and the First Baptist church). Burial date not filed.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1faba4c3b60d006054d897c",
+   "id": "E1792",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0505",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0376",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Burial"
+  },
+  "E1793": {
+   "attributes": [],
+   "change": 1797366615,
+   "citations": [
+    "C1690"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1826",
+    "modifier": "before",
+    "month": null,
+    "quality": null,
+    "sort": 2387993,
+    "text": "before 1826",
+    "year": 1826
+   },
+   "description": "Terminus ante quem: named as deceased (†) in Radnice RO14 p.227, Jan 1826 entry (Anno 1826): \"dcery † Jiříka Taubra kováře z Mostiště\". No death record found. NEEDS REVIEW.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fc8f41194afbaa74b3134",
+   "id": "E1793",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0387",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
+  },
+  "E1794": {
+   "attributes": [],
+   "change": 1797366616,
+   "citations": [
+    "C1691"
+   ],
+   "date": null,
+   "description": "Blacksmith (kovář), Mostiště: \"† Jiříka Taubra kováře z Mostiště\" (Radnice RO14 p.227, Jan 1826 entry).",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fca9ea65d9baa89e981e7b",
+   "id": "E1794",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0387",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0177",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Occupation"
   }
  },
  "families": {
@@ -131805,6 +132919,633 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0414": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1673",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150000_shinofield-thomas_obit-times-enterprise-1916-09-13.jpg"
+   },
+   "checksum": "46f014719c4738ef7886bb22de03b648",
+   "citations": [],
+   "date": null,
+   "desc": "The Times-Enterprise (Albert Lea) — Wed 13 Sep 1916, p. 4, Albert Lea, Minnesota, \"OBITUARY.\" (Thos. Voris Shinofield); Newspapers.com image 1025167623; clipping 212213200 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fa958819ea87b41f9c75bc",
+   "id": "O0414",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0414",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0415": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1674",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150002_shinofield-thomas_burial-graceland-1916.jpg"
+   },
+   "checksum": "46f014719c4738ef7886bb22de03b648",
+   "citations": [],
+   "date": null,
+   "desc": "The Times-Enterprise (Albert Lea) — Wed 13 Sep 1916, p. 4, Albert Lea, Minnesota, \"OBITUARY.\" (Thos. Voris Shinofield); Newspapers.com image 1025167623; clipping 212213200 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1faab456691b59ef3812ebd",
+   "id": "O0415",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0415",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0416": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1675",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150004_shinofield-thomas_obit-freeborn-county-standard-1916-09-11.jpg"
+   },
+   "checksum": "72ee39559f36ed865ff54b885fc601f1",
+   "citations": [],
+   "date": null,
+   "desc": "Freeborn County Standard (Albert Lea) — Mon 11 Sep 1916, p. 1, Albert Lea, Minnesota, \"OBITUARY T. V. SHINOFIELD\"; Newspapers.com image 1025137568; clipping 212212708 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fad336368dc1f8e0f4d783",
+   "id": "O0416",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0416",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0417": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1676",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150006_shinofield-thomas_obit-albert-lea-tribune-1916-09-11.jpg"
+   },
+   "checksum": "6e92d83eb4fdd1e232a567b68935dbfa",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Mon 11 Sep 1916, p. 4, Albert Lea, Minnesota, \"DIED AT OSKALOOSA\"; Newspapers.com image 1023567319; clipping 212212904 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fae9704a616fc0ffde250b",
+   "id": "O0417",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0417",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0418": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1677",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150008_shinofield-thomas_obit-albert-lea-tribune-1916-09-12-p5.jpg"
+   },
+   "checksum": "035da7108df865ef898b33db819b7ce2",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Tue 12 Sep 1916, p. 5, Albert Lea, Minnesota, obituary of Thomas Shinofield (continuation column); Newspapers.com image 1023567346; clipping 212213013 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fb03da6ab8a39abe6513e4",
+   "id": "O0418",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0418",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0419": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1678",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150010_shinofield-thomas_funeral-notice-albert-lea-tribune-1916-09-12-p3.jpg"
+   },
+   "checksum": "17e9901efd60d146d38e9cc18324ebec",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Tue 12 Sep 1916, p. 3, Albert Lea, Minnesota, funeral notice of T. V. Shinofield; Newspapers.com image 1023567337; clipping 212213079 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fb269f216e67fe2f748f14",
+   "id": "O0419",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0419",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0420": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1679",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150012_shinofield-thomas_death-notice-times-enterprise-1916-09-13-p1.jpg"
+   },
+   "checksum": "c2ad7a6f9c8ffce90f42f713265cacb5",
+   "citations": [],
+   "date": null,
+   "desc": "The Times-Enterprise (Albert Lea) — Wed 13 Sep 1916, p. 1, Albert Lea, Minnesota, \"DIED AT OSKALOOSA\"; Newspapers.com image 1025167607; clipping 212213279 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fb47e34174e94a413ef8e2",
+   "id": "O0420",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0420",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0421": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1680",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150014_shinofield-thomas_funeral-northwood-anchor-1916-09-14.jpg"
+   },
+   "checksum": "7e383adaadf42ea4611833701d4558e7",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Thu 14 Sep 1916, p. 3, Albert Lea, Minnesota, Northwood Anchor reprint (funeral of Thomas Shinofield); Newspapers.com image 1023567396; clipping 212213348 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fb68954ee7ca6ff59fbdb",
+   "id": "O0421",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0421",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0422": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1681",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150016_shinofield-thomas_card-of-thanks-1916-09-16.jpg"
+   },
+   "checksum": "a53b3becaf914b1dfb4266f7f490743d",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Sat 16 Sep 1916, p. 4, Albert Lea, Minnesota, \"CARD OF THANKS\" (Mrs. T. V. Shinofield, Mr. and Mrs. J. G. Shinofield); Newspapers.com image 1023567467; clipping 212213491 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fb8baf5cf9f523b9cb906e",
+   "id": "O0422",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0422",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0423": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1682",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150018_shinofield-thomas_edna_visit-charles-city-1911-05-10.jpg"
+   },
+   "checksum": "0ae58f2e0c998ade93a90988e97863af",
+   "citations": [],
+   "date": null,
+   "desc": "The Times-Enterprise (Albert Lea) — Wed 10 May 1911, p. 3, Albert Lea, Minnesota, local item (Mr. and Mrs. T. V. Shinofield of Charles City); Newspapers.com image 1025323961; clipping 212214048 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fbaf751cf34ea42b917e91",
+   "id": "O0423",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0423",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0424": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1683",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150020_shinofield-thomas_edna_visit-charles-city-1911-05-09.jpg"
+   },
+   "checksum": "2d48eea04c00b18aef6a235ba33508f5",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Tue 9 May 1911, p. 3, Albert Lea, Minnesota, local item (Mr. and Mrs. T. V. Shinofield of Charles City); Newspapers.com image 1023639112; clipping 212214733 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fbd08c7602fe9bdb8aac46",
+   "id": "O0424",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0424",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0425": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1684",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150022_shinofield-edna_visit-minneapolis-1913-12-24.jpg"
+   },
+   "checksum": "6f771c9899c762d9a246477d5fca6baf",
+   "citations": [],
+   "date": null,
+   "desc": "The Times-Enterprise (Albert Lea) — Wed 24 Dec 1913, p. 3, Albert Lea, Minnesota, local item (T. V. Shinofield of Minneapolis); Newspapers.com image 1025262978; clipping 212214934 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fbf1236465b8d8572fd46f",
+   "id": "O0425",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0425",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0426": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1685",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150024_shinofield-thomas_edna_baby-girl-1914-10-07.jpg"
+   },
+   "checksum": "d07af5e8e1394ca64a5a7bd093f6f609",
+   "citations": [],
+   "date": null,
+   "desc": "The Times-Enterprise (Albert Lea) — Wed 7 Oct 1914, p. 13, Albert Lea, Minnesota, local item (baby girl born to Mr. and Mrs. T. V. Shinofield); Newspapers.com image 1025305613; clipping 212214831 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fc0dd43a8b2e7002d01d79",
+   "id": "O0426",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0426",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0427": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1686",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150026_shinofield-edna_jg-shinofield-accident-1922-01-27.jpg"
+   },
+   "checksum": "b55b383b8622b2458ecf316743753775",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Fri 27 Jan 1922, p. 4, Albert Lea, Minnesota, \"FORMER LOCAL MAN PINNED UNDER HIS CAR\"; Newspapers.com image 1024124298; clipping 212214334 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fc24c261d06953b4ef0fb",
+   "id": "O0427",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0427",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0428": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1687",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150028_shinofield-thomas_x_hansen-edna_shower-marriage-1910-06-15.jpg"
+   },
+   "checksum": "b3b13805587408012ae45e287af01d3f",
+   "citations": [],
+   "date": null,
+   "desc": "The Times-Enterprise (Albert Lea) — Wed 15 Jun 1910, p. 6, Albert Lea, Minnesota, shower for Miss Edna Hanson (right edge cut off); Newspapers.com image 1025293796; clipping 212240507 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fc3ad86b59271781d826f9",
+   "id": "O0428",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0428",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0429": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1688",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150034_wood-samuel-franklin_civil-war-pension-index-1891.jpg"
+   },
+   "checksum": "00e406998b502d3859775236fac0f7d4",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., Civil War Pension Index: General Index to Pension Files, 1861-1934 (Ancestry 4654) — NARA T288 roll 533; index card for Wood, Samuel F., service L, 2 Ill. L.A.; record 1678152; image 32959_033198-01913 (1914/4000)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fc531b76bdcb5ff2ff59b8",
+   "id": "O0429",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0429",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0430": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1689",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150036_konecny-frantisek_wwi-draft-1917.jpg"
+   },
+   "checksum": "1ea1a3b35da2045315dc4917a2c1270a",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War I Draft Registration Cards, 1917-1918 (Ancestry 6482) — Registration State: Wisconsin; Registration County: Milwaukee; record 17402029; image 005252574_04266",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fc6990578bf0692d5a6b4e",
+   "id": "O0430",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0430",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0431": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1690",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150038_taubr-jiri_death-before-1826.jpg"
+   },
+   "checksum": "42c67904fc69864121c0e7f2ce5a73ac",
+   "citations": [],
+   "date": null,
+   "desc": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO14 deaths, vol 30067800 — snímek 1970-z, p.227, heading Anno 1826, January 1826, house 10, death of Josef, son of Kateřina Taubrová, daughter of the late Jiří Taubr, smith of Mostiště",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fc842442f49ece4129bd82",
+   "id": "O0431",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0431",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0432": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1691",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150040_taubr-jiri_occupation-blacksmith.jpg"
+   },
+   "checksum": "42c67904fc69864121c0e7f2ce5a73ac",
+   "citations": [],
+   "date": null,
+   "desc": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO14 deaths, vol 30067800 — snímek 1970-z, p.227, heading Anno 1826, January 1826, house 10, death of Josef, son of Kateřina Taubrová, daughter of the late Jiří Taubr, smith of Mostiště",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fc9ee32e9c274ae1e3131e",
+   "id": "O0432",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0432",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -131816,21 +133557,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1502,
-   "events": 1553,
+   "citations": 1521,
+   "events": 1556,
    "families": 223,
-   "media": 396,
-   "notes": 1874,
+   "media": 415,
+   "notes": 1912,
    "people": 525,
    "places": 358,
    "repositories": 77,
-   "sources": 337
+   "sources": 340
   },
   "counts_people": {
    "full": 381,
    "living": 144
   },
-  "generated": "2026-12-15T08:17:03+00:00",
+  "generated": "2026-12-16T08:17:03+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -131855,7 +133596,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-15",
+  "today": "2026-12-16",
   "tree": "Konecny"
  },
  "notes": {
@@ -170828,6 +172569,728 @@
    "tags": [],
    "text": "2026-12-14 (karel): Harvest job H056 (14c). Social item naming Mr. and Mrs. Ervin (W.) Hansen as parents of Dorothy (I0073). Cited on Ervin I0352 (uploaded to his Ancestry Gallery, linked to Edith). Full page staged because the 1945 clipping's right edge is cut.",
    "type": "Research"
+  },
+  "N2724": {
+   "attached_to": [
+    {
+     "id": "C1673",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366602,
+   "flags": [],
+   "handle": "1058d1fa8f487047ad3f8bf43ef2",
+   "html": "<p>Transcription (as written): OBITUARY. Thos. Voris Shinofield, son of J. G. and Elizabeth Shinofield, was born March 4, 1886 in Whatcheer, Ia. When a small child he moved with his parents to Oskaloosa, Ia., where he attended school, after which he went with the family to Albert Lea, Minn. There he was united in marriage with Edna Luella Hanson. To this union there were added two children, Shirley Marie and Edna Elizabeth… passed away Sept. 10, 1916… at the age of thirty years, six months and six days… The funeral was held at the home of J. G. Shinofield, 541 Ninth Ave. E. at 2:30 p.m., Sept. 11, 1916. The body arrived at Albert Lea Tuesday morning… will be held at the home of C. C. Hanson on First Avenue West Wednesday afternoon at 1 o&#x27;clock and at the First Baptist church at 2:30 o&#x27;clock… Interment will be made at Graceland cemetery.</p>",
+   "id": "N2724",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): OBITUARY. Thos. Voris Shinofield, son of J. G. and Elizabeth Shinofield, was born March 4, 1886 in Whatcheer, Ia. When a small child he moved with his parents to Oskaloosa, Ia., where he attended school, after which he went with the family to Albert Lea, Minn. There he was united in marriage with Edna Luella Hanson. To this union there were added two children, Shirley Marie and Edna Elizabeth… passed away Sept. 10, 1916… at the age of thirty years, six months and six days… The funeral was held at the home of J. G. Shinofield, 541 Ninth Ave. E. at 2:30 p.m., Sept. 11, 1916. The body arrived at Albert Lea Tuesday morning… will be held at the home of C. C. Hanson on First Avenue West Wednesday afternoon at 1 o'clock and at the First Baptist church at 2:30 o'clock… Interment will be made at Graceland cemetery.",
+   "type": "Transcript"
+  },
+  "N2725": {
+   "attached_to": [
+    {
+     "id": "C1673",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366602,
+   "flags": [],
+   "handle": "1058d1fa926d7d101f20741a33d2",
+   "html": "<p>2026-12-15 (karel): Harvest job H057 (14 Dec 2026 5:59 PM extra run, batch 14e; staged 15a). Fullest obituary of Thomas, Times-Enterprise 13 Sep 1916 p4, cited on his Death E1701 (10 September 1916, Oskaloosa, agrees). Gramps cites only the Oskaloosa Herald 14 Sep 1916 p5 (C1455) and p6 (C1459) for I0505, so this Albert Lea issue is new. Clipping uploaded to Thomas&#x27;s Ancestry gallery 212817991787, linked to Edna (confirmed 14e).<br>Conflicts: [&#x27;Funeral: this obituary says the funeral was held at the home of J. G. Shinofield, 541 Ninth Ave. E., at 2:30 p.m., Sept. 11, 1916 (Oskaloosa), while the 11-12 Sep notices give the Albert Lea funeral on Wednesday 13 Sep. Flag only.&#x27;, &#x27;New detail, not filed as a change: parents J. G. and Elizabeth Shinofield (not in Gramps); birth 4 Mar 1886 Whatcheer, Ia. agrees with E1700.&#x27;]</p>",
+   "id": "N2725",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): Harvest job H057 (14 Dec 2026 5:59 PM extra run, batch 14e; staged 15a). Fullest obituary of Thomas, Times-Enterprise 13 Sep 1916 p4, cited on his Death E1701 (10 September 1916, Oskaloosa, agrees). Gramps cites only the Oskaloosa Herald 14 Sep 1916 p5 (C1455) and p6 (C1459) for I0505, so this Albert Lea issue is new. Clipping uploaded to Thomas's Ancestry gallery 212817991787, linked to Edna (confirmed 14e).\nConflicts: ['Funeral: this obituary says the funeral was held at the home of J. G. Shinofield, 541 Ninth Ave. E., at 2:30 p.m., Sept. 11, 1916 (Oskaloosa), while the 11-12 Sep notices give the Albert Lea funeral on Wednesday 13 Sep. Flag only.', 'New detail, not filed as a change: parents J. G. and Elizabeth Shinofield (not in Gramps); birth 4 Mar 1886 Whatcheer, Ia. agrees with E1700.']",
+   "type": "Research"
+  },
+  "N2726": {
+   "attached_to": [
+    {
+     "id": "C1674",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366603,
+   "flags": [],
+   "handle": "1058d1faa5c1756e77a1e44ab242",
+   "html": "<p>Transcription (as written): OBITUARY. Thos. Voris Shinofield, son of J. G. and Elizabeth Shinofield, was born March 4, 1886 in Whatcheer, Ia. When a small child he moved with his parents to Oskaloosa, Ia., where he attended school, after which he went with the family to Albert Lea, Minn. There he was united in marriage with Edna Luella Hanson. To this union there were added two children, Shirley Marie and Edna Elizabeth… passed away Sept. 10, 1916… at the age of thirty years, six months and six days… The funeral was held at the home of J. G. Shinofield, 541 Ninth Ave. E. at 2:30 p.m., Sept. 11, 1916. The body arrived at Albert Lea Tuesday morning… will be held at the home of C. C. Hanson on First Avenue West Wednesday afternoon at 1 o&#x27;clock and at the First Baptist church at 2:30 o&#x27;clock… Interment will be made at Graceland cemetery.</p>",
+   "id": "N2726",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): OBITUARY. Thos. Voris Shinofield, son of J. G. and Elizabeth Shinofield, was born March 4, 1886 in Whatcheer, Ia. When a small child he moved with his parents to Oskaloosa, Ia., where he attended school, after which he went with the family to Albert Lea, Minn. There he was united in marriage with Edna Luella Hanson. To this union there were added two children, Shirley Marie and Edna Elizabeth… passed away Sept. 10, 1916… at the age of thirty years, six months and six days… The funeral was held at the home of J. G. Shinofield, 541 Ninth Ave. E. at 2:30 p.m., Sept. 11, 1916. The body arrived at Albert Lea Tuesday morning… will be held at the home of C. C. Hanson on First Avenue West Wednesday afternoon at 1 o'clock and at the First Baptist church at 2:30 o'clock… Interment will be made at Graceland cemetery.",
+   "type": "Transcript"
+  },
+  "N2727": {
+   "attached_to": [
+    {
+     "id": "C1674",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366603,
+   "flags": [],
+   "handle": "1058d1faa84b6a3586ef3a7a6a09",
+   "html": "<p>2026-12-15 (karel): Harvest job H057 (14e/15a). Thomas&#x27;s obituary gives interment at Graceland cemetery, Albert Lea; also Albert Lea Tribune 12 Sep 1916 p3 and p5 and 14 Sep 1916 p3. Gramps has no burial event for I0505 (15 Dec 2026 bundle). No burial date is filed: the notices give the funeral on Wednesday (13 Sep), while the 14 Sep Tribune reprint says &#x27;interment made today&#x27;. Clipping uploaded to Thomas&#x27;s Ancestry gallery, linked to Edna (confirmed 14e).<br>Conflicts: [&quot;Burial place: Freeborn County Standard 11 Sep 1916 p1 says &#x27;interment made in the Albert Lea cemetery&#x27;; the Tribune and Times-Enterprise say Graceland cemetery. Flag only.&quot;, &#x27;Burial date: 13 vs 14 Sep 1916 (see reasoning); not filed.&#x27;]</p>",
+   "id": "N2727",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): Harvest job H057 (14e/15a). Thomas's obituary gives interment at Graceland cemetery, Albert Lea; also Albert Lea Tribune 12 Sep 1916 p3 and p5 and 14 Sep 1916 p3. Gramps has no burial event for I0505 (15 Dec 2026 bundle). No burial date is filed: the notices give the funeral on Wednesday (13 Sep), while the 14 Sep Tribune reprint says 'interment made today'. Clipping uploaded to Thomas's Ancestry gallery, linked to Edna (confirmed 14e).\nConflicts: [\"Burial place: Freeborn County Standard 11 Sep 1916 p1 says 'interment made in the Albert Lea cemetery'; the Tribune and Times-Enterprise say Graceland cemetery. Flag only.\", 'Burial date: 13 vs 14 Sep 1916 (see reasoning); not filed.']",
+   "type": "Research"
+  },
+  "N2728": {
+   "attached_to": [
+    {
+     "id": "C1675",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366604,
+   "flags": [],
+   "handle": "1058d1facd09bd0045522e01a2f",
+   "html": "<p>Transcription (as written): OBITUARY T. V. SHINOFIELD. T. V. Shinofield, aged thirty years, passed away at the home of his parents in Oskaloosa, Iowa, Sunday noon, after an illness of several months duration. He is survived by a wife and two small children in this city… employed at the Brite-Lite Company… The funeral will be held Wednesday afternoon at 2 o&#x27;clock from the First Baptist church, Rev. Hoag officiating and interment made in the Albert Lea cemetery.</p>",
+   "id": "N2728",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): OBITUARY T. V. SHINOFIELD. T. V. Shinofield, aged thirty years, passed away at the home of his parents in Oskaloosa, Iowa, Sunday noon, after an illness of several months duration. He is survived by a wife and two small children in this city… employed at the Brite-Lite Company… The funeral will be held Wednesday afternoon at 2 o'clock from the First Baptist church, Rev. Hoag officiating and interment made in the Albert Lea cemetery.",
+   "type": "Transcript"
+  },
+  "N2729": {
+   "attached_to": [
+    {
+     "id": "C1675",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366604,
+   "flags": [],
+   "handle": "1058d1facfe86ea3b5913b8d9383",
+   "html": "<p>2026-12-15 (karel): Harvest job H057 (14e/15a). Freeborn County Standard (Albert Lea), Mon 11 Sep 1916 p. 1, attached on Ancestry (Thomas&#x27;s gallery 212817991787, linked to Edna, confirmed 14e); cited on Thomas&#x27;s Death E1701 (10 September 1916). Gramps cites only the Oskaloosa Herald 14 Sep 1916 p5/p6 for I0505; this issue is not cited there.<br>Conflicts: [&quot;Says &#x27;passed away ... Sunday noon&#x27; and &#x27;interment made in the Albert Lea cemetery&#x27;; other notices say Sunday morning about 2 o&#x27;clock and Graceland cemetery. Flag only.&quot;]</p>",
+   "id": "N2729",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): Harvest job H057 (14e/15a). Freeborn County Standard (Albert Lea), Mon 11 Sep 1916 p. 1, attached on Ancestry (Thomas's gallery 212817991787, linked to Edna, confirmed 14e); cited on Thomas's Death E1701 (10 September 1916). Gramps cites only the Oskaloosa Herald 14 Sep 1916 p5/p6 for I0505; this issue is not cited there.\nConflicts: [\"Says 'passed away ... Sunday noon' and 'interment made in the Albert Lea cemetery'; other notices say Sunday morning about 2 o'clock and Graceland cemetery. Flag only.\"]",
+   "type": "Research"
+  },
+  "N2730": {
+   "attached_to": [
+    {
+     "id": "C1676",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366604,
+   "flags": [],
+   "handle": "1058d1fae1b93903b66d2c182870",
+   "html": "<p>Transcription (as written): DIED AT OSKALOOSA. Thomas V. Shinofield Passed Away Sunday Morning After Long Illness With Consumption… passed away Sunday morning at two o&#x27;clock at Oskaloosa, Ia… tuberculosis being the cause of death. The remains will be brought here Tuesday morning and funeral services will be held from the C. C. Hansen home on First Avenue West at one o&#x27;clock and from the First Baptist church at two o&#x27;clock, Rev. A. H. Hoag officiating. Deceased was about thirty years of age and in June, 1910 was united in marriage with Edna, daughter of Mr. and Mrs. C. C. Hansen of this city.</p>",
+   "id": "N2730",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): DIED AT OSKALOOSA. Thomas V. Shinofield Passed Away Sunday Morning After Long Illness With Consumption… passed away Sunday morning at two o'clock at Oskaloosa, Ia… tuberculosis being the cause of death. The remains will be brought here Tuesday morning and funeral services will be held from the C. C. Hansen home on First Avenue West at one o'clock and from the First Baptist church at two o'clock, Rev. A. H. Hoag officiating. Deceased was about thirty years of age and in June, 1910 was united in marriage with Edna, daughter of Mr. and Mrs. C. C. Hansen of this city.",
+   "type": "Transcript"
+  },
+  "N2731": {
+   "attached_to": [
+    {
+     "id": "C1676",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366604,
+   "flags": [],
+   "handle": "1058d1fae4597779e2be031c1159",
+   "html": "<p>2026-12-15 (karel): Harvest job H057 (14e/15a). Albert Lea Tribune, Mon 11 Sep 1916 p. 4, attached on Ancestry (Thomas&#x27;s gallery 212817991787, linked to Edna, confirmed 14e); cited on Thomas&#x27;s Death E1701 (10 September 1916). Gramps cites only the Oskaloosa Herald 14 Sep 1916 p5/p6 for I0505; this issue is not cited there.<br>Conflicts: [&quot;Cause of death tuberculosis / consumption (new detail). Married &#x27;in June, 1910&#x27;, agreeing with Gramps F0223 E1768 22 June 1910.&quot;]</p>",
+   "id": "N2731",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): Harvest job H057 (14e/15a). Albert Lea Tribune, Mon 11 Sep 1916 p. 4, attached on Ancestry (Thomas's gallery 212817991787, linked to Edna, confirmed 14e); cited on Thomas's Death E1701 (10 September 1916). Gramps cites only the Oskaloosa Herald 14 Sep 1916 p5/p6 for I0505; this issue is not cited there.\nConflicts: [\"Cause of death tuberculosis / consumption (new detail). Married 'in June, 1910', agreeing with Gramps F0223 E1768 22 June 1910.\"]",
+   "type": "Research"
+  },
+  "N2732": {
+   "attached_to": [
+    {
+     "id": "C1677",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366605,
+   "flags": [],
+   "handle": "1058d1fafa465a13d759b95b0a69",
+   "html": "<p>Transcription (as written): …united in marriage with Edna Luella Hanson. To this union there were added two children, Shirley Marie and Edna Elizabeth. Thomas Shinofield was a mechanic by occupation… passed away Sept. 10, 1916, with praise on his lips to his great redeemer, at the age of thirty years, six months and six days… The funeral was held at the home of J. G. Shinofield, 541 Ninth Ave. E. at 2:30 p.m., Sept. 11, 1916. The body arrived at Albert Lea Tuesday morning and services will be held at the home of C. C. Hanson… Wednesday afternoon at 1 o&#x27;clock and at the First Baptist church at 2 o&#x27;clock. Interment will be made at Graceland cemetery.</p>",
+   "id": "N2732",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): …united in marriage with Edna Luella Hanson. To this union there were added two children, Shirley Marie and Edna Elizabeth. Thomas Shinofield was a mechanic by occupation… passed away Sept. 10, 1916, with praise on his lips to his great redeemer, at the age of thirty years, six months and six days… The funeral was held at the home of J. G. Shinofield, 541 Ninth Ave. E. at 2:30 p.m., Sept. 11, 1916. The body arrived at Albert Lea Tuesday morning and services will be held at the home of C. C. Hanson… Wednesday afternoon at 1 o'clock and at the First Baptist church at 2 o'clock. Interment will be made at Graceland cemetery.",
+   "type": "Transcript"
+  },
+  "N2733": {
+   "attached_to": [
+    {
+     "id": "C1677",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366605,
+   "flags": [],
+   "handle": "1058d1fafe3f37ea35594e936e35",
+   "html": "<p>2026-12-15 (karel): Harvest job H057 (14e/15a). Albert Lea Tribune, Tue 12 Sep 1916 p. 5, attached on Ancestry (Thomas&#x27;s gallery 212817991787, linked to Edna, confirmed 14e); cited on Thomas&#x27;s Death E1701 (10 September 1916). Gramps cites only the Oskaloosa Herald 14 Sep 1916 p5/p6 for I0505; this issue is not cited there.<br>Conflicts: [&quot;Clip starts mid-article (continuation column). Funeral &#x27;held ... Sept. 11, 1916&#x27; at the home of J. G. Shinofield (Oskaloosa) vs Albert Lea funeral Wednesday 13 Sep. Flag only.&quot;]</p>",
+   "id": "N2733",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): Harvest job H057 (14e/15a). Albert Lea Tribune, Tue 12 Sep 1916 p. 5, attached on Ancestry (Thomas's gallery 212817991787, linked to Edna, confirmed 14e); cited on Thomas's Death E1701 (10 September 1916). Gramps cites only the Oskaloosa Herald 14 Sep 1916 p5/p6 for I0505; this issue is not cited there.\nConflicts: [\"Clip starts mid-article (continuation column). Funeral 'held ... Sept. 11, 1916' at the home of J. G. Shinofield (Oskaloosa) vs Albert Lea funeral Wednesday 13 Sep. Flag only.\"]",
+   "type": "Research"
+  },
+  "N2734": {
+   "attached_to": [
+    {
+     "id": "C1678",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366606,
+   "flags": [],
+   "handle": "1058d1fb1d30904eadb2f8329b",
+   "html": "<p>Transcription (as written): The funeral services over the remains of the late T. V. Shinofield will be held from the C. C. Hanson home Wednesday afternoon at 1 o&#x27;clock and from the First Baptist church at two o&#x27;clock. Interment will be made in Graceland cemetery. Rev. Hoag will officiate.</p>",
+   "id": "N2734",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): The funeral services over the remains of the late T. V. Shinofield will be held from the C. C. Hanson home Wednesday afternoon at 1 o'clock and from the First Baptist church at two o'clock. Interment will be made in Graceland cemetery. Rev. Hoag will officiate.",
+   "type": "Transcript"
+  },
+  "N2735": {
+   "attached_to": [
+    {
+     "id": "C1678",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366606,
+   "flags": [],
+   "handle": "1058d1fb20ba5e7876c0876ce3c2",
+   "html": "<p>2026-12-15 (karel): Harvest job H057 (14e/15a). Albert Lea Tribune, Tue 12 Sep 1916 p. 3, attached on Ancestry (Thomas&#x27;s gallery 212817991787, linked to Edna, confirmed 14e); cited on Thomas&#x27;s Death E1701 (10 September 1916). Gramps cites only the Oskaloosa Herald 14 Sep 1916 p5/p6 for I0505; this issue is not cited there.</p>",
+   "id": "N2735",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): Harvest job H057 (14e/15a). Albert Lea Tribune, Tue 12 Sep 1916 p. 3, attached on Ancestry (Thomas's gallery 212817991787, linked to Edna, confirmed 14e); cited on Thomas's Death E1701 (10 September 1916). Gramps cites only the Oskaloosa Herald 14 Sep 1916 p5/p6 for I0505; this issue is not cited there.",
+   "type": "Research"
+  },
+  "N2736": {
+   "attached_to": [
+    {
+     "id": "C1679",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366607,
+   "flags": [],
+   "handle": "1058d1fb3e1d2dd4453664dafb24",
+   "html": "<p>Transcription (as written): the short &quot;DIED AT OSKALOOSA&quot; notice, same text as the Tribune notice (row 2). [Row 2 text: DIED AT OSKALOOSA. Thomas V. Shinofield Passed Away Sunday Morning After Long Illness With Consumption… passed away Sunday morning at two o&#x27;clock at Oskaloosa, Ia… tuberculosis being the cause of death. The remains will be brought here Tuesday morning and funeral services will be held from the C. C. Hansen home on First Avenue West at one o&#x27;clock and from the First Baptist church at two o&#x27;clock, Rev. A. H. Hoag officiating. Deceased was about thirty years of age and in June, 1910 was united in marriage with Edna, daughter of Mr. and Mrs. C. C. Hansen of this city.]</p>",
+   "id": "N2736",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): the short \"DIED AT OSKALOOSA\" notice, same text as the Tribune notice (row 2). [Row 2 text: DIED AT OSKALOOSA. Thomas V. Shinofield Passed Away Sunday Morning After Long Illness With Consumption… passed away Sunday morning at two o'clock at Oskaloosa, Ia… tuberculosis being the cause of death. The remains will be brought here Tuesday morning and funeral services will be held from the C. C. Hansen home on First Avenue West at one o'clock and from the First Baptist church at two o'clock, Rev. A. H. Hoag officiating. Deceased was about thirty years of age and in June, 1910 was united in marriage with Edna, daughter of Mr. and Mrs. C. C. Hansen of this city.]",
+   "type": "Transcript"
+  },
+  "N2737": {
+   "attached_to": [
+    {
+     "id": "C1679",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366607,
+   "flags": [],
+   "handle": "1058d1fb42635c83ebb34269f84a",
+   "html": "<p>2026-12-15 (karel): Harvest job H057 (14e/15a). The Times-Enterprise (Albert Lea), Wed 13 Sep 1916 p. 1, attached on Ancestry (Thomas&#x27;s gallery 212817991787, linked to Edna, confirmed 14e); cited on Thomas&#x27;s Death E1701 (10 September 1916). Gramps cites only the Oskaloosa Herald 14 Sep 1916 p5/p6 for I0505; this issue is not cited there.<br>Conflicts: [&quot;Same text as the Albert Lea Tribune 11 Sep 1916 &#x27;DIED AT OSKALOOSA&#x27; notice, printed in a different paper.&quot;]</p>",
+   "id": "N2737",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): Harvest job H057 (14e/15a). The Times-Enterprise (Albert Lea), Wed 13 Sep 1916 p. 1, attached on Ancestry (Thomas's gallery 212817991787, linked to Edna, confirmed 14e); cited on Thomas's Death E1701 (10 September 1916). Gramps cites only the Oskaloosa Herald 14 Sep 1916 p5/p6 for I0505; this issue is not cited there.\nConflicts: [\"Same text as the Albert Lea Tribune 11 Sep 1916 'DIED AT OSKALOOSA' notice, printed in a different paper.\"]",
+   "type": "Research"
+  },
+  "N2738": {
+   "attached_to": [
+    {
+     "id": "C1680",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366607,
+   "flags": [],
+   "handle": "1058d1fb602f50bdc081b5543337",
+   "html": "<p>Transcription (as written): Mr. and Mrs. Richard J. Snyder went to Albert Lea yesterday to attend the funeral of the lady&#x27;s brother, Thomas Shinofield, who died Sunday at the home of his parents at Oskaloosa. The remains were taken to Albert Lea yesterday and interment made today in Graceland cemetery… The young man, who was a machinist by trade, contracted lung trouble some few months ago and was unable to find relief. He was a married man with two children…</p>",
+   "id": "N2738",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Mr. and Mrs. Richard J. Snyder went to Albert Lea yesterday to attend the funeral of the lady's brother, Thomas Shinofield, who died Sunday at the home of his parents at Oskaloosa. The remains were taken to Albert Lea yesterday and interment made today in Graceland cemetery… The young man, who was a machinist by trade, contracted lung trouble some few months ago and was unable to find relief. He was a married man with two children…",
+   "type": "Transcript"
+  },
+  "N2739": {
+   "attached_to": [
+    {
+     "id": "C1680",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366607,
+   "flags": [],
+   "handle": "1058d1fb648157dea86b6bc4a3ab",
+   "html": "<p>2026-12-15 (karel): Harvest job H057 (14e/15a). Albert Lea Tribune, Thu 14 Sep 1916 p. 3, attached on Ancestry (Thomas&#x27;s gallery 212817991787, linked to Edna, confirmed 14e); cited on Thomas&#x27;s Death E1701 (10 September 1916). Gramps cites only the Oskaloosa Herald 14 Sep 1916 p5/p6 for I0505; this issue is not cited there.<br>Conflicts: [&quot;&#x27;interment made today&#x27; (14 Sep 1916) vs funeral notices for Wednesday 13 Sep. Flag only; no burial date filed. Names his sister Mrs. Richard J. Snyder of Northwood (not in Gramps).&quot;]</p>",
+   "id": "N2739",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): Harvest job H057 (14e/15a). Albert Lea Tribune, Thu 14 Sep 1916 p. 3, attached on Ancestry (Thomas's gallery 212817991787, linked to Edna, confirmed 14e); cited on Thomas's Death E1701 (10 September 1916). Gramps cites only the Oskaloosa Herald 14 Sep 1916 p5/p6 for I0505; this issue is not cited there.\nConflicts: [\"'interment made today' (14 Sep 1916) vs funeral notices for Wednesday 13 Sep. Flag only; no burial date filed. Names his sister Mrs. Richard J. Snyder of Northwood (not in Gramps).\"]",
+   "type": "Research"
+  },
+  "N2740": {
+   "attached_to": [
+    {
+     "id": "C1681",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366608,
+   "flags": [],
+   "handle": "1058d1fb8164222ea1a74538b7a5",
+   "html": "<p>Transcription (as written): CARD OF THANKS. We wish to express our heartfelt thanks to our many friends who so kindly assisted us in our late bereavement during the sickness and death of our husband and son, and for the beautiful floral offerings. MRS. T. V. SHINOFIELD, MR. AND MRS. J. G. SHINOFIELD, and family.</p>",
+   "id": "N2740",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): CARD OF THANKS. We wish to express our heartfelt thanks to our many friends who so kindly assisted us in our late bereavement during the sickness and death of our husband and son, and for the beautiful floral offerings. MRS. T. V. SHINOFIELD, MR. AND MRS. J. G. SHINOFIELD, and family.",
+   "type": "Transcript"
+  },
+  "N2741": {
+   "attached_to": [
+    {
+     "id": "C1681",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366608,
+   "flags": [],
+   "handle": "1058d1fb85ca475d7a4cff7bac94",
+   "html": "<p>2026-12-15 (karel): Harvest job H057 (14e/15a). Card of thanks signed by Mrs. T. V. Shinofield and Mr. and Mrs. J. G. Shinofield, cited on Thomas I0505 (person). Attached on Ancestry (Thomas&#x27;s gallery, linked to Edna, confirmed 14e). Not cited in Gramps.</p>",
+   "id": "N2741",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): Harvest job H057 (14e/15a). Card of thanks signed by Mrs. T. V. Shinofield and Mr. and Mrs. J. G. Shinofield, cited on Thomas I0505 (person). Attached on Ancestry (Thomas's gallery, linked to Edna, confirmed 14e). Not cited in Gramps.",
+   "type": "Research"
+  },
+  "N2742": {
+   "attached_to": [
+    {
+     "id": "C1682",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366609,
+   "flags": [],
+   "handle": "1058d1fba5aa23a2e8ced743eb47",
+   "html": "<p>Transcription (as written): Mr. and Mrs. T. V. Shinofield of Charles City, visited the first of the week with Mrs. Shinofield&#x27;s parents, Mr. and Mrs. C. C. Hanson.</p>",
+   "id": "N2742",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Mr. and Mrs. T. V. Shinofield of Charles City, visited the first of the week with Mrs. Shinofield's parents, Mr. and Mrs. C. C. Hanson.",
+   "type": "Transcript"
+  },
+  "N2743": {
+   "attached_to": [
+    {
+     "id": "C1682",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366609,
+   "flags": [],
+   "handle": "1058d1fbaa3733a0ed7612063278",
+   "html": "<p>2026-12-15 (karel): Harvest job H057 (14e/15a). Social item: Mr. and Mrs. T. V. Shinofield of Charles City visited Mrs. Shinofield&#x27;s parents, Mr. and Mrs. C. C. Hanson. Cited on Thomas I0505 (person). Attached on Ancestry (Thomas&#x27;s gallery, linked to Edna, confirmed 14e). Not cited in Gramps.<br>Conflicts: [&#x27;Residence Charles City, Iowa (May 1911) is a new detail; not filed as a Residence event in this batch.&#x27;]</p>",
+   "id": "N2743",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): Harvest job H057 (14e/15a). Social item: Mr. and Mrs. T. V. Shinofield of Charles City visited Mrs. Shinofield's parents, Mr. and Mrs. C. C. Hanson. Cited on Thomas I0505 (person). Attached on Ancestry (Thomas's gallery, linked to Edna, confirmed 14e). Not cited in Gramps.\nConflicts: ['Residence Charles City, Iowa (May 1911) is a new detail; not filed as a Residence event in this batch.']",
+   "type": "Research"
+  },
+  "N2744": {
+   "attached_to": [
+    {
+     "id": "C1683",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366610,
+   "flags": [],
+   "handle": "1058d1fbc804637b4a75c82f9a16",
+   "html": "<p>Transcription (as written): the same item as row 9. [Row 9 text: Mr. and Mrs. T. V. Shinofield of Charles City, visited the first of the week with Mrs. Shinofield&#x27;s parents, Mr. and Mrs. C. C. Hanson.]</p>",
+   "id": "N2744",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): the same item as row 9. [Row 9 text: Mr. and Mrs. T. V. Shinofield of Charles City, visited the first of the week with Mrs. Shinofield's parents, Mr. and Mrs. C. C. Hanson.]",
+   "type": "Transcript"
+  },
+  "N2745": {
+   "attached_to": [
+    {
+     "id": "C1683",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366610,
+   "flags": [],
+   "handle": "1058d1fbcc871c5f4deefdc6b937",
+   "html": "<p>2026-12-15 (karel): Harvest job H057 (14e/15a). Same item as the Times-Enterprise 10 May 1911, printed in the Albert Lea Tribune. Cited on Thomas I0505 (person). Attached on Ancestry (Thomas&#x27;s gallery, linked to Edna, confirmed 14e). Not cited in Gramps.</p>",
+   "id": "N2745",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): Harvest job H057 (14e/15a). Same item as the Times-Enterprise 10 May 1911, printed in the Albert Lea Tribune. Cited on Thomas I0505 (person). Attached on Ancestry (Thomas's gallery, linked to Edna, confirmed 14e). Not cited in Gramps.",
+   "type": "Research"
+  },
+  "N2746": {
+   "attached_to": [
+    {
+     "id": "C1684",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366611,
+   "flags": [],
+   "handle": "1058d1fbe9645c12b450006680f5",
+   "html": "<p>Transcription (as written): T. V. Shinofield of Minneapolis [probably &quot;Mrs.&quot;; I could not tell] who has been visiting at the home of her parents, Mr. and Mrs. C. C. Hanson, 705 First Avenue West for the past week or ten days returned to her home Friday noon.</p>",
+   "id": "N2746",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): T. V. Shinofield of Minneapolis [probably \"Mrs.\"; I could not tell] who has been visiting at the home of her parents, Mr. and Mrs. C. C. Hanson, 705 First Avenue West for the past week or ten days returned to her home Friday noon.",
+   "type": "Transcript"
+  },
+  "N2747": {
+   "attached_to": [
+    {
+     "id": "C1684",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366611,
+   "flags": [],
+   "handle": "1058d1fbece9457dbdca1073ad4e",
+   "html": "<p>2026-12-15 (karel): Harvest job H057 (14e/15a). Social item about a visit to the home of her parents, Mr. and Mrs. C. C. Hanson; cited on Edna I0409 (person), who died 1979. Attached on Ancestry (Thomas&#x27;s gallery, linked to Edna, confirmed 14e). Not cited in Gramps.<br>Conflicts: [&quot;Reading uncertain: the item prints &#x27;T. V. Shinofield of Minneapolis&#x27;, probably &#x27;Mrs.&#x27; (report). Residence Minneapolis (Dec 1913) not filed as an event.&quot;, &quot;C. C. Hanson address &#x27;705 First Avenue West&#x27; here vs &#x27;105 First Ave W&#x27; in later items (reading uncertain). Flag only.&quot;]</p>",
+   "id": "N2747",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): Harvest job H057 (14e/15a). Social item about a visit to the home of her parents, Mr. and Mrs. C. C. Hanson; cited on Edna I0409 (person), who died 1979. Attached on Ancestry (Thomas's gallery, linked to Edna, confirmed 14e). Not cited in Gramps.\nConflicts: [\"Reading uncertain: the item prints 'T. V. Shinofield of Minneapolis', probably 'Mrs.' (report). Residence Minneapolis (Dec 1913) not filed as an event.\", \"C. C. Hanson address '705 First Avenue West' here vs '105 First Ave W' in later items (reading uncertain). Flag only.\"]",
+   "type": "Research"
+  },
+  "N2748": {
+   "attached_to": [
+    {
+     "id": "C1685",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366612,
+   "flags": [],
+   "handle": "1058d1fc06374659134530c824a8",
+   "html": "<p>Transcription (as written): Mr. and Mrs. T. V. Shinofield are rejoicing over the arrival of a baby girl, and still Albert Lea grows.</p>",
+   "id": "N2748",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Mr. and Mrs. T. V. Shinofield are rejoicing over the arrival of a baby girl, and still Albert Lea grows.",
+   "type": "Transcript"
+  },
+  "N2749": {
+   "attached_to": [
+    {
+     "id": "C1685",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366612,
+   "flags": [],
+   "handle": "1058d1fc0a875425c1955b0ddd7b",
+   "html": "<p>2026-12-15 (karel): Harvest job H057 (14e/15a). Birth notice of a baby girl to Mr. and Mrs. T. V. Shinofield, cited on Thomas I0505 (person). Attached on Ancestry (Thomas&#x27;s gallery, linked to Edna, confirmed 14e). Not cited in Gramps.<br>Conflicts: [&#x27;Probably Shirley Marie (b. 24 Sep 1914, E1702), but the item gives no name; not filed as a fact for Shirley.&#x27;]</p>",
+   "id": "N2749",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): Harvest job H057 (14e/15a). Birth notice of a baby girl to Mr. and Mrs. T. V. Shinofield, cited on Thomas I0505 (person). Attached on Ancestry (Thomas's gallery, linked to Edna, confirmed 14e). Not cited in Gramps.\nConflicts: ['Probably Shirley Marie (b. 24 Sep 1914, E1702), but the item gives no name; not filed as a fact for Shirley.']",
+   "type": "Research"
+  },
+  "N2750": {
+   "attached_to": [
+    {
+     "id": "C1686",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366612,
+   "flags": [],
+   "handle": "1058d1fc1f036a456016419cd26a",
+   "html": "<p>Transcription (as written): Headline: &quot;FORMER LOCAL MAN PINNED UNDER HIS CAR. J. C. [sic, J. G.] Shinofield, Now of Oskaloosa, Iowa, Is Badly Frozen After Lying Helpless Under Car.&quot; The first paragraph says he is &quot;the father-in-law of Mrs. Edna Shinofield of this city.&quot; His daughter Mrs. Richard Snyder of Northwood was called to his bedside. (report paraphrase except quoted parts)</p>",
+   "id": "N2750",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Headline: \"FORMER LOCAL MAN PINNED UNDER HIS CAR. J. C. [sic, J. G.] Shinofield, Now of Oskaloosa, Iowa, Is Badly Frozen After Lying Helpless Under Car.\" The first paragraph says he is \"the father-in-law of Mrs. Edna Shinofield of this city.\" His daughter Mrs. Richard Snyder of Northwood was called to his bedside. (report paraphrase except quoted parts)",
+   "type": "Transcript"
+  },
+  "N2751": {
+   "attached_to": [
+    {
+     "id": "C1686",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366612,
+   "flags": [],
+   "handle": "1058d1fc21e9708fa90130a60aa4",
+   "html": "<p>2026-12-15 (karel): Harvest job H057 (14e/15a). Item on J. G. Shinofield&#x27;s accident, which calls him &#x27;the father-in-law of Mrs. Edna Shinofield of this city&#x27;; cited on Edna I0409 (person). Uploaded to Edna&#x27;s Ancestry gallery 212815368044, linked to Thomas (confirmed 14e). Not cited in Gramps.<br>Conflicts: [&quot;Paper prints &#x27;J. C.&#x27; for J. G. Shinofield. Edna still Mrs. Edna Shinofield in 1922 (no remarriage found).&quot;]</p>",
+   "id": "N2751",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): Harvest job H057 (14e/15a). Item on J. G. Shinofield's accident, which calls him 'the father-in-law of Mrs. Edna Shinofield of this city'; cited on Edna I0409 (person). Uploaded to Edna's Ancestry gallery 212815368044, linked to Thomas (confirmed 14e). Not cited in Gramps.\nConflicts: [\"Paper prints 'J. C.' for J. G. Shinofield. Edna still Mrs. Edna Shinofield in 1922 (no remarriage found).\"]",
+   "type": "Research"
+  },
+  "N2752": {
+   "attached_to": [
+    {
+     "id": "C1687",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366613,
+   "flags": [],
+   "handle": "1058d1fc352f51ba3538d30e176f",
+   "html": "<p>Transcription (as written): [No quote in the browser reports; box read of the clipping image, right edge cut off:] Miss Edna Hanson a very enjoy[able] surprise and parcel shower on T[ues]day evening of last week. T[...] gathered at her home on First A[ve.] and after winding about her a rop[e] ribbon decorated with similax ma[rch]ed her to the home of Miss Ma[...] Robinson on Ermina street where [the] evening was spent. ... a cart contai[ning] many beautiful and useful pres[ents] was brought in and presented to [Miss] Hanson. Miss Hanson&#x27;s marriage [to] Mr. Thos. Shinofield of Cha[rles] City, Ia., will take place on Wed[nes]day of next week, June 22d.</p>",
+   "id": "N2752",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): [No quote in the browser reports; box read of the clipping image, right edge cut off:] Miss Edna Hanson a very enjoy[able] surprise and parcel shower on T[ues]day evening of last week. T[...] gathered at her home on First A[ve.] and after winding about her a rop[e] ribbon decorated with similax ma[rch]ed her to the home of Miss Ma[...] Robinson on Ermina street where [the] evening was spent. ... a cart contai[ning] many beautiful and useful pres[ents] was brought in and presented to [Miss] Hanson. Miss Hanson's marriage [to] Mr. Thos. Shinofield of Cha[rles] City, Ia., will take place on Wed[nes]day of next week, June 22d.",
+   "type": "Transcript"
+  },
+  "N2753": {
+   "attached_to": [
+    {
+     "id": "C1687",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366613,
+   "flags": [],
+   "handle": "1058d1fc37d2775b45daede7fd84",
+   "html": "<p>2026-12-15 (karel): Harvest job H057 (pass 2, 15 Dec 2026 AM). Pre-wedding shower item announcing the marriage for Wednesday of next week, June 22d = 22 Jun 1910. Gramps F0223 E1768 Marriage 22 June 1910, Albert Lea (cited to Edna&#x27;s 1979 obituary, C1574), so the same date: the applier adds this citation to E1768 and makes no second event. Clipping 212240507 uploaded to Thomas&#x27;s Ancestry gallery, linked to Edna and Thomas (confirmed 15 Dec).</p>",
+   "id": "N2753",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): Harvest job H057 (pass 2, 15 Dec 2026 AM). Pre-wedding shower item announcing the marriage for Wednesday of next week, June 22d = 22 Jun 1910. Gramps F0223 E1768 Marriage 22 June 1910, Albert Lea (cited to Edna's 1979 obituary, C1574), so the same date: the applier adds this citation to E1768 and makes no second event. Clipping 212240507 uploaded to Thomas's Ancestry gallery, linked to Edna and Thomas (confirmed 15 Dec).",
+   "type": "Research"
+  },
+  "N2754": {
+   "attached_to": [
+    {
+     "id": "C1688",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366613,
+   "flags": [],
+   "handle": "1058d1fc4dad3af16eb3f76b4f7e",
+   "html": "<p>Transcription (as written): Name of soldier: Wood, Samuel F. | Service: L, 2 Ill. L.A. | Date of filing: 1891 June 30 | Class: Invalid | Application no.: 1,033,6?6 | Certificate no.: 706,5?0 | State from which filed: Ill | Attorney: G. R. Ressler(?) | Widow/Minor: blank (report reading; digits uncertain)</p>",
+   "id": "N2754",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Name of soldier: Wood, Samuel F. | Service: L, 2 Ill. L.A. | Date of filing: 1891 June 30 | Class: Invalid | Application no.: 1,033,6?6 | Certificate no.: 706,5?0 | State from which filed: Ill | Attorney: G. R. Ressler(?) | Widow/Minor: blank (report reading; digits uncertain)",
+   "type": "Transcript"
+  },
+  "N2755": {
+   "attached_to": [
+    {
+     "id": "C1688",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366614,
+   "flags": [],
+   "handle": "1058d1fc504562950d7c7bbf3d90",
+   "html": "<p>2026-12-15 (karel): Harvest job H077 (15 Dec 2026 AM, batch 15a). Civil War pension index card, newly attached to Samuel 212735895607 on Ancestry (shows in Facts &amp; Sources). Invalid claim filed 30 Jun 1891, service L, 2 Ill. L.A. Cited on Samuel I0040 (person). Gramps has no pension citation for I0040. Also attached by H077, index only, no image: NPS U.S., Civil War Soldiers 1138 rec 4894553 and Web: Illinois Veterans Index 9759 rec 363698 (not filed separately; see MANIFEST).<br>Conflicts: [&quot;FLAG ONLY: birthplace Illinois, b. abt 1845 (IL Veterans Index 9759/363698) vs Gramps E0169 Birth July 1845, &#x27;Brattleboro, VT&#x27;. Not fixed.&quot;, &#x27;Alternate name: NPS Civil War Soldiers 1138/4894553 lists &quot;Samuel P./S.P. Wood&quot;; the pension card reads &quot;Samuel F.&quot; Flag only.&#x27;, &#x27;Pension card state from which filed reads &quot;Ill&quot;; the Ancestry 4654 index gives residence &quot;Delaware, USA&quot;. Flag only.&#x27;, &#x27;Leads only, not in tree: hints name a wife Estelle (Fowler), m. 27 Feb 1870 Cook Co., IL, and children William (S./Franklin) and Paul H.&#x27;]</p>",
+   "id": "N2755",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): Harvest job H077 (15 Dec 2026 AM, batch 15a). Civil War pension index card, newly attached to Samuel 212735895607 on Ancestry (shows in Facts & Sources). Invalid claim filed 30 Jun 1891, service L, 2 Ill. L.A. Cited on Samuel I0040 (person). Gramps has no pension citation for I0040. Also attached by H077, index only, no image: NPS U.S., Civil War Soldiers 1138 rec 4894553 and Web: Illinois Veterans Index 9759 rec 363698 (not filed separately; see MANIFEST).\nConflicts: [\"FLAG ONLY: birthplace Illinois, b. abt 1845 (IL Veterans Index 9759/363698) vs Gramps E0169 Birth July 1845, 'Brattleboro, VT'. Not fixed.\", 'Alternate name: NPS Civil War Soldiers 1138/4894553 lists \"Samuel P./S.P. Wood\"; the pension card reads \"Samuel F.\" Flag only.', 'Pension card state from which filed reads \"Ill\"; the Ancestry 4654 index gives residence \"Delaware, USA\". Flag only.', 'Leads only, not in tree: hints name a wife Estelle (Fowler), m. 27 Feb 1870 Cook Co., IL, and children William (S./Franklin) and Paul H.']",
+   "type": "Research"
+  },
+  "N2756": {
+   "attached_to": [
+    {
+     "id": "C1689",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366614,
+   "flags": [],
+   "handle": "1058d1fc640c4256454a039c89a0",
+   "html": "<p>Transcription (as written): Frank Konecny; 695 12th St, Milwaukee; born 20 Aug 1895, &#x27;Austria, Bohemia&#x27;; alien; welder/iron, Harley Davidson; father and mother &#x27;live Mähren&#x27;; exemption claimed (supports parents); slender, medium, red hair, gray eyes; registered June 5, 1917, Local Board No. 7 Milwaukee.</p>",
+   "id": "N2756",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Frank Konecny; 695 12th St, Milwaukee; born 20 Aug 1895, 'Austria, Bohemia'; alien; welder/iron, Harley Davidson; father and mother 'live Mähren'; exemption claimed (supports parents); slender, medium, red hair, gray eyes; registered June 5, 1917, Local Board No. 7 Milwaukee.",
+   "type": "Transcript"
+  },
+  "N2757": {
+   "attached_to": [
+    {
+     "id": "C1689",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366614,
+   "flags": [],
+   "handle": "1058d1fc66ac22f8766bbfb32b83",
+   "html": "<p>2026-12-15 (karel): Harvest job H078 (15 Dec 2026 11:59 AM, batch 15c). František&#x27;s WWI draft card, newly attached on Ancestry 15c: born 20 Aug 1895, &#x27;Austria, Bohemia&#x27;, which agrees with Gramps E0578 Birth 20 August 1895; cited there (same pattern as George Jr 2026-12-14_150028). Gramps has no WWI draft citation for I0149.</p>",
+   "id": "N2757",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): Harvest job H078 (15 Dec 2026 11:59 AM, batch 15c). František's WWI draft card, newly attached on Ancestry 15c: born 20 Aug 1895, 'Austria, Bohemia', which agrees with Gramps E0578 Birth 20 August 1895; cited there (same pattern as George Jr 2026-12-14_150028). Gramps has no WWI draft citation for I0149.",
+   "type": "Research"
+  },
+  "N2758": {
+   "attached_to": [
+    {
+     "id": "C1690",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366615,
+   "flags": [],
+   "handle": "1058d1fc7ed622b9dc6eee5a85d9",
+   "html": "<p>Transcription (as written): RO14 30067800 snímek 1970-z, p.227, row 2 (Jan 1826, house 10): &quot;Josef, syn Kateřiny Taubrové, dcery † Jiříka Taubra kováře z Mostiště&quot; (Josef, son of Kateřina Taubrová, daughter of the late Jiřík Taubr, smith of Mostiště); age 3½ months.</p>",
+   "id": "N2758",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): RO14 30067800 snímek 1970-z, p.227, row 2 (Jan 1826, house 10): \"Josef, syn Kateřiny Taubrové, dcery † Jiříka Taubra kováře z Mostiště\" (Josef, son of Kateřina Taubrová, daughter of the late Jiřík Taubr, smith of Mostiště); age 3½ months.",
+   "type": "Transcript"
+  },
+  "N2759": {
+   "attached_to": [
+    {
+     "id": "C1690",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366615,
+   "flags": [],
+   "handle": "1058d1fc81837ece21a1d5e0f36e",
+   "html": "<p>2026-12-15 (karel): T-ADD H175 (15 Dec 2026 9:29 AM run, 15b): Death &#x27;Bef. 1826&#x27; added on Jiří Taubr 212811645089 on Ancestry, no place, cited Radnice RO14 vol 30067800 p.227 snímek 1970-z (heading Anno 1826), row crop attached to the Death fact; NEEDS REVIEW note added. Gramps I0387 has no death event (15 Dec 2026 bundle).</p>",
+   "id": "N2759",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): T-ADD H175 (15 Dec 2026 9:29 AM run, 15b): Death 'Bef. 1826' added on Jiří Taubr 212811645089 on Ancestry, no place, cited Radnice RO14 vol 30067800 p.227 snímek 1970-z (heading Anno 1826), row crop attached to the Death fact; NEEDS REVIEW note added. Gramps I0387 has no death event (15 Dec 2026 bundle).",
+   "type": "Research"
+  },
+  "N2760": {
+   "attached_to": [
+    {
+     "id": "C1691",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366615,
+   "flags": [],
+   "handle": "1058d1fc997b389cd21aad31d942",
+   "html": "<p>Transcription (as written): RO14 30067800 snímek 1970-z, p.227, row 2 (Jan 1826, house 10): &quot;Josef, syn Kateřiny Taubrové, dcery † Jiříka Taubra kováře z Mostiště&quot; (Josef, son of Kateřina Taubrová, daughter of the late Jiřík Taubr, smith of Mostiště); age 3½ months.</p>",
+   "id": "N2760",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): RO14 30067800 snímek 1970-z, p.227, row 2 (Jan 1826, house 10): \"Josef, syn Kateřiny Taubrové, dcery † Jiříka Taubra kováře z Mostiště\" (Josef, son of Kateřina Taubrová, daughter of the late Jiřík Taubr, smith of Mostiště); age 3½ months.",
+   "type": "Transcript"
+  },
+  "N2761": {
+   "attached_to": [
+    {
+     "id": "C1691",
+     "type": "citation"
+    }
+   ],
+   "change": 1797366615,
+   "flags": [],
+   "handle": "1058d1fc9bfe2f23c4b4f81cbca9",
+   "html": "<p>2026-12-15 (karel): T-ADD H175 (15b): Occupation &#x27;Blacksmith (kovář)&#x27; added on Jiří Taubr 212811645089 on Ancestry, cited to the same RO14 p.227 entry. Gramps I0387 has no occupation event (15 Dec 2026 bundle). The 1786 marriage (F0180 E1785) also calls his father František a smith; Jiří himself is called kovář here.</p>",
+   "id": "N2761",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-15 (karel): T-ADD H175 (15b): Occupation 'Blacksmith (kovář)' added on Jiří Taubr 212811645089 on Ancestry, cited to the same RO14 p.227 entry. Gramps I0387 has no occupation event (15 Dec 2026 bundle). The 1786 marriage (F0180 E1785) also calls his father František a smith; Jiří himself is called kovář here.",
+   "type": "Research"
   }
  },
  "people": {
@@ -174232,8 +176695,10 @@
     "type": "Birth",
     "year": 1845
    },
-   "change": 1793043739,
-   "citations": [],
+   "change": 1797366614,
+   "citations": [
+    "C1688"
+   ],
    "death": {
     "date": {
      "day": 23,
@@ -174269,7 +176734,9 @@
     }
    ],
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "gender": "M",
    "handle": "104ebd54a6fa2676c9e752a5f16",
    "id": "I0040",
@@ -174294,13 +176761,17 @@
     "F0017"
    ],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "urls": [],
    "xref": {
@@ -201369,13 +203840,37 @@
     "type": "Baptism",
     "year": 1759
    },
-   "change": 1797278409,
+   "change": 1797366616,
    "citations": [
     "C1253"
    ],
+   "death": {
+    "date": {
+     "day": null,
+     "iso": "1826",
+     "modifier": "before",
+     "month": null,
+     "quality": null,
+     "sort": 2387993,
+     "text": "before 1826",
+     "year": 1826
+    },
+    "event": "E1793",
+    "place": null,
+    "type": "Death",
+    "year": 1826
+   },
    "events": [
     {
      "ref": "E1790",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1793",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1794",
      "role": "Primary"
     }
    ],
@@ -203121,11 +205616,13 @@
     "type": "Birth",
     "year": 1889
    },
-   "change": 1795446004,
+   "change": 1797366613,
    "citations": [
     "C1292",
     "C1302",
-    "C1303"
+    "C1303",
+    "C1684",
+    "C1686"
    ],
    "death": {
     "date": {
@@ -206838,11 +209335,15 @@
     "type": "Birth",
     "year": 1886
    },
-   "change": 1795446009,
+   "change": 1797366612,
    "citations": [
     "C1455",
     "C1458",
-    "C1459"
+    "C1459",
+    "C1681",
+    "C1682",
+    "C1683",
+    "C1685"
    ],
    "death": {
     "date": {
@@ -206867,6 +209368,10 @@
     },
     {
      "ref": "E1701",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1792",
      "role": "Primary"
     }
    ],
@@ -229774,7 +232279,14 @@
     "C1669",
     "C1670",
     "C1671",
-    "C1672"
+    "C1672",
+    "C1676",
+    "C1677",
+    "C1678",
+    "C1680",
+    "C1681",
+    "C1683",
+    "C1686"
    ],
    "flags": [
     "agent-proposed"
@@ -230707,7 +233219,8 @@
    "attributes": {},
    "author": "",
    "citations": [
-    "C1663"
+    "C1663",
+    "C1689"
    ],
    "flags": [
     "agent-proposed"
@@ -230773,7 +233286,14 @@
    "attributes": {},
    "author": "",
    "citations": [
-    "C1666"
+    "C1666",
+    "C1673",
+    "C1674",
+    "C1679",
+    "C1682",
+    "C1684",
+    "C1685",
+    "C1687"
    ],
    "flags": [
     "agent-proposed"
@@ -230833,6 +233353,106 @@
     "agent-proposed"
    ],
    "title": "Albert Lea Tribune (The Evening Tribune)"
+  },
+  "S0347": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1675"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fac8c93df81d58adab7f16",
+   "id": "S0347",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Freeborn County Standard (Albert Lea)"
+  },
+  "S0348": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1688"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fc4a9469c65fc530541365",
+   "id": "S0348",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0001"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., Civil War Pension Index: General Index to Pension Files, 1861-1934 (Ancestry 4654)"
+  },
+  "S0349": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1690",
+    "C1691"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1058d1fc7afe4c78cc0b43bed6b4",
+   "id": "S0349",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0007"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO14 deaths, vol 30067800"
   }
  }
 }
