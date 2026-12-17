@@ -54410,6 +54410,266 @@
    ],
    "tier": "record",
    "url": "https://www.portafontium.eu/iipimage/30067800/radnice-ro-14_1970-z"
+  },
+  "C1692": {
+   "ancestry_record_id": "",
+   "change": 1797451203,
+   "cited_by": [
+    {
+     "id": "E1439",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 27,
+    "iso": "1885-02-27",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2409600,
+    "text": "27 February 1885",
+    "year": 1885
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10590467a3b1445e82c2e5b7eb56",
+   "id": "C1692",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0433"
+    }
+   ],
+   "notes": [
+    "N2762",
+    "N2763"
+   ],
+   "page": "Fri 27 Feb 1885, p. 8, Chicago, Illinois, \"MARRIAGE LICENSES.\"; Newspapers.com image 349819069; clipping 212277675 (private)",
+   "proposal_file": "2026-12-16_150000_chill-albert_x_bieging-ottilie_marriage-license-1885.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0319",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/349819069/"
+  },
+  "C1693": {
+   "ancestry_record_id": "",
+   "change": 1797451204,
+   "cited_by": [
+    {
+     "id": "I0056",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 11,
+    "iso": "1944-01-11",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2431101,
+    "text": "11 January 1944",
+    "year": 1944
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10590467be873088549609db3c8e",
+   "id": "C1693",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0434"
+    }
+   ],
+   "notes": [
+    "N2764",
+    "N2765"
+   ],
+   "page": "Tue 11 Jan 1944, p. 5, Two Rivers, Wisconsin, \"Engaged to Wed Lieutenant Wood\" (clipping right edge slightly cut); Newspapers.com image 1028006221; clipping 212278609 (private)",
+   "proposal_file": "2026-12-16_150002_wood-franklin_x_wentura-beatrice_engagement-1944-01-11.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0329",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1028006221/"
+  },
+  "C1694": {
+   "ancestry_record_id": "",
+   "change": 1797451204,
+   "cited_by": [
+    {
+     "id": "E1554",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 19,
+    "iso": "1955-12-19",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2435461,
+    "text": "19 December 1955",
+    "year": 1955
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10590467d39a4e76ac89fb0ea787",
+   "id": "C1694",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0435"
+    }
+   ],
+   "notes": [
+    "N2766",
+    "N2767"
+   ],
+   "page": "Mon 19 Dec 1955, p. 18, Two Rivers, Wisconsin, \"Miss LaMotte Is Bride of Mr. Wood\"; Newspapers.com clipping (clipping ID and image ID not recorded by the 16a run)",
+   "proposal_file": "2026-12-16_150004_wood-norman-jr_x_lamotte-joann_wedding-1955-12-16.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0329",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": ""
+  },
+  "C1695": {
+   "ancestry_record_id": "",
+   "change": 1797451205,
+   "cited_by": [
+    {
+     "id": "E1453",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 28,
+    "iso": "1950-08-28",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2433522,
+    "text": "28 August 1950",
+    "year": 1950
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10590467f2c21a86485c5a6ce85a",
+   "id": "C1695",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0436"
+    }
+   ],
+   "notes": [
+    "N2768",
+    "N2769"
+   ],
+   "page": "Mon 28 Aug 1950, p. 3, Stoughton, Wisconsin, \"Katherine Wood Is Wed Sat. to John F. Taylor\"; Newspapers.com image 1128039432; clipping 212303790 (private)",
+   "proposal_file": "2026-12-16_150006_wood-katherine_x_taylor-john_wedding-stoughton-courier-1950-08-28.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0350",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1128039432/"
+  },
+  "C1696": {
+   "ancestry_record_id": "",
+   "change": 1797451206,
+   "cited_by": [
+    {
+     "id": "I0060",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 26,
+    "iso": "1955-05-26",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2435254,
+    "text": "26 May 1955",
+    "year": 1955
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10590468114073577df0b5478741",
+   "id": "C1696",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0437"
+    }
+   ],
+   "notes": [
+    "N2770",
+    "N2771"
+   ],
+   "page": "Thu 26 May 1955, p. 2, Two Rivers, Wisconsin, \"Miss Wood Is Married in Ceremony\"; Newspapers.com image 1028280660; clipping 212303367 (private)",
+   "proposal_file": "2026-12-16_150008_wood-virginia_x_gaddis-philip_wedding-1955.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0329",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1028280660/"
   }
  },
  "events": {
@@ -100085,8 +100345,10 @@
   },
   "E1439": {
    "attributes": [],
-   "change": 1793041175,
-   "citations": [],
+   "change": 1797451203,
+   "citations": [
+    "C1692"
+   ],
    "date": {
     "day": 26,
     "iso": "1885-02-26",
@@ -100104,7 +100366,9 @@
      "role": "Family"
     }
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54ca0622cd830518040cde",
    "id": "E1439",
    "media": [],
@@ -100112,12 +100376,16 @@
    "participants": [],
    "place": "P0004",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Marriage"
   },
@@ -100580,9 +100848,10 @@
   },
   "E1453": {
    "attributes": [],
-   "change": 1797199210,
+   "change": 1797451205,
    "citations": [
-    "C1652"
+    "C1652",
+    "C1695"
    ],
    "date": {
     "day": null,
@@ -104153,9 +104422,10 @@
   },
   "E1554": {
    "attributes": [],
-   "change": 1793473207,
+   "change": 1797451204,
    "citations": [
-    "C1233"
+    "C1233",
+    "C1694"
    ],
    "date": {
     "day": 16,
@@ -133546,6 +133816,171 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0433": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1692",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-16_150000_chill-albert_x_bieging-ottilie_marriage-license-1885.jpg"
+   },
+   "checksum": "59edc360d5e39d885f8bf7571031f01b",
+   "citations": [],
+   "date": null,
+   "desc": "Chicago Tribune — Fri 27 Feb 1885, p. 8, Chicago, Illinois, \"MARRIAGE LICENSES.\"; Newspapers.com image 349819069; clipping 212277675 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105904679d1d58c640ef4663565c",
+   "id": "O0433",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0433",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0434": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1693",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-16_150002_wood-franklin_x_wentura-beatrice_engagement-1944-01-11.jpg"
+   },
+   "checksum": "d3cdadca2f15e31d16757da16966e8c3",
+   "citations": [],
+   "date": null,
+   "desc": "Two Rivers Reporter — Tue 11 Jan 1944, p. 5, Two Rivers, Wisconsin, \"Engaged to Wed Lieutenant Wood\" (clipping right edge slightly cut); Newspapers.com image 1028006221; clipping 212278609 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10590467b324d0a49a069e8aaff",
+   "id": "O0434",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0434",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0435": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1694",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-16_150004_wood-norman-jr_x_lamotte-joann_wedding-1955-12-16.jpg"
+   },
+   "checksum": "c2a7bae395e9cd79d633dc2ebedc475b",
+   "citations": [],
+   "date": null,
+   "desc": "Two Rivers Reporter — Mon 19 Dec 1955, p. 18, Two Rivers, Wisconsin, \"Miss LaMotte Is Bride of Mr. Wood\"; Newspapers.com clipping (clipping ID and image ID not recorded by the 16a run)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10590467cd531b3fd8c02142bade",
+   "id": "O0435",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0435",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0436": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1695",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-16_150006_wood-katherine_x_taylor-john_wedding-stoughton-courier-1950-08-28.jpg"
+   },
+   "checksum": "9fb9c07e825bb69a216b490a55507004",
+   "citations": [],
+   "date": null,
+   "desc": "The Stoughton Courier (Courier-Hub) — Mon 28 Aug 1950, p. 3, Stoughton, Wisconsin, \"Katherine Wood Is Wed Sat. to John F. Taylor\"; Newspapers.com image 1128039432; clipping 212303790 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10590467ea9f5e98183ae175c3b6",
+   "id": "O0436",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0436",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0437": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1696",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-16_150008_wood-virginia_x_gaddis-philip_wedding-1955.jpg"
+   },
+   "checksum": "057003805a802ff6df4444abd27b8e6c",
+   "citations": [],
+   "date": null,
+   "desc": "Two Rivers Reporter — Thu 26 May 1955, p. 2, Two Rivers, Wisconsin, \"Miss Wood Is Married in Ceremony\"; Newspapers.com image 1028280660; clipping 212303367 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105904680759d45b5424a05d1e9",
+   "id": "O0437",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0437",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -133557,21 +133992,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1521,
+   "citations": 1526,
    "events": 1556,
    "families": 223,
-   "media": 415,
-   "notes": 1912,
+   "media": 420,
+   "notes": 1922,
    "people": 525,
    "places": 358,
    "repositories": 77,
-   "sources": 340
+   "sources": 341
   },
   "counts_people": {
    "full": 381,
    "living": 144
   },
-  "generated": "2026-12-16T08:17:03+00:00",
+  "generated": "2026-12-17T08:17:03+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -133596,7 +134031,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-16",
+  "today": "2026-12-17",
   "tree": "Konecny"
  },
  "notes": {
@@ -173291,6 +173726,196 @@
    "tags": [],
    "text": "2026-12-15 (karel): T-ADD H175 (15b): Occupation 'Blacksmith (kovář)' added on Jiří Taubr 212811645089 on Ancestry, cited to the same RO14 p.227 entry. Gramps I0387 has no occupation event (15 Dec 2026 bundle). The 1786 marriage (F0180 E1785) also calls his father František a smith; Jiří himself is called kovář here.",
    "type": "Research"
+  },
+  "N2762": {
+   "attached_to": [
+    {
+     "id": "C1692",
+     "type": "citation"
+    }
+   ],
+   "change": 1797451203,
+   "flags": [],
+   "handle": "10590467983654931df501be47c1",
+   "html": "<p>Transcription (as written): MARRIAGE LICENSES. The County Clerk issued marriage licenses to the following couples yesterday: Name and residence. Age. ... { Albert Chill, Chicago.....23 / { Ottilie Biging, Chicago.....18 ...</p>",
+   "id": "N2762",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): MARRIAGE LICENSES. The County Clerk issued marriage licenses to the following couples yesterday: Name and residence. Age. ... { Albert Chill, Chicago.....23 / { Ottilie Biging, Chicago.....18 ...",
+   "type": "Transcript"
+  },
+  "N2763": {
+   "attached_to": [
+    {
+     "id": "C1692",
+     "type": "citation"
+    }
+   ],
+   "change": 1797451203,
+   "flags": [],
+   "handle": "105904679a879ef3f0c53ca2c9e",
+   "html": "<p>2026-12-16 (karel): Harvest job H058 (15 Dec 2026 5:59 PM extra run, 15d). Cook County marriage-license list published 27 Feb 1885 for licenses issued &#x27;yesterday&#x27; = 26 Feb 1885. Gramps F0004 (Albert I0008 x Mathilde Luise Ottilie Bieging I0009) marriage E1439 is 26 February 1885, Cook County, Illinois, with no citations (16 Dec 2026 bundle), so this is the first citation on E1439. Private clipping 212277675 attached on Ancestry to Albert I0008 (pid 212800080774) and linked to Ottilie I0009 (15d log, queue.csv H058, sidecar).<br>Conflicts: [&#x27;Bride\\&#x27;s surname printed &quot;Ottilie Biging&quot;; Gramps I0009 is &quot;Mathilde Luise Ottilie Bieging&quot;. Spelling flag only, not a fix.&#x27;, &quot;Bride&#x27;s age 18 implies birth about 1866-67, consistent with Gramps I0009 Birth March 1867. Groom&#x27;s age 23 fits Birth July 1861.&quot;, &#x27;The list gives the license date (issued 26 Feb 1885), not the ceremony date; no date change proposed.&#x27;]</p>",
+   "id": "N2763",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-16 (karel): Harvest job H058 (15 Dec 2026 5:59 PM extra run, 15d). Cook County marriage-license list published 27 Feb 1885 for licenses issued 'yesterday' = 26 Feb 1885. Gramps F0004 (Albert I0008 x Mathilde Luise Ottilie Bieging I0009) marriage E1439 is 26 February 1885, Cook County, Illinois, with no citations (16 Dec 2026 bundle), so this is the first citation on E1439. Private clipping 212277675 attached on Ancestry to Albert I0008 (pid 212800080774) and linked to Ottilie I0009 (15d log, queue.csv H058, sidecar).\nConflicts: ['Bride\\'s surname printed \"Ottilie Biging\"; Gramps I0009 is \"Mathilde Luise Ottilie Bieging\". Spelling flag only, not a fix.', \"Bride's age 18 implies birth about 1866-67, consistent with Gramps I0009 Birth March 1867. Groom's age 23 fits Birth July 1861.\", 'The list gives the license date (issued 26 Feb 1885), not the ceremony date; no date change proposed.']",
+   "type": "Research"
+  },
+  "N2764": {
+   "attached_to": [
+    {
+     "id": "C1693",
+     "type": "citation"
+    }
+   ],
+   "change": 1797451203,
+   "flags": [],
+   "handle": "10590467ad3534e592d7ab9c5fcc",
+   "html": "<p>Transcription (as written): Engaged to Wed Lieutenant Wood. Mr. and Mrs. Rudolph Wentura of Tuxedo Parkway, Newark, N. J., announce the engagement of their daughter, Beatrice Elizabeth, to Lieut. Franklin Wood, son of Colonel and Mrs. N. B. Wood of this city. Lieut. Wood is stationed at Camp Davis, N. C. A graduate of West Point, he was recently promoted to the rank of first lieutenant.</p>",
+   "id": "N2764",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Engaged to Wed Lieutenant Wood. Mr. and Mrs. Rudolph Wentura of Tuxedo Parkway, Newark, N. J., announce the engagement of their daughter, Beatrice Elizabeth, to Lieut. Franklin Wood, son of Colonel and Mrs. N. B. Wood of this city. Lieut. Wood is stationed at Camp Davis, N. C. A graduate of West Point, he was recently promoted to the rank of first lieutenant.",
+   "type": "Transcript"
+  },
+  "N2765": {
+   "attached_to": [
+    {
+     "id": "C1693",
+     "type": "citation"
+    }
+   ],
+   "change": 1797451203,
+   "flags": [],
+   "handle": "10590467b04750d1ce62eaef1c96",
+   "html": "<p>2026-12-16 (karel): Harvest job H058 (15d). Engagement announcement of Beatrice Elizabeth Wentura (I0181) to Lt. Franklin Wood (I0056), cited on Franklin&#x27;s person record. Not in Gramps: no citation with image 1028006221 or clipping 212278609 in the 16 Dec 2026 bundle, and none in the 13-15 Dec PM batches. Private clipping 212278609 attached on Ancestry to Franklin (pid 212795066952) and linked to Beatrice (15d log, queue.csv H058, sidecar). No Engagement event is filed: the notice is an announcement and gives no engagement date.<br>Conflicts: [&#x27;New detail, not filed: Beatrice\\&#x27;s parents are &quot;Mr. and Mrs. Rudolph Wentura&quot; of Tuxedo Parkway, Newark, N. J. Neither is in Gramps (Beatrice I0181 has no parent family in the bundle), and no Ancestry ID for them is recorded, so no add_person. For Karel/Chris review.&#x27;, &#x27;Agrees with Gramps F0029 marriage E1452 (1946), cited to Two Rivers Reporter 11 Jun 1946 (C1605).&#x27;]</p>",
+   "id": "N2765",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-16 (karel): Harvest job H058 (15d). Engagement announcement of Beatrice Elizabeth Wentura (I0181) to Lt. Franklin Wood (I0056), cited on Franklin's person record. Not in Gramps: no citation with image 1028006221 or clipping 212278609 in the 16 Dec 2026 bundle, and none in the 13-15 Dec PM batches. Private clipping 212278609 attached on Ancestry to Franklin (pid 212795066952) and linked to Beatrice (15d log, queue.csv H058, sidecar). No Engagement event is filed: the notice is an announcement and gives no engagement date.\nConflicts: ['New detail, not filed: Beatrice\\'s parents are \"Mr. and Mrs. Rudolph Wentura\" of Tuxedo Parkway, Newark, N. J. Neither is in Gramps (Beatrice I0181 has no parent family in the bundle), and no Ancestry ID for them is recorded, so no add_person. For Karel/Chris review.', 'Agrees with Gramps F0029 marriage E1452 (1946), cited to Two Rivers Reporter 11 Jun 1946 (C1605).']",
+   "type": "Research"
+  },
+  "N2766": {
+   "attached_to": [
+    {
+     "id": "C1694",
+     "type": "citation"
+    }
+   ],
+   "change": 1797451204,
+   "flags": [],
+   "handle": "10590467c7ea269b1f98b65b90e6",
+   "html": "<p>Transcription (as written): Miss LaMotte Is Bride of Mr. Wood. Miss JoAnn LaMotte, daughter of Mrs. Alvin LaMotte of Oshkosh was married Friday, Dec. 16 to Norman Bentley Wood, son of Mrs. Norman Wood and the late Col. Wood, 2605 School St., Two Rivers. The Rev. Dr. James A. Daum of the First Presbyterian Church Oshkosh, performed the 11 a.m. ceremony. The bride&#x27;s brother in law and sister, Mr. and Mrs. R. W. Horton, attended the couple at the double ring ceremony. Mr. Wood is a graduate of the University of Wisconsin and is presently employed by the Wisconsin State Conservation Dept. Mrs. Wood is a graduate of Oshkosh High School and was formerly employed as secretary to the Rockwood Sprinkler Co. Following the wedding the couple left for a southern honeymoon. They will reside in Milwaukee.</p>",
+   "id": "N2766",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Miss LaMotte Is Bride of Mr. Wood. Miss JoAnn LaMotte, daughter of Mrs. Alvin LaMotte of Oshkosh was married Friday, Dec. 16 to Norman Bentley Wood, son of Mrs. Norman Wood and the late Col. Wood, 2605 School St., Two Rivers. The Rev. Dr. James A. Daum of the First Presbyterian Church Oshkosh, performed the 11 a.m. ceremony. The bride's brother in law and sister, Mr. and Mrs. R. W. Horton, attended the couple at the double ring ceremony. Mr. Wood is a graduate of the University of Wisconsin and is presently employed by the Wisconsin State Conservation Dept. Mrs. Wood is a graduate of Oshkosh High School and was formerly employed as secretary to the Rockwood Sprinkler Co. Following the wedding the couple left for a southern honeymoon. They will reside in Milwaukee.",
+   "type": "Transcript"
+  },
+  "N2767": {
+   "attached_to": [
+    {
+     "id": "C1694",
+     "type": "citation"
+    }
+   ],
+   "change": 1797451204,
+   "flags": [],
+   "handle": "10590467ca7a4cb2f5b0b235c4dd",
+   "html": "<p>2026-12-16 (karel): Harvest job H059 (16 Dec 2026 6:59 AM extra run, 16a). Wedding report: JoAnn LaMotte x Norman Bentley Wood, married Friday 16 Dec 1955, 11 a.m., ceremony by Rev. Dr. James A. Daum of the First Presbyterian Church, Oshkosh. Gramps F0032 marriage E1554 is 16 December 1955, cited only to JoAnn&#x27;s Legacy obituary (C1233), so the date agrees and this newspaper is a new citation on E1554. The 16a report says the clipping was saved to Ancestry and linked to Norman and JoAnn, and an existing Ancestry timeline fact &quot;Wood-LaMotte wedding&quot; links to this paper; the clipping/image IDs were not recorded. Both are deceased in the bundle (I0059 d. 20 Sep 2018; I0364 d. 16 Nov 2018). The notice names no living person.<br>Conflicts: [&#x27;Address printed &quot;2605 School St.&quot;; the 1950 Taylor and 1955 Gaddis wedding stories print 2805 School St. (or street). Minor print difference, flag only.&#x27;, &#x27;Only the bride\\&#x27;s mother &quot;Mrs. Alvin LaMotte of Oshkosh&quot; is named (JoAnn\\&#x27;s birth E1552 names Alvin and Hazel LaMotte); neither parent is in Gramps. Not proposed.&#x27;, &#x27;Clipping and image IDs unknown; the citation is identified by paper, date, page and headline.&#x27;]</p>",
+   "id": "N2767",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-16 (karel): Harvest job H059 (16 Dec 2026 6:59 AM extra run, 16a). Wedding report: JoAnn LaMotte x Norman Bentley Wood, married Friday 16 Dec 1955, 11 a.m., ceremony by Rev. Dr. James A. Daum of the First Presbyterian Church, Oshkosh. Gramps F0032 marriage E1554 is 16 December 1955, cited only to JoAnn's Legacy obituary (C1233), so the date agrees and this newspaper is a new citation on E1554. The 16a report says the clipping was saved to Ancestry and linked to Norman and JoAnn, and an existing Ancestry timeline fact \"Wood-LaMotte wedding\" links to this paper; the clipping/image IDs were not recorded. Both are deceased in the bundle (I0059 d. 20 Sep 2018; I0364 d. 16 Nov 2018). The notice names no living person.\nConflicts: ['Address printed \"2605 School St.\"; the 1950 Taylor and 1955 Gaddis wedding stories print 2805 School St. (or street). Minor print difference, flag only.', 'Only the bride\\'s mother \"Mrs. Alvin LaMotte of Oshkosh\" is named (JoAnn\\'s birth E1552 names Alvin and Hazel LaMotte); neither parent is in Gramps. Not proposed.', 'Clipping and image IDs unknown; the citation is identified by paper, date, page and headline.']",
+   "type": "Research"
+  },
+  "N2768": {
+   "attached_to": [
+    {
+     "id": "C1695",
+     "type": "citation"
+    }
+   ],
+   "change": 1797451205,
+   "flags": [],
+   "handle": "10590467e016619f64f8ad61f171",
+   "html": "<p>Transcription (as written): Katherine Wood Is Wed Sat. to John F. Taylor. Grace Congregational church at Two Rivers was the setting Saturday afternoon of the wedding of Miss Katherine Bentley Wood, daughter of Col. and Mrs. N. B. Wood, Two Rivers, and John Fox Taylor, Superior, son of Leland G. Taylor, Hinsdale, Ill. The 3:30 o&#x27;clock candlelight service was performed by the Rev. Richard Wichlei before the altar banked with white gladioli. Given in marriage by her father ... Miss Janet Courtney, Kenosha, college friend of the bride&#x27;s ... Mr. Taylor attended his son as best man. Ushers were Norman Wood, jr., brother of the bride, and Leland Taylor, jr., and Robert Taylor, brothers of the bridegroom. ... A wedding reception for 150 guests followed the ceremony at the Hotel Hamilton in Two Rivers. Sisters of the bride, Mrs. Frank Konecny and Miss Virginia Wood, and also Miss Frances Sait, assisted. ... Mr. and Mrs. Taylor will go to Superior to make their home at 1212 East 2nd street. The bride is a graduate of the University of Wisconsin and has been librarian at Stoughton high school. Mr. Taylor is a graduate of the University of Wisconsin and its law school and is an attorney associated with the Powell and Sprowls law firm at Superior. He is affiliated with Sigma Alpha Epsilon fraternity.</p>",
+   "id": "N2768",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Katherine Wood Is Wed Sat. to John F. Taylor. Grace Congregational church at Two Rivers was the setting Saturday afternoon of the wedding of Miss Katherine Bentley Wood, daughter of Col. and Mrs. N. B. Wood, Two Rivers, and John Fox Taylor, Superior, son of Leland G. Taylor, Hinsdale, Ill. The 3:30 o'clock candlelight service was performed by the Rev. Richard Wichlei before the altar banked with white gladioli. Given in marriage by her father ... Miss Janet Courtney, Kenosha, college friend of the bride's ... Mr. Taylor attended his son as best man. Ushers were Norman Wood, jr., brother of the bride, and Leland Taylor, jr., and Robert Taylor, brothers of the bridegroom. ... A wedding reception for 150 guests followed the ceremony at the Hotel Hamilton in Two Rivers. Sisters of the bride, Mrs. Frank Konecny and Miss Virginia Wood, and also Miss Frances Sait, assisted. ... Mr. and Mrs. Taylor will go to Superior to make their home at 1212 East 2nd street. The bride is a graduate of the University of Wisconsin and has been librarian at Stoughton high school. Mr. Taylor is a graduate of the University of Wisconsin and its law school and is an attorney associated with the Powell and Sprowls law firm at Superior. He is affiliated with Sigma Alpha Epsilon fraternity.",
+   "type": "Transcript"
+  },
+  "N2769": {
+   "attached_to": [
+    {
+     "id": "C1695",
+     "type": "citation"
+    }
+   ],
+   "change": 1797451205,
+   "flags": [],
+   "handle": "10590467e49279326b44abcfa24d",
+   "html": "<p>2026-12-16 (karel): Harvest job H059 (16 Dec 2026 9:29 AM run, 16b). Stoughton Courier reprint of the Wood-Taylor wedding, &quot;Saturday afternoon&quot; = 26 Aug 1950 (the Monday after Sat 26 Aug 1950). Gramps F0031 marriage E1453 is dated 1950 and cited to the Two Rivers Reporter 26 Aug 1950 p3 (C1652, image 1028113039); this Stoughton reprint is a different paper and is not cited in Gramps. Private clipping 212303790 saved and linked to Katherine I0058 (pid 212795068121) and John I0184 (pid 212801502955) (16b report, run log). Only the full page is staged, so it is the image. Both spouses are deceased in the bundle. &quot;Miss Virginia Wood&quot; is the bride&#x27;s sister (I0060, status full), not I0482 (living).<br>Conflicts: [&#x27;Education: this reprint says &quot;The bride is a graduate of the University of Wisconsin&quot;; the Two Rivers story says she graduated from Stephens College (queue.csv H059 flag). Flag only.&#x27;, &#x27;The attendant\\&#x27;s surname is printed &quot;Sait&quot; here and &quot;Soit&quot; in the Two Rivers story.&#x27;, &#x27;Date: Gramps E1453 has year 1950 only; the papers give Saturday 26 Aug 1950. Not filed as a date change.&#x27;]</p>",
+   "id": "N2769",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-16 (karel): Harvest job H059 (16 Dec 2026 9:29 AM run, 16b). Stoughton Courier reprint of the Wood-Taylor wedding, \"Saturday afternoon\" = 26 Aug 1950 (the Monday after Sat 26 Aug 1950). Gramps F0031 marriage E1453 is dated 1950 and cited to the Two Rivers Reporter 26 Aug 1950 p3 (C1652, image 1028113039); this Stoughton reprint is a different paper and is not cited in Gramps. Private clipping 212303790 saved and linked to Katherine I0058 (pid 212795068121) and John I0184 (pid 212801502955) (16b report, run log). Only the full page is staged, so it is the image. Both spouses are deceased in the bundle. \"Miss Virginia Wood\" is the bride's sister (I0060, status full), not I0482 (living).\nConflicts: ['Education: this reprint says \"The bride is a graduate of the University of Wisconsin\"; the Two Rivers story says she graduated from Stephens College (queue.csv H059 flag). Flag only.', 'The attendant\\'s surname is printed \"Sait\" here and \"Soit\" in the Two Rivers story.', 'Date: Gramps E1453 has year 1950 only; the papers give Saturday 26 Aug 1950. Not filed as a date change.']",
+   "type": "Research"
+  },
+  "N2770": {
+   "attached_to": [
+    {
+     "id": "C1696",
+     "type": "citation"
+    }
+   ],
+   "change": 1797451205,
+   "flags": [],
+   "handle": "10590467ff7b565097c54caaeef9",
+   "html": "<p>Transcription (as written): Miss Wood Is Married in Ceremony. At 11 a.m. Thursday in the Grace Congregational Church in Two Rivers, Miss Virginia Wood, daughter of Mrs. Norman B. Wood, 2805 School St., and the late Col. Wood became the bride of Philip V. Gaddis, son of Mr. and Mrs. Sibley B. Gaddis of Mt. Sterling, Ill. The ceremony was performed by Rev. Richard J. Wichlei in the presence of the immediate families. The bride was attended by Mrs. David Burrus of Burlington, Iowa, and Mr. Burrus was best man. Mrs. George Brown provided the music and accompanied Mrs. Burrus in a vocal solo. George Wood of Marshfield, Wis., uncle of the bride, gave her in marriage. Other out of town guests included Mrs. Clarence Wodtke of Oak Ridge, Tenn., sister of the bridegroom, and Mr. and Mrs. Louis Haeger of Berwyn, Ill. Following the ceremony the couple departed for Alaska. They plan to drive up the Al-Can Highway en route to Mr. Gaddis&#x27; assignment there with the American Red Cross.</p>",
+   "id": "N2770",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Miss Wood Is Married in Ceremony. At 11 a.m. Thursday in the Grace Congregational Church in Two Rivers, Miss Virginia Wood, daughter of Mrs. Norman B. Wood, 2805 School St., and the late Col. Wood became the bride of Philip V. Gaddis, son of Mr. and Mrs. Sibley B. Gaddis of Mt. Sterling, Ill. The ceremony was performed by Rev. Richard J. Wichlei in the presence of the immediate families. The bride was attended by Mrs. David Burrus of Burlington, Iowa, and Mr. Burrus was best man. Mrs. George Brown provided the music and accompanied Mrs. Burrus in a vocal solo. George Wood of Marshfield, Wis., uncle of the bride, gave her in marriage. Other out of town guests included Mrs. Clarence Wodtke of Oak Ridge, Tenn., sister of the bridegroom, and Mr. and Mrs. Louis Haeger of Berwyn, Ill. Following the ceremony the couple departed for Alaska. They plan to drive up the Al-Can Highway en route to Mr. Gaddis' assignment there with the American Red Cross.",
+   "type": "Transcript"
+  },
+  "N2771": {
+   "attached_to": [
+    {
+     "id": "C1696",
+     "type": "citation"
+    }
+   ],
+   "change": 1797451205,
+   "flags": [],
+   "handle": "1059046803efa0ebd190690d199",
+   "html": "<p>2026-12-16 (karel): Harvest job H059 (16a). Wedding report for Virginia Wood (I0060) x Philip V. Gaddis (I0183). Gramps F0033 has no marriage event, and the wedding day is uncertain (see conflicts), so this is a citation on Virginia&#x27;s person record only; no Marriage event is filed. Private clipping 212303367 linked to Virginia and Philip on Ancestry (16a report). The staged clipping is cut off on the left, so the full page is used as the image. Virginia (status full), Philip (d. 29 Sep 1997), George Wood of Marshfield (I0035, d. 1977) and Louis Haeger (I0526, d. Apr 1963) are deceased; the daughter Eleanor I0481 (living) is not named.<br>Conflicts: [&#x27;Wedding day: the story says &quot;At 11 a.m. Thursday&quot; in the paper dated Thursday 26 May 1955, so the wedding was 26 May 1955 if it means that day, or 19 May 1955 if it means the previous Thursday. Flag only; no date filed.&#x27;, &#x27;The 16a report and sidecar say &quot;Mrs. George Brown was best man&quot;; the image reads &quot;Mr. Burrus was best man. Mrs. George Brown provided the music&quot;.&#x27;, &#x27;Lead only: &quot;Mrs. David Burrus of Burlington, Iowa&quot; may be Marjorie (Wood) Konecny (I0144), per the sidecar; unverified, not filed.&#x27;]</p>",
+   "id": "N2771",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-16 (karel): Harvest job H059 (16a). Wedding report for Virginia Wood (I0060) x Philip V. Gaddis (I0183). Gramps F0033 has no marriage event, and the wedding day is uncertain (see conflicts), so this is a citation on Virginia's person record only; no Marriage event is filed. Private clipping 212303367 linked to Virginia and Philip on Ancestry (16a report). The staged clipping is cut off on the left, so the full page is used as the image. Virginia (status full), Philip (d. 29 Sep 1997), George Wood of Marshfield (I0035, d. 1977) and Louis Haeger (I0526, d. Apr 1963) are deceased; the daughter Eleanor I0481 (living) is not named.\nConflicts: ['Wedding day: the story says \"At 11 a.m. Thursday\" in the paper dated Thursday 26 May 1955, so the wedding was 26 May 1955 if it means that day, or 19 May 1955 if it means the previous Thursday. Flag only; no date filed.', 'The 16a report and sidecar say \"Mrs. George Brown was best man\"; the image reads \"Mr. Burrus was best man. Mrs. George Brown provided the music\".', 'Lead only: \"Mrs. David Burrus of Burlington, Iowa\" may be Marjorie (Wood) Konecny (I0144), per the sidecar; unverified, not filed.']",
+   "type": "Research"
   }
  },
  "people": {
@@ -178102,8 +178727,10 @@
     "type": "Birth",
     "year": 1921
    },
-   "change": 1794178807,
-   "citations": [],
+   "change": 1797451204,
+   "citations": [
+    "C1693"
+   ],
    "death": {
     "date": {
      "day": 27,
@@ -178508,8 +179135,10 @@
   "I0060": {
    "alt_names": [],
    "attributes": [],
-   "change": 1794178810,
-   "citations": [],
+   "change": 1797451206,
+   "citations": [
+    "C1696"
+   ],
    "death": {
     "date": null,
     "event": "E0244",
@@ -232399,7 +233028,8 @@
     "C1631",
     "C1632",
     "C1639",
-    "C1640"
+    "C1640",
+    "C1692"
    ],
    "flags": [
     "agent-proposed"
@@ -232753,7 +233383,10 @@
     "C1620",
     "C1621",
     "C1622",
-    "C1652"
+    "C1652",
+    "C1693",
+    "C1694",
+    "C1696"
    ],
    "flags": [
     "agent-proposed"
@@ -233453,6 +234086,39 @@
     "agent-proposed"
    ],
    "title": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO14 deaths, vol 30067800"
+  },
+  "S0350": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1695"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10590467dc1f6c980bcb7c2cb7cd",
+   "id": "S0350",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "The Stoughton Courier (Courier-Hub)"
   }
  }
 }
