@@ -6,7 +6,15 @@
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === mode)); });
     if (save) { try { if (mode === 'system') localStorage.removeItem('fk-theme'); else localStorage.setItem('fk-theme', mode); } catch (e) {} }
   }
-  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-theme-set'), true); }); });
+  var order = ['system', 'light', 'dark'];
+  buttons.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var mode = b.getAttribute('data-theme-set');
+      // on a phone only the current choice is shown, so a tap on it moves to the next one
+      if (b.getAttribute('aria-pressed') === 'true') mode = order[(order.indexOf(mode) + 1) % order.length];
+      apply(mode, true);
+    });
+  });
   var current = root.getAttribute('data-theme');
   apply(current === 'light' || current === 'dark' ? current : 'system', false);
 
@@ -52,6 +60,23 @@
     }, { rootMargin: '-10% 0px -70% 0px' });
     Object.keys(byId).forEach(function (id) { io.observe(document.getElementById(id)); });
   }
+
+  // the nav is one row that scrolls sideways on a phone: start with the current section in view
+  var here = document.querySelector('.nav a[aria-current="page"]');
+  if (here && here.scrollIntoView && here.parentNode.scrollWidth > here.parentNode.clientWidth) {
+    here.parentNode.scrollLeft = Math.max(0, here.offsetLeft - here.parentNode.offsetLeft - 40);
+  }
+
+  // a link to a town on the places page (#t-…) opens the town's place records
+  var openTarget = function () {
+    if (location.hash.length < 2) return;
+    var el = null;
+    try { el = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+    var d = el && el.querySelector(':scope > details');
+    if (d) d.open = true;
+  };
+  openTarget();
+  window.addEventListener('hashchange', openTarget);
 
   document.querySelectorAll('a.mail[data-u]').forEach(function (a) {
     var addr = a.getAttribute('data-u') + '@' + a.getAttribute('data-d');

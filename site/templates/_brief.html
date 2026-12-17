@@ -1,0 +1,3 @@
+{# a life in a few sentences, built from the facts this page already shows (sitedata.brief); nothing for the living #}
+{% set _brief = brief(p) %}
+{% if _brief %}<p class="brief">{{ _brief|typo }}</p>{% endif %}

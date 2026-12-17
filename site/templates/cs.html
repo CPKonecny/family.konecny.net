@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block lang %}cs{% endblock %}
+{% block description %}Krátký český průvodce rodinnými stránkami Konečných, Tauberů a Králů.{% endblock %}
+{% set petr = site.person('I0145') %}{% set anna = site.person('I0146') %}
+{% block body %}
+<article class="prose cs" lang="cs">
+  <header class="phead"><p class="eyebrow">Česky</p><h1>Vítejte</h1>
+  <p class="span">Tyto stránky jsou rodinná kronika Konečných a spřízněných rodin z Čech, z Moravy a z Ameriky. Jsou psané anglicky; tady je krátký český průvodce.</p></header>
+
+  <h2>Odkud jsme</h2>
+  <ul>
+    <li><b><a class="c-konecny covl" href="/line/konecny/">Konečný</a></b> — z Valašska: Svatý Štěpán (farnost Brumov) a Štítná nad Vláří. {% if petr and petr.status == 'full' %}<a href="/person/{{ petr.id }}/">Petr Pavel Konečný</a>{% else %}Petr Pavel Konečný{% endif %} se narodil 28. června 1893 ve Svatém Štěpáně, v srpnu 1913 připlul do New Yorku a usadil se ve státě Wisconsin.</li>
+    <li><b><a class="c-tauber covl" href="/line/tauber/">Tauber (Taubr) a Král</a></b> — z Mostiště u Radnic na Rokycansku. {% if anna and anna.status == 'full' %}<a href="/person/{{ anna.id }}/">Anna Tauberová</a>{% else %}Anna Tauberová{% endif %} se narodila 15. září 1891 v Mostišti čp. 27, v únoru 1911 připlula do New Yorku, odjela za bratrem do Chicaga a v roce 1919 se provdala za Petra Konečného.</li>
+  </ul>
+  <p>Další linie rodiny vedou do Nové Anglie (první osadníci v Plymouthu roku 1620), do Dánska a do Německa.</p>
+
+  <h2>Co tu najdete</h2>
+  <ul>
+    <li><a href="/tree/"><b>Strom</b> (Tree)</a> — celá rodina v jednom obrázku. Klepněte na osobu a jděte po generacích zpět.</li>
+    <li><a href="/map/"><b>Mapa</b> (Map)</a> — kde kdo žil, rok po roce.</li>
+    <li><a href="/lines/"><b>Rodové linie</b> (Lines)</a> — každá linie generaci po generaci, s vyznačenou cestou přes oceán.</li>
+    {% if stories %}<li><a href="/stories/villages/"><b>Staré vesnice</b> (The Old Villages)</a> — Svatý Štěpán, Bylnice, Štítná nad Vláří, Vlachovice, Lidečko a Mostiště: fotografie a co o nich říkají matriky.</li>{% endif %}
+    <li><a href="/people/"><b>Lidé</b> (People)</a> — abecední seznam. Hledání nerozlišuje háčky a čárky: „Konecny“ najde i „Konečný“.</li>
+    <li><a href="/research/"><b>Výzkum</b> (Research)</a> — co se právě hledá a s čím můžete pomoci.</li>
+  </ul>
+
+  <h2>Malý slovníček</h2>
+  <table>
+    <thead><tr><th>anglicky</th><th>česky</th></tr></thead>
+    <tbody>
+      <tr><td>Born · Baptized</td><td>narozen(a) · pokřtěn(a)</td></tr>
+      <tr><td>Married · Died · Buried</td><td>sňatek · zemřel(a) · pohřben(a)</td></tr>
+      <tr><td>Lived at · Arrived</td><td>bydliště · příjezd (do Ameriky)</td></tr>
+      <tr><td>Parents · Siblings · Children</td><td>rodiče · sourozenci · děti</td></tr>
+      <tr><td>record</td><td>původní zápis přečtený ze snímku (například v matrice)</td></tr>
+      <tr><td>index</td><td>rejstřík nebo přepis bez snímku</td></tr>
+      <tr><td>compiled</td><td>zpracovaná genealogie nebo rodinná kronika</td></tr>
+      <tr><td>family login</td><td>přihlášení pro členy rodiny (snímky matrik a soukromé doklady)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Soukromí</h2>
+  <p>O žijících příbuzných uvádíme jen jméno a rodinné vazby — žádná data, místa ani fotografie. Děti do 18 let nejsou jmenovány vůbec. Pokud tu jste uvedeni a nepřejete si to, {% if cfg.contact_email %}<a class="mail" data-u="{{ cfg.contact_email.split('@')[0] }}" data-d="{{ cfg.contact_email.split('@')[1] }}" data-s="family.konecny.net" href="/about/">napište Chrisovi</a>{% else %}napište Chrisovi{% endif %} a jméno odstraníme.</p>
+
+  <h2>Můžete pomoci?</h2>
+  <p>Hledáme hlavně staré fotografie, dopisy z Ameriky, parte a rodinné zápisy. Stačí i fotografie pořízená telefonem. {% if cfg.contact_email %}<a class="mail" data-u="{{ cfg.contact_email.split('@')[0] }}" data-d="{{ cfg.contact_email.split('@')[1] }}" data-s="family.konecny.net" href="/about/">Napište Chrisovi</a>{% else %}Pište{% endif %} česky nebo anglicky.</p>
+  <p class="muted">Matriky, ze kterých čerpáme: Porta fontium (Státní oblastní archiv v Plzni) pro Radnicko, Acta Publica (Moravský zemský archiv v Brně) pro Brumov a Štítnou a Zemský archiv v Opavě pro Lidečko.</p>
+  <p class="muted small">Český text je pracovní verze; opravy vítáme. <span lang="en">This page is a short guide in Czech for our relatives in the Czech Republic.</span></p>
+</article>
+{% endblock %}

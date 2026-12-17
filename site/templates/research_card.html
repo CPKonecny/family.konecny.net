@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% from "_macros.html" import plink %}
+{% set STATUS = {'now': 'Working on now', 'next': 'Up next', 'open': 'Open', 'stuck': 'Stuck', 'done': 'Settled'} %}
+{% block description %}{{ it.short }}{% endblock %}
+{% block body %}
+<article class="prose rpage c-{{ it.color }}">
+  <header class="phead">
+    <p class="eyebrow"><a href="/research/">Research</a> · <span class="bid">{{ it.id }}</span>{% if it.line_title %} · <a href="/line/{{ it.line }}/">{{ it.line_title }}</a>{% endif %}</p>
+    <h1>{{ it.title|typo }}</h1>
+    <p class="rmeta"><span class="rstatus s-{{ it.status }}">{{ STATUS.get(it.status, it.status) }}</span>{% if it.status == 'done' and it.done_txt %} · settled {{ it.done_txt }}{% elif it.since_txt %} · open since {{ it.since_txt }}{% endif %}{% if it.owner %} · with {{ it.owner }}{% endif %}</p>
+  </header>
+
+  <section class="rsum">
+    {% for para in (it.summary or '')|paras(430) %}<p>{{ para|typo }}</p>{% endfor %}
+  </section>
+
+  <aside class="rside">
+    {% if it.ask and it.status != 'done' %}
+    <div class="raskbox">
+      <p class="eyebrow">Can you help?</p>
+      <p>{{ it.ask|typo }}</p>
+      <p class="muted small">{% if cfg.contact_email %}<a class="mail" data-u="{{ cfg.contact_email.split('@')[0] }}" data-d="{{ cfg.contact_email.split('@')[1] }}" data-s="family.konecny.net {{ it.id }}: {{ it.title }}" href="/about/">Write to Chris</a> and mention {{ it.id }}.{% else %}Write to Chris and mention {{ it.id }}.{% endif %} A photograph of a page is as good as the page.</p>
+    </div>
+    {% endif %}
+
+    {% if it.people %}
+    <section class="rpeople">
+      <h2>The people in this question</h2>
+      <ul class="plist">{% for p in it.people %}<li>{{ plink(p) }}</li>{% endfor %}</ul>
+    </section>
+    {% endif %}
+  </aside>
+
+  {% if it.paras %}
+  <section class="rdetail">
+    <h2>The researcher’s detail</h2>
+    <p class="muted small">Registers, pages and the order things were searched in. It is long on purpose: the next search starts from it.</p>
+    {% for para in it.paras %}<p>{{ para|typo }}</p>{% endfor %}
+  </section>
+  {% endif %}
+
+  {% if it.latest %}
+  <section class="rnotes">
+    <h2>Newest notes in the research database</h2>
+    <p class="muted small">Taken straight from the notes on the people above, newest first, so this part is never older than last night’s export even when the card is.</p>
+    <ul class="rnotelist">
+      {% for n in it.latest %}<li><span class="rdate">{{ n.date_txt }}</span> <a class="p" href="/person/{{ n.person.id }}/#notes">{{ n.person|shown }}</a><span class="rtext">{{ n.text|typo }}</span></li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if it.flags %}
+  <section>
+    <h2>Flagged by the checker</h2>
+    <ul class="flist">{% for r in it.flags %}<li>{{ plink(r.person) }} <span class="muted">— {{ r.facts|join(', ') }}</span></li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  <nav class="rnav" aria-label="Other questions">
+    {% if prev %}<a class="prev" href="/research/{{ prev.id }}/"><small>← {{ prev.id }}</small>{{ prev.title|typo }}</a>{% else %}<span></span>{% endif %}
+    <a class="up" href="/research/#{{ it.id }}">All questions</a>
+    {% if next %}<a class="next" href="/research/{{ next.id }}/"><small>{{ next.id }} →</small>{{ next.title|typo }}</a>{% else %}<span></span>{% endif %}
+  </nav>
+</article>
+{% endblock %}

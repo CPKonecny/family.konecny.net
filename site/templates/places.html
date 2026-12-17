@@ -1,11 +1,24 @@
 {% extends "base.html" %}
 {% from "_macros.html" import placelink %}
 {% block body %}
-<article class="index">
-  <header class="phead"><p class="eyebrow">Index · {{ rows|length }} places</p><h1>Places</h1>
-  <p class="span muted">Every place a published event happened, with the number of events there. Places are shown as the records name them; the migration map comes in the next version.</p></header>
-  <ul class="plist cols">
-    {% for r in rows %}<li>{{ placelink(r.place) }} <span class="muted">{{ r.n }}</span></li>{% endfor %}
-  </ul>
+<article class="index placesidx">
+  <header class="phead"><p class="eyebrow"><a href="/records/">Records</a> · {{ towns }} towns · {{ rows|length }} place records</p><h1>Places</h1>
+  <p class="span muted">Every town a published event happened in, by country, with the number of events there. The database keeps a place record for each way a record spells a town (a house number, a ward, with and without the county); they are gathered under the town here. The same places are on the <a href="/map/">map</a>, year by year.</p></header>
+  <nav class="jumps row" aria-label="Countries">{% for c in groups %}<a href="#c-{{ c.anchor }}">{{ c.country }} <small>{{ c.towns|length }}</small></a>{% endfor %}</nav>
+  {% for c in groups %}
+  <section class="country" id="c-{{ c.anchor }}">
+    <h2>{{ c.country }} <small class="muted">{{ c.towns|length }} place{{ 's' if c.towns|length != 1 }} · {{ c.events }} events</small></h2>
+    <ul class="townlist">
+      {% for t in c.towns %}
+      <li id="t-{{ t.anchor }}">
+        {% if t.records|length == 1 %}<a class="pl" href="/place/{{ t.records[0].place.id }}/">{{ t.town }}</a> <span class="muted">{{ t.events }}</span>{% if t.records[0].place.name != t.town %}<span class="townfull muted">{{ t.records[0].place.display or t.records[0].place.name }}</span>{% endif %}
+        {% else %}<details><summary><span class="pl">{{ t.town }}</span> <span class="muted">{{ t.events }} · {{ t.records|length }} records</span></summary>
+          <ul>{% for r in t.records %}<li>{{ placelink(r.place) }} <span class="muted">{{ r.n }}</span></li>{% endfor %}</ul></details>
+        {% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </section>
+  {% endfor %}
 </article>
 {% endblock %}

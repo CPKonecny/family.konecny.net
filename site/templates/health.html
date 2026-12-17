@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "_macros.html" import plink, placelink %}
+{% block description %}What the nightly checks found in the research database: dates that cannot be right, facts the checker flagged, and how much of each line has a source.{% endblock %}
+{% block body %}
+<article class="prose research health">
+  <header class="phead"><p class="eyebrow"><a href="/research/">Research</a> · checks</p><h1>Checks on the data</h1>
+  <p class="span muted">Every night the research database is read for things that cannot be right or that someone should look at. Nothing here is hidden to make the tree look tidier: a list that shrinks is how the research gets more reliable. Updated {{ updated }}.</p></header>
+
+  <div class="kpis">
+    <a href="#checks"><b>{{ health.fix }}</b><span>cannot be right as they stand</span></a>
+    <a href="#checks"><b>{{ health.look }}</b><span>need a decision</span></a>
+    <a href="#flagged"><b>{{ health.flagged }}</b><span>facts the checker flagged, on {{ health.flagged_people }} people</span></a>
+    <a href="#coverage"><b>{{ rs.total }}</b><span>facts; {{ rs.ai }} AI-checked, {{ rs.human }} reviewed by a person</span></a>
+  </div>
+
+  <nav class="jumps row" aria-label="Sections">
+    <a href="#checks">Nightly checks</a><a href="#flagged">Flagged facts</a><a href="#coverage">Sources by line</a><a href="#activity">Activity</a>
+  </nav>
+
+  <section class="bsec" id="checks">
+    <h2 class="eyebrow">Nightly checks</h2>
+    {% if groups %}
+    <p class="muted">Read from the same export the rest of the site is built from. Living relatives are never the subject of a check; the one list that names people shown as living is of people who certainly are not.</p>
+    {% for g in groups %}
+    <details class="chk lv-{{ g.level }}"{% if g.level == 'fix' %} open{% endif %} id="chk-{{ g.key }}">
+      <summary><span class="chkn">{{ g.rows|length }}</span> <span class="chkt">{{ g.title }}</span> <span class="chkl">{{ g.label }}</span></summary>
+      <p class="muted small">{{ g.what|typo }}</p>
+      <ul class="chklist">
+        {% for r in g.rows %}
+        <li>{% if r.persons %}{{ plink(r.persons[0], years=False) }}{% if r.rest %} <span class="chkx">{{ r.rest|typo }}</span>{% endif %}{% elif r.pl %}<a class="pl" href="/place/{{ r.pl.id }}/">{{ r.text|typo }}</a>{% else %}<span class="chkx">{{ r.text|typo }}</span>{% endif %}{% if r.fam %} <a class="famlink" href="/family/{{ r.fam.id }}/">family</a>{% endif %}{% if r.events %} <span class="chkid">{{ r.events|join(' ') }}</span>{% endif %}</li>
+        {% endfor %}
+      </ul>
+      {% set hints = g.rows|map(attribute='hint')|select|unique|list %}
+      {% if hints|length == 1 %}<p class="chkhint"><b>To put right:</b> {{ hints[0]|typo }}.</p>
+      {% elif hints %}<div class="chkhint"><b>To put right:</b><ul>{% for h in hints %}<li>{{ h|typo }}.</li>{% endfor %}</ul></div>{% endif %}
+    </details>
+    {% endfor %}
+    {% else %}<p class="muted">The checks found nothing.</p>{% endif %}
+  </section>
+
+  <section class="bsec" id="flagged">
+    <h2 class="eyebrow">Flagged by the checker</h2>
+    {% if flagged %}
+    <p class="muted">{{ health.flagged }} facts on {{ flagged|length }} people carry a <span class="stamp needs">needs a look</span> stamp: the automated check found something that does not line up with the record. Some are a spelling or an age a year out; some are the wrong person. Each is cleared by a person. Open the person to see which facts.</p>
+    <ul class="flist">{% for r in flagged %}<li>{{ plink(r.person) }} <span class="muted">— {{ r.facts|length }}: {{ r.facts|join(', ') }}</span></li>{% endfor %}</ul>
+    {% else %}<p class="muted">Nothing is flagged at the moment.</p>{% endif %}
+  </section>
+
+  <section class="bsec" id="coverage">
+    <h2 class="eyebrow">Sources by line</h2>
+    <p class="muted">For the people who carry each line’s surnames and are shown in full: how many of their facts have any source attached, and how many rest on a record read from its image.</p>
+    <table class="activity cov">
+      <thead><tr><th scope="col"><span class="vh">Line</span></th><th scope="col">people</th><th scope="col">facts</th><th scope="col">with a source</th><th scope="col">from a record</th><th scope="col">flagged</th></tr></thead>
+      <tbody>{% for r in coverage %}<tr><th scope="row"><a class="c-{{ r.line.color }} covl" href="/line/{{ r.line.slug }}/">{{ r.line.title|replace('The ', '')|replace(', back to the Mayflower', '') }}</a></th><td>{{ r.people }}</td><td>{{ r.facts }}</td><td>{{ r.pct }}%<span class="bar" aria-hidden="true"><i style="width:{{ r.pct }}%"></i></span></td><td>{{ r.pct_record }}%</td><td>{{ r.flagged }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </section>
+
+  <section class="bsec stats" id="activity">
+    <h2 class="eyebrow">Activity</h2>
+    <table class="activity">
+      <caption>Worked on in the last…</caption>
+      <thead><tr><th scope="col"><span class="vh">What</span></th>{% for c in activity_cols %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for r in activity %}<tr><th scope="row">{{ r.label }}</th>{% for n in r.counts %}<td>{{ n }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+    </table>
+    <p class="activity-note">Records edited or added in the research database, counted at {{ updated }}, {{ updated_time }}. {{ stats.people_full + stats.people_living }} people on the site, {{ stats.people_full }} with their records; {{ stats.citations }} citations from {{ stats.sources }} sources.</p>
+    {% if recent %}<p class="muted">Recently worked on: {% for p in recent %}{{ plink(p, years=False) }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+  </section>
+</article>
+{% endblock %}
