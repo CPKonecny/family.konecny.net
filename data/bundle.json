@@ -54670,6 +54670,1019 @@
    ],
    "tier": "record",
    "url": "https://www.newspapers.com/image/1028280660/"
+  },
+  "C1697": {
+   "ancestry_record_id": "",
+   "change": 1797537602,
+   "cited_by": [
+    {
+     "id": "I0198",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1940",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2429630,
+    "text": "1940",
+    "year": 1940
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e725ef5c571470a39d3c38",
+   "id": "C1697",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0438"
+    }
+   ],
+   "notes": [
+    "N2772",
+    "N2773"
+   ],
+   "page": "1940 United States Federal Census (Ancestry dbid 2442), Chicago, Cook, Illinois, ED 103-841, sheet 12A, roll m-t0627-00946; record 148419626",
+   "proposal_file": "2026-12-17_150000_tauber-vaclav_census-1940.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0314",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/148419626:2442"
+  },
+  "C1698": {
+   "ancestry_record_id": "",
+   "change": 1797537603,
+   "cited_by": [
+    {
+     "id": "I0198",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1950",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2433283,
+    "text": "1950",
+    "year": 1950
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e743b433d7f54ffc4f982",
+   "id": "C1698",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0439"
+    }
+   ],
+   "notes": [
+    "N2774",
+    "N2775"
+   ],
+   "page": "1950 United States Federal Census (Ancestry dbid 62308), 4845 So. Honore St., Chicago, Cook, Illinois, ED 103-1369, page 24, roll 3719; record 227359967",
+   "proposal_file": "2026-12-17_150002_tauber-vaclav_census-1950.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0351",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/227359967:62308"
+  },
+  "C1699": {
+   "ancestry_record_id": "",
+   "change": 1797537604,
+   "cited_by": [
+    {
+     "id": "I0382",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 27,
+    "iso": "1943-09-27",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2430995,
+    "text": "27 September 1943",
+    "year": 1943
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e766b52dc9b125e57c6c94",
+   "id": "C1699",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0440"
+    }
+   ],
+   "notes": [
+    "N2776",
+    "N2777"
+   ],
+   "page": "Mon 27 Sep 1943, p. 12, Louisville, Kentucky, marriage-license list; Newspapers.com image 1344845670; clipping 212366284 (private)",
+   "proposal_file": "2026-12-17_150004_oregan-john-fx_x_charlton-ruth_marriage-license-1943.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0352",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1344845670/"
+  },
+  "C1700": {
+   "ancestry_record_id": "",
+   "change": 1797537605,
+   "cited_by": [
+    {
+     "id": "I0350",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1918-09-12",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421849,
+    "text": "12 September 1918",
+    "year": 1918
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e78c4e6de5420825fda085",
+   "id": "C1700",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0441"
+    }
+   ],
+   "notes": [
+    "N2778",
+    "N2779"
+   ],
+   "page": "Registration State: Wisconsin; Registration County: Ashland; Ancestry dbid 6482, record 16400292; image 005253417_01732",
+   "proposal_file": "2026-12-17_150006_toepel-oscar_wwi-draft-1918.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0353",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/16400292:6482"
+  },
+  "C1701": {
+   "ancestry_record_id": "",
+   "change": 1797537606,
+   "cited_by": [
+    {
+     "id": "I0350",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 25,
+    "iso": "1942-04-25",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2430475,
+    "text": "25 April 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e7aa4233ef8b88ee469630",
+   "id": "C1701",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0442"
+    }
+   ],
+   "notes": [
+    "N2780",
+    "N2781"
+   ],
+   "page": "Ancestry dbid 1002, record 17968951; front image 44474_09_00026-00769, back 44474_09_00026-00770",
+   "proposal_file": "2026-12-17_150008_toepel-oscar_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0354",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/17968951:1002"
+  },
+  "C1702": {
+   "ancestry_record_id": "",
+   "change": 1797537606,
+   "cited_by": [
+    {
+     "id": "I0408",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1918-09-12",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421849,
+    "text": "12 September 1918",
+    "year": 1918
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e7c05390773e69241de7e",
+   "id": "C1702",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0443"
+    }
+   ],
+   "notes": [
+    "N2782",
+    "N2783"
+   ],
+   "page": "Registration State: Minnesota; Registration County: Hennepin; Ancestry dbid 6482, record 29970359",
+   "proposal_file": "2026-12-17_150010_toepel-alfred_wwi-draft-1918.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0353",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/29970359:6482"
+  },
+  "C1703": {
+   "ancestry_record_id": "",
+   "change": 1797537607,
+   "cited_by": [
+    {
+     "id": "I0408",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1942",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2430361,
+    "text": "1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e7d6411e35e79b45bdf1e8",
+   "id": "C1703",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0444"
+    }
+   ],
+   "notes": [
+    "N2784",
+    "N2785"
+   ],
+   "page": "Ancestry dbid 1002, record 17968950",
+   "proposal_file": "2026-12-17_150012_toepel-alfred_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0354",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/17968950:1002"
+  },
+  "C1704": {
+   "ancestry_record_id": "",
+   "change": 1797537608,
+   "cited_by": [
+    {
+     "id": "I0362",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 16,
+    "iso": "1940-10-16",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2429919,
+    "text": "16 October 1940",
+    "year": 1940
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e7f1be1a0c09e6bb1fbbd1",
+   "id": "C1704",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0445"
+    }
+   ],
+   "notes": [
+    "N2786",
+    "N2787"
+   ],
+   "page": "Ancestry dbid 2238, record 198946483",
+   "proposal_file": "2026-12-17_150014_french-richard_wwii-draft-1940.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0355",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/198946483:2238"
+  },
+  "C1705": {
+   "ancestry_record_id": "",
+   "change": 1797537608,
+   "cited_by": [
+    {
+     "id": "I0415",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 30,
+    "iso": "1942-06-30",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2430541,
+    "text": "30 June 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e8081a633172d1418a8b70",
+   "id": "C1705",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0446"
+    }
+   ],
+   "notes": [
+    "N2788",
+    "N2789"
+   ],
+   "page": "Ancestry dbid 2238, record 16543636",
+   "proposal_file": "2026-12-17_150016_toepel-james_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0355",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/16543636:2238"
+  },
+  "C1706": {
+   "ancestry_record_id": "",
+   "change": 1797537609,
+   "cited_by": [
+    {
+     "id": "E0271",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 6,
+    "iso": "1943-02-06",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2430762,
+    "text": "6 February 1943",
+    "year": 1943
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e81d9b56c453493c5674e6",
+   "id": "C1706",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0447"
+    }
+   ],
+   "notes": [
+    "N2790",
+    "N2791"
+   ],
+   "page": "Ancestry dbid 2238, record 16543637",
+   "proposal_file": "2026-12-17_150018_toepel-richard-oscar_wwii-draft-1943.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0355",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/16543637:2238"
+  },
+  "C1707": {
+   "ancestry_record_id": "",
+   "change": 1797537609,
+   "cited_by": [
+    {
+     "id": "I0352",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1918",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2421595,
+    "text": "1918",
+    "year": 1918
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e832845de4dcdd85f2a707",
+   "id": "C1707",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0448"
+    }
+   ],
+   "notes": [
+    "N2792",
+    "N2793"
+   ],
+   "page": "Registration State: Minnesota; Registration County: Freeborn; Ancestry dbid 6482, record 28615741; image 005253029_04260",
+   "proposal_file": "2026-12-17_150020_hansen-ervin_wwi-draft-1918.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0353",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/28615741:6482"
+  },
+  "C1708": {
+   "ancestry_record_id": "",
+   "change": 1797537610,
+   "cited_by": [
+    {
+     "id": "I0352",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 14,
+    "iso": "1942-02-14",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2430405,
+    "text": "14 February 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e848562782d69d7050a835",
+   "id": "C1708",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0449"
+    }
+   ],
+   "notes": [
+    "N2794",
+    "N2795"
+   ],
+   "page": "Ancestry dbid 2238, record 16804241",
+   "proposal_file": "2026-12-17_150022_hansen-ervin_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0355",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/16804241:2238"
+  },
+  "C1709": {
+   "ancestry_record_id": "",
+   "change": 1797537610,
+   "cited_by": [
+    {
+     "id": "I0422",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 14,
+    "iso": "1942-02-14",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2430405,
+    "text": "14 February 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e85f4c1a93f6954e185698",
+   "id": "C1709",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0450"
+    }
+   ],
+   "notes": [
+    "N2796",
+    "N2797"
+   ],
+   "page": "Ancestry dbid 2238, record 199236468; front image 44047_05_00001-01413, back 44047_05_00001-01414",
+   "proposal_file": "2026-12-17_150024_adair-floyd_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0355",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/199236468:2238"
+  },
+  "C1710": {
+   "ancestry_record_id": "",
+   "change": 1797537611,
+   "cited_by": [
+    {
+     "id": "I0423",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 16,
+    "iso": "1940-10-16",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2429919,
+    "text": "16 October 1940",
+    "year": 1940
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e874f375be60232100691d",
+   "id": "C1710",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0451"
+    }
+   ],
+   "notes": [
+    "N2798",
+    "N2799"
+   ],
+   "page": "Ancestry dbid 2238, record 197661272; front image 44038_05_00013-01508, back 44038_05_00013-01509",
+   "proposal_file": "2026-12-17_150026_sodergren-vernon_wwii-draft-1940.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0355",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/197661272:2238"
+  },
+  "C1711": {
+   "ancestry_record_id": "",
+   "change": 1797537612,
+   "cited_by": [
+    {
+     "id": "I0415",
+     "type": "person"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": 14,
+    "iso": "1995-10-14",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2450005,
+    "text": "14 October 1995",
+    "year": 1995
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e8a21b3b5d3399b7ea9a77",
+   "id": "C1711",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0452"
+    }
+   ],
+   "notes": [
+    "N2800",
+    "N2801"
+   ],
+   "page": "Fold3 US, Veterans' Gravesites, record 723363131 (second copy 714784562); Ancestry 8750 record 6054562; \"Toepel, James E\"",
+   "proposal_file": "2026-12-17_150028_toepel-james_veterans-gravesites-1995.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0356",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "index",
+   "url": "https://www.fold3.com/record/723363131"
+  },
+  "C1712": {
+   "ancestry_record_id": "",
+   "change": 1797537613,
+   "cited_by": [
+    {
+     "id": "I0415",
+     "type": "person"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": 14,
+    "iso": "1995-10-14",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2450005,
+    "text": "14 October 1995",
+    "year": 1995
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e8c81d34f0ec5ad9046c04",
+   "id": "C1712",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0453"
+    }
+   ],
+   "notes": [
+    "N2802",
+    "N2803"
+   ],
+   "page": "Fold3 US, Veterans Affairs BIRLS Death File, record 529124777; Ancestry 2441 record 3196621; \"James Toepel (1922)\"",
+   "proposal_file": "2026-12-17_150030_toepel-james_birls-death-file-1995.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0357",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "index",
+   "url": "https://www.fold3.com/record/529124777"
+  },
+  "C1713": {
+   "ancestry_record_id": "",
+   "change": 1797537614,
+   "cited_by": [
+    {
+     "id": "I0040",
+     "type": "person"
+    }
+   ],
+   "confidence": 2,
+   "date": null,
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e8f64175eb852e0cc430f",
+   "id": "C1713",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0454"
+    }
+   ],
+   "notes": [
+    "N2804",
+    "N2805"
+   ],
+   "page": "Fold3 Civil War Service Index (CMSR) - Union - Illinois, file 293745564; reference card \"Wood, Samuel F.\"",
+   "proposal_file": "2026-12-17_150032_wood-samuel-franklin_cmsr-index-samuel-f-card.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0358",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "index",
+   "url": "https://www.fold3.com/file/293745564"
+  },
+  "C1714": {
+   "ancestry_record_id": "",
+   "change": 1797537615,
+   "cited_by": [
+    {
+     "id": "I0040",
+     "type": "person"
+    }
+   ],
+   "confidence": 2,
+   "date": null,
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e9165b386ae1f8cf56390a",
+   "id": "C1714",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0455"
+    }
+   ],
+   "notes": [
+    "N2806",
+    "N2807"
+   ],
+   "page": "Fold3 Civil War Service Index (CMSR) - Union - Illinois, file 293745567; main card \"Wood, Samuel P. or S.P.\"",
+   "proposal_file": "2026-12-17_150034_wood-samuel-franklin_cmsr-index-samuel-p-card.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0358",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "index",
+   "url": "https://www.fold3.com/file/293745567"
+  },
+  "C1715": {
+   "ancestry_record_id": "",
+   "change": 1797537616,
+   "cited_by": [
+    {
+     "id": "I0040",
+     "type": "person"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": 30,
+    "iso": "1891-06-30",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2411914,
+    "text": "30 June 1891",
+    "year": 1891
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e93d8040b82098bf719254",
+   "id": "C1715",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0456"
+    }
+   ],
+   "notes": [
+    "N2808",
+    "N2809"
+   ],
+   "page": "Fold3 US, Civil War Pensions Index, 1861-1900 (NARA T289 Organization Index, roll 081), image 150264; \"Wood, Samuel F.\"",
+   "proposal_file": "2026-12-17_150036_wood-samuel-franklin_pension-organization-index-t289.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0359",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "index",
+   "url": "https://www.fold3.com/image/150264"
+  },
+  "C1716": {
+   "ancestry_record_id": "",
+   "change": 1797537617,
+   "cited_by": [
+    {
+     "id": "I0040",
+     "type": "person"
+    }
+   ],
+   "confidence": 2,
+   "date": null,
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e964e6306ac9f300cb5d5d",
+   "id": "C1716",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0457"
+    }
+   ],
+   "notes": [
+    "N2810",
+    "N2811"
+   ],
+   "page": "Fold3 US, Pension Numerical Index, 1860-1934 (NARA A1158), image 610122063; certificate 706560, \"Wood, Samuel F\"",
+   "proposal_file": "2026-12-17_150038_wood-samuel-franklin_pension-numerical-index-a1158.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0360",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "index",
+   "url": "https://www.fold3.com/image/610122063"
   }
  },
  "events": {
@@ -63502,10 +64515,11 @@
   },
   "E0271": {
    "attributes": [],
-   "change": 1793040922,
+   "change": 1797537609,
    "citations": [
     "C0301",
-    "C0302"
+    "C0302",
+    "C1706"
    ],
    "date": {
     "day": null,
@@ -63519,7 +64533,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54a9162c07c6c890c7cfa5",
    "id": "E0271",
    "media": [],
@@ -63532,12 +64548,16 @@
    ],
    "place": "P0089",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Birth"
   },
@@ -133981,6 +135001,666 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0438": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1697",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150000_tauber-vaclav_census-1940.jpg"
+   },
+   "checksum": "0d5aa8a96c01243341a1be520c4e560e",
+   "citations": [],
+   "date": null,
+   "desc": "1940 United States Federal Census — 1940 United States Federal Census (Ancestry dbid 2442), Chicago, Cook, Illinois, ED 103-841, sheet 12A, roll m-t0627-00946; record 148419626",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e71f915b072aff3873a3b0",
+   "id": "O0438",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0438",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0439": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1698",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150002_tauber-vaclav_census-1950.jpg"
+   },
+   "checksum": "db9854d166401099656c113e86810977",
+   "citations": [],
+   "date": null,
+   "desc": "1950 United States Federal Census — 1950 United States Federal Census (Ancestry dbid 62308), 4845 So. Honore St., Chicago, Cook, Illinois, ED 103-1369, page 24, roll 3719; record 227359967",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e73c486b0a9ff81527dab4",
+   "id": "O0439",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0439",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0440": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1699",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150004_oregan-john-fx_x_charlton-ruth_marriage-license-1943.jpg"
+   },
+   "checksum": "b87d6e022c63a129c2cf3d13981ec7d4",
+   "citations": [],
+   "date": null,
+   "desc": "The Louisville Times — Mon 27 Sep 1943, p. 12, Louisville, Kentucky, marriage-license list; Newspapers.com image 1344845670; clipping 212366284 (private)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e75de9743e847d55db255e",
+   "id": "O0440",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0440",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0441": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1700",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150006_toepel-oscar_wwi-draft-1918.jpg"
+   },
+   "checksum": "ecb3563c55d267af5e0b91db7e2cdd7f",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War I Draft Registration Cards, 1917-1918 — Registration State: Wisconsin; Registration County: Ashland; Ancestry dbid 6482, record 16400292; image 005253417_01732",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e782d450b1de826e8a8ba",
+   "id": "O0441",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0441",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0442": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1701",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150008_toepel-oscar_wwii-draft-1942.jpg"
+   },
+   "checksum": "0f38e7a3af8b7c7092443455aef7009c",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Registration Cards, 1942 — Ancestry dbid 1002, record 17968951; front image 44474_09_00026-00769, back 44474_09_00026-00770",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e7a3b76931c96c9c07920c",
+   "id": "O0442",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0442",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0443": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1702",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150010_toepel-alfred_wwi-draft-1918.jpg"
+   },
+   "checksum": "7fa8b83359ac8951cea4792cae17e5ed",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War I Draft Registration Cards, 1917-1918 — Registration State: Minnesota; Registration County: Hennepin; Ancestry dbid 6482, record 29970359",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e7b9d530b138edccef8264",
+   "id": "O0443",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0443",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0444": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1703",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150012_toepel-alfred_wwii-draft-1942.jpg"
+   },
+   "checksum": "7374ad8d1ed1a5fd8cef73899b97a7a5",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Registration Cards, 1942 — Ancestry dbid 1002, record 17968950",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e7cfbe34753a48f1877ffc",
+   "id": "O0444",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0444",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0445": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1704",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150014_french-richard_wwii-draft-1940.jpg"
+   },
+   "checksum": "4816501dd18bf6a2ab4350893ab34b96",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., WWII Draft Cards Young Men, 1940-1947 — Ancestry dbid 2238, record 198946483",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e7eb3d735091e31b5f9e56",
+   "id": "O0445",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0445",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0446": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1705",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150016_toepel-james_wwii-draft-1942.jpg"
+   },
+   "checksum": "e954d5d53af2c56b3a1069cf48206827",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., WWII Draft Cards Young Men, 1940-1947 — Ancestry dbid 2238, record 16543636",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e8014421e6f92813b4cb9a",
+   "id": "O0446",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0446",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0447": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1706",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150018_toepel-richard-oscar_wwii-draft-1943.jpg"
+   },
+   "checksum": "fd5b491d1e13563f1b4a89d4b8c80d4f",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., WWII Draft Cards Young Men, 1940-1947 — Ancestry dbid 2238, record 16543637",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e8171521c5da93b6f7e22f",
+   "id": "O0447",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0447",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0448": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1707",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150020_hansen-ervin_wwi-draft-1918.jpg"
+   },
+   "checksum": "fbfab94dfb755adf1daedd52da4ac88e",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War I Draft Registration Cards, 1917-1918 — Registration State: Minnesota; Registration County: Freeborn; Ancestry dbid 6482, record 28615741; image 005253029_04260",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e82bd23d9e3745f05b3395",
+   "id": "O0448",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0448",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0449": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1708",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150022_hansen-ervin_wwii-draft-1942.jpg"
+   },
+   "checksum": "77a8a6dd8a6409787613ceb692ac7c95",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., WWII Draft Cards Young Men, 1940-1947 — Ancestry dbid 2238, record 16804241",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e8417a5978841a20420260",
+   "id": "O0449",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0449",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0450": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1709",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150024_adair-floyd_wwii-draft-1942.jpg"
+   },
+   "checksum": "14d7bdafa5861787bcaaa8eedf66e714",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., WWII Draft Cards Young Men, 1940-1947 — Ancestry dbid 2238, record 199236468; front image 44047_05_00001-01413, back 44047_05_00001-01414",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e8582c7beca8c2843ff929",
+   "id": "O0450",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0450",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0451": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1710",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150026_sodergren-vernon_wwii-draft-1940.jpg"
+   },
+   "checksum": "bfc643d54d8434486ed84bb45051c412",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., WWII Draft Cards Young Men, 1940-1947 — Ancestry dbid 2238, record 197661272; front image 44038_05_00013-01508, back 44038_05_00013-01509",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e86e7a16e5506fbfa1fbd1",
+   "id": "O0451",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0451",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0452": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1711",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150028_toepel-james_veterans-gravesites-1995.jpg"
+   },
+   "checksum": "b83bf1645d78bf82ca4f334ef58a6f30",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., Veterans' Gravesites, ca. 1775-2019 (Fold3; Ancestry 8750) — Fold3 US, Veterans' Gravesites, record 723363131 (second copy 714784562); Ancestry 8750 record 6054562; \"Toepel, James E\"",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e8990a3bba39168ec081cf",
+   "id": "O0452",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0452",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0453": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1712",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150030_toepel-james_birls-death-file-1995.jpg"
+   },
+   "checksum": "3cf6cac1fb5397f374065bfd8abd7ceb",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., Veterans Affairs BIRLS Death File, 1850-2020 (Fold3; Ancestry 2441) — Fold3 US, Veterans Affairs BIRLS Death File, record 529124777; Ancestry 2441 record 3196621; \"James Toepel (1922)\"",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e8be856516838dfab16948",
+   "id": "O0453",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0453",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0454": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1713",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150032_wood-samuel-franklin_cmsr-index-samuel-f-card.jpg"
+   },
+   "checksum": "f9b6104211d8888a8d2f2d5214424fce",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., Civil War Service Index (CMSR) - Union - Illinois, 1861-1865 (Fold3, NARA M539) — Fold3 Civil War Service Index (CMSR) - Union - Illinois, file 293745564; reference card \"Wood, Samuel F.\"",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e8ec8a314d94393d42f00",
+   "id": "O0454",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0454",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0455": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1714",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150034_wood-samuel-franklin_cmsr-index-samuel-p-card.jpg"
+   },
+   "checksum": "e95a44ce62f2f4d5262506fd3b4b81aa",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., Civil War Service Index (CMSR) - Union - Illinois, 1861-1865 (Fold3, NARA M539) — Fold3 Civil War Service Index (CMSR) - Union - Illinois, file 293745567; main card \"Wood, Samuel P. or S.P.\"",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e90a9727eac1c74ed1c7fc",
+   "id": "O0455",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0455",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0456": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1715",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150036_wood-samuel-franklin_pension-organization-index-t289.jpg"
+   },
+   "checksum": "77d8373029f53871e7b76c778227bc6b",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., Civil War Pensions Index, 1861-1900 (Fold3, NARA T289 Organization Index) — Fold3 US, Civil War Pensions Index, 1861-1900 (NARA T289 Organization Index, roll 081), image 150264; \"Wood, Samuel F.\"",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e9325e19ab8184277674b8",
+   "id": "O0456",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0456",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0457": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1716",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-17_150038_wood-samuel-franklin_pension-numerical-index-a1158.jpg"
+   },
+   "checksum": "f939d1de51b7a913da340bd890462392",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., Pension Numerical Index, 1860-1934 (Fold3, NARA A1158) — Fold3 US, Pension Numerical Index, 1860-1934 (NARA A1158), image 610122063; certificate 706560, \"Wood, Samuel F\"",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e95c67476f1d24f6f11779",
+   "id": "O0457",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0457",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -133992,21 +135672,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1526,
+   "citations": 1546,
    "events": 1556,
    "families": 223,
-   "media": 420,
-   "notes": 1922,
+   "media": 440,
+   "notes": 1962,
    "people": 525,
    "places": 358,
-   "repositories": 77,
-   "sources": 341
+   "repositories": 79,
+   "sources": 351
   },
   "counts_people": {
    "full": 381,
    "living": 144
   },
-  "generated": "2026-12-17T08:17:03+00:00",
+  "generated": "2026-12-18T08:17:03+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -134031,7 +135711,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-17",
+  "today": "2026-12-18",
   "tree": "Konecny"
  },
  "notes": {
@@ -173916,6 +175596,766 @@
    "tags": [],
    "text": "2026-12-16 (karel): Harvest job H059 (16a). Wedding report for Virginia Wood (I0060) x Philip V. Gaddis (I0183). Gramps F0033 has no marriage event, and the wedding day is uncertain (see conflicts), so this is a citation on Virginia's person record only; no Marriage event is filed. Private clipping 212303367 linked to Virginia and Philip on Ancestry (16a report). The staged clipping is cut off on the left, so the full page is used as the image. Virginia (status full), Philip (d. 29 Sep 1997), George Wood of Marshfield (I0035, d. 1977) and Louis Haeger (I0526, d. Apr 1963) are deceased; the daughter Eleanor I0481 (living) is not named.\nConflicts: ['Wedding day: the story says \"At 11 a.m. Thursday\" in the paper dated Thursday 26 May 1955, so the wedding was 26 May 1955 if it means that day, or 19 May 1955 if it means the previous Thursday. Flag only; no date filed.', 'The 16a report and sidecar say \"Mrs. George Brown was best man\"; the image reads \"Mr. Burrus was best man. Mrs. George Brown provided the music\".', 'Lead only: \"Mrs. David Burrus of Burlington, Iowa\" may be Marjorie (Wood) Konecny (I0144), per the sidecar; unverified, not filed.']",
    "type": "Research"
+  },
+  "N2772": {
+   "attached_to": [
+    {
+     "id": "C1697",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537602,
+   "flags": [],
+   "handle": "105937e71a10384f582b7a71334",
+   "html": "<p>Transcription (as written): Household 233, owned, value 2000: &quot;Taube James&quot; head, M, W, 64, M, married; birthplace &quot;Czechoslovakia&quot;; naturalized (NA); &quot;Same House&quot; in 1935. Next line: &quot;Frances&quot; wife, F, W, 64, M, &quot;Czechoslovakia&quot;. (Read from the staged image; the sidecar transcript reads &quot;James Taube, 64, b. abt 1876 Czechoslovakia, head, married, South 48th Honore Street; owned home, value 2000; naturalized; Chicago in 1935. Wife Frances Taube, 64.&quot;)</p>",
+   "id": "N2772",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Household 233, owned, value 2000: \"Taube James\" head, M, W, 64, M, married; birthplace \"Czechoslovakia\"; naturalized (NA); \"Same House\" in 1935. Next line: \"Frances\" wife, F, W, 64, M, \"Czechoslovakia\". (Read from the staged image; the sidecar transcript reads \"James Taube, 64, b. abt 1876 Czechoslovakia, head, married, South 48th Honore Street; owned home, value 2000; naturalized; Chicago in 1935. Wife Frances Taube, 64.\")",
+   "type": "Transcript"
+  },
+  "N2773": {
+   "attached_to": [
+    {
+     "id": "C1697",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537602,
+   "flags": [],
+   "handle": "105937e71c5564fb9822d2a56bdf",
+   "html": "<p>2026-12-17 (karel): Harvest job H181 (16 Dec 2026 5:59 PM extra run, 16d). 1940 census of Václav (James) Tauber I0198 and wife Frances, attached on Ancestry to Václav 212806421664 as a source only (all fact merges unticked). Not cited in Gramps: the 16 Dec 2026 bundle cites the 1910, 1920 and 1930 censuses for I0198 (C0824, C0826, C0827 and others) but no 1940 census, and record 148419626 does not appear in the bundle or in the 13-16 Dec PM batches. Cited on the person. No Residence 1940 event is filed: the street reading differs between the sidecar (&quot;South 48th Honore Street&quot;) and the log (&quot;S 48th/Honore&quot;), so the place detail is left for review.<br>Conflicts: [&#x27;Name written &quot;Taube James&quot; on the schedule; Gramps I0198 is Václav Tauber, AKA &quot;James Taubr&quot;. Spelling variant only.&#x27;, &#x27;Sidecar gramps_conflict: wife Frances b. abt 1876 (census) vs tree abt 1875. Flag only, not fixed.&#x27;, &#x27;Street: sidecar &quot;South 48th Honore Street&quot; vs 16d log &quot;S 48th/Honore&quot;; 1930 residence E0834 is 4845 South Honore St. Not filed as an event.&#x27;]</p>",
+   "id": "N2773",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H181 (16 Dec 2026 5:59 PM extra run, 16d). 1940 census of Václav (James) Tauber I0198 and wife Frances, attached on Ancestry to Václav 212806421664 as a source only (all fact merges unticked). Not cited in Gramps: the 16 Dec 2026 bundle cites the 1910, 1920 and 1930 censuses for I0198 (C0824, C0826, C0827 and others) but no 1940 census, and record 148419626 does not appear in the bundle or in the 13-16 Dec PM batches. Cited on the person. No Residence 1940 event is filed: the street reading differs between the sidecar (\"South 48th Honore Street\") and the log (\"S 48th/Honore\"), so the place detail is left for review.\nConflicts: ['Name written \"Taube James\" on the schedule; Gramps I0198 is Václav Tauber, AKA \"James Taubr\". Spelling variant only.', 'Sidecar gramps_conflict: wife Frances b. abt 1876 (census) vs tree abt 1875. Flag only, not fixed.', 'Street: sidecar \"South 48th Honore Street\" vs 16d log \"S 48th/Honore\"; 1930 residence E0834 is 4845 South Honore St. Not filed as an event.']",
+   "type": "Research"
+  },
+  "N2774": {
+   "attached_to": [
+    {
+     "id": "C1698",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537603,
+   "flags": [],
+   "handle": "105937e73543763c5054b72e21e2",
+   "html": "<p>Transcription (as written): 4845 So. Honore, dwelling 214: &quot;Tauber Vaclav&quot; head, W, M, 74, married, birthplace &quot;Czechoslovakia&quot;, citizen. Next line: &quot;Frances&quot; wife, W, F, 74, married, &quot;Czechoslovakia&quot;. (Read from the staged image; sidecar transcript: &quot;Vaclav Tauber, 74, b. Czechoslovakia, head, 4845 So. Honore St., dwelling 214, citizen. Wife Frances Tauber, 74.&quot;)</p>",
+   "id": "N2774",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 4845 So. Honore, dwelling 214: \"Tauber Vaclav\" head, W, M, 74, married, birthplace \"Czechoslovakia\", citizen. Next line: \"Frances\" wife, W, F, 74, married, \"Czechoslovakia\". (Read from the staged image; sidecar transcript: \"Vaclav Tauber, 74, b. Czechoslovakia, head, 4845 So. Honore St., dwelling 214, citizen. Wife Frances Tauber, 74.\")",
+   "type": "Transcript"
+  },
+  "N2775": {
+   "attached_to": [
+    {
+     "id": "C1698",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537603,
+   "flags": [],
+   "handle": "105937e7381018e01728f5883759",
+   "html": "<p>2026-12-17 (karel): Harvest job H181 (16d). 1950 census of Václav Tauber I0198 and wife Frances at 4845 So. Honore St., attached on Ancestry to Václav 212806421664 as a source only. Not cited in Gramps: record 227359967 does not appear in the 16 Dec 2026 bundle or in the 13-16 Dec PM batches. Cited on the person. No Residence 1950 event is filed in this batch (see MANIFEST, add_event decision).<br>Conflicts: [&#x27;none noted in sidecar (gramps_conflict: none).&#x27;]</p>",
+   "id": "N2775",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H181 (16d). 1950 census of Václav Tauber I0198 and wife Frances at 4845 So. Honore St., attached on Ancestry to Václav 212806421664 as a source only. Not cited in Gramps: record 227359967 does not appear in the 16 Dec 2026 bundle or in the 13-16 Dec PM batches. Cited on the person. No Residence 1950 event is filed in this batch (see MANIFEST, add_event decision).\nConflicts: ['none noted in sidecar (gramps_conflict: none).']",
+   "type": "Research"
+  },
+  "N2776": {
+   "attached_to": [
+    {
+     "id": "C1699",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537604,
+   "flags": [],
+   "handle": "105937e754f5280bd3d365ff25b4",
+   "html": "<p>Transcription (as written): MARRIAGE LICENSES ... J. F.-X. O&#x27;Reagan, 39; Ruth Charlton, 29, 1031 Garvin Pl.</p>",
+   "id": "N2776",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): MARRIAGE LICENSES ... J. F.-X. O'Reagan, 39; Ruth Charlton, 29, 1031 Garvin Pl.",
+   "type": "Transcript"
+  },
+  "N2777": {
+   "attached_to": [
+    {
+     "id": "C1699",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537604,
+   "flags": [],
+   "handle": "105937e75872707b74018f9aa7d5",
+   "html": "<p>2026-12-17 (karel): Harvest job H062 (17 Dec 2026 6:59 AM extra run, 17a). Louisville Times marriage-license list naming &quot;J. F.-X. O&#x27;Reagan, 39&quot; and &quot;Ruth Charlton, 29&quot;. Private clipping 212366284 attached on Ancestry to John I0382 (pid 212811830091) and Ruth I0383 (pid 212811830141). Not cited in Gramps: image 1344845670 and clipping 212366284 do not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches. Cited on John&#x27;s person record because F0178 (I0382 x I0383) has no marriage event in the bundle. No marriage date is filed: the list gives a license, not the ceremony, and the F0178 marriage-date conflict is flagged.<br>Conflicts: [&quot;FLAG ONLY: F0178 O&#x27;Regan x Charlton marriage 19 Sep 1943 (Ancestry) vs wedding stories 25 Sep 1943. Not fixed; no date filed.&quot;, &#x27;Groom printed &quot;O\\&#x27;Reagan&quot;; Gramps I0382 is O\\&#x27;Regan. Spelling variant only.&#x27;, &#x27;New detail, not filed: Ruth\\&#x27;s residence &quot;1031 Garvin Pl.&quot;, Sep 1943.&#x27;, &quot;Groom&#x27;s age 39 fits Birth 30 July 1904; bride&#x27;s age 29 is consistent with Birth 9 June 1915 (29 in Sep 1943).&quot;]</p>",
+   "id": "N2777",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H062 (17 Dec 2026 6:59 AM extra run, 17a). Louisville Times marriage-license list naming \"J. F.-X. O'Reagan, 39\" and \"Ruth Charlton, 29\". Private clipping 212366284 attached on Ancestry to John I0382 (pid 212811830091) and Ruth I0383 (pid 212811830141). Not cited in Gramps: image 1344845670 and clipping 212366284 do not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches. Cited on John's person record because F0178 (I0382 x I0383) has no marriage event in the bundle. No marriage date is filed: the list gives a license, not the ceremony, and the F0178 marriage-date conflict is flagged.\nConflicts: [\"FLAG ONLY: F0178 O'Regan x Charlton marriage 19 Sep 1943 (Ancestry) vs wedding stories 25 Sep 1943. Not fixed; no date filed.\", 'Groom printed \"O\\'Reagan\"; Gramps I0382 is O\\'Regan. Spelling variant only.', 'New detail, not filed: Ruth\\'s residence \"1031 Garvin Pl.\", Sep 1943.', \"Groom's age 39 fits Birth 30 July 1904; bride's age 29 is consistent with Birth 9 June 1915 (29 in Sep 1943).\"]",
+   "type": "Research"
+  },
+  "N2778": {
+   "attached_to": [
+    {
+     "id": "C1700",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537605,
+   "flags": [],
+   "handle": "105937e77ab673904e294b63c889",
+   "html": "<p>Transcription (as written): &quot;Oscar [middle] Toepel&quot;; permanent home address &quot;713 3rd Street East Ashland Ashland Wis.&quot;; age 36; born &quot;April 29 1882&quot;; native born citizen; white; present occupation &quot;Chief Clerk in Bank&quot;, employer &quot;Ashland Natl Bank&quot;, &quot;Ashland, Ashland, Wis.&quot;; nearest relative &quot;Alice Maud Toepel, 713 3rd ave. East Ashland, Wis.&quot;; registrar&#x27;s report date of registration &quot;September 12, 1918&quot;; local board Ashland, Wisconsin. Image shows front and back.</p>",
+   "id": "N2778",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Oscar [middle] Toepel\"; permanent home address \"713 3rd Street East Ashland Ashland Wis.\"; age 36; born \"April 29 1882\"; native born citizen; white; present occupation \"Chief Clerk in Bank\", employer \"Ashland Natl Bank\", \"Ashland, Ashland, Wis.\"; nearest relative \"Alice Maud Toepel, 713 3rd ave. East Ashland, Wis.\"; registrar's report date of registration \"September 12, 1918\"; local board Ashland, Wisconsin. Image shows front and back.",
+   "type": "Transcript"
+  },
+  "N2779": {
+   "attached_to": [
+    {
+     "id": "C1700",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537605,
+   "flags": [],
+   "handle": "105937e77e5c5a8dc04c8102fa92",
+   "html": "<p>2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). WWI draft card of Oscar M. Toepel I0350, attached on Ancestry to Oscar 212807148588 (17a), fact merges unticked. Born April 29 1882 agrees with Gramps E1367 Birth 29 April 1882. Gramps has no draft citation for I0350. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.<br>Conflicts: [&#x27;Sidecar and 17a log give the address as &quot;715 3rd Ave Ashland&quot;; the card image reads &quot;713 3rd Street East&quot; (home) and nearest relative &quot;713 3rd ave. East&quot;. Reading difference only, no fact filed.&#x27;]</p>",
+   "id": "N2779",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). WWI draft card of Oscar M. Toepel I0350, attached on Ancestry to Oscar 212807148588 (17a), fact merges unticked. Born April 29 1882 agrees with Gramps E1367 Birth 29 April 1882. Gramps has no draft citation for I0350. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.\nConflicts: ['Sidecar and 17a log give the address as \"715 3rd Ave Ashland\"; the card image reads \"713 3rd Street East\" (home) and nearest relative \"713 3rd ave. East\". Reading difference only, no fact filed.']",
+   "type": "Research"
+  },
+  "N2780": {
+   "attached_to": [
+    {
+     "id": "C1701",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537606,
+   "flags": [],
+   "handle": "105937e79e30120648e682599038",
+   "html": "<p>Transcription (as written): &quot;Oscar (none) Toepel&quot;; residence &quot;504 Fountain Str., Albert Lea Freeborn Minn.&quot;; age 59; date of birth &quot;Apr. 29 1882&quot;; place of birth &quot;Appleton Wisc.&quot;; person who will always know your address &quot;Mrs. Richard French Ashland Wisc. (Daughter)&quot;; employer &quot;Zetterholm-Toepel Co.&quot;, &quot;130 W. College Str., Albert Lea Freeborn Minnesota&quot;. Image is the front of the card.</p>",
+   "id": "N2780",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Oscar (none) Toepel\"; residence \"504 Fountain Str., Albert Lea Freeborn Minn.\"; age 59; date of birth \"Apr. 29 1882\"; place of birth \"Appleton Wisc.\"; person who will always know your address \"Mrs. Richard French Ashland Wisc. (Daughter)\"; employer \"Zetterholm-Toepel Co.\", \"130 W. College Str., Albert Lea Freeborn Minnesota\". Image is the front of the card.",
+   "type": "Transcript"
+  },
+  "N2781": {
+   "attached_to": [
+    {
+     "id": "C1701",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537606,
+   "flags": [],
+   "handle": "105937e7a0ff282459d2257a9a36",
+   "html": "<p>2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). 1942 (old man&#x27;s) draft card of Oscar M. Toepel I0350, attached on Ancestry to Oscar 212807148588 (17a), fact merges unticked. Date of birth Apr. 29 1882 agrees with Gramps E1367. Gramps has no draft citation for I0350. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.<br>Conflicts: [&#x27;Birthplace &quot;Appleton Wisc.&quot; vs Gramps E1367 birthplace &quot;Wisconsin, USA&quot; (17a flag: check). Flag only.&#x27;, &#x27;Sidecar notes the index lists &quot;Richard French&quot; as child (son-in-law mis-indexed); the card reads &quot;Mrs. Richard French ... (Daughter)&quot;, i.e. Isabelle Mary (Toepel) French I0361, status full (deceased) in the bundle.&#x27;]</p>",
+   "id": "N2781",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). 1942 (old man's) draft card of Oscar M. Toepel I0350, attached on Ancestry to Oscar 212807148588 (17a), fact merges unticked. Date of birth Apr. 29 1882 agrees with Gramps E1367. Gramps has no draft citation for I0350. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.\nConflicts: ['Birthplace \"Appleton Wisc.\" vs Gramps E1367 birthplace \"Wisconsin, USA\" (17a flag: check). Flag only.', 'Sidecar notes the index lists \"Richard French\" as child (son-in-law mis-indexed); the card reads \"Mrs. Richard French ... (Daughter)\", i.e. Isabelle Mary (Toepel) French I0361, status full (deceased) in the bundle.']",
+   "type": "Research"
+  },
+  "N2782": {
+   "attached_to": [
+    {
+     "id": "C1702",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537606,
+   "flags": [],
+   "handle": "105937e7b4012b099b265551a17f",
+   "html": "<p>Transcription (as written): &quot;Alfred Louis Toepel&quot;, age 29; home address &quot;1408 No. Dupont, Minneapolis Minn.&quot;; date of birth &quot;January 1 1888&quot;; natural born citizen; birthplace &quot;Ashland Wis. U.S.&quot;; citizen; occupation &quot;Cashier, Diamond Iron Works, Minneapolis&quot;; nearest relative &quot;Wife Dependent&quot;; married, Caucasian; registrar&#x27;s report &quot;tall&quot;, &quot;Brown&quot; eyes, &quot;Brown&quot; hair; date of registration &quot;September 12, 1918&quot;; precinct 10-3d ward, Minneapolis. Image shows front and back.</p>",
+   "id": "N2782",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Alfred Louis Toepel\", age 29; home address \"1408 No. Dupont, Minneapolis Minn.\"; date of birth \"January 1 1888\"; natural born citizen; birthplace \"Ashland Wis. U.S.\"; citizen; occupation \"Cashier, Diamond Iron Works, Minneapolis\"; nearest relative \"Wife Dependent\"; married, Caucasian; registrar's report \"tall\", \"Brown\" eyes, \"Brown\" hair; date of registration \"September 12, 1918\"; precinct 10-3d ward, Minneapolis. Image shows front and back.",
+   "type": "Transcript"
+  },
+  "N2783": {
+   "attached_to": [
+    {
+     "id": "C1702",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537606,
+   "flags": [],
+   "handle": "105937e7b6c0434b55eb264aab70",
+   "html": "<p>2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). WWI draft card of Alfred Louis Toepel I0408, attached on Ancestry to Alfred 212815367550 (17a), fact merges unticked. Born January 1 1888 agrees with Gramps E1595 Birth 1 January 1888. Gramps has no draft citation for I0408. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.</p>",
+   "id": "N2783",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). WWI draft card of Alfred Louis Toepel I0408, attached on Ancestry to Alfred 212815367550 (17a), fact merges unticked. Born January 1 1888 agrees with Gramps E1595 Birth 1 January 1888. Gramps has no draft citation for I0408. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.",
+   "type": "Research"
+  },
+  "N2784": {
+   "attached_to": [
+    {
+     "id": "C1703",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537607,
+   "flags": [],
+   "handle": "105937e7c9e45946548ad746e09f",
+   "html": "<p>Transcription (as written): &quot;ALFRED LOUIS TOEPEL&quot;; residence &quot;4445 ZENITH AVE SO. MINNEAPOLIS MINN.&quot;; mailing address &quot;Same&quot;; age 54; date of birth &quot;Jan 1 1888&quot;; place of birth &quot;Ashland County Wis&quot;; person who will always know your address &quot;Mrs. Mabel E. Toepel 4445 Zenith Ave. So. Mpls.&quot;; employer &quot;Federal Cartridge Co.&quot;, &quot;New Brighton, Minn.&quot;. Image is the front of the card.</p>",
+   "id": "N2784",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"ALFRED LOUIS TOEPEL\"; residence \"4445 ZENITH AVE SO. MINNEAPOLIS MINN.\"; mailing address \"Same\"; age 54; date of birth \"Jan 1 1888\"; place of birth \"Ashland County Wis\"; person who will always know your address \"Mrs. Mabel E. Toepel 4445 Zenith Ave. So. Mpls.\"; employer \"Federal Cartridge Co.\", \"New Brighton, Minn.\". Image is the front of the card.",
+   "type": "Transcript"
+  },
+  "N2785": {
+   "attached_to": [
+    {
+     "id": "C1703",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537607,
+   "flags": [],
+   "handle": "105937e7cc744fde0a52ec41fd1",
+   "html": "<p>2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). 1942 (old man&#x27;s) draft card of Alfred Louis Toepel I0408, attached on Ancestry to Alfred 212815367550 (17a), fact merges unticked. Date of birth Jan 1 1888 agrees with Gramps E1595. Gramps has no draft citation for I0408. Contact &quot;Mrs. Mabel E. Toepel&quot; is his wife Mabel Everest I0413, status full (deceased) in the bundle. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.</p>",
+   "id": "N2785",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). 1942 (old man's) draft card of Alfred Louis Toepel I0408, attached on Ancestry to Alfred 212815367550 (17a), fact merges unticked. Date of birth Jan 1 1888 agrees with Gramps E1595. Gramps has no draft citation for I0408. Contact \"Mrs. Mabel E. Toepel\" is his wife Mabel Everest I0413, status full (deceased) in the bundle. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.",
+   "type": "Research"
+  },
+  "N2786": {
+   "attached_to": [
+    {
+     "id": "C1704",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537607,
+   "flags": [],
+   "handle": "105937e7e5e95fd6eaf42a727b20",
+   "html": "<p>Transcription (as written): &quot;Richard Sumner French&quot;; address &quot;622 Water St. Ashland Ashland Wis.&quot;; age 33; date of birth &quot;Feb. 10 1909&quot;; place of birth &quot;Ashland Wisconsin&quot;; person who will always know your address &quot;Mrs. Isabelle Mary French&quot;, relationship &quot;Wife&quot;, &quot;622 Water St. Ashland&quot;; employer &quot;C.R. Reiss Coal Co.&quot;, &quot;Front St. West Ashland&quot;. Image is the front of the card.</p>",
+   "id": "N2786",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Richard Sumner French\"; address \"622 Water St. Ashland Ashland Wis.\"; age 33; date of birth \"Feb. 10 1909\"; place of birth \"Ashland Wisconsin\"; person who will always know your address \"Mrs. Isabelle Mary French\", relationship \"Wife\", \"622 Water St. Ashland\"; employer \"C.R. Reiss Coal Co.\", \"Front St. West Ashland\". Image is the front of the card.",
+   "type": "Transcript"
+  },
+  "N2787": {
+   "attached_to": [
+    {
+     "id": "C1704",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537607,
+   "flags": [],
+   "handle": "105937e7e89d61dad7c5db3bfeba",
+   "html": "<p>2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). 1940 draft card of Richard Sumner French I0362, attached on Ancestry to Richard 212811344294 (17a), fact merges unticked. Gramps has no draft citation for I0362. Cited on the person; the birth date on the card is NOT proposed as a fact. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.<br>Conflicts: [&#x27;FLAG ONLY: card date of birth &quot;Feb. 10 1909&quot; vs Gramps E1414 Birth 10 February 1907. Not fixed.&#x27;, &#x27;Wife &quot;Mrs. Isabelle Mary French&quot; = Isabelle Mary Toepel I0361, status full (deceased) in the bundle.&#x27;]</p>",
+   "id": "N2787",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). 1940 draft card of Richard Sumner French I0362, attached on Ancestry to Richard 212811344294 (17a), fact merges unticked. Gramps has no draft citation for I0362. Cited on the person; the birth date on the card is NOT proposed as a fact. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.\nConflicts: ['FLAG ONLY: card date of birth \"Feb. 10 1909\" vs Gramps E1414 Birth 10 February 1907. Not fixed.', 'Wife \"Mrs. Isabelle Mary French\" = Isabelle Mary Toepel I0361, status full (deceased) in the bundle.']",
+   "type": "Research"
+  },
+  "N2788": {
+   "attached_to": [
+    {
+     "id": "C1705",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537608,
+   "flags": [],
+   "handle": "105937e7fbbf48b091ac498ff0bb",
+   "html": "<p>Transcription (as written): &quot;James E. Toepel&quot;; residence &quot;4445 Zenith Ave So. Minneapolis Minn.&quot;; mailing address &quot;724 Filmore St Gary Ind&quot;; age 20; date of birth &quot;April 30, 22&quot;; place of birth &quot;Minneapolis Minn.&quot;; person who will always know your address &quot;Alfred L. Toepel Minneapolis Minn.&quot;; employer &quot;Carnegie Ill Steel Co&quot;, &quot;Gary Lake Ind&quot;. Image is the front of the card.</p>",
+   "id": "N2788",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"James E. Toepel\"; residence \"4445 Zenith Ave So. Minneapolis Minn.\"; mailing address \"724 Filmore St Gary Ind\"; age 20; date of birth \"April 30, 22\"; place of birth \"Minneapolis Minn.\"; person who will always know your address \"Alfred L. Toepel Minneapolis Minn.\"; employer \"Carnegie Ill Steel Co\", \"Gary Lake Ind\". Image is the front of the card.",
+   "type": "Transcript"
+  },
+  "N2789": {
+   "attached_to": [
+    {
+     "id": "C1705",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537608,
+   "flags": [],
+   "handle": "105937e7fe422c669ce430fc4c65",
+   "html": "<p>2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). 1942 draft card of James Everest Toepel I0415, attached on Ancestry to James 212815726334 (17a), fact merges unticked. Date of birth April 30, 22 agrees with Gramps E1609 Birth 30 April 1922, Minnesota. Gramps has no draft citation for I0415. Contact &quot;Alfred L. Toepel&quot; is his father I0408, status full (deceased). Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.</p>",
+   "id": "N2789",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). 1942 draft card of James Everest Toepel I0415, attached on Ancestry to James 212815726334 (17a), fact merges unticked. Date of birth April 30, 22 agrees with Gramps E1609 Birth 30 April 1922, Minnesota. Gramps has no draft citation for I0415. Contact \"Alfred L. Toepel\" is his father I0408, status full (deceased). Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.",
+   "type": "Research"
+  },
+  "N2790": {
+   "attached_to": [
+    {
+     "id": "C1706",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537608,
+   "flags": [],
+   "handle": "105937e8119045d16d81cf871f08",
+   "html": "<p>Transcription (as written): &quot;Richard Oscar Toepel&quot;; residence &quot;504 Fountain St. Albert Lea Freeborn Minnesota&quot;; mailing address &quot;Same&quot;; age 18; date of birth &quot;February 7th, 1925&quot;; place of birth &quot;Ashland, Wisconsin&quot;; person who will always know your address &quot;Oscar Toepel - 504 Fountain St. - Albert Lea, Minn.&quot;; employer &quot;Student - High School&quot;. Stamp &quot;Rejected 7-15-43&quot;. Image is the front of the card.</p>",
+   "id": "N2790",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Richard Oscar Toepel\"; residence \"504 Fountain St. Albert Lea Freeborn Minnesota\"; mailing address \"Same\"; age 18; date of birth \"February 7th, 1925\"; place of birth \"Ashland, Wisconsin\"; person who will always know your address \"Oscar Toepel - 504 Fountain St. - Albert Lea, Minn.\"; employer \"Student - High School\". Stamp \"Rejected 7-15-43\". Image is the front of the card.",
+   "type": "Transcript"
+  },
+  "N2791": {
+   "attached_to": [
+    {
+     "id": "C1706",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537609,
+   "flags": [],
+   "handle": "105937e8142740f73e39a0fd4a06",
+   "html": "<p>2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). 1943 draft card of Richard Oscar Toepel I0072, attached on Ancestry to Richard 212799248447 (17a), fact merges unticked. Gramps E0271 Birth is &quot;about 1925&quot;, Wisconsin; the card gives February 7th, 1925, Ashland, Wisconsin, which does not conflict. Gramps has no draft citation for I0072. Cited on the person. The exact birth date is not filed as an event in this batch (see MANIFEST). Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.<br>Conflicts: [&#x27;New detail, not filed as an event: birth &quot;February 7th, 1925&quot;, &quot;Ashland, Wisconsin&quot; vs Gramps E0271 Birth &quot;about 1925&quot;, &quot;Wisconsin, USA&quot;.&#x27;]</p>",
+   "id": "N2791",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). 1943 draft card of Richard Oscar Toepel I0072, attached on Ancestry to Richard 212799248447 (17a), fact merges unticked. Gramps E0271 Birth is \"about 1925\", Wisconsin; the card gives February 7th, 1925, Ashland, Wisconsin, which does not conflict. Gramps has no draft citation for I0072. Cited on the person. The exact birth date is not filed as an event in this batch (see MANIFEST). Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.\nConflicts: ['New detail, not filed as an event: birth \"February 7th, 1925\", \"Ashland, Wisconsin\" vs Gramps E0271 Birth \"about 1925\", \"Wisconsin, USA\".']",
+   "type": "Research"
+  },
+  "N2792": {
+   "attached_to": [
+    {
+     "id": "C1707",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537609,
+   "flags": [],
+   "handle": "105937e8266b78ebdb0e0d0248a9",
+   "html": "<p>Transcription (as written): &quot;Ervin William Hansen&quot;, age 21; home address &quot;105 First ave west Albert Lea Minn.&quot;; date of birth &quot;June 3 1897&quot;; birthplace &quot;Albert Lea Minn.&quot;; occupation &quot;Selling Millinery, Albert Lea Minn &amp; Transfer Co&quot;; nearest relative &quot;C C Hansen&quot;, &quot;105 First ave west Albert Lea Minn.&quot;; registrar&#x27;s report date &quot;June 5-18&quot; (1918). Image shows front and back.</p>",
+   "id": "N2792",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Ervin William Hansen\", age 21; home address \"105 First ave west Albert Lea Minn.\"; date of birth \"June 3 1897\"; birthplace \"Albert Lea Minn.\"; occupation \"Selling Millinery, Albert Lea Minn & Transfer Co\"; nearest relative \"C C Hansen\", \"105 First ave west Albert Lea Minn.\"; registrar's report date \"June 5-18\" (1918). Image shows front and back.",
+   "type": "Transcript"
+  },
+  "N2793": {
+   "attached_to": [
+    {
+     "id": "C1707",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537609,
+   "flags": [],
+   "handle": "105937e828ec6a5ceedb02cdca05",
+   "html": "<p>2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). WWI draft card of Ervin William Hansen I0352, attached on Ancestry to Ervin 212807149623 (17a), fact merges unticked. Gramps has no draft citation for I0352. Cited on the person; the birth date on the card is NOT proposed as a fact. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.<br>Conflicts: [&#x27;FLAG ONLY: birth &quot;June 3 1897&quot; (this WWI card) vs &quot;June 7 1898&quot; (his 1942 card) vs Gramps E1381 Birth &quot;about 1899&quot;. Not fixed.&#x27;]</p>",
+   "id": "N2793",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). WWI draft card of Ervin William Hansen I0352, attached on Ancestry to Ervin 212807149623 (17a), fact merges unticked. Gramps has no draft citation for I0352. Cited on the person; the birth date on the card is NOT proposed as a fact. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.\nConflicts: ['FLAG ONLY: birth \"June 3 1897\" (this WWI card) vs \"June 7 1898\" (his 1942 card) vs Gramps E1381 Birth \"about 1899\". Not fixed.']",
+   "type": "Research"
+  },
+  "N2794": {
+   "attached_to": [
+    {
+     "id": "C1708",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537610,
+   "flags": [],
+   "handle": "105937e83c161a52803974a5675e",
+   "html": "<p>Transcription (as written): &quot;Ervin William Hansen&quot;; residence &quot;320 Court St , Albert Lea, Freeborn Minn.&quot;; mailing address &quot;Same&quot;; age 43; date of birth &quot;June 7 1898&quot;; place of birth &quot;Albert Lea Freeborn Minn.&quot;; person who will always know your address &quot;Mr. C. C. Hansen 105 First Ave. North Albert Lea, Minn.&quot;; employer &quot;Burnsmor Dairy Albert Lea, Minn.&quot;. Image is the front of the card.</p>",
+   "id": "N2794",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Ervin William Hansen\"; residence \"320 Court St , Albert Lea, Freeborn Minn.\"; mailing address \"Same\"; age 43; date of birth \"June 7 1898\"; place of birth \"Albert Lea Freeborn Minn.\"; person who will always know your address \"Mr. C. C. Hansen 105 First Ave. North Albert Lea, Minn.\"; employer \"Burnsmor Dairy Albert Lea, Minn.\". Image is the front of the card.",
+   "type": "Transcript"
+  },
+  "N2795": {
+   "attached_to": [
+    {
+     "id": "C1708",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537610,
+   "flags": [],
+   "handle": "105937e83ea14ff0537d7e560115",
+   "html": "<p>2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). 1942 draft card of Ervin William Hansen I0352, attached on Ancestry to Ervin 212807149623 (17a), fact merges unticked. Gramps has no draft citation for I0352. Cited on the person; the birth date on the card is NOT proposed as a fact. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.<br>Conflicts: [&#x27;FLAG ONLY: birth &quot;June 7 1898&quot; (this card) vs &quot;June 3 1897&quot; (his WWI card) vs Gramps E1381 Birth &quot;about 1899&quot;. Not fixed.&#x27;]</p>",
+   "id": "N2795",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H079 (17 Dec 2026 6:59 AM extra run, 17a; Fold3 copies of the same card staged 17b are duplicates). 1942 draft card of Ervin William Hansen I0352, attached on Ancestry to Ervin 212807149623 (17a), fact merges unticked. Gramps has no draft citation for I0352. Cited on the person; the birth date on the card is NOT proposed as a fact. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.\nConflicts: ['FLAG ONLY: birth \"June 7 1898\" (this card) vs \"June 3 1897\" (his WWI card) vs Gramps E1381 Birth \"about 1899\". Not fixed.']",
+   "type": "Research"
+  },
+  "N2796": {
+   "attached_to": [
+    {
+     "id": "C1709",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537610,
+   "flags": [],
+   "handle": "105937e85258349425a8e0a96edd",
+   "html": "<p>Transcription (as written): &quot;Floyd Charles Adair&quot;; residence &quot;1401 Center St. Jefferson Jefferson Wis.&quot;; mailing address &quot;1401 Center St. Jefferson Wis.&quot;; age 39; date of birth &quot;May 4 1902&quot;; place of birth &quot;Omaha Neb.&quot;; person who will always know your address &quot;Mrs. Floyd Adair 1401 Center St. Jefferson Wis.&quot;; employer &quot;Hubbard Milling Co. Mankato Minnesota&quot;; place of employment &quot;1401 Center St. Jefferson Jefferson Wis.&quot;. Image is the front of the card.</p>",
+   "id": "N2796",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Floyd Charles Adair\"; residence \"1401 Center St. Jefferson Jefferson Wis.\"; mailing address \"1401 Center St. Jefferson Wis.\"; age 39; date of birth \"May 4 1902\"; place of birth \"Omaha Neb.\"; person who will always know your address \"Mrs. Floyd Adair 1401 Center St. Jefferson Wis.\"; employer \"Hubbard Milling Co. Mankato Minnesota\"; place of employment \"1401 Center St. Jefferson Jefferson Wis.\". Image is the front of the card.",
+   "type": "Transcript"
+  },
+  "N2797": {
+   "attached_to": [
+    {
+     "id": "C1709",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537610,
+   "flags": [],
+   "handle": "105937e854c430aec4e1d697439d",
+   "html": "<p>2026-12-17 (karel): Harvest job H080 (17 Dec 2026 9:29 AM run, 17b). 1942 draft card of Floyd Charles Adair I0422, attached on Ancestry to Floyd 212817587535 (attached by the 6:59 AM run, confirmed by the 9:29 AM run 17b). Date of birth May 4 1902 agrees with Gramps E1623 Birth 4 May 1902, Nebraska. Gramps has no draft citation for I0422. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.<br>Conflicts: [&#x27;Ancestry index reads birthplace &quot;Dmaha, Nebraska&quot;; the card image reads &quot;Omaha Neb.&quot;, consistent with Gramps &quot;Nebraska, USA&quot;.&#x27;]</p>",
+   "id": "N2797",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H080 (17 Dec 2026 9:29 AM run, 17b). 1942 draft card of Floyd Charles Adair I0422, attached on Ancestry to Floyd 212817587535 (attached by the 6:59 AM run, confirmed by the 9:29 AM run 17b). Date of birth May 4 1902 agrees with Gramps E1623 Birth 4 May 1902, Nebraska. Gramps has no draft citation for I0422. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.\nConflicts: ['Ancestry index reads birthplace \"Dmaha, Nebraska\"; the card image reads \"Omaha Neb.\", consistent with Gramps \"Nebraska, USA\".']",
+   "type": "Research"
+  },
+  "N2798": {
+   "attached_to": [
+    {
+     "id": "C1710",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537611,
+   "flags": [],
+   "handle": "105937e868f34d8e8559b3de3acd",
+   "html": "<p>Transcription (as written): &quot;Vernon, Alfred Sodergren&quot;; address &quot;Palace Apts = 16 Watertown Codington S.D.&quot;; age 33; date of birth &quot;May 7 1907&quot;; place of birth &quot;Austin Minn&quot;; person who will always know your address &quot;Mr &amp; Mrs Alfred G Sodergren&quot;, relationship &quot;Father + Mother&quot;, &quot;308 No Division St Austin Mower Minn&quot;; employer &quot;Federal Bake Shops&quot;, &quot;105 E. Kemp Watertown Codington S.D.&quot;. Image is the front of the card.</p>",
+   "id": "N2798",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Vernon, Alfred Sodergren\"; address \"Palace Apts = 16 Watertown Codington S.D.\"; age 33; date of birth \"May 7 1907\"; place of birth \"Austin Minn\"; person who will always know your address \"Mr & Mrs Alfred G Sodergren\", relationship \"Father + Mother\", \"308 No Division St Austin Mower Minn\"; employer \"Federal Bake Shops\", \"105 E. Kemp Watertown Codington S.D.\". Image is the front of the card.",
+   "type": "Transcript"
+  },
+  "N2799": {
+   "attached_to": [
+    {
+     "id": "C1710",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537611,
+   "flags": [],
+   "handle": "105937e86b95643ae0a42281d60",
+   "html": "<p>2026-12-17 (karel): Harvest job H080 (17 Dec 2026 9:29 AM run, 17b). 1940 draft card of Vernon Alfred Sodergren I0423, attached on Ancestry to Vernon 212817587641 (attached by the 6:59 AM run, confirmed by the 9:29 AM run 17b). Gramps has no draft citation for I0423. Cited on the person; the birth date on the card is NOT proposed as a fact. The Fold3 copy of the same card (file 683411452) was not re-attached and is not filed separately. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.<br>Conflicts: [&#x27;FLAG ONLY: card date of birth &quot;May 7 1907&quot; vs Gramps E1625 Birth 3 May 1907 (Fold3 SSDI agrees with the tree). Not fixed.&#x27;, &#x27;Parents\\&#x27; surname written &quot;Sodergren&quot; on the card; the Fold3 index sidecar reads contact &quot;Soderberg, Alfred G&quot;.&#x27;]</p>",
+   "id": "N2799",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H080 (17 Dec 2026 9:29 AM run, 17b). 1940 draft card of Vernon Alfred Sodergren I0423, attached on Ancestry to Vernon 212817587641 (attached by the 6:59 AM run, confirmed by the 9:29 AM run 17b). Gramps has no draft citation for I0423. Cited on the person; the birth date on the card is NOT proposed as a fact. The Fold3 copy of the same card (file 683411452) was not re-attached and is not filed separately. Record ID does not appear in the 16 Dec 2026 bundle or the 13-16 Dec PM batches.\nConflicts: ['FLAG ONLY: card date of birth \"May 7 1907\" vs Gramps E1625 Birth 3 May 1907 (Fold3 SSDI agrees with the tree). Not fixed.', 'Parents\\' surname written \"Sodergren\" on the card; the Fold3 index sidecar reads contact \"Soderberg, Alfred G\".']",
+   "type": "Research"
+  },
+  "N2800": {
+   "attached_to": [
+    {
+     "id": "C1711",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537612,
+   "flags": [],
+   "handle": "105937e88ee85bacd25622f0bb8a",
+   "html": "<p>Transcription (as written): INDEX RECORD FOR Toepel, James E, US, Veterans&#x27; Gravesites, ca. 1775-2019. Full Name &quot;Toepel, James E&quot;; Birth Date &quot;30 Apr 1922&quot;; Death Date &quot;14 Oct 1995&quot;; Cemetery &quot;Lakewood Cemetery&quot;; Cemetery Address &quot;3600 Hennepin Avenue South Minneapolis, Mn 55408&quot;; Cemetery State &quot;Minnesota&quot;; Notes &quot;1st Lt US Army Air Corps World War II&quot;.</p>",
+   "id": "N2800",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): INDEX RECORD FOR Toepel, James E, US, Veterans' Gravesites, ca. 1775-2019. Full Name \"Toepel, James E\"; Birth Date \"30 Apr 1922\"; Death Date \"14 Oct 1995\"; Cemetery \"Lakewood Cemetery\"; Cemetery Address \"3600 Hennepin Avenue South Minneapolis, Mn 55408\"; Cemetery State \"Minnesota\"; Notes \"1st Lt US Army Air Corps World War II\".",
+   "type": "Transcript"
+  },
+  "N2801": {
+   "attached_to": [
+    {
+     "id": "C1711",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537612,
+   "flags": [],
+   "handle": "105937e893a422d66378bcd8a1eb",
+   "html": "<p>2026-12-17 (karel): Harvest job H079 (Ancestry part 17a attached Veterans&#x27; Gravesites 8750/6054562 to James 212815726334; the 17b Fold3 copies 723363131 and 714784562 are the same gravesite data and were not re-attached). Index only: the image is page 1 of the staged Fold3 record-page print (PDF rendered to jpg). Gramps I0415 has Death E1610 14 October 1995, Olmsted County, Minnesota, and no burial event; no gravesite citation exists in the 16 Dec 2026 bundle. Cited on the person. No Burial event is filed in this batch (see MANIFEST).<br>Conflicts: [&#x27;Death 14 Oct 1995 agrees with Gramps E1610.&#x27;, &#x27;New detail, not filed: burial Lakewood Cemetery, Minneapolis; &quot;1st Lt US Army Air Corps World War II&quot;.&#x27;]</p>",
+   "id": "N2801",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H079 (Ancestry part 17a attached Veterans' Gravesites 8750/6054562 to James 212815726334; the 17b Fold3 copies 723363131 and 714784562 are the same gravesite data and were not re-attached). Index only: the image is page 1 of the staged Fold3 record-page print (PDF rendered to jpg). Gramps I0415 has Death E1610 14 October 1995, Olmsted County, Minnesota, and no burial event; no gravesite citation exists in the 16 Dec 2026 bundle. Cited on the person. No Burial event is filed in this batch (see MANIFEST).\nConflicts: ['Death 14 Oct 1995 agrees with Gramps E1610.', 'New detail, not filed: burial Lakewood Cemetery, Minneapolis; \"1st Lt US Army Air Corps World War II\".']",
+   "type": "Research"
+  },
+  "N2802": {
+   "attached_to": [
+    {
+     "id": "C1712",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537613,
+   "flags": [],
+   "handle": "105937e8b644a49cec9c559f657",
+   "html": "<p>Transcription (as written): INDEX RECORD FOR James Toepel (1922), US, Veterans Affairs BIRLS Death File, 1850-2020. Full Name &quot;James Toepel&quot;; Birth Date &quot;30 Apr 1922&quot;; Death Date &quot;14 Oct 1995&quot;; Cause Of Death &quot;Natural&quot;; Branch &quot;Army&quot;; Enlistment Date &quot;29 Nov 1943&quot;; Release Date &quot;11 Feb 1946&quot;; Conflict Period &quot;World War II&quot;.</p>",
+   "id": "N2802",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): INDEX RECORD FOR James Toepel (1922), US, Veterans Affairs BIRLS Death File, 1850-2020. Full Name \"James Toepel\"; Birth Date \"30 Apr 1922\"; Death Date \"14 Oct 1995\"; Cause Of Death \"Natural\"; Branch \"Army\"; Enlistment Date \"29 Nov 1943\"; Release Date \"11 Feb 1946\"; Conflict Period \"World War II\".",
+   "type": "Transcript"
+  },
+  "N2803": {
+   "attached_to": [
+    {
+     "id": "C1712",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537613,
+   "flags": [],
+   "handle": "105937e8b98a221b8d60d1e07459",
+   "html": "<p>2026-12-17 (karel): Harvest job H079 (Ancestry part 17a attached BIRLS 2441/3196621 to James 212815726334, index only, no image; the 17b Fold3 copy 529124777 is the same record and was not re-attached). Index only: the image is page 1 of the staged Fold3 record-page print (PDF rendered to jpg). Gramps I0415 has no BIRLS or military-service citation in the 16 Dec 2026 bundle. Cited on the person. No Military Service event is filed.<br>Conflicts: [&#x27;Birth 30 Apr 1922 and death 14 Oct 1995 agree with Gramps E1609 and E1610.&#x27;, &#x27;New detail, not filed: Army service enlisted 29 Nov 1943, released 11 Feb 1946.&#x27;]</p>",
+   "id": "N2803",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H079 (Ancestry part 17a attached BIRLS 2441/3196621 to James 212815726334, index only, no image; the 17b Fold3 copy 529124777 is the same record and was not re-attached). Index only: the image is page 1 of the staged Fold3 record-page print (PDF rendered to jpg). Gramps I0415 has no BIRLS or military-service citation in the 16 Dec 2026 bundle. Cited on the person. No Military Service event is filed.\nConflicts: ['Birth 30 Apr 1922 and death 14 Oct 1995 agree with Gramps E1609 and E1610.', 'New detail, not filed: Army service enlisted 29 Nov 1943, released 11 Feb 1946.']",
+   "type": "Research"
+  },
+  "N2804": {
+   "attached_to": [
+    {
+     "id": "C1713",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537614,
+   "flags": [],
+   "handle": "105937e8e24c644aacf3a1a20776",
+   "html": "<p>Transcription (as written): &quot;Wood, Samuel F. / Batt&#x27;y L, 2 Illinois Light Art&#x27;y. / Pvt | Pvt / REFERENCE CARD. Original filed under Wood, Samuel P. or S.P. / GENERAL INDEX CARD (251)&quot;</p>",
+   "id": "N2804",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Wood, Samuel F. / Batt'y L, 2 Illinois Light Art'y. / Pvt | Pvt / REFERENCE CARD. Original filed under Wood, Samuel P. or S.P. / GENERAL INDEX CARD (251)\"",
+   "type": "Transcript"
+  },
+  "N2805": {
+   "attached_to": [
+    {
+     "id": "C1713",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537614,
+   "flags": [],
+   "handle": "105937e8e6b3448063c7fbc6c507",
+   "html": "<p>2026-12-17 (karel): Harvest job H077 (17 Dec 2026 9:29 AM run, 17b). Fold3 index card attached to Samuel 212735895607 on Ancestry via Save To Ancestry, all merge boxes unticked, no facts changed. Not cited in Gramps: the 16 Dec 2026 bundle cites the Ancestry T288 pension index card (C1688, record 1678152) on I0040, not this Fold3 card; the Fold3 IDs do not appear in the bundle or the 13-16 Dec PM batches. Cited on the person only. No facts, numbers or names are proposed.<br>Conflicts: [&#x27;FLAG ONLY: CMSR filed under &quot;Samuel P. or S.P.&quot;; this is the cross-reference card under &quot;Samuel F.&quot;. Not fixed.&#x27;]</p>",
+   "id": "N2805",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H077 (17 Dec 2026 9:29 AM run, 17b). Fold3 index card attached to Samuel 212735895607 on Ancestry via Save To Ancestry, all merge boxes unticked, no facts changed. Not cited in Gramps: the 16 Dec 2026 bundle cites the Ancestry T288 pension index card (C1688, record 1678152) on I0040, not this Fold3 card; the Fold3 IDs do not appear in the bundle or the 13-16 Dec PM batches. Cited on the person only. No facts, numbers or names are proposed.\nConflicts: ['FLAG ONLY: CMSR filed under \"Samuel P. or S.P.\"; this is the cross-reference card under \"Samuel F.\". Not fixed.']",
+   "type": "Research"
+  },
+  "N2806": {
+   "attached_to": [
+    {
+     "id": "C1714",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537615,
+   "flags": [],
+   "handle": "105937e9039462be43cd7056254b",
+   "html": "<p>Transcription (as written): &quot;Wood, Samuel P. or S.P. / Batt&#x27;y L, 2 Illinois L. Art&#x27;y. / Pvt | Pvt / See also ___&quot;. Main card referenced by the Samuel F. card; same battery L, 2nd Illinois Light Artillery.</p>",
+   "id": "N2806",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Wood, Samuel P. or S.P. / Batt'y L, 2 Illinois L. Art'y. / Pvt | Pvt / See also ___\". Main card referenced by the Samuel F. card; same battery L, 2nd Illinois Light Artillery.",
+   "type": "Transcript"
+  },
+  "N2807": {
+   "attached_to": [
+    {
+     "id": "C1714",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537615,
+   "flags": [],
+   "handle": "105937e9062739f83cc33081799d",
+   "html": "<p>2026-12-17 (karel): Harvest job H077 (17 Dec 2026 9:29 AM run, 17b). Fold3 index card attached to Samuel 212735895607 on Ancestry via Save To Ancestry, all merge boxes unticked, no facts changed. Not cited in Gramps: the 16 Dec 2026 bundle cites the Ancestry T288 pension index card (C1688, record 1678152) on I0040, not this Fold3 card; the Fold3 IDs do not appear in the bundle or the 13-16 Dec PM batches. Cited on the person only. No facts, numbers or names are proposed.<br>Conflicts: [&#x27;FLAG ONLY: CMSR filed under &quot;Samuel P. or S.P.&quot;. Identity rests on the cross-reference from the Samuel F. card and the same battery. Not fixed.&#x27;]</p>",
+   "id": "N2807",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H077 (17 Dec 2026 9:29 AM run, 17b). Fold3 index card attached to Samuel 212735895607 on Ancestry via Save To Ancestry, all merge boxes unticked, no facts changed. Not cited in Gramps: the 16 Dec 2026 bundle cites the Ancestry T288 pension index card (C1688, record 1678152) on I0040, not this Fold3 card; the Fold3 IDs do not appear in the bundle or the 13-16 Dec PM batches. Cited on the person only. No facts, numbers or names are proposed.\nConflicts: ['FLAG ONLY: CMSR filed under \"Samuel P. or S.P.\". Identity rests on the cross-reference from the Samuel F. card and the same battery. Not fixed.']",
+   "type": "Research"
+  },
+  "N2808": {
+   "attached_to": [
+    {
+     "id": "C1715",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537616,
+   "flags": [],
+   "handle": "105937e928d33646855fe08e6793",
+   "html": "<p>Transcription (as written): &quot;Wood, Samuel F. / Late rank P. Co. L, 2 Reg&#x27;t Ill. L. A.&quot; / &quot;1891 June 30 | Invalid | APPLICATION NO. 1,035,616 | LAW C. | CERTIFICATE NO. 706,560&quot;</p>",
+   "id": "N2808",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Wood, Samuel F. / Late rank P. Co. L, 2 Reg't Ill. L. A.\" / \"1891 June 30 | Invalid | APPLICATION NO. 1,035,616 | LAW C. | CERTIFICATE NO. 706,560\"",
+   "type": "Transcript"
+  },
+  "N2809": {
+   "attached_to": [
+    {
+     "id": "C1715",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537616,
+   "flags": [],
+   "handle": "105937e92d404dd463613fda6e2d",
+   "html": "<p>2026-12-17 (karel): Harvest job H077 (17 Dec 2026 9:29 AM run, 17b). Fold3 index card attached to Samuel 212735895607 on Ancestry via Save To Ancestry, all merge boxes unticked, no facts changed. Not cited in Gramps: the 16 Dec 2026 bundle cites the Ancestry T288 pension index card (C1688, record 1678152) on I0040, not this Fold3 card; the Fold3 IDs do not appear in the bundle or the 13-16 Dec PM batches. Cited on the person only. No facts, numbers or names are proposed.<br>Conflicts: [&#x27;FLAG ONLY: pension numbers differ: this card app 1,035,616 / cert 706,560 vs Ancestry T288 card (Gramps C1688) app 1,033,616 / cert 706,566. Not fixed.&#x27;]</p>",
+   "id": "N2809",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H077 (17 Dec 2026 9:29 AM run, 17b). Fold3 index card attached to Samuel 212735895607 on Ancestry via Save To Ancestry, all merge boxes unticked, no facts changed. Not cited in Gramps: the 16 Dec 2026 bundle cites the Ancestry T288 pension index card (C1688, record 1678152) on I0040, not this Fold3 card; the Fold3 IDs do not appear in the bundle or the 13-16 Dec PM batches. Cited on the person only. No facts, numbers or names are proposed.\nConflicts: ['FLAG ONLY: pension numbers differ: this card app 1,035,616 / cert 706,560 vs Ancestry T288 card (Gramps C1688) app 1,033,616 / cert 706,566. Not fixed.']",
+   "type": "Research"
+  },
+  "N2810": {
+   "attached_to": [
+    {
+     "id": "C1716",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537617,
+   "flags": [],
+   "handle": "105937e9541d140400c387bbe43a",
+   "html": "<p>Transcription (as written): &quot;706560&quot; INVALID / Ctf.: &quot;Wood, Samuel F&quot;, Serv. &quot;L 2 Ill. L. A.&quot;</p>",
+   "id": "N2810",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"706560\" INVALID / Ctf.: \"Wood, Samuel F\", Serv. \"L 2 Ill. L. A.\"",
+   "type": "Transcript"
+  },
+  "N2811": {
+   "attached_to": [
+    {
+     "id": "C1716",
+     "type": "citation"
+    }
+   ],
+   "change": 1797537617,
+   "flags": [],
+   "handle": "105937e957ce45bb86fb4ca04637",
+   "html": "<p>2026-12-17 (karel): Harvest job H077 (17 Dec 2026 9:29 AM run, 17b). Fold3 index card attached to Samuel 212735895607 on Ancestry via Save To Ancestry, all merge boxes unticked, no facts changed. Not cited in Gramps: the 16 Dec 2026 bundle cites the Ancestry T288 pension index card (C1688, record 1678152) on I0040, not this Fold3 card; the Fold3 IDs do not appear in the bundle or the 13-16 Dec PM batches. Cited on the person only. No facts, numbers or names are proposed.<br>Conflicts: [&#x27;FLAG ONLY: cert 706,560 here vs 706,566 on the Ancestry T288 card (Gramps C1688). Not fixed.&#x27;]</p>",
+   "id": "N2811",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-17 (karel): Harvest job H077 (17 Dec 2026 9:29 AM run, 17b). Fold3 index card attached to Samuel 212735895607 on Ancestry via Save To Ancestry, all merge boxes unticked, no facts changed. Not cited in Gramps: the 16 Dec 2026 bundle cites the Ancestry T288 pension index card (C1688, record 1678152) on I0040, not this Fold3 card; the Fold3 IDs do not appear in the bundle or the 13-16 Dec PM batches. Cited on the person only. No facts, numbers or names are proposed.\nConflicts: ['FLAG ONLY: cert 706,560 here vs 706,566 on the Ancestry T288 card (Gramps C1688). Not fixed.']",
+   "type": "Research"
   }
  },
  "people": {
@@ -177320,9 +179760,13 @@
     "type": "Birth",
     "year": 1845
    },
-   "change": 1797366614,
+   "change": 1797537617,
    "citations": [
-    "C1688"
+    "C1688",
+    "C1713",
+    "C1714",
+    "C1715",
+    "C1716"
    ],
    "death": {
     "date": {
@@ -190948,8 +193392,11 @@
     "type": "Birth",
     "year": 1876
    },
-   "change": 1793043731,
-   "citations": [],
+   "change": 1797537603,
+   "citations": [
+    "C1697",
+    "C1698"
+   ],
    "death": {
     "date": {
      "day": null,
@@ -191019,7 +193466,9 @@
    "families": [
     "F0097"
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "gender": "M",
    "handle": "104ebd54bba448fddf8e1f13b233",
    "id": "I0198",
@@ -191048,13 +193497,17 @@
     "F0080"
    ],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "urls": [],
    "xref": {
@@ -201888,8 +204341,11 @@
     "type": "Birth",
     "year": 1882
    },
-   "change": 1796484615,
-   "citations": [],
+   "change": 1797537606,
+   "citations": [
+    "C1700",
+    "C1701"
+   ],
    "death": {
     "date": {
      "day": 11,
@@ -202161,11 +204617,13 @@
     "type": "Birth",
     "year": 1899
    },
-   "change": 1797278416,
+   "change": 1797537610,
    "citations": [
     "C1670",
     "C1671",
-    "C1672"
+    "C1672",
+    "C1707",
+    "C1708"
    ],
    "death": {
     "date": {
@@ -203106,8 +205564,10 @@
     "type": "Birth",
     "year": 1907
    },
-   "change": 1793043709,
-   "citations": [],
+   "change": 1797537608,
+   "citations": [
+    "C1704"
+   ],
    "death": {
     "date": {
      "day": 26,
@@ -203141,7 +205601,9 @@
    "families": [
     "F0158"
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "gender": "M",
    "handle": "104ebd54c9691fc9a24596a525ee",
    "id": "I0362",
@@ -203161,13 +205623,17 @@
    "notes": [],
    "parents": [],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "urls": [],
    "xref": {
@@ -204155,9 +206621,10 @@
     "type": "Birth",
     "year": 1904
    },
-   "change": 1794885378,
+   "change": 1797537604,
    "citations": [
-    "C1206"
+    "C1206",
+    "C1699"
    ],
    "death": {
     "date": {
@@ -206136,10 +208603,12 @@
     "type": "Birth",
     "year": 1888
    },
-   "change": 1796484615,
+   "change": 1797537607,
    "citations": [
     "C1291",
-    "C1301"
+    "C1301",
+    "C1702",
+    "C1703"
    ],
    "death": {
     "date": {
@@ -206861,9 +209330,12 @@
     "type": "Birth",
     "year": 1922
    },
-   "change": 1794846610,
+   "change": 1797537613,
    "citations": [
-    "C1309"
+    "C1309",
+    "C1705",
+    "C1711",
+    "C1712"
    ],
    "death": {
     "date": {
@@ -207523,10 +209995,11 @@
     "type": "Birth",
     "year": 1902
    },
-   "change": 1795275006,
+   "change": 1797537611,
    "citations": [
     "C1321",
-    "C1323"
+    "C1323",
+    "C1709"
    ],
    "death": {
     "date": {
@@ -207612,11 +210085,12 @@
     "type": "Birth",
     "year": 1907
    },
-   "change": 1797278414,
+   "change": 1797537611,
    "citations": [
     "C1322",
     "C1324",
-    "C1669"
+    "C1669",
+    "C1710"
    ],
    "death": {
     "date": {
@@ -222809,6 +225283,22 @@
    "notes": [],
    "type": "Archive",
    "urls": []
+  },
+  "R0077": {
+   "handle": "105937e8824a4d86fd5b054da377",
+   "id": "R0077",
+   "name": "Fold3 by Ancestry (U.S. Department of Veterans Affairs data)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0078": {
+   "handle": "105937e8d7163fce4a133591be66",
+   "id": "R0078",
+   "name": "Fold3 by Ancestry",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
   }
  },
  "sources": {
@@ -232819,7 +235309,8 @@
    "attributes": {},
    "author": "",
    "citations": [
-    "C1564"
+    "C1564",
+    "C1697"
    ],
    "flags": [
     "agent-proposed"
@@ -234119,6 +236610,345 @@
     "agent-proposed"
    ],
    "title": "The Stoughton Courier (Courier-Hub)"
+  },
+  "S0351": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1698"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e731719652ea72827a701",
+   "id": "S0351",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0001"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "1950 United States Federal Census"
+  },
+  "S0352": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1699"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e74efc32970c6686eef465",
+   "id": "S0352",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "The Louisville Times"
+  },
+  "S0353": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1700",
+    "C1702",
+    "C1707"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e774e6d049e1a7b549530",
+   "id": "S0353",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0001"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., World War I Draft Registration Cards, 1917-1918"
+  },
+  "S0354": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1701",
+    "C1703"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e79acd465d19e52b630fec",
+   "id": "S0354",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0001"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., World War II Draft Registration Cards, 1942"
+  },
+  "S0355": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1704",
+    "C1705",
+    "C1706",
+    "C1708",
+    "C1709",
+    "C1710"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e7dfa9742f3c1e1dab4da8",
+   "id": "S0355",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0001"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., WWII Draft Cards Young Men, 1940-1947"
+  },
+  "S0356": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1711"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e8883720d44ae7319d4632",
+   "id": "S0356",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0077"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., Veterans' Gravesites, ca. 1775-2019 (Fold3; Ancestry 8750)"
+  },
+  "S0357": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1712"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e8b09bda3745d91961553",
+   "id": "S0357",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0077"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., Veterans Affairs BIRLS Death File, 1850-2020 (Fold3; Ancestry 2441)"
+  },
+  "S0358": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1713",
+    "C1714"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e8dc9a6b258df11c51b290",
+   "id": "S0358",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0078"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., Civil War Service Index (CMSR) - Union - Illinois, 1861-1865 (Fold3, NARA M539)"
+  },
+  "S0359": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1715"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e92398723b2cefaeef2287",
+   "id": "S0359",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0078"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., Civil War Pensions Index, 1861-1900 (Fold3, NARA T289 Organization Index)"
+  },
+  "S0360": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1716"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105937e94dfa298a8a3c407bcae3",
+   "id": "S0360",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0078"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., Pension Numerical Index, 1860-1934 (Fold3, NARA A1158)"
   }
  }
 }
