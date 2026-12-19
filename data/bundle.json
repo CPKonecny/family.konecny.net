@@ -55683,6 +55683,1566 @@
    ],
    "tier": "index",
    "url": "https://www.fold3.com/image/610122063"
+  },
+  "C1717": {
+   "ancestry_record_id": "",
+   "change": 1797624002,
+   "cited_by": [
+    {
+     "id": "I0211",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1918-09-12",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421849,
+    "text": "12 September 1918",
+    "year": 1918
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b66b0344ddcd9f7537bc09e",
+   "id": "C1717",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0458"
+    }
+   ],
+   "notes": [
+    "N2812",
+    "N2813"
+   ],
+   "page": "U.S., World War I Draft Registration Cards, 1917-1918; Registration State: Illinois; Registration County: Cook; NARA M1509 (Ancestry dbid 6482, rec 776980); image 005247420_05362 (front & back)",
+   "proposal_file": "2026-12-18_150000_chill-william_wwi-draft-1918.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0353",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6482/records/776980"
+  },
+  "C1718": {
+   "ancestry_record_id": "",
+   "change": 1797624003,
+   "cited_by": [
+    {
+     "id": "I0211",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 16,
+    "iso": "1942-02-16",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2430407,
+    "text": "16 February 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b66cc7f2a680a27de1688b2",
+   "id": "C1718",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0459"
+    }
+   ],
+   "notes": [
+    "N2814",
+    "N2815"
+   ],
+   "page": "NARA St. Louis; WWII Draft Registration Cards for Illinois; RG 147; Box 289 (Ancestry dbid 2238, rec 40254388); image 44008_14_00039-01522 (front)",
+   "proposal_file": "2026-12-18_150002_chill-william_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0361",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2238/records/40254388"
+  },
+  "C1719": {
+   "ancestry_record_id": "",
+   "change": 1797624003,
+   "cited_by": [
+    {
+     "id": "I0382",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 16,
+    "iso": "1942-02-16",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2430407,
+    "text": "16 February 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b66e6835a5d030db4d71478",
+   "id": "C1719",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0460"
+    }
+   ],
+   "notes": [
+    "N2816",
+    "N2817"
+   ],
+   "page": "NARA St. Louis; WWII Draft Registration Cards for Kentucky; RG 147; Box 479 (Ancestry dbid 2238, rec 37642868); image 44012_06_00027-00565 (front)",
+   "proposal_file": "2026-12-18_150004_oregan-john-fx_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0361",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2238/records/37642868"
+  },
+  "C1720": {
+   "ancestry_record_id": "",
+   "change": 1797624004,
+   "cited_by": [
+    {
+     "id": "I0210",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 16,
+    "iso": "1940-10-16",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2429919,
+    "text": "16 October 1940",
+    "year": 1940
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b6705dc978a211c95531c1",
+   "id": "C1720",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0461"
+    }
+   ],
+   "notes": [
+    "N2818",
+    "N2819"
+   ],
+   "page": "NARA St. Louis; WWII Draft Registration Cards for Illinois; RG 147; Box 289 (Ancestry dbid 2238, rec 40254379); image 44008_14_00039-01504 (front)",
+   "proposal_file": "2026-12-18_150006_chill-clarence_wwii-draft-1940.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0361",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2238/records/40254379"
+  },
+  "C1721": {
+   "ancestry_record_id": "",
+   "change": 1797624005,
+   "cited_by": [
+    {
+     "id": "I0184",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 13,
+    "iso": "1944-04-13",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2431194,
+    "text": "13 April 1944",
+    "year": 1944
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b67266d2aff614424d302be",
+   "id": "C1721",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0462"
+    }
+   ],
+   "notes": [
+    "N2820",
+    "N2821"
+   ],
+   "page": "NARA St. Louis; WWII Draft Registration Cards for Illinois; RG 147; Box 1793 (Ancestry dbid 2238, rec 39804617); image 44008_05_00280-01494 (front, img 1495/2088)",
+   "proposal_file": "2026-12-18_150008_taylor-john-fox_wwii-draft-1944.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0361",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2238/records/39804617"
+  },
+  "C1722": {
+   "ancestry_record_id": "",
+   "change": 1797624006,
+   "cited_by": [
+    {
+     "id": "I0183",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 15,
+    "iso": "1945-10-15",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2431744,
+    "text": "15 October 1945",
+    "year": 1945
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b67413851ad68c2b2e7667",
+   "id": "C1722",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0463"
+    }
+   ],
+   "notes": [
+    "N2822",
+    "N2823"
+   ],
+   "page": "NARA St. Louis; WWII Draft Registration Cards for Illinois; RG 147; Box 581 (Ancestry dbid 2238, rec 39867630); image 44008_06_00023-00173 (front, img 174/2190)",
+   "proposal_file": "2026-12-18_150010_gaddis-philip_wwii-draft-1945.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0361",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2238/records/39867630"
+  },
+  "C1723": {
+   "ancestry_record_id": "",
+   "change": 1797624006,
+   "cited_by": [
+    {
+     "id": "I0520",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1918",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2421595,
+    "text": "1918",
+    "year": 1918
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b6758793511df44fda4d58",
+   "id": "C1723",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0464"
+    }
+   ],
+   "notes": [
+    "N2824",
+    "N2825"
+   ],
+   "page": "U.S., World War I Draft Registration Cards, 1917-1918; Registration State: New Jersey; Registration County: Mercer (Ancestry dbid 6482, rec 33493321); image 005218890_03267 (front & back, img 159/1246)",
+   "proposal_file": "2026-12-18_150012_everett-thomas_wwi-draft-1918.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0353",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6482/records/33493321"
+  },
+  "C1724": {
+   "ancestry_record_id": "",
+   "change": 1797624007,
+   "cited_by": [
+    {
+     "id": "I0268",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1918-09-12",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421849,
+    "text": "12 September 1918",
+    "year": 1918
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b676efb9f1f04b86033d0d",
+   "id": "C1724",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0465"
+    }
+   ],
+   "notes": [
+    "N2826",
+    "N2827"
+   ],
+   "page": "Registration State: Wisconsin; Registration County: Manitowoc County; NARA M1509 (Ancestry dbid 6482, rec 18353585); image 005251478_03287 (front & back on 1 image, img 329/515)",
+   "proposal_file": "2026-12-18_150014_bouska-george_wwi-draft-1918.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0353",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6482/records/18353585"
+  },
+  "C1725": {
+   "ancestry_record_id": "",
+   "change": 1797624008,
+   "cited_by": [
+    {
+     "id": "I0525",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1918-09-12",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421849,
+    "text": "12 September 1918",
+    "year": 1918
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b67857237f96f4fcce1361f",
+   "id": "C1725",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0466"
+    }
+   ],
+   "notes": [
+    "N2828",
+    "N2829"
+   ],
+   "page": "Registration State: Wisconsin; Registration County: Manitowoc County; NARA M1509 (Ancestry dbid 6482, rec 17467118); image 005251480_01532 (front & back on 1 image)",
+   "proposal_file": "2026-12-18_150016_schlundt-emil_wwi-draft-1918.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0353",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6482/records/17467118"
+  },
+  "C1726": {
+   "ancestry_record_id": "",
+   "change": 1797624008,
+   "cited_by": [
+    {
+     "id": "I0525",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 27,
+    "iso": "1942-04-27",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2430477,
+    "text": "27 April 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b67a0b4529f2e1f8e544af",
+   "id": "C1726",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0467"
+    }
+   ],
+   "notes": [
+    "N2830",
+    "N2831"
+   ],
+   "page": "NARA St. Louis; WWII Draft Cards (Fourth Registration) for the State of Wisconsin; RG 147; M2126; Box 275 (Ancestry dbid 1002, rec 10920355); image 40111_264994-02492",
+   "proposal_file": "2026-12-18_150018_schlundt-emil_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0362",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/1002/records/10920355"
+  },
+  "C1727": {
+   "ancestry_record_id": "",
+   "change": 1797624009,
+   "cited_by": [
+    {
+     "id": "I0404",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 5,
+    "iso": "1917-06-05",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2421385,
+    "text": "5 June 1917",
+    "year": 1917
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b67b7666ef636ea592f91d6",
+   "id": "C1727",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0468"
+    }
+   ],
+   "notes": [
+    "N2832",
+    "N2833"
+   ],
+   "page": "Registration State: Wisconsin; Registration County: Waukesha County; NARA M1509 (Ancestry dbid 6482, rec 16389331); image 005252588_02865 (front & back on 1 image)",
+   "proposal_file": "2026-12-18_150020_jentsch-felix_wwi-draft-1917.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0353",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6482/records/16389331"
+  },
+  "C1728": {
+   "ancestry_record_id": "",
+   "change": 1797624009,
+   "cited_by": [
+    {
+     "id": "I0404",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 27,
+    "iso": "1942-04-27",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2430477,
+    "text": "27 April 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b67cdcf66d4066876bd567e",
+   "id": "C1728",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0469"
+    }
+   ],
+   "notes": [
+    "N2834",
+    "N2835"
+   ],
+   "page": "NARA St. Louis; WWII Draft Cards (Fourth Registration) for the State of Wisconsin; RG 147; M2126; Box 140 (Ancestry dbid 1002, rec 10994641); image 40111_264949-02306",
+   "proposal_file": "2026-12-18_150022_jentsch-felix_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0362",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/1002/records/10994641"
+  },
+  "C1729": {
+   "ancestry_record_id": "",
+   "change": 1797624010,
+   "cited_by": [
+    {
+     "id": "I0319",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 5,
+    "iso": "1917-06-05",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2421385,
+    "text": "5 June 1917",
+    "year": 1917
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b67e4b02dc258236ca3273f",
+   "id": "C1729",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0470"
+    }
+   ],
+   "notes": [
+    "N2836",
+    "N2837"
+   ],
+   "page": "Registration State: Wisconsin; Registration County: Milwaukee County; NARA M1509 (Ancestry dbid 6482, rec 17407529); image 005251485_03669 (front & back on 1 image)",
+   "proposal_file": "2026-12-18_150024_hejnal-james_wwi-draft-1917.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0353",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6482/records/17407529"
+  },
+  "C1730": {
+   "ancestry_record_id": "",
+   "change": 1797624011,
+   "cited_by": [
+    {
+     "id": "I0319",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 27,
+    "iso": "1942-04-27",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2430477,
+    "text": "27 April 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b67fcb1112abca32c1f9f60",
+   "id": "C1730",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0471"
+    }
+   ],
+   "notes": [
+    "N2838",
+    "N2839"
+   ],
+   "page": "NARA St. Louis; WWII Draft Cards (Fourth Registration) for the State of Wisconsin; RG 147; M2126 (Ancestry dbid 1002, rec 10984020); image 40111_264942-04218",
+   "proposal_file": "2026-12-18_150026_hejnal-james_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0362",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/1002/records/10984020"
+  },
+  "C1731": {
+   "ancestry_record_id": "",
+   "change": 1797624011,
+   "cited_by": [
+    {
+     "id": "I0501",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 8,
+    "iso": "1948-09-08",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2432803,
+    "text": "8 September 1948",
+    "year": 1948
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b68172d7c04385ea0929fd1",
+   "id": "C1731",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0472"
+    }
+   ],
+   "notes": [
+    "N2840",
+    "N2841"
+   ],
+   "page": "NARA St. Louis, RG 147, Series 147-76-0260, Box 91 (Ancestry dbid 62234, rec 6019219; Fold3 img 736434959); image Fold3 img 736434959 (front)",
+   "proposal_file": "2026-12-18_150028_morris-john-thomas_korean-war-draft-1948.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0363",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/62234/records/6019219"
+  },
+  "C1732": {
+   "ancestry_record_id": "",
+   "change": 1797624012,
+   "cited_by": [
+    {
+     "id": "I0420",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 5,
+    "iso": "1917-06-05",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2421385,
+    "text": "5 June 1917",
+    "year": 1917
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b6837547626eb38586a314",
+   "id": "C1732",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0473"
+    }
+   ],
+   "notes": [
+    "N2842",
+    "N2843"
+   ],
+   "page": "Registration State: Wisconsin; Registration County: Manitowoc County; NARA M1509 (Ancestry dbid 6482, rec 17467980); image 005251480_02430.jpg",
+   "proposal_file": "2026-12-18_150030_wacek-edward_wwi-draft-1917.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0353",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6482/records/17467980"
+  },
+  "C1733": {
+   "ancestry_record_id": "",
+   "change": 1797624013,
+   "cited_by": [
+    {
+     "id": "I0420",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 27,
+    "iso": "1942-04-27",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2430477,
+    "text": "27 April 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b6855811d756f1ca4de54e5",
+   "id": "C1733",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0474"
+    }
+   ],
+   "notes": [
+    "N2844",
+    "N2845"
+   ],
+   "page": "NARA St. Louis, RG 147, M2126, roll 326 (Ancestry dbid 1002, rec 10955159; Fold3 file 596001962); image 40111_265011-03106.jpg",
+   "proposal_file": "2026-12-18_150032_wacek-edward_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0354",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/1002/records/10955159"
+  },
+  "C1734": {
+   "ancestry_record_id": "",
+   "change": 1797624014,
+   "cited_by": [
+    {
+     "id": "I0523",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 5,
+    "iso": "1917-06-05",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2421385,
+    "text": "5 June 1917",
+    "year": 1917
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b68711732de12caa97311f2",
+   "id": "C1734",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0475"
+    }
+   ],
+   "notes": [
+    "N2846",
+    "N2847"
+   ],
+   "page": "Registration State: Wisconsin; Registration County: Manitowoc County; NARA M1509 (Ancestry dbid 6482, rec 18353738); image 005251478_03440.jpg",
+   "proposal_file": "2026-12-18_150034_burger-george_wwi-draft-1917.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0353",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6482/records/18353738"
+  },
+  "C1735": {
+   "ancestry_record_id": "",
+   "change": 1797624014,
+   "cited_by": [
+    {
+     "id": "I0523",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 27,
+    "iso": "1942-04-27",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2430477,
+    "text": "27 April 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b688841c723b14fed0088b",
+   "id": "C1735",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0476"
+    }
+   ],
+   "notes": [
+    "N2848",
+    "N2849"
+   ],
+   "page": "NARA St. Louis, RG 147, M2126, roll 40 (Ancestry dbid 1002, rec 10747395; Fold3 file 595429160); image 40111_264916-01169.jpg",
+   "proposal_file": "2026-12-18_150036_burger-george_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0354",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/1002/records/10747395"
+  },
+  "C1736": {
+   "ancestry_record_id": "",
+   "change": 1797624015,
+   "cited_by": [
+    {
+     "id": "I0395",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 27,
+    "iso": "1942-04-27",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2430477,
+    "text": "27 April 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b68a03d664115b334ef75d8",
+   "id": "C1736",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0477"
+    }
+   ],
+   "notes": [
+    "N2850",
+    "N2851"
+   ],
+   "page": "NARA St. Louis, RG 147, M2126, roll 187 (Ancestry dbid 1002, rec 10868889; Fold3 file 595716996); image 40111_264965-01884.jpg",
+   "proposal_file": "2026-12-18_150038_lodl-joseph_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0354",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/1002/records/10868889"
+  },
+  "C1737": {
+   "ancestry_record_id": "",
+   "change": 1797624016,
+   "cited_by": [
+    {
+     "id": "I0397",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1918-09-12",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421849,
+    "text": "12 September 1918",
+    "year": 1918
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b68bf8e753d87b2819df44",
+   "id": "C1737",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0478"
+    }
+   ],
+   "notes": [
+    "N2852",
+    "N2853"
+   ],
+   "page": "Registration State: Wisconsin; Registration County: Kewaunee County; NARA M1509 (Ancestry dbid 6482, rec 17169020); image 005251472_03319.jpg",
+   "proposal_file": "2026-12-18_150040_karl-george_wwi-draft-1918.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0353",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6482/records/17169020"
+  },
+  "C1738": {
+   "ancestry_record_id": "",
+   "change": 1797624017,
+   "cited_by": [
+    {
+     "id": "I0397",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 16,
+    "iso": "1942-02-16",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2430407,
+    "text": "16 February 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b68e4bc4dd2e0a510a9c11f",
+   "id": "C1738",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0479"
+    }
+   ],
+   "notes": [
+    "N2854",
+    "N2855"
+   ],
+   "page": "NARA St. Louis, RG 147, Draft Registration Cards for Wisconsin, Box 344 (Ancestry dbid 2238, rec 198725005; Fold3 file 685348263); image 44047_02_00021-01885.jpg",
+   "proposal_file": "2026-12-18_150042_karl-george_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0361",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2238/records/198725005"
+  },
+  "C1739": {
+   "ancestry_record_id": "",
+   "change": 1797624017,
+   "cited_by": [
+    {
+     "id": "I0524",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1918-09-12",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421849,
+    "text": "12 September 1918",
+    "year": 1918
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b69062b2ed552e43504b9f5",
+   "id": "C1739",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0480"
+    }
+   ],
+   "notes": [
+    "N2856",
+    "N2857"
+   ],
+   "page": "Registration State: Wisconsin; Registration County: Manitowoc County; NARA M1509 (Ancestry dbid 6482, rec 17744497); image 005251479_00757.jpg",
+   "proposal_file": "2026-12-18_150044_plantico-chester_wwi-draft-1918.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0353",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6482/records/17744497"
+  },
+  "C1740": {
+   "ancestry_record_id": "",
+   "change": 1797624018,
+   "cited_by": [
+    {
+     "id": "I0524",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 15,
+    "iso": "1942-02-15",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2430406,
+    "text": "15 February 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b6925ea6959bd4c48822aef",
+   "id": "C1740",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0481"
+    }
+   ],
+   "notes": [
+    "N2858",
+    "N2859"
+   ],
+   "page": "NARA St. Louis, RG 147, Draft Registration Cards for Wisconsin, Box 565 (Ancestry dbid 2238, rec 198676221); image 44047_01_00040-00495.jpg",
+   "proposal_file": "2026-12-18_150046_plantico-chester_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0361",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2238/records/198676221"
+  },
+  "C1741": {
+   "ancestry_record_id": "",
+   "change": 1797624019,
+   "cited_by": [
+    {
+     "id": "I0251",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1918-09-12",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421849,
+    "text": "12 September 1918",
+    "year": 1918
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b6940ff1466980b19aeea71",
+   "id": "C1741",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0482"
+    }
+   ],
+   "notes": [
+    "N2860",
+    "N2861"
+   ],
+   "page": "Registration State: Illinois; Registration County: Cook County; NARA M1509 (Ancestry dbid 6482, rec 23650881); image 005248492_01495.jpg",
+   "proposal_file": "2026-12-18_150048_taubr-jerome_wwi-draft-1918.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0353",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6482/records/23650881"
+  },
+  "C1742": {
+   "ancestry_record_id": "",
+   "change": 1797624019,
+   "cited_by": [
+    {
+     "id": "I0251",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 16,
+    "iso": "1942-02-16",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2430407,
+    "text": "16 February 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b6957712912659a7230bf1e",
+   "id": "C1742",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0483"
+    }
+   ],
+   "notes": [
+    "N2862",
+    "N2863"
+   ],
+   "page": "NARA St. Louis, RG 147, WWII Draft Registration Cards for Illinois, Box 1791 (Ancestry dbid 2238, rec 39476379); image 44008_01_00196-00160.jpg",
+   "proposal_file": "2026-12-18_150050_taubr-jerome_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0361",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2238/records/39476379"
+  },
+  "C1743": {
+   "ancestry_record_id": "",
+   "change": 1797624020,
+   "cited_by": [
+    {
+     "id": "I0403",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1918-09-12",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2421849,
+    "text": "12 September 1918",
+    "year": 1918
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b696fee3ec749f32c7e86c",
+   "id": "C1743",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0484"
+    }
+   ],
+   "notes": [
+    "N2864",
+    "N2865"
+   ],
+   "page": "Registration State: Wisconsin; Registration County: Manitowoc County; NARA M1509 (Ancestry dbid 6482, rec 17748507); image 005251479_04775.jpg",
+   "proposal_file": "2026-12-18_150052_kliment-john_wwi-draft-1918.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0353",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6482/records/17748507"
+  },
+  "C1744": {
+   "ancestry_record_id": "",
+   "change": 1797624021,
+   "cited_by": [
+    {
+     "id": "I0403",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 14,
+    "iso": "1942-02-14",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2430405,
+    "text": "14 February 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b698fae6542367e38eca4cf",
+   "id": "C1744",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0485"
+    }
+   ],
+   "notes": [
+    "N2866",
+    "N2867"
+   ],
+   "page": "NARA St. Louis, RG 147, Draft Registration Cards for Wisconsin, Box 364 (Ancestry dbid 2238, rec 199016945); image 44047_06_00027-00668.jpg",
+   "proposal_file": "2026-12-18_150054_kliment-john_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0361",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2238/records/199016945"
+  },
+  "C1745": {
+   "ancestry_record_id": "",
+   "change": 1797624022,
+   "cited_by": [
+    {
+     "id": "I0252",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 16,
+    "iso": "1942-02-16",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2430407,
+    "text": "16 February 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b69ac947d7b0a595c1ff107",
+   "id": "C1745",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0486"
+    }
+   ],
+   "notes": [
+    "N2868",
+    "N2869"
+   ],
+   "page": "NARA St. Louis, RG 147, WWII Draft Registration Cards for Illinois, Box 1791 (Ancestry dbid 2238, rec 39476378); image 44008_01_00196-00158.jpg",
+   "proposal_file": "2026-12-18_150056_taubr-james_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0361",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2238/records/39476378"
+  },
+  "C1746": {
+   "ancestry_record_id": "",
+   "change": 1797624023,
+   "cited_by": [
+    {
+     "id": "I0520",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1931-01-12",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2426354,
+    "text": "12 January 1931",
+    "year": 1931
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b69d4722d737c02e0a53105",
+   "id": "C1746",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0487"
+    }
+   ],
+   "notes": [
+    "N2870",
+    "N2871"
+   ],
+   "page": "Mon 12 Jan 1931, p. 16, \"In Memoriam\" notice for Thomas G. Everett; Newspapers.com image 1191626051; private clipping 212430868",
+   "proposal_file": "2026-12-18_150058_everett-thomas_in-memoriam-1931-01-12.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0364",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1191626051/"
   }
  },
  "events": {
@@ -135661,6 +137221,996 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0458": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1717",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150000_chill-william_wwi-draft-1918.jpg"
+   },
+   "checksum": "ce34f8c1648bb33b1df55d03a9a72bff",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War I Draft Registration Cards, 1917-1918 — U.S., World War I Draft Registration Cards, 1917-1918; Registration State: Illinois; Registration County: Cook; NARA M1509 (Ancestry dbid 6482, rec 776980); image 005247420_05362 (front & back)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b66a9ec20ee30a3b0854ad6",
+   "id": "O0458",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0458",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0459": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1718",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150002_chill-william_wwii-draft-1942.jpg"
+   },
+   "checksum": "e33e351e129cf694c50f5b289297f5e5",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Cards Young Men, 1940-1947 — NARA St. Louis; WWII Draft Registration Cards for Illinois; RG 147; Box 289 (Ancestry dbid 2238, rec 40254388); image 44008_14_00039-01522 (front)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b66c4a657ea30effa4dfd14",
+   "id": "O0459",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0459",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0460": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1719",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150004_oregan-john-fx_wwii-draft-1942.jpg"
+   },
+   "checksum": "11e47b7a585501b7a3bb238aefca7e6a",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Cards Young Men, 1940-1947 — NARA St. Louis; WWII Draft Registration Cards for Kentucky; RG 147; Box 479 (Ancestry dbid 2238, rec 37642868); image 44012_06_00027-00565 (front)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b66dd8b14db9819f1a5be27",
+   "id": "O0460",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0460",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0461": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1720",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150006_chill-clarence_wwii-draft-1940.jpg"
+   },
+   "checksum": "cb6e5726be982ea73156b1198a996927",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Cards Young Men, 1940-1947 — NARA St. Louis; WWII Draft Registration Cards for Illinois; RG 147; Box 289 (Ancestry dbid 2238, rec 40254379); image 44008_14_00039-01504 (front)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b66fbaf38046cac79fa771c",
+   "id": "O0461",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0461",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0462": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1721",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150008_taylor-john-fox_wwii-draft-1944.jpg"
+   },
+   "checksum": "005aa3305e51a897ee66d742f3530428",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Cards Young Men, 1940-1947 — NARA St. Louis; WWII Draft Registration Cards for Illinois; RG 147; Box 1793 (Ancestry dbid 2238, rec 39804617); image 44008_05_00280-01494 (front, img 1495/2088)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b671c8d4c6f52d7d666a75",
+   "id": "O0462",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0462",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0463": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1722",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150010_gaddis-philip_wwii-draft-1945.jpg"
+   },
+   "checksum": "020a9df3fc379e419c36249e61798bdf",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Cards Young Men, 1940-1947 — NARA St. Louis; WWII Draft Registration Cards for Illinois; RG 147; Box 581 (Ancestry dbid 2238, rec 39867630); image 44008_06_00023-00173 (front, img 174/2190)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b673aa523b9db8bf7d9aec3",
+   "id": "O0463",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0463",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0464": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1723",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150012_everett-thomas_wwi-draft-1918.jpg"
+   },
+   "checksum": "ba0633a304025fe0b752279c402e8081",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War I Draft Registration Cards, 1917-1918 — U.S., World War I Draft Registration Cards, 1917-1918; Registration State: New Jersey; Registration County: Mercer (Ancestry dbid 6482, rec 33493321); image 005218890_03267 (front & back, img 159/1246)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b6751c01182c4145ed50168",
+   "id": "O0464",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0464",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0465": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1724",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150014_bouska-george_wwi-draft-1918.jpg"
+   },
+   "checksum": "5c6e32de4df5cc0c10a4e5c2c26a688d",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War I Draft Registration Cards, 1917-1918 — Registration State: Wisconsin; Registration County: Manitowoc County; NARA M1509 (Ancestry dbid 6482, rec 18353585); image 005251478_03287 (front & back on 1 image, img 329/515)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b676852500ae44508460804",
+   "id": "O0465",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0465",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0466": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1725",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150016_schlundt-emil_wwi-draft-1918.jpg"
+   },
+   "checksum": "a65591943f36faf5863d468b39fe4bd3",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War I Draft Registration Cards, 1917-1918 — Registration State: Wisconsin; Registration County: Manitowoc County; NARA M1509 (Ancestry dbid 6482, rec 17467118); image 005251480_01532 (front & back on 1 image)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b677ec3157a8e37a47c2d6e",
+   "id": "O0466",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0466",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0467": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1726",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150018_schlundt-emil_wwii-draft-1942.jpg"
+   },
+   "checksum": "430b79569946df7f30dfb9c49eb8411d",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Registration Cards, 1942 (Fourth Registration) — NARA St. Louis; WWII Draft Cards (Fourth Registration) for the State of Wisconsin; RG 147; M2126; Box 275 (Ancestry dbid 1002, rec 10920355); image 40111_264994-02492",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b6798a01c6ed047e04fd252",
+   "id": "O0467",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0467",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0468": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1727",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150020_jentsch-felix_wwi-draft-1917.jpg"
+   },
+   "checksum": "6ea6d347db3d26ad7fdfd344d8fc74ef",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War I Draft Registration Cards, 1917-1918 — Registration State: Wisconsin; Registration County: Waukesha County; NARA M1509 (Ancestry dbid 6482, rec 16389331); image 005252588_02865 (front & back on 1 image)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b67b0966df66291da9a56fc",
+   "id": "O0468",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0468",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0469": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1728",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150022_jentsch-felix_wwii-draft-1942.jpg"
+   },
+   "checksum": "f9a10f572eb1cbef846a764dabfaf9a6",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Registration Cards, 1942 (Fourth Registration) — NARA St. Louis; WWII Draft Cards (Fourth Registration) for the State of Wisconsin; RG 147; M2126; Box 140 (Ancestry dbid 1002, rec 10994641); image 40111_264949-02306",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b67c71363aa8cb6b06275c8",
+   "id": "O0469",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0469",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0470": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1729",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150024_hejnal-james_wwi-draft-1917.jpg"
+   },
+   "checksum": "2c6cf9ba84fb654e7aada14da2f7cdd5",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War I Draft Registration Cards, 1917-1918 — Registration State: Wisconsin; Registration County: Milwaukee County; NARA M1509 (Ancestry dbid 6482, rec 17407529); image 005251485_03669 (front & back on 1 image)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b67ddbb48fc5d73cd4f1a8d",
+   "id": "O0470",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0470",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0471": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1730",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150026_hejnal-james_wwii-draft-1942.jpg"
+   },
+   "checksum": "6ca91aceac67db30cece5db2dea88c53",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Registration Cards, 1942 (Fourth Registration) — NARA St. Louis; WWII Draft Cards (Fourth Registration) for the State of Wisconsin; RG 147; M2126 (Ancestry dbid 1002, rec 10984020); image 40111_264942-04218",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b67f6044d8281dced5012c1",
+   "id": "O0471",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0471",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0472": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1731",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150028_morris-john-thomas_korean-war-draft-1948.jpg"
+   },
+   "checksum": "3be5c63640b04197a617f42b43c162ff",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., Korean War Era Draft Registration Cards, 1948-1959 (Fold3 image) — NARA St. Louis, RG 147, Series 147-76-0260, Box 91 (Ancestry dbid 62234, rec 6019219; Fold3 img 736434959); image Fold3 img 736434959 (front)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b680fa945a503c3d56d109f",
+   "id": "O0472",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0472",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0473": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1732",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150030_wacek-edward_wwi-draft-1917.jpg"
+   },
+   "checksum": "a2c1f3704cf0d34874ec1a8ab08c28f4",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War I Draft Registration Cards, 1917-1918 — Registration State: Wisconsin; Registration County: Manitowoc County; NARA M1509 (Ancestry dbid 6482, rec 17467980); image 005251480_02430.jpg",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b682d18368346e1644d4994",
+   "id": "O0473",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0473",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0474": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1733",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150032_wacek-edward_wwii-draft-1942.jpg"
+   },
+   "checksum": "6d1d8ac92be61e4ba9673c97c20ff55e",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Registration Cards, 1942 — NARA St. Louis, RG 147, M2126, roll 326 (Ancestry dbid 1002, rec 10955159; Fold3 file 596001962); image 40111_265011-03106.jpg",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b684bda5d8eef2f43c54324",
+   "id": "O0474",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0474",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0475": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1734",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150034_burger-george_wwi-draft-1917.jpg"
+   },
+   "checksum": "119562c08f42f452f5b2d72c3a69dfed",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War I Draft Registration Cards, 1917-1918 — Registration State: Wisconsin; Registration County: Manitowoc County; NARA M1509 (Ancestry dbid 6482, rec 18353738); image 005251478_03440.jpg",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b686a445aca06ec6ce48c74",
+   "id": "O0475",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0475",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0476": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1735",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150036_burger-george_wwii-draft-1942.jpg"
+   },
+   "checksum": "c2b5573ee19d5e72843466e65c0527a8",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Registration Cards, 1942 — NARA St. Louis, RG 147, M2126, roll 40 (Ancestry dbid 1002, rec 10747395; Fold3 file 595429160); image 40111_264916-01169.jpg",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b6881783ac981de4ba435b4",
+   "id": "O0476",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0476",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0477": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1736",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150038_lodl-joseph_wwii-draft-1942.jpg"
+   },
+   "checksum": "52ac170c677ecc448bc0b6c9ddd9131a",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Registration Cards, 1942 — NARA St. Louis, RG 147, M2126, roll 187 (Ancestry dbid 1002, rec 10868889; Fold3 file 595716996); image 40111_264965-01884.jpg",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b6899844515dadef8618e1d",
+   "id": "O0477",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0477",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0478": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1737",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150040_karl-george_wwi-draft-1918.jpg"
+   },
+   "checksum": "397a8a9edacf794b90faad496130b139",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War I Draft Registration Cards, 1917-1918 — Registration State: Wisconsin; Registration County: Kewaunee County; NARA M1509 (Ancestry dbid 6482, rec 17169020); image 005251472_03319.jpg",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b68b63222347c9405176cd9",
+   "id": "O0478",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0478",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0479": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1738",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150042_karl-george_wwii-draft-1942.jpg"
+   },
+   "checksum": "6731c73b0e01f2e43f8ab1e8e713d1a3",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Cards Young Men, 1940-1947 — NARA St. Louis, RG 147, Draft Registration Cards for Wisconsin, Box 344 (Ancestry dbid 2238, rec 198725005; Fold3 file 685348263); image 44047_02_00021-01885.jpg",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b68db893c13119da00f1a2a",
+   "id": "O0479",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0479",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0480": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1739",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150044_plantico-chester_wwi-draft-1918.jpg"
+   },
+   "checksum": "d62d344716f4c0189037c46937da4c2c",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War I Draft Registration Cards, 1917-1918 — Registration State: Wisconsin; Registration County: Manitowoc County; NARA M1509 (Ancestry dbid 6482, rec 17744497); image 005251479_00757.jpg",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b68fd1c7def875d81a3f7f4",
+   "id": "O0480",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0480",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0481": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1740",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150046_plantico-chester_wwii-draft-1942.jpg"
+   },
+   "checksum": "17cc138c53d29af8e67e6f7b5e32fd7c",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Cards Young Men, 1940-1947 — NARA St. Louis, RG 147, Draft Registration Cards for Wisconsin, Box 565 (Ancestry dbid 2238, rec 198676221); image 44047_01_00040-00495.jpg",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b691d7b12d9a0edb3bc4b16",
+   "id": "O0481",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0481",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0482": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1741",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150048_taubr-jerome_wwi-draft-1918.jpg"
+   },
+   "checksum": "212329b5999f12c53a97028b379b70d5",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War I Draft Registration Cards, 1917-1918 — Registration State: Illinois; Registration County: Cook County; NARA M1509 (Ancestry dbid 6482, rec 23650881); image 005248492_01495.jpg",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b6939b02dbfd11d3f9397db",
+   "id": "O0482",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0482",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0483": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1742",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150050_taubr-jerome_wwii-draft-1942.jpg"
+   },
+   "checksum": "c6334f425a5844b35e4a33346883c676",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Cards Young Men, 1940-1947 — NARA St. Louis, RG 147, WWII Draft Registration Cards for Illinois, Box 1791 (Ancestry dbid 2238, rec 39476379); image 44008_01_00196-00160.jpg",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b6950a41b5d98d1a458df5",
+   "id": "O0483",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0483",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0484": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1743",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150052_kliment-john_wwi-draft-1918.jpg"
+   },
+   "checksum": "9ce63486e60744f1018ea17f4a121cf7",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War I Draft Registration Cards, 1917-1918 — Registration State: Wisconsin; Registration County: Manitowoc County; NARA M1509 (Ancestry dbid 6482, rec 17748507); image 005251479_04775.jpg",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b69690e5db45913d536c534",
+   "id": "O0484",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0484",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0485": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1744",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150054_kliment-john_wwii-draft-1942.jpg"
+   },
+   "checksum": "d4fd325f0e39a3f8f30a23adb9b138de",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Cards Young Men, 1940-1947 — NARA St. Louis, RG 147, Draft Registration Cards for Wisconsin, Box 364 (Ancestry dbid 2238, rec 199016945); image 44047_06_00027-00668.jpg",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b6985cd33d15a514178590e",
+   "id": "O0485",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0485",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0486": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1745",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150056_taubr-james_wwii-draft-1942.jpg"
+   },
+   "checksum": "bd09ddc16cf5652115826b6148993bd8",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Cards Young Men, 1940-1947 — NARA St. Louis, RG 147, WWII Draft Registration Cards for Illinois, Box 1791 (Ancestry dbid 2238, rec 39476378); image 44008_01_00196-00158.jpg",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b69a3e141af3f542cf312b4",
+   "id": "O0486",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0486",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0487": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1746",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-18_150058_everett-thomas_in-memoriam-1931-01-12.jpg"
+   },
+   "checksum": "abad8e26829b3c5572385f5b417bda2f",
+   "citations": [],
+   "date": null,
+   "desc": "Trenton Evening Times (Trenton, New Jersey) — Mon 12 Jan 1931, p. 16, \"In Memoriam\" notice for Thomas G. Everett; Newspapers.com image 1191626051; private clipping 212430868",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b69caf63b3f430fe1b28ae4",
+   "id": "O0487",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0487",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -135672,21 +138222,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1546,
+   "citations": 1576,
    "events": 1556,
    "families": 223,
-   "media": 440,
-   "notes": 1962,
+   "media": 470,
+   "notes": 2022,
    "people": 525,
    "places": 358,
    "repositories": 79,
-   "sources": 351
+   "sources": 355
   },
   "counts_people": {
    "full": 381,
    "living": 144
   },
-  "generated": "2026-12-18T08:17:03+00:00",
+  "generated": "2026-12-19T08:17:03+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -135711,7 +138261,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-18",
+  "today": "2026-12-19",
   "tree": "Konecny"
  },
  "notes": {
@@ -176356,6 +178906,1146 @@
    "tags": [],
    "text": "2026-12-17 (karel): Harvest job H077 (17 Dec 2026 9:29 AM run, 17b). Fold3 index card attached to Samuel 212735895607 on Ancestry via Save To Ancestry, all merge boxes unticked, no facts changed. Not cited in Gramps: the 16 Dec 2026 bundle cites the Ancestry T288 pension index card (C1688, record 1678152) on I0040, not this Fold3 card; the Fold3 IDs do not appear in the bundle or the 13-16 Dec PM batches. Cited on the person only. No facts, numbers or names are proposed.\nConflicts: ['FLAG ONLY: cert 706,560 here vs 706,566 on the Ancestry T288 card (Gramps C1688). Not fixed.']",
    "type": "Research"
+  },
+  "N2812": {
+   "attached_to": [
+    {
+     "id": "C1717",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624002,
+   "flags": [],
+   "handle": "10596b66a4d764cf657729d9de1d",
+   "html": "<p>Transcription (as written): William Gust Chill, reg. 12 Sep 1918, 2110 W. 21st Pl., 3rd front, Chicago; serial 897, order 595; mechanic at Crane Co.; nearest relative wife Ethel Chill (same address); med height/build, brown hair, grey eyes; Board 26.</p>",
+   "id": "N2812",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): William Gust Chill, reg. 12 Sep 1918, 2110 W. 21st Pl., 3rd front, Chicago; serial 897, order 595; mechanic at Crane Co.; nearest relative wife Ethel Chill (same address); med height/build, brown hair, grey eyes; Board 26.",
+   "type": "Transcript"
+  },
+  "N2813": {
+   "attached_to": [
+    {
+     "id": "C1717",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624002,
+   "flags": [],
+   "handle": "10596b66a75247197ff6c6eb8fb1",
+   "html": "<p>2026-12-18 (karel): Harvest job H081 (17 Dec 2026 5:59 PM extra run (17d)). Draft card of William Gust Chill I0211, attached on Ancestry to 212801296853 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.</p>",
+   "id": "N2813",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H081 (17 Dec 2026 5:59 PM extra run (17d)). Draft card of William Gust Chill I0211, attached on Ancestry to 212801296853 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.",
+   "type": "Research"
+  },
+  "N2814": {
+   "attached_to": [
+    {
+     "id": "C1718",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624002,
+   "flags": [],
+   "handle": "10596b66bed43098a34abb78f89f",
+   "html": "<p>Transcription (as written): William Gust Chill, DSS Form 1, serial T-1035, order 10990, reg. 16 Feb 1942, 2549 W. Cullerton St., Chicago; contact Glenn Cannon, 840 W. 49th Pl.; employer Advance Polishing Wheels, 840 W. 49th Pl.</p>",
+   "id": "N2814",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): William Gust Chill, DSS Form 1, serial T-1035, order 10990, reg. 16 Feb 1942, 2549 W. Cullerton St., Chicago; contact Glenn Cannon, 840 W. 49th Pl.; employer Advance Polishing Wheels, 840 W. 49th Pl.",
+   "type": "Transcript"
+  },
+  "N2815": {
+   "attached_to": [
+    {
+     "id": "C1718",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624003,
+   "flags": [],
+   "handle": "10596b66c1974f3f44f0a35930cc",
+   "html": "<p>2026-12-18 (karel): Harvest job H081 (17 Dec 2026 5:59 PM extra run (17d)). Draft card of William Gust Chill I0211, attached on Ancestry to 212801296853 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;Contact &quot;Glenn Cannon, 840 W. 49th Pl.&quot; is not in the bundle; living status unknown. Filed as a draft-card citation on the precedent of the 17 Dec PM batch (Vernon Sodergren 150026 named parents not in the bundle). Noted for Chris.&#x27;]</p>",
+   "id": "N2815",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H081 (17 Dec 2026 5:59 PM extra run (17d)). Draft card of William Gust Chill I0211, attached on Ancestry to 212801296853 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['Contact \"Glenn Cannon, 840 W. 49th Pl.\" is not in the bundle; living status unknown. Filed as a draft-card citation on the precedent of the 17 Dec PM batch (Vernon Sodergren 150026 named parents not in the bundle). Noted for Chris.']",
+   "type": "Research"
+  },
+  "N2816": {
+   "attached_to": [
+    {
+     "id": "C1719",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624003,
+   "flags": [],
+   "handle": "10596b66d74156f07ac0d23d19e4",
+   "html": "<p>Transcription (as written): John Francis Xavier O&#x27;Regan, serial T-254, order 10055, reg. 16 Feb 1942, 932 E. Parkway, Louisville, KY (phone MA 1967); b. 30 Jul 1904 Westhaven (West Haven), Connecticut; contact Mrs. Elizabeth O&#x27;Regan; employer The Mengel Company, Louisville.</p>",
+   "id": "N2816",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): John Francis Xavier O'Regan, serial T-254, order 10055, reg. 16 Feb 1942, 932 E. Parkway, Louisville, KY (phone MA 1967); b. 30 Jul 1904 Westhaven (West Haven), Connecticut; contact Mrs. Elizabeth O'Regan; employer The Mengel Company, Louisville.",
+   "type": "Transcript"
+  },
+  "N2817": {
+   "attached_to": [
+    {
+     "id": "C1719",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624003,
+   "flags": [],
+   "handle": "10596b66da2f11c58383564ad1d9",
+   "html": "<p>2026-12-18 (karel): Harvest job H081 (17 Dec 2026 5:59 PM extra run (17d)). Draft card of John Francis Xavier O&#x27;Regan I0382, attached on Ancestry to 212811830091 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;LEAD: card gives birthplace &quot;Westhaven&quot; (West Haven), Connecticut; Gramps I0382 birth has no place. Not filed as an event change.&#x27;, &#x27;Contact &quot;Mrs. Elizabeth O\\&#x27;Regan&quot; is not in the bundle; living status unknown. Filed on the 17 Dec PM draft-card precedent. Noted for Chris.&#x27;]</p>",
+   "id": "N2817",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H081 (17 Dec 2026 5:59 PM extra run (17d)). Draft card of John Francis Xavier O'Regan I0382, attached on Ancestry to 212811830091 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['LEAD: card gives birthplace \"Westhaven\" (West Haven), Connecticut; Gramps I0382 birth has no place. Not filed as an event change.', 'Contact \"Mrs. Elizabeth O\\'Regan\" is not in the bundle; living status unknown. Filed on the 17 Dec PM draft-card precedent. Noted for Chris.']",
+   "type": "Research"
+  },
+  "N2818": {
+   "attached_to": [
+    {
+     "id": "C1720",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624004,
+   "flags": [],
+   "handle": "10596b66f2f755028b3c98f5c883",
+   "html": "<p>Transcription (as written): Clarence Louis Chill, serial 2098, order 2358, reg. 16 Oct 1940, 1446 S. Elgin Ave., Forest Park, Cook, IL; contact wife Mrs. Helen Katherine Chill (same address); employer Int. Harv. Co., McCormick Wks, 26th &amp; W. Western Ave., Chicago.</p>",
+   "id": "N2818",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Clarence Louis Chill, serial 2098, order 2358, reg. 16 Oct 1940, 1446 S. Elgin Ave., Forest Park, Cook, IL; contact wife Mrs. Helen Katherine Chill (same address); employer Int. Harv. Co., McCormick Wks, 26th & W. Western Ave., Chicago.",
+   "type": "Transcript"
+  },
+  "N2819": {
+   "attached_to": [
+    {
+     "id": "C1720",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624004,
+   "flags": [],
+   "handle": "10596b66f7521ae6e64f8081542a",
+   "html": "<p>2026-12-18 (karel): Harvest job H081 (17 Dec 2026 5:59 PM extra run (17d)). Draft card of Clarence Eduard Louis Chill I0210, attached on Ancestry to 212801294999 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.</p>",
+   "id": "N2819",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H081 (17 Dec 2026 5:59 PM extra run (17d)). Draft card of Clarence Eduard Louis Chill I0210, attached on Ancestry to 212801294999 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.",
+   "type": "Research"
+  },
+  "N2820": {
+   "attached_to": [
+    {
+     "id": "C1721",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624005,
+   "flags": [],
+   "handle": "10596b67132c7f2e5f2f2d3f6843",
+   "html": "<p>Transcription (as written): John Fox Taylor, serial W-488, order 13122, reg. 13 Apr 1944, 411 South County Line Rd., Hinsdale, DuPage, IL (phone Hinsdale 2613); next of kin Lealand Taylor (same address); employer Student, High School.</p>",
+   "id": "N2820",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): John Fox Taylor, serial W-488, order 13122, reg. 13 Apr 1944, 411 South County Line Rd., Hinsdale, DuPage, IL (phone Hinsdale 2613); next of kin Lealand Taylor (same address); employer Student, High School.",
+   "type": "Transcript"
+  },
+  "N2821": {
+   "attached_to": [
+    {
+     "id": "C1721",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624005,
+   "flags": [],
+   "handle": "10596b6717365b46c31d3eae9a1f",
+   "html": "<p>2026-12-18 (karel): Harvest job H081 (17 Dec 2026 5:59 PM extra run (17d)). Draft card of John Fox Taylor I0184, attached on Ancestry to 212801502955 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;Next of kin spelled &quot;Lealand Taylor&quot;; the 1950 wedding reprint names his parents as Mr. and Mrs. Leland G. Taylor. Leland is not a person in the bundle. Spelling variant only.&#x27;]</p>",
+   "id": "N2821",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H081 (17 Dec 2026 5:59 PM extra run (17d)). Draft card of John Fox Taylor I0184, attached on Ancestry to 212801502955 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['Next of kin spelled \"Lealand Taylor\"; the 1950 wedding reprint names his parents as Mr. and Mrs. Leland G. Taylor. Leland is not a person in the bundle. Spelling variant only.']",
+   "type": "Research"
+  },
+  "N2822": {
+   "attached_to": [
+    {
+     "id": "C1722",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624005,
+   "flags": [],
+   "handle": "10596b67348a45d70c595f10810c",
+   "html": "<p>Transcription (as written): Phillip Vancourtland Gaddis, serial W-147, order 10681 V, reg. 15 Oct 1945, 206 W. South St., Mt. Sterling, Brown Co., IL; employer &amp; next of kin father Sibley B. Gaddis (same address). Red stamp: Rec&#x27;d Hon. Disch. AUS Dec. 15, 1946.</p>",
+   "id": "N2822",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Phillip Vancourtland Gaddis, serial W-147, order 10681 V, reg. 15 Oct 1945, 206 W. South St., Mt. Sterling, Brown Co., IL; employer & next of kin father Sibley B. Gaddis (same address). Red stamp: Rec'd Hon. Disch. AUS Dec. 15, 1946.",
+   "type": "Transcript"
+  },
+  "N2823": {
+   "attached_to": [
+    {
+     "id": "C1722",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624006,
+   "flags": [],
+   "handle": "10596b6737489d778e204eb2fcb",
+   "html": "<p>2026-12-18 (karel): Harvest job H081 (17 Dec 2026 5:59 PM extra run (17d)). Draft card of Philip V Gaddis I0183, attached on Ancestry to 212801502810 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;Card gives full name &quot;Phillip Vancourtland Gaddis&quot;; Gramps I0183 is &quot;Philip V Gaddis&quot;. Spelling variant only, not changed.&#x27;, &#x27;Next of kin father Sibley B. Gaddis is not a person in the bundle (named in the 1955 wedding story).&#x27;]</p>",
+   "id": "N2823",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H081 (17 Dec 2026 5:59 PM extra run (17d)). Draft card of Philip V Gaddis I0183, attached on Ancestry to 212801502810 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['Card gives full name \"Phillip Vancourtland Gaddis\"; Gramps I0183 is \"Philip V Gaddis\". Spelling variant only, not changed.', 'Next of kin father Sibley B. Gaddis is not a person in the bundle (named in the 1955 wedding story).']",
+   "type": "Research"
+  },
+  "N2824": {
+   "attached_to": [
+    {
+     "id": "C1723",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624006,
+   "flags": [],
+   "handle": "10596b674bd35361d31233891001",
+   "html": "<p>Transcription (as written): Thomas Gordon Everett, RFD #2, Mercer County, NJ; self-employed farmer; nearest relative Thomas S. Everett, Trenton Mercer NJ; medium height/build, brown hair, blue eyes; Local Board Trenton.</p>",
+   "id": "N2824",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Thomas Gordon Everett, RFD #2, Mercer County, NJ; self-employed farmer; nearest relative Thomas S. Everett, Trenton Mercer NJ; medium height/build, brown hair, blue eyes; Local Board Trenton.",
+   "type": "Transcript"
+  },
+  "N2825": {
+   "attached_to": [
+    {
+     "id": "C1723",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624006,
+   "flags": [],
+   "handle": "10596b674e9025c590bcc52eb94c",
+   "html": "<p>2026-12-18 (karel): Harvest job H081 (17 Dec 2026 5:59 PM extra run (17d)). Draft card of Thomas Gordon Everett I0520, attached on Ancestry to 212818786964 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;Nearest relative &quot;Mrs. Thomas G. Everett&quot; (crop read); the sidecar transcript says &quot;Thomas S. Everett&quot;. Reading differs; no fact filed.&#x27;]</p>",
+   "id": "N2825",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H081 (17 Dec 2026 5:59 PM extra run (17d)). Draft card of Thomas Gordon Everett I0520, attached on Ancestry to 212818786964 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['Nearest relative \"Mrs. Thomas G. Everett\" (crop read); the sidecar transcript says \"Thomas S. Everett\". Reading differs; no fact filed.']",
+   "type": "Research"
+  },
+  "N2826": {
+   "attached_to": [
+    {
+     "id": "C1724",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624007,
+   "flags": [],
+   "handle": "10596b676292408cf24927b354b0",
+   "html": "<p>Transcription (as written): George Jacob Bouska, b. 25 Jul 1875; 1209 17th St., Manitowoc, Manitowoc Co., WI; Local Board 1; Blacksmith, Manitowoc Shipbuilding Co.; next of kin wife Frances Bouska; medium build, tall, dark hair, brown eyes; serial 3067, order A 91; reg. 12 Sep 1918.</p>",
+   "id": "N2826",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): George Jacob Bouska, b. 25 Jul 1875; 1209 17th St., Manitowoc, Manitowoc Co., WI; Local Board 1; Blacksmith, Manitowoc Shipbuilding Co.; next of kin wife Frances Bouska; medium build, tall, dark hair, brown eyes; serial 3067, order A 91; reg. 12 Sep 1918.",
+   "type": "Transcript"
+  },
+  "N2827": {
+   "attached_to": [
+    {
+     "id": "C1724",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624007,
+   "flags": [],
+   "handle": "10596b67654733c86c02dc044328",
+   "html": "<p>2026-12-18 (karel): Harvest job H082 (18 Dec 2026 6:59 AM extra run (18a)). Draft card of George J. Bouska I0268, attached on Ancestry to 212806947224 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;FLAG: Fold3 SSDI hit gives birth 17 Jul 1875 vs 25 Jul 1875 on this card and the tree. Not fixed.&#x27;]</p>",
+   "id": "N2827",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H082 (18 Dec 2026 6:59 AM extra run (18a)). Draft card of George J. Bouska I0268, attached on Ancestry to 212806947224 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['FLAG: Fold3 SSDI hit gives birth 17 Jul 1875 vs 25 Jul 1875 on this card and the tree. Not fixed.']",
+   "type": "Research"
+  },
+  "N2828": {
+   "attached_to": [
+    {
+     "id": "C1725",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624007,
+   "flags": [],
+   "handle": "10596b67794a5917d59b356e1b99",
+   "html": "<p>Transcription (as written): Emil August Schlundt, b. 5 Jul 1881; 2314 Adams, Manitowoc County, WI; draft board 2; spouse Martha Schlundt; medium height, medium build, dark hair, gray eyes.</p>",
+   "id": "N2828",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Emil August Schlundt, b. 5 Jul 1881; 2314 Adams, Manitowoc County, WI; draft board 2; spouse Martha Schlundt; medium height, medium build, dark hair, gray eyes.",
+   "type": "Transcript"
+  },
+  "N2829": {
+   "attached_to": [
+    {
+     "id": "C1725",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624007,
+   "flags": [],
+   "handle": "10596b677bcee626410f51d3a3",
+   "html": "<p>2026-12-18 (karel): Harvest job H082 (18 Dec 2026 6:59 AM extra run (18a)). Draft card of Emil A. Schlundt I0525, attached on Ancestry to 212819283584 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;FLAG: birth 5 Jul 1881 on this card vs 8 Jul 1881 on the 1942 card, and tree &quot;abt 1882&quot;. Not fixed.&#x27;]</p>",
+   "id": "N2829",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H082 (18 Dec 2026 6:59 AM extra run (18a)). Draft card of Emil A. Schlundt I0525, attached on Ancestry to 212819283584 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['FLAG: birth 5 Jul 1881 on this card vs 8 Jul 1881 on the 1942 card, and tree \"abt 1882\". Not fixed.']",
+   "type": "Research"
+  },
+  "N2830": {
+   "attached_to": [
+    {
+     "id": "C1726",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624008,
+   "flags": [],
+   "handle": "10596b67928ca678e683248acc",
+   "html": "<p>Transcription (as written): Emil August Schlundt, b. 8 Jul 1881 Two Rivers, WI; res. Two Rivers, WI; employer Hamilton Mfg. Co.; next of kin Hilbert Bicher; 1942.</p>",
+   "id": "N2830",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Emil August Schlundt, b. 8 Jul 1881 Two Rivers, WI; res. Two Rivers, WI; employer Hamilton Mfg. Co.; next of kin Hilbert Bicher; 1942.",
+   "type": "Transcript"
+  },
+  "N2831": {
+   "attached_to": [
+    {
+     "id": "C1726",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624008,
+   "flags": [],
+   "handle": "10596b6795624b22fd53d745c585",
+   "html": "<p>2026-12-18 (karel): Harvest job H082 (18 Dec 2026 6:59 AM extra run (18a)). Draft card of Emil A. Schlundt I0525, attached on Ancestry to 212819283584 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;FLAG: birth 8 Jul 1881 Two Rivers, WI vs 5 Jul 1881 on the WWI card, and tree &quot;abt 1882&quot; with no birthplace. Not fixed.&#x27;, &#x27;Next of kin &quot;Hilbert Bicher&quot; is not in the bundle; living status unknown. Filed on the 17 Dec PM draft-card precedent. Noted for Chris.&#x27;]</p>",
+   "id": "N2831",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H082 (18 Dec 2026 6:59 AM extra run (18a)). Draft card of Emil A. Schlundt I0525, attached on Ancestry to 212819283584 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['FLAG: birth 8 Jul 1881 Two Rivers, WI vs 5 Jul 1881 on the WWI card, and tree \"abt 1882\" with no birthplace. Not fixed.', 'Next of kin \"Hilbert Bicher\" is not in the bundle; living status unknown. Filed on the 17 Dec PM draft-card precedent. Noted for Chris.']",
+   "type": "Research"
+  },
+  "N2832": {
+   "attached_to": [
+    {
+     "id": "C1727",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624008,
+   "flags": [],
+   "handle": "10596b67aabe4b15bc8439a31c1c",
+   "html": "<p>Transcription (as written): Felix Jentsch, b. 15 Jul 1886 Wisconsin; married; 102 Ellis, Waukesha County, WI; medium height, medium build, dark hair, grey eyes.</p>",
+   "id": "N2832",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Felix Jentsch, b. 15 Jul 1886 Wisconsin; married; 102 Ellis, Waukesha County, WI; medium height, medium build, dark hair, grey eyes.",
+   "type": "Transcript"
+  },
+  "N2833": {
+   "attached_to": [
+    {
+     "id": "C1727",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624009,
+   "flags": [],
+   "handle": "10596b67adbc7393f968533bab9c",
+   "html": "<p>2026-12-18 (karel): Harvest job H082 (18 Dec 2026 6:59 AM extra run (18a)). Draft card of Felix H. Jentsch I0404, attached on Ancestry to 212815084816 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.</p>",
+   "id": "N2833",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H082 (18 Dec 2026 6:59 AM extra run (18a)). Draft card of Felix H. Jentsch I0404, attached on Ancestry to 212815084816 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.",
+   "type": "Research"
+  },
+  "N2834": {
+   "attached_to": [
+    {
+     "id": "C1728",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624009,
+   "flags": [],
+   "handle": "10596b67c15e2bf40293e593f2a5",
+   "html": "<p>Transcription (as written): Felix Henry Jentsch, b. 15 Jul 1886 &#x27;Sheboy Gin, Wisconsin&#x27; [Sheboygan]; res. Manitowoc, WI; next of kin Mrs. Anna Jentsch; 1942.</p>",
+   "id": "N2834",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Felix Henry Jentsch, b. 15 Jul 1886 'Sheboy Gin, Wisconsin' [Sheboygan]; res. Manitowoc, WI; next of kin Mrs. Anna Jentsch; 1942.",
+   "type": "Transcript"
+  },
+  "N2835": {
+   "attached_to": [
+    {
+     "id": "C1728",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624009,
+   "flags": [],
+   "handle": "10596b67c43faed38d5a9d1f9fc",
+   "html": "<p>2026-12-18 (karel): Harvest job H082 (18 Dec 2026 6:59 AM extra run (18a)). Draft card of Felix H. Jentsch I0404, attached on Ancestry to 212815084816 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;FLAG/LEAD: birthplace indexed &quot;Sheboy Gin, Wisconsin&quot; [Sheboygan] vs tree Manitowoc, WI. Not fixed.&#x27;]</p>",
+   "id": "N2835",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H082 (18 Dec 2026 6:59 AM extra run (18a)). Draft card of Felix H. Jentsch I0404, attached on Ancestry to 212815084816 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['FLAG/LEAD: birthplace indexed \"Sheboy Gin, Wisconsin\" [Sheboygan] vs tree Manitowoc, WI. Not fixed.']",
+   "type": "Research"
+  },
+  "N2836": {
+   "attached_to": [
+    {
+     "id": "C1729",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624010,
+   "flags": [],
+   "handle": "10596b67d7a856ecb0937a019a39",
+   "html": "<p>Transcription (as written): James Hejnal, b. 9 Jan 1890 Bohemia, Austria; single; 104 Johnson, Milwaukee, WI; draft board 01; black hair, blue eyes.</p>",
+   "id": "N2836",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): James Hejnal, b. 9 Jan 1890 Bohemia, Austria; single; 104 Johnson, Milwaukee, WI; draft board 01; black hair, blue eyes.",
+   "type": "Transcript"
+  },
+  "N2837": {
+   "attached_to": [
+    {
+     "id": "C1729",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624010,
+   "flags": [],
+   "handle": "10596b67da4f62950c0843657a24",
+   "html": "<p>2026-12-18 (karel): Harvest job H082 (18 Dec 2026 6:59 AM extra run (18a)). Draft card of James Hejnal Sr. I0319, attached on Ancestry to 212806951925 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;FLAG: birth 9 Jan 1890 on this card vs 9 Jan 1889 on the 1942 card and the tree. Not fixed.&#x27;]</p>",
+   "id": "N2837",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H082 (18 Dec 2026 6:59 AM extra run (18a)). Draft card of James Hejnal Sr. I0319, attached on Ancestry to 212806951925 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['FLAG: birth 9 Jan 1890 on this card vs 9 Jan 1889 on the 1942 card and the tree. Not fixed.']",
+   "type": "Research"
+  },
+  "N2838": {
+   "attached_to": [
+    {
+     "id": "C1730",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624010,
+   "flags": [],
+   "handle": "10596b67efd3711ab6680120fcf",
+   "html": "<p>Transcription (as written): James Hejnal, b. 9 Jan 1889 Vece, Bohemia; res. Milwaukee, WI; next of kin Mrs. Konecne Hejnal; 1942.</p>",
+   "id": "N2838",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): James Hejnal, b. 9 Jan 1889 Vece, Bohemia; res. Milwaukee, WI; next of kin Mrs. Konecne Hejnal; 1942.",
+   "type": "Transcript"
+  },
+  "N2839": {
+   "attached_to": [
+    {
+     "id": "C1730",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624010,
+   "flags": [],
+   "handle": "10596b67f2f177acfb6b98e3ab9c",
+   "html": "<p>2026-12-18 (karel): Harvest job H082 (18 Dec 2026 6:59 AM extra run (18a)). Draft card of James Hejnal Sr. I0319, attached on Ancestry to 212806951925 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;LEAD: birthplace &quot;Vece, Bohemia&quot;; next of kin &quot;Mrs. Konecne Hejnal&quot; (wife Mary Konecny I0151, deceased).&#x27;]</p>",
+   "id": "N2839",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H082 (18 Dec 2026 6:59 AM extra run (18a)). Draft card of James Hejnal Sr. I0319, attached on Ancestry to 212806951925 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['LEAD: birthplace \"Vece, Bohemia\"; next of kin \"Mrs. Konecne Hejnal\" (wife Mary Konecny I0151, deceased).']",
+   "type": "Research"
+  },
+  "N2840": {
+   "attached_to": [
+    {
+     "id": "C1731",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624011,
+   "flags": [],
+   "handle": "10596b6809b46c3f5c698267a877",
+   "html": "<p>Transcription (as written): John Thomas Morris, b. 13 May 1930 Trenton, NJ; Irvington Place, NJ; Rider College student; single; reg. 8 Sep 1948 Mercer Co., NJ; reg. no. 283030242; next of kin John Edgar Morris.</p>",
+   "id": "N2840",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): John Thomas Morris, b. 13 May 1930 Trenton, NJ; Irvington Place, NJ; Rider College student; single; reg. 8 Sep 1948 Mercer Co., NJ; reg. no. 283030242; next of kin John Edgar Morris.",
+   "type": "Transcript"
+  },
+  "N2841": {
+   "attached_to": [
+    {
+     "id": "C1731",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624011,
+   "flags": [],
+   "handle": "10596b680c437c2bae55fbb54fb7",
+   "html": "<p>2026-12-18 (karel): Harvest job H082 (18 Dec 2026 6:59 AM extra run (18a)). Draft card of John Thomas Morris I0501, attached on Ancestry to 212817431069 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;LEAD: birthplace Trenton, NJ (blank on tree); next of kin John Edgar Morris (not in tree 208290233; H179 held). No event filed.&#x27;]</p>",
+   "id": "N2841",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H082 (18 Dec 2026 6:59 AM extra run (18a)). Draft card of John Thomas Morris I0501, attached on Ancestry to 212817431069 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['LEAD: birthplace Trenton, NJ (blank on tree); next of kin John Edgar Morris (not in tree 208290233; H179 held). No event filed.']",
+   "type": "Research"
+  },
+  "N2842": {
+   "attached_to": [
+    {
+     "id": "C1732",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624012,
+   "flags": [],
+   "handle": "10596b6824b053e82fa5ae637607",
+   "html": "<p>Transcription (as written): Edward Anton/Antone Wacek, b. 2 Jan 1890 Wisconsin; res. 1708 23rd, Manitowoc Co., WI; married; Draft Board 2.</p>",
+   "id": "N2842",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Edward Anton/Antone Wacek, b. 2 Jan 1890 Wisconsin; res. 1708 23rd, Manitowoc Co., WI; married; Draft Board 2.",
+   "type": "Transcript"
+  },
+  "N2843": {
+   "attached_to": [
+    {
+     "id": "C1732",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624012,
+   "flags": [],
+   "handle": "10596b6827ea113e026eb7a1abd1",
+   "html": "<p>2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of Edward A. Wacek I0420, attached on Ancestry to 212817191191 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;FLAG: card gives b. 2 Jan 1890 vs tree &quot;Jan 1890&quot;; WI birth index hint gives 20 Jan 1890. Not fixed.&#x27;]</p>",
+   "id": "N2843",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of Edward A. Wacek I0420, attached on Ancestry to 212817191191 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['FLAG: card gives b. 2 Jan 1890 vs tree \"Jan 1890\"; WI birth index hint gives 20 Jan 1890. Not fixed.']",
+   "type": "Research"
+  },
+  "N2844": {
+   "attached_to": [
+    {
+     "id": "C1733",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624012,
+   "flags": [],
+   "handle": "10596b6845931c4f620d4404c5b8",
+   "html": "<p>Transcription (as written): Front: Edward Anton Wacek, b. 2 Jan 1890 Manitowoc WI; res. Two Rivers WI; reg. 1942; NOK Mrs Carrie Wacek.</p>",
+   "id": "N2844",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Front: Edward Anton Wacek, b. 2 Jan 1890 Manitowoc WI; res. Two Rivers WI; reg. 1942; NOK Mrs Carrie Wacek.",
+   "type": "Transcript"
+  },
+  "N2845": {
+   "attached_to": [
+    {
+     "id": "C1733",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624013,
+   "flags": [],
+   "handle": "10596b684842499e86e980e63fd6",
+   "html": "<p>2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of Edward A. Wacek I0420, attached on Ancestry to 212817191191 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;FLAG: card gives b. 2 Jan 1890 Manitowoc WI vs tree &quot;Jan 1890&quot;. Not fixed.&#x27;]</p>",
+   "id": "N2845",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of Edward A. Wacek I0420, attached on Ancestry to 212817191191 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['FLAG: card gives b. 2 Jan 1890 Manitowoc WI vs tree \"Jan 1890\". Not fixed.']",
+   "type": "Research"
+  },
+  "N2846": {
+   "attached_to": [
+    {
+     "id": "C1734",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624013,
+   "flags": [],
+   "handle": "10596b68645f3b4cd9a4c1ffaf76",
+   "html": "<p>Transcription (as written): George Michel [Michael] Burger, b. 5 Nov 1894 Wisconsin; res. 1123 8th, Manitowoc Co., WI; single; Draft Board 1.</p>",
+   "id": "N2846",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): George Michel [Michael] Burger, b. 5 Nov 1894 Wisconsin; res. 1123 8th, Manitowoc Co., WI; single; Draft Board 1.",
+   "type": "Transcript"
+  },
+  "N2847": {
+   "attached_to": [
+    {
+     "id": "C1734",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624013,
+   "flags": [],
+   "handle": "10596b68677c785db5ad6ed5f8d9",
+   "html": "<p>2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of George Michael Burger I0523, attached on Ancestry to 212819283151 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;FLAG: WWI card says b. 5 Nov 1894 vs tree and WWII card 5 Nov 1893. Not fixed.&#x27;]</p>",
+   "id": "N2847",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of George Michael Burger I0523, attached on Ancestry to 212819283151 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['FLAG: WWI card says b. 5 Nov 1894 vs tree and WWII card 5 Nov 1893. Not fixed.']",
+   "type": "Research"
+  },
+  "N2848": {
+   "attached_to": [
+    {
+     "id": "C1735",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624014,
+   "flags": [],
+   "handle": "10596b687b666189d5e040df5f94",
+   "html": "<p>Transcription (as written): Front: George Michael Burger, b. 5 Nov 1893 Manitowoc WI; NOK Mrs Geo. M. Burger.</p>",
+   "id": "N2848",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Front: George Michael Burger, b. 5 Nov 1893 Manitowoc WI; NOK Mrs Geo. M. Burger.",
+   "type": "Transcript"
+  },
+  "N2849": {
+   "attached_to": [
+    {
+     "id": "C1735",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624014,
+   "flags": [],
+   "handle": "10596b687e82353bd782934636fa",
+   "html": "<p>2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of George Michael Burger I0523, attached on Ancestry to 212819283151 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.</p>",
+   "id": "N2849",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of George Michael Burger I0523, attached on Ancestry to 212819283151 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.",
+   "type": "Research"
+  },
+  "N2850": {
+   "attached_to": [
+    {
+     "id": "C1736",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624014,
+   "flags": [],
+   "handle": "10596b68936d3ef88b6a11cfe554",
+   "html": "<p>Transcription (as written): Front: Joseph Herman Lodl, b. 13 Apr 1896 Mishicot (Mischot) Twp, Manitowoc Co., WI; res. Manitowoc WI; NOK Mrs Joseph H. Lodl.</p>",
+   "id": "N2850",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Front: Joseph Herman Lodl, b. 13 Apr 1896 Mishicot (Mischot) Twp, Manitowoc Co., WI; res. Manitowoc WI; NOK Mrs Joseph H. Lodl.",
+   "type": "Transcript"
+  },
+  "N2851": {
+   "attached_to": [
+    {
+     "id": "C1736",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624015,
+   "flags": [],
+   "handle": "10596b6896993125f5e4733d0317",
+   "html": "<p>2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of Joseph H. Lodl I0395, attached on Ancestry to 212814442675 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;New detail, not filed: b. 13 Apr 1896 Mishicot Twp, Manitowoc Co., WI (tree &quot;abt 1896 Wisconsin&quot;); middle name Herman. Would refine an existing birth event, left for review.&#x27;]</p>",
+   "id": "N2851",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of Joseph H. Lodl I0395, attached on Ancestry to 212814442675 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['New detail, not filed: b. 13 Apr 1896 Mishicot Twp, Manitowoc Co., WI (tree \"abt 1896 Wisconsin\"); middle name Herman. Would refine an existing birth event, left for review.']",
+   "type": "Research"
+  },
+  "N2852": {
+   "attached_to": [
+    {
+     "id": "C1737",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624015,
+   "flags": [],
+   "handle": "10596b68ab5031983ef685d6d16d",
+   "html": "<p>Transcription (as written): George F. Karl, b. 14 Aug 1897 Wisconsin; res. R. 3 Kewaunee Co., WI; rel. Mrs Pauline Karl.</p>",
+   "id": "N2852",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): George F. Karl, b. 14 Aug 1897 Wisconsin; res. R. 3 Kewaunee Co., WI; rel. Mrs Pauline Karl.",
+   "type": "Transcript"
+  },
+  "N2853": {
+   "attached_to": [
+    {
+     "id": "C1737",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624015,
+   "flags": [],
+   "handle": "10596b68af941192a0e594e91fbd",
+   "html": "<p>2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of George F. Karl I0397, attached on Ancestry to 212814968024 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.</p>",
+   "id": "N2853",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of George F. Karl I0397, attached on Ancestry to 212814968024 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.",
+   "type": "Research"
+  },
+  "N2854": {
+   "attached_to": [
+    {
+     "id": "C1738",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624016,
+   "flags": [],
+   "handle": "10596b68d13746682b894136c803",
+   "html": "<p>Transcription (as written): Front: George Frank Karl, b. 14 Aug 1897 West Kewaunee WI; reg. 16 Feb 1942 Manitowoc WI; emp. Manitowoc Ship Building Co.; NOK Mrs George F Karl.</p>",
+   "id": "N2854",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Front: George Frank Karl, b. 14 Aug 1897 West Kewaunee WI; reg. 16 Feb 1942 Manitowoc WI; emp. Manitowoc Ship Building Co.; NOK Mrs George F Karl.",
+   "type": "Transcript"
+  },
+  "N2855": {
+   "attached_to": [
+    {
+     "id": "C1738",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624016,
+   "flags": [],
+   "handle": "10596b68d6251eccc37ba726592b",
+   "html": "<p>2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of George F. Karl I0397, attached on Ancestry to 212814968024 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;Card spells middle name Frank and birthplace West Kewaunee. Detail only.&#x27;]</p>",
+   "id": "N2855",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of George F. Karl I0397, attached on Ancestry to 212814968024 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['Card spells middle name Frank and birthplace West Kewaunee. Detail only.']",
+   "type": "Research"
+  },
+  "N2856": {
+   "attached_to": [
+    {
+     "id": "C1739",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624017,
+   "flags": [],
+   "handle": "10596b68f543bd7d0fa706ec7f9",
+   "html": "<p>Transcription (as written): Chester Arthur Plantico, b. 13 Feb 1898; res. 1220 South 14th, Manitowoc WI, Board 1; mother Bertha Plantico.</p>",
+   "id": "N2856",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Chester Arthur Plantico, b. 13 Feb 1898; res. 1220 South 14th, Manitowoc WI, Board 1; mother Bertha Plantico.",
+   "type": "Transcript"
+  },
+  "N2857": {
+   "attached_to": [
+    {
+     "id": "C1739",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624017,
+   "flags": [],
+   "handle": "10596b68f95363f61cc35c3593da",
+   "html": "<p>2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of Chester A. Plantico I0524, attached on Ancestry to 212819283289 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;FLAG: card gives b. 13 Feb 1898 vs tree 1899; the 1942 card and WI birth index agree on 13 Feb 1898. Not fixed.&#x27;, &#x27;Relative &quot;mother Bertha Plantico&quot; is not in the bundle; living status unknown. Filed on the 17 Dec PM draft-card precedent. Noted for Chris.&#x27;]</p>",
+   "id": "N2857",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of Chester A. Plantico I0524, attached on Ancestry to 212819283289 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['FLAG: card gives b. 13 Feb 1898 vs tree 1899; the 1942 card and WI birth index agree on 13 Feb 1898. Not fixed.', 'Relative \"mother Bertha Plantico\" is not in the bundle; living status unknown. Filed on the 17 Dec PM draft-card precedent. Noted for Chris.']",
+   "type": "Research"
+  },
+  "N2858": {
+   "attached_to": [
+    {
+     "id": "C1740",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624018,
+   "flags": [],
+   "handle": "10596b69154f79b76600d9326eab",
+   "html": "<p>Transcription (as written): Front: Chester Arthur Plantico, b. 13 Feb 1898 Manitowoc WI; reg. 15 Feb 1942 Marathon WI; emp. Burger Boot Co; NOK Anna Plantico.</p>",
+   "id": "N2858",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Front: Chester Arthur Plantico, b. 13 Feb 1898 Manitowoc WI; reg. 15 Feb 1942 Marathon WI; emp. Burger Boot Co; NOK Anna Plantico.",
+   "type": "Transcript"
+  },
+  "N2859": {
+   "attached_to": [
+    {
+     "id": "C1740",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624018,
+   "flags": [],
+   "handle": "10596b6918d07952667f3d26b06f",
+   "html": "<p>2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of Chester A. Plantico I0524, attached on Ancestry to 212819283289 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;FLAG: card gives b. 13 Feb 1898 Manitowoc WI vs tree 1899. Not fixed.&#x27;]</p>",
+   "id": "N2859",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of Chester A. Plantico I0524, attached on Ancestry to 212819283289 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['FLAG: card gives b. 13 Feb 1898 Manitowoc WI vs tree 1899. Not fixed.']",
+   "type": "Research"
+  },
+  "N2860": {
+   "attached_to": [
+    {
+     "id": "C1741",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624019,
+   "flags": [],
+   "handle": "10596b69337d682d2a956d1f0cef",
+   "html": "<p>Transcription (as written): Jerry James Taubr, b. 24 Apr 1900; res. 4845 S. Honore, Chicago IL, Board 67; rel. Frances Taubr.</p>",
+   "id": "N2860",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Jerry James Taubr, b. 24 Apr 1900; res. 4845 S. Honore, Chicago IL, Board 67; rel. Frances Taubr.",
+   "type": "Transcript"
+  },
+  "N2861": {
+   "attached_to": [
+    {
+     "id": "C1741",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624019,
+   "flags": [],
+   "handle": "10596b6936842bc7c17721f00096",
+   "html": "<p>2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of Jerome J. Taubr I0251, attached on Ancestry to 212806946171 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.</p>",
+   "id": "N2861",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of Jerome J. Taubr I0251, attached on Ancestry to 212806946171 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.",
+   "type": "Research"
+  },
+  "N2862": {
+   "attached_to": [
+    {
+     "id": "C1742",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624019,
+   "flags": [],
+   "handle": "10596b694b5436a866047bae3ee0",
+   "html": "<p>Transcription (as written): Front: Jerome J. Taubr, b. 24 Apr 1900 Czechoslovakia; reg. 16 Feb 1942 Chicago IL; emp. Dept. Public Safety (State); NOK wife Marie.</p>",
+   "id": "N2862",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Front: Jerome J. Taubr, b. 24 Apr 1900 Czechoslovakia; reg. 16 Feb 1942 Chicago IL; emp. Dept. Public Safety (State); NOK wife Marie.",
+   "type": "Transcript"
+  },
+  "N2863": {
+   "attached_to": [
+    {
+     "id": "C1742",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624019,
+   "flags": [],
+   "handle": "10596b694e06613f41c4b40aab1a",
+   "html": "<p>2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of Jerome J. Taubr I0251, attached on Ancestry to 212806946171 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;Birthplace Czechoslovakia; existing birthplace conflict already noted on tree. Not changed.&#x27;]</p>",
+   "id": "N2863",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of Jerome J. Taubr I0251, attached on Ancestry to 212806946171 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['Birthplace Czechoslovakia; existing birthplace conflict already noted on tree. Not changed.']",
+   "type": "Research"
+  },
+  "N2864": {
+   "attached_to": [
+    {
+     "id": "C1743",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624020,
+   "flags": [],
+   "handle": "10596b6962ba2be30278bd933a54",
+   "html": "<p>Transcription (as written): John Kliment, b. 19 Mar 1900; res. 2 Maribel, Manitowoc Co., WI, Board 2; rel. Joseph Kliment Sr.</p>",
+   "id": "N2864",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): John Kliment, b. 19 Mar 1900; res. 2 Maribel, Manitowoc Co., WI, Board 2; rel. Joseph Kliment Sr.",
+   "type": "Transcript"
+  },
+  "N2865": {
+   "attached_to": [
+    {
+     "id": "C1743",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624020,
+   "flags": [],
+   "handle": "10596b6965d0665f3d36fffdf1f0",
+   "html": "<p>2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of John Kliment I0403, attached on Ancestry to 212815084449 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;Relative &quot;Joseph Kliment Sr.&quot; is not in the bundle (a lead noted in Gramps as parents Joseph Kliment and Frances Kraycarek). Filed on the 17 Dec PM draft-card precedent.&#x27;]</p>",
+   "id": "N2865",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of John Kliment I0403, attached on Ancestry to 212815084449 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['Relative \"Joseph Kliment Sr.\" is not in the bundle (a lead noted in Gramps as parents Joseph Kliment and Frances Kraycarek). Filed on the 17 Dec PM draft-card precedent.']",
+   "type": "Research"
+  },
+  "N2866": {
+   "attached_to": [
+    {
+     "id": "C1744",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624020,
+   "flags": [],
+   "handle": "10596b697c1c133ea225a75af6c",
+   "html": "<p>Transcription (as written): Front: John Kliment, b. 19 Mar 1900 Gibson WI; reg. 14 Feb 1942 Manitowoc WI; emp. Ew Branner; NOK Mrs John Kliment.</p>",
+   "id": "N2866",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Front: John Kliment, b. 19 Mar 1900 Gibson WI; reg. 14 Feb 1942 Manitowoc WI; emp. Ew Branner; NOK Mrs John Kliment.",
+   "type": "Transcript"
+  },
+  "N2867": {
+   "attached_to": [
+    {
+     "id": "C1744",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624021,
+   "flags": [],
+   "handle": "10596b6980d14eb1a6ce03ae48bf",
+   "html": "<p>2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of John Kliment I0403, attached on Ancestry to 212815084449 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.</p>",
+   "id": "N2867",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of John Kliment I0403, attached on Ancestry to 212815084449 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.",
+   "type": "Research"
+  },
+  "N2868": {
+   "attached_to": [
+    {
+     "id": "C1745",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624021,
+   "flags": [],
+   "handle": "10596b6999e197e57e3a6f97ed2",
+   "html": "<p>Transcription (as written): Front: James Jacob Taubr, b. 19 Apr 1902 Chicago IL; reg. 16 Feb 1942; emp. Own Real Estate Business; NOK Mildred R. Taubr.</p>",
+   "id": "N2868",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Front: James Jacob Taubr, b. 19 Apr 1902 Chicago IL; reg. 16 Feb 1942; emp. Own Real Estate Business; NOK Mildred R. Taubr.",
+   "type": "Transcript"
+  },
+  "N2869": {
+   "attached_to": [
+    {
+     "id": "C1745",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624021,
+   "flags": [],
+   "handle": "10596b699ead57d9b19c526631c8",
+   "html": "<p>2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of James J. Taubr I0252, attached on Ancestry to 212806946173 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.<br>Conflicts: [&#x27;New detail, not filed: b. 19 Apr 1902 Chicago IL (tree birth year 1902 only); middle name Jacob. Would refine an existing birth event, left for review.&#x27;]</p>",
+   "id": "N2869",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H083 (18 Dec 2026 11:59 AM extra run (18b)). Draft card of James J. Taubr I0252, attached on Ancestry to 212806946173 as a source only (confirmed in the harvest log/sidecar). Not cited in Gramps: the record ID does not appear in the 18 Dec 2026 site bundle or in the 13-17 Dec PM batches (held and withheld included). Cited on the person.\nConflicts: ['New detail, not filed: b. 19 Apr 1902 Chicago IL (tree birth year 1902 only); middle name Jacob. Would refine an existing birth event, left for review.']",
+   "type": "Research"
+  },
+  "N2870": {
+   "attached_to": [
+    {
+     "id": "C1746",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624022,
+   "flags": [],
+   "handle": "10596b69c0fe11f6ff018dd98c86",
+   "html": "<p>Transcription (as written): In Memoriam. EVERETT-In sad and loving memory of Thomas G. Everett, who died January 12, 1930. &quot;Sad and sudden was the call / Of our dear one loved by all. / We little thought that on that day / He would so soon be called away.&quot; Sadly missed by wife, sons and daughters, Mrs. Ella M. Everett.</p>",
+   "id": "N2870",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): In Memoriam. EVERETT-In sad and loving memory of Thomas G. Everett, who died January 12, 1930. \"Sad and sudden was the call / Of our dear one loved by all. / We little thought that on that day / He would so soon be called away.\" Sadly missed by wife, sons and daughters, Mrs. Ella M. Everett.",
+   "type": "Transcript"
+  },
+  "N2871": {
+   "attached_to": [
+    {
+     "id": "C1746",
+     "type": "citation"
+    }
+   ],
+   "change": 1797624022,
+   "flags": [],
+   "handle": "10596b69c52c396db41e78b7e481",
+   "html": "<p>2026-12-18 (karel): Harvest job H063 (18 Dec 2026 11:59 AM extra run, 18b). Private clipping 212430868 attached on Ancestry to Thomas I0520 (and Ella I0521). Not cited in Gramps: image 1191626051 and clipping 212430868 do not appear in the 18 Dec 2026 bundle or the 13-17 Dec PM batches. Cited on the person. Names only Thomas and his wife Mrs. Ella M. Everett (I0521, deceased); sons and daughters are not named.</p>",
+   "id": "N2871",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-18 (karel): Harvest job H063 (18 Dec 2026 11:59 AM extra run, 18b). Private clipping 212430868 attached on Ancestry to Thomas I0520 (and Ella I0521). Not cited in Gramps: image 1191626051 and clipping 212430868 do not appear in the 18 Dec 2026 bundle or the 13-17 Dec PM batches. Cited on the person. Names only Thomas and his wife Mrs. Ella M. Everett (I0521, deceased); sons and daughters are not named.",
+   "type": "Research"
   }
  },
  "people": {
@@ -191866,8 +195556,10 @@
     "type": "Birth",
     "year": 1927
    },
-   "change": 1793043710,
-   "citations": [],
+   "change": 1797624006,
+   "citations": [
+    "C1722"
+   ],
    "death": {
     "date": {
      "day": 29,
@@ -191901,7 +195593,9 @@
    "families": [
     "F0033"
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "gender": "M",
    "handle": "104ebd54b9c91434f5ebfcddad26",
    "id": "I0183",
@@ -191921,13 +195615,17 @@
    "notes": [],
    "parents": [],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "urls": [],
    "xref": {
@@ -191954,8 +195652,10 @@
     "type": "Birth",
     "year": 1926
    },
-   "change": 1793043734,
-   "citations": [],
+   "change": 1797624005,
+   "citations": [
+    "C1721"
+   ],
    "death": {
     "date": {
      "day": 2,
@@ -191989,7 +195689,9 @@
    "families": [
     "F0031"
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "gender": "M",
    "handle": "104ebd54b9d756af5288f96f0357",
    "id": "I0184",
@@ -192009,13 +195711,17 @@
    "notes": [],
    "parents": [],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "urls": [],
    "xref": {
@@ -194422,8 +198128,10 @@
     "type": "Birth",
     "year": 1909
    },
-   "change": 1793478614,
-   "citations": [],
+   "change": 1797624005,
+   "citations": [
+    "C1720"
+   ],
    "death": {
     "date": {
      "day": 1,
@@ -194528,9 +198236,11 @@
     "type": "Birth",
     "year": 1899
    },
-   "change": 1794885377,
+   "change": 1797624003,
    "citations": [
-    "C1223"
+    "C1223",
+    "C1717",
+    "C1718"
    ],
    "death": {
     "date": {
@@ -197620,8 +201330,11 @@
     "type": "Birth",
     "year": 1900
    },
-   "change": 1793043733,
-   "citations": [],
+   "change": 1797624020,
+   "citations": [
+    "C1741",
+    "C1742"
+   ],
    "death": {
     "date": {
      "day": 26,
@@ -197667,7 +201380,9 @@
    "families": [
     "F0116"
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "gender": "M",
    "handle": "104ebd54c1913b9099b668d7247b",
    "id": "I0251",
@@ -197689,13 +201404,17 @@
     "F0097"
    ],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "urls": [],
    "xref": {
@@ -197722,8 +201441,10 @@
     "type": "Birth",
     "year": 1902
    },
-   "change": 1793043733,
-   "citations": [],
+   "change": 1797624022,
+   "citations": [
+    "C1745"
+   ],
    "death": {
     "date": {
      "day": 14,
@@ -197765,7 +201486,9 @@
    "families": [
     "F0117"
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "gender": "M",
    "handle": "104ebd54c1b6356a5a83a2e316cc",
    "id": "I0252",
@@ -197787,13 +201510,17 @@
     "F0097"
    ],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "urls": [],
    "xref": {
@@ -199058,8 +202785,10 @@
     "type": "Birth",
     "year": 1875
    },
-   "change": 1793043701,
-   "citations": [],
+   "change": 1797624007,
+   "citations": [
+    "C1724"
+   ],
    "death": {
     "date": {
      "day": 14,
@@ -199097,7 +202826,9 @@
    "families": [
     "F0083"
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "gender": "M",
    "handle": "104ebd54c32e2cb97a42e38e88ce",
    "id": "I0268",
@@ -199117,13 +202848,17 @@
    "notes": [],
    "parents": [],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "urls": [],
    "xref": {
@@ -202416,8 +206151,11 @@
     "type": "Birth",
     "year": 1889
    },
-   "change": 1793043711,
-   "citations": [],
+   "change": 1797624011,
+   "citations": [
+    "C1729",
+    "C1730"
+   ],
    "death": {
     "date": {
      "day": null,
@@ -202455,7 +206193,9 @@
    "families": [
     "F0077"
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "gender": "M",
    "handle": "104ebd54c6831e398b2dc5b6d7e3",
    "id": "I0319",
@@ -202475,13 +206215,17 @@
    "notes": [],
    "parents": [],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "urls": [],
    "xref": {
@@ -206621,10 +210365,11 @@
     "type": "Birth",
     "year": 1904
    },
-   "change": 1797537604,
+   "change": 1797624004,
    "citations": [
     "C1206",
-    "C1699"
+    "C1699",
+    "C1719"
    ],
    "death": {
     "date": {
@@ -207404,9 +211149,10 @@
     "type": "Birth",
     "year": 1896
    },
-   "change": 1797192008,
+   "change": 1797624015,
    "citations": [
-    "C1266"
+    "C1266",
+    "C1736"
    ],
    "death": {
     "date": {
@@ -207594,9 +211340,11 @@
     "type": "Birth",
     "year": 1897
    },
-   "change": 1794151809,
+   "change": 1797624017,
    "citations": [
-    "C1275"
+    "C1275",
+    "C1737",
+    "C1738"
    ],
    "death": {
     "date": {
@@ -208129,9 +211877,11 @@
     "type": "Birth",
     "year": 1900
    },
-   "change": 1794236408,
+   "change": 1797624021,
    "citations": [
-    "C1283"
+    "C1283",
+    "C1743",
+    "C1744"
    ],
    "death": {
     "date": {
@@ -208217,9 +211967,11 @@
     "type": "Birth",
     "year": 1886
    },
-   "change": 1795534210,
+   "change": 1797624010,
    "citations": [
-    "C1284"
+    "C1284",
+    "C1727",
+    "C1728"
    ],
    "death": {
     "date": {
@@ -209799,9 +213551,11 @@
     "type": "Birth",
     "year": 1890
    },
-   "change": 1797192021,
+   "change": 1797624013,
    "citations": [
-    "C1319"
+    "C1319",
+    "C1732",
+    "C1733"
    ],
    "death": {
     "date": {
@@ -212159,9 +215913,10 @@
     "type": "Birth",
     "year": 1930
    },
-   "change": 1795389525,
+   "change": 1797624012,
    "citations": [
-    "C1402"
+    "C1402",
+    "C1731"
    ],
    "death": {
     "date": {
@@ -213705,9 +217460,11 @@
     "type": "Birth",
     "year": 1876
    },
-   "change": 1795705210,
+   "change": 1797624023,
    "citations": [
-    "C1518"
+    "C1518",
+    "C1723",
+    "C1746"
    ],
    "death": {
     "date": {
@@ -213985,10 +217742,12 @@
     "type": "Birth",
     "year": 1893
    },
-   "change": 1795793407,
+   "change": 1797624014,
    "citations": [
     "C1521",
-    "C1524"
+    "C1524",
+    "C1734",
+    "C1735"
    ],
    "death": {
     "date": {
@@ -214076,10 +217835,12 @@
     "type": "Birth",
     "year": 1899
    },
-   "change": 1795793408,
+   "change": 1797624018,
    "citations": [
     "C1522",
-    "C1526"
+    "C1526",
+    "C1739",
+    "C1740"
    ],
    "death": {
     "date": {
@@ -214167,10 +217928,12 @@
     "type": "Birth",
     "year": 1882
    },
-   "change": 1797192012,
+   "change": 1797624008,
    "citations": [
     "C1523",
-    "C1527"
+    "C1527",
+    "C1725",
+    "C1726"
    ],
    "death": {
     "date": {
@@ -236684,7 +240447,19 @@
    "citations": [
     "C1700",
     "C1702",
-    "C1707"
+    "C1707",
+    "C1717",
+    "C1723",
+    "C1724",
+    "C1725",
+    "C1727",
+    "C1729",
+    "C1732",
+    "C1734",
+    "C1737",
+    "C1739",
+    "C1741",
+    "C1743"
    ],
    "flags": [
     "agent-proposed"
@@ -236718,7 +240493,10 @@
    "author": "",
    "citations": [
     "C1701",
-    "C1703"
+    "C1703",
+    "C1733",
+    "C1735",
+    "C1736"
    ],
    "flags": [
     "agent-proposed"
@@ -236949,6 +240727,149 @@
     "agent-proposed"
    ],
    "title": "U.S., Pension Numerical Index, 1860-1934 (Fold3, NARA A1158)"
+  },
+  "S0361": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1718",
+    "C1719",
+    "C1720",
+    "C1721",
+    "C1722",
+    "C1738",
+    "C1740",
+    "C1742",
+    "C1744",
+    "C1745"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b66bb0c5970fe3bb87aac70",
+   "id": "S0361",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0001"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., World War II Draft Cards Young Men, 1940-1947"
+  },
+  "S0362": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1726",
+    "C1728",
+    "C1730"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b678f3c4a5105e41beba9cf",
+   "id": "S0362",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0001"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., World War II Draft Registration Cards, 1942 (Fourth Registration)"
+  },
+  "S0363": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1731"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b68064611cb448168a78e6b",
+   "id": "S0363",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0001"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., Korean War Era Draft Registration Cards, 1948-1959 (Fold3 image)"
+  },
+  "S0364": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1746"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10596b69bb8c23ec7537d2a14026",
+   "id": "S0364",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Trenton Evening Times (Trenton, New Jersey)"
   }
  }
 }
