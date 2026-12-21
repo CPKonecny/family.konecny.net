@@ -58958,6 +58958,1189 @@
    ],
    "tier": "record",
    "url": "https://www.newspapers.com/image/826564770/"
+  },
+  "C1780": {
+   "ancestry_record_id": "",
+   "change": 1797883203,
+   "cited_by": [
+    {
+     "id": "I0143",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1930",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2425978,
+    "text": "1930",
+    "year": 1930
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a05e5890d512f66b8cb0389e2",
+   "id": "C1780",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0521"
+    }
+   ],
+   "notes": [
+    "N2938",
+    "N2939"
+   ],
+   "page": "1930 United States Federal Census, Manitowoc, Manitowoc, Wisconsin, ED 0020, sheet 30A, 1031 N 18th St, Frank Konecny (age 5, son of Peter & Annie); Ancestry dbid 6224 record 59082743.",
+   "proposal_file": "2026-12-21_150000_konecny-frank_census-1930.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0368",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6224/records/59082743"
+  },
+  "C1781": {
+   "ancestry_record_id": "",
+   "change": 1797883203,
+   "cited_by": [
+    {
+     "id": "I0143",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1940",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2429630,
+    "text": "1940",
+    "year": 1940
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a05e5a43a4007a2e9f5d82023",
+   "id": "C1781",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0522"
+    }
+   ],
+   "notes": [
+    "N2940",
+    "N2941"
+   ],
+   "page": "1940 United States Federal Census, Manitowoc, Manitowoc, Wisconsin, ED 36-14, sheet 11A, 212 Cleveland Ave, Frank Konecny (age 15, son of widowed mother Anna); Ancestry dbid 2442 record 77108045.",
+   "proposal_file": "2026-12-21_150002_konecny-frank_census-1940.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0314",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2442/records/77108045"
+  },
+  "C1782": {
+   "ancestry_record_id": "",
+   "change": 1797883204,
+   "cited_by": [
+    {
+     "id": "I0146",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1950",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2433283,
+    "text": "1950",
+    "year": 1950
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a05e5c1597e3084ebc97a859d",
+   "id": "C1782",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0523"
+    }
+   ],
+   "notes": [
+    "N2942"
+   ],
+   "page": "1950 U.S. Federal Census, Manitowoc, Manitowoc, Wisconsin, ED 36-27, Roll 3933, p. 11, 1316 Washington St, Anna Konecny (age 57, widowed, head) and daughter Mary (age 26); Ancestry dbid 62308, record 119215645, image 43290879-Wisconsin-147157-0012.",
+   "proposal_file": "2026-12-21_150004_konecny-anna_census-1950.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0351",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/62308/records/119215645"
+  },
+  "C1783": {
+   "ancestry_record_id": "",
+   "change": 1797883205,
+   "cited_by": [
+    {
+     "id": "I0149",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1920",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2422325,
+    "text": "1920",
+    "year": 1920
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a05e5eb7a24df4f0bc84d6059",
+   "id": "C1783",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0524"
+    }
+   ],
+   "notes": [
+    "N2944",
+    "N2945"
+   ],
+   "page": "1920 U.S. Federal Census, Manitowoc, Manitowoc, Wisconsin, ED 110, sheet 6A, Frank Konsony [Konecny], age 24, b. 1896 Bohemia, shipyard welder, imm. 1912, Papers Submitted, spouse Lily; Ancestry dbid 6061, record 27918741, image 4391502_00680.",
+   "proposal_file": "2026-12-21_150006_konecny-frantisek_census-1920.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0374",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6061/records/27918741"
+  },
+  "C1784": {
+   "ancestry_record_id": "",
+   "change": 1797883206,
+   "cited_by": [
+    {
+     "id": "I0149",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1930",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2425978,
+    "text": "1930",
+    "year": 1930
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a05e60b1f2c4d169e5068d278",
+   "id": "C1784",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0525"
+    }
+   ],
+   "notes": [
+    "N2946",
+    "N2947"
+   ],
+   "page": "1930 U.S. Federal Census, Milwaukee, Milwaukee, Wisconsin, ED 0112, sheet 22B, 458 N. 19th St, Frank Konecny (steel-company welder, naturalized, imm. 1913), wife Lillian, children Edward, John, Louis; Ancestry dbid 6224, record 58878843 (Lillian: 58878853), image 4547556_00602.",
+   "proposal_file": "2026-12-21_150008_konecny-frantisek_census-1930.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0368",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6224/records/58878843"
+  },
+  "C1785": {
+   "ancestry_record_id": "",
+   "change": 1797883206,
+   "cited_by": [
+    {
+     "id": "I0149",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1940",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2429630,
+    "text": "1940",
+    "year": 1940
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a05e622062e3495b717f928af",
+   "id": "C1785",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0526"
+    }
+   ],
+   "notes": [
+    "N2948",
+    "N2949"
+   ],
+   "page": "1940 U.S. Federal Census, Manitowoc, Manitowoc, Wisconsin, ED 36-26, sheet 7A, 1842 Rankin St, Frank Konecny (welder, owned home $3,500, income $2,100) and wife Lillian; Ancestry dbid 2442, record 77141760 (Lillian: 77141762), image M-T0627-04494-00882.",
+   "proposal_file": "2026-12-21_150010_konecny-frantisek_census-1940.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0314",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2442/records/77141760"
+  },
+  "C1786": {
+   "ancestry_record_id": "",
+   "change": 1797883207,
+   "cited_by": [
+    {
+     "id": "I0238",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1920",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2422325,
+    "text": "1920",
+    "year": 1920
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a05e6383c24b4bd443d0edba8",
+   "id": "C1786",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0527"
+    }
+   ],
+   "notes": [
+    "N2950",
+    "N2951"
+   ],
+   "page": "1920 U.S. Federal Census, Manitowoc, Manitowoc, Wisconsin, ED 110, sheet 6B (continuation of Frank Konecny household from sheet 6A), Lily Konsony [Konecny]; Ancestry dbid 6061, record 27918742, image 4391502_00681.",
+   "proposal_file": "2026-12-21_150012_wacek-lillian_census-1920.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0374",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6061/records/27918742"
+  },
+  "C1787": {
+   "ancestry_record_id": "",
+   "change": 1797888962,
+   "cited_by": [
+    {
+     "id": "E1795",
+     "type": "event"
+    },
+    {
+     "id": "E1796",
+     "type": "event"
+    },
+    {
+     "id": "I0531",
+     "type": "person"
+    }
+   ],
+   "confidence": 4,
+   "date": {
+    "day": 15,
+    "iso": "1772-04-15",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2368375,
+    "text": "15 April 1772",
+    "year": 1772
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0954512f100af9e5e2a027a7",
+   "id": "C1787",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0528"
+    }
+   ],
+   "notes": [
+    "N2952",
+    "N2953"
+   ],
+   "page": "snímek 1160-z, left page, p.224, death of Franciscus Tauber faber, 15 Apr 1772, Mostiště",
+   "proposal_file": "2026-12-13_150110_tauber-frantisek-smith_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0375",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.portafontium.eu/iipimage/30067790/radnice-ro-04_1160-z"
+  },
+  "C1788": {
+   "ancestry_record_id": "",
+   "change": 1797888963,
+   "cited_by": [
+    {
+     "id": "I0532",
+     "type": "person"
+    }
+   ],
+   "confidence": 4,
+   "date": {
+    "day": 12,
+    "iso": "1758-11-12",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2363472,
+    "text": "12 November 1758",
+    "year": 1758
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a09548c923e2aef5f25475701",
+   "id": "C1788",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0529"
+    }
+   ],
+   "notes": [
+    "N2954",
+    "N2955"
+   ],
+   "page": "snímek 0221-o, left page, p.34, marriage of Franciscus Tauber (widower) x Margaretha, 12 Nov 1758, Mostiště",
+   "proposal_file": "2026-12-13_150112_margaretha_wife-of-frantisek-tauber_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0376",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.portafontium.eu/iipimage/30067792/radnice-ro-06_0221-o"
+  },
+  "C1789": {
+   "ancestry_record_id": "",
+   "change": 1797888964,
+   "cited_by": [
+    {
+     "id": "E1797",
+     "type": "event"
+    },
+    {
+     "id": "E1798",
+     "type": "event"
+    },
+    {
+     "id": "I0533",
+     "type": "person"
+    }
+   ],
+   "confidence": 4,
+   "date": {
+    "day": 29,
+    "iso": "1769-01-29",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2367203,
+    "text": "29 January 1769",
+    "year": 1769
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0954bb6ed700bff075a7472",
+   "id": "C1789",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0530"
+    }
+   ],
+   "notes": [
+    "N2956",
+    "N2957"
+   ],
+   "page": "snímek 0800-z, right page, p.153, death of Maria, daughter of Franciscus Tauber of Mostiště, 29 Jan 1769",
+   "proposal_file": "2026-12-13_150116_tauber-maria_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0375",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.portafontium.eu/iipimage/30067790/radnice-ro-04_0800-z"
+  },
+  "C1790": {
+   "ancestry_record_id": "",
+   "change": 1797888966,
+   "cited_by": [
+    {
+     "id": "E1799",
+     "type": "event"
+    },
+    {
+     "id": "E1800",
+     "type": "event"
+    },
+    {
+     "id": "I0534",
+     "type": "person"
+    }
+   ],
+   "confidence": 4,
+   "date": {
+    "day": 27,
+    "iso": "1740-01-27",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2356608,
+    "text": "27 January 1740",
+    "year": 1740
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0954f53648a772403232ad66",
+   "id": "C1790",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0531"
+    }
+   ],
+   "notes": [
+    "N2958",
+    "N2959"
+   ],
+   "page": "snímek 1730-z, left page, January 1740, death of Catharina, infant daughter of Franciscus Taubr of Mostiště",
+   "proposal_file": "2026-12-14_150014_tauber-catharina_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0377",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.portafontium.eu/iipimage/30067788/radnice-ro-02_1730-z"
+  },
+  "C1791": {
+   "ancestry_record_id": "",
+   "change": 1797888968,
+   "cited_by": [
+    {
+     "id": "E1801",
+     "type": "event"
+    },
+    {
+     "id": "E1802",
+     "type": "event"
+    },
+    {
+     "id": "I0535",
+     "type": "person"
+    }
+   ],
+   "confidence": 4,
+   "date": {
+    "day": 15,
+    "iso": "1742-08-15",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2357539,
+    "text": "15 August 1742",
+    "year": 1742
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a09553abf60a995b39a5e8ca9",
+   "id": "C1791",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0532"
+    }
+   ],
+   "notes": [
+    "N2960",
+    "N2961"
+   ],
+   "page": "snímek 1830-z, right page, 15 Aug 1742, death of Joannes, infant son of Franciscus Tauber of Mostiště; year from the 'Anno Domini 1742' heading on 1800-z L",
+   "proposal_file": "2026-12-14_150018_tauber-joannes_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0377",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.portafontium.eu/iipimage/30067788/radnice-ro-02_1830-z"
+  },
+  "C1792": {
+   "ancestry_record_id": "",
+   "change": 1797888969,
+   "cited_by": [
+    {
+     "id": "E1803",
+     "type": "event"
+    },
+    {
+     "id": "E1804",
+     "type": "event"
+    },
+    {
+     "id": "I0536",
+     "type": "person"
+    }
+   ],
+   "confidence": 4,
+   "date": {
+    "day": 27,
+    "iso": "1756-04-27",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2362543,
+    "text": "27 April 1756",
+    "year": 1756
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0955739c50b680faa738936e",
+   "id": "C1792",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0533"
+    }
+   ],
+   "notes": [
+    "N2962",
+    "N2963"
+   ],
+   "page": "snímek 0280-z, right page, p.49, 27 Apr 1756, death of Anna, wife of Franciscus Tauber, Mostiště; year from the 'Anno Domini 1756' heading on 0270-z R p.47",
+   "proposal_file": "2026-12-15_150042_tauber-anna_wife-of-frantisek_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0375",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.portafontium.eu/iipimage/30067790/radnice-ro-04_0280-z"
+  },
+  "C1793": {
+   "ancestry_record_id": "1865672268",
+   "change": 1797888971,
+   "cited_by": [
+    {
+     "id": "F0176",
+     "type": "family"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 1,
+    "iso": "1954-11-01",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2435048,
+    "text": "1 November 1954",
+    "year": 1954
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0955b0d0453e7323cab014c3",
+   "id": "C1793",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0534"
+    }
+   ],
+   "notes": [
+    "N2964",
+    "N2965"
+   ],
+   "page": "Mon 1 Nov 1954, p. 3, Albert Lea, Minnesota, \"Ervin Hansen, Life Resident Of City, Dies\"; Newspapers.com image 1025684049; Ancestry Obituary Index record 1865672268",
+   "proposal_file": "2026-12-07_123000_hansen-ervin_link-f0176.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0315",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025684049/?article=1b1512e1-f655-4589-ab4b-f19e6f271332"
+  },
+  "C1794": {
+   "ancestry_record_id": "",
+   "change": 1797888972,
+   "cited_by": [
+    {
+     "id": "I0388",
+     "type": "person"
+    }
+   ],
+   "confidence": 4,
+   "date": {
+    "day": null,
+    "iso": "1810-07",
+    "modifier": null,
+    "month": 7,
+    "quality": null,
+    "sort": 2382330,
+    "text": "July 1810",
+    "year": 1810
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0955e17e2d4fd9cb84500f7c",
+   "id": "C1794",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0535"
+    }
+   ],
+   "notes": [
+    "N2966",
+    "N2967"
+   ],
+   "page": "snímek 0510-n, right page, July 1810 baptism of Anna, daughter of Jiří Taubr, smith of Mostiště, and Josefa Kebrlová",
+   "proposal_file": "2026-12-13_150108_josefa_surname-kebrlova.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0378",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.portafontium.eu/iipimage/30067794/radnice-ro-08_0510-n"
+  },
+  "C1795": {
+   "ancestry_record_id": "",
+   "change": 1797888973,
+   "cited_by": [
+    {
+     "id": "E1805",
+     "type": "event"
+    }
+   ],
+   "confidence": 4,
+   "date": {
+    "day": 12,
+    "iso": "1758-11-12",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2363472,
+    "text": "12 November 1758",
+    "year": 1758
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a09560c1a46c0883e7543b948",
+   "id": "C1795",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0536"
+    }
+   ],
+   "notes": [
+    "N2968",
+    "N2969"
+   ],
+   "page": "snímek 0221-o, left page, p.34, marriage of Franciscus Tauber (widower) x Margaretha, 12 Nov 1758, Mostiště",
+   "proposal_file": "2026-12-13_150114_tauber-frantisek_x_margaretha_marriage-1758.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0376",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.portafontium.eu/iipimage/30067792/radnice-ro-06_0221-o"
+  },
+  "C1796": {
+   "ancestry_record_id": "",
+   "change": 1797888974,
+   "cited_by": [
+    {
+     "id": "E1806",
+     "type": "event"
+    }
+   ],
+   "confidence": 4,
+   "date": {
+    "day": 29,
+    "iso": "1769-01-29",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2367203,
+    "text": "29 January 1769",
+    "year": 1769
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a095633a859cccb6a7c1e324d",
+   "id": "C1796",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0537"
+    }
+   ],
+   "notes": [
+    "N2970",
+    "N2971"
+   ],
+   "page": "snímek 0800-z, right page, p.153, death of Maria, daughter of Franciscus Tauber of Mostiště, 29 Jan 1769",
+   "proposal_file": "2026-12-13_150118_tauber-maria_burial-1769.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0375",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.portafontium.eu/iipimage/30067790/radnice-ro-04_0800-z"
+  },
+  "C1797": {
+   "ancestry_record_id": "",
+   "change": 1797888975,
+   "cited_by": [
+    {
+     "id": "E1807",
+     "type": "event"
+    }
+   ],
+   "confidence": 4,
+   "date": {
+    "day": 27,
+    "iso": "1740-01-27",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2356608,
+    "text": "27 January 1740",
+    "year": 1740
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a09565c3a2162654d4cf37081",
+   "id": "C1797",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0538"
+    }
+   ],
+   "notes": [
+    "N2972",
+    "N2973"
+   ],
+   "page": "snímek 1730-z, left page, January 1740, death of Catharina, infant daughter of Franciscus Taubr of Mostiště",
+   "proposal_file": "2026-12-14_150016_tauber-catharina_burial-1740.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0377",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.portafontium.eu/iipimage/30067788/radnice-ro-02_1730-z"
+  },
+  "C1798": {
+   "ancestry_record_id": "",
+   "change": 1797888976,
+   "cited_by": [
+    {
+     "id": "E1808",
+     "type": "event"
+    }
+   ],
+   "confidence": 4,
+   "date": {
+    "day": 15,
+    "iso": "1742-08-15",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2357539,
+    "text": "15 August 1742",
+    "year": 1742
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0956875b47b32692f06be209",
+   "id": "C1798",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0539"
+    }
+   ],
+   "notes": [
+    "N2974",
+    "N2975"
+   ],
+   "page": "snímek 1830-z, right page, 15 Aug 1742, death of Joannes, infant son of Franciscus Tauber of Mostiště; year from the 'Anno Domini 1742' heading on 1800-z L",
+   "proposal_file": "2026-12-14_150020_tauber-joannes_burial-1742.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0377",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.portafontium.eu/iipimage/30067788/radnice-ro-02_1830-z"
+  },
+  "C1799": {
+   "ancestry_record_id": "",
+   "change": 1797888977,
+   "cited_by": [
+    {
+     "id": "E1809",
+     "type": "event"
+    }
+   ],
+   "confidence": 4,
+   "date": {
+    "day": 27,
+    "iso": "1756-04-27",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2362543,
+    "text": "27 April 1756",
+    "year": 1756
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0956b329149d31ba1cdeb784",
+   "id": "C1799",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0540"
+    }
+   ],
+   "notes": [
+    "N2976",
+    "N2977"
+   ],
+   "page": "snímek 0280-z, right page, p.49, 27 Apr 1756, death of Anna, wife of Franciscus Tauber, Mostiště; year from the 'Anno Domini 1756' heading on 0270-z R p.47",
+   "proposal_file": "2026-12-15_150044_tauber-anna_burial-1756.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0375",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.portafontium.eu/iipimage/30067790/radnice-ro-04_0280-z"
+  },
+  "C1800": {
+   "ancestry_record_id": "",
+   "change": 1797888978,
+   "cited_by": [
+    {
+     "id": "I0532",
+     "type": "person"
+    }
+   ],
+   "confidence": 4,
+   "date": {
+    "day": 12,
+    "iso": "1758-11-12",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2363472,
+    "text": "12 November 1758",
+    "year": 1758
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0956d98f2dd5cb4efc2b4a21",
+   "id": "C1800",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0541"
+    }
+   ],
+   "notes": [
+    "N2978",
+    "N2979"
+   ],
+   "page": "snímek 0221-o, left page, p.34, marriage of Franciscus Tauber (widower, smith) x Margaretha, daughter of Joseph Philipp{?}, 12 Nov 1758, Mostiště; year heading 'Anno 1758' on 0211-o L p.32",
+   "proposal_file": "2026-12-15_150046_margaretha_surname-philipova.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0376",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.portafontium.eu/iipimage/30067792/radnice-ro-06_0221-o"
+  },
+  "C1801": {
+   "ancestry_record_id": "",
+   "change": 1797888980,
+   "cited_by": [
+    {
+     "id": "I0233",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 13,
+    "iso": "1944-11-13",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2431408,
+    "text": "13 November 1944",
+    "year": 1944
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a095709e74c06173ba7d7d6df",
+   "id": "C1801",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0542"
+    }
+   ],
+   "notes": [
+    "N2981",
+    "N2982"
+   ],
+   "page": "Ancestry.com, U.S., World War II Draft Cards Young Men, 1940-1947; NARA St. Louis, Draft Registration Cards for Wisconsin, RG 147, Box 376 (Ancestry dbid 2238, rec 198658248); image 44047_09_00030-01021.jpg (front & back)",
+   "proposal_file": "2026-12-19_150036_konecny-william_wwii-draft-1944.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0361",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2238/records/198658248"
   }
  },
  "events": {
@@ -116014,6 +117197,651 @@
     "agent-proposed"
    ],
    "type": "Occupation"
+  },
+  "E1795": {
+   "attributes": [],
+   "change": 1797888962,
+   "citations": [
+    "C1787"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1703",
+    "modifier": null,
+    "month": null,
+    "quality": "estimated",
+    "sort": 2343068,
+    "text": "estimated 1703",
+    "year": 1703
+   },
+   "description": "Estimated from age 69 at death on 15 Apr 1772 (age stated by the priest, not a birth record).",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a095457b52ce5d787a80a1928",
+   "id": "E1795",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0531",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Birth"
+  },
+  "E1796": {
+   "attributes": [],
+   "change": 1797888962,
+   "citations": [
+    "C1787"
+   ],
+   "date": {
+    "day": 15,
+    "iso": "1772-04-15",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2368375,
+    "text": "15 April 1772",
+    "year": 1772
+   },
+   "description": "\"Franciscus Tauber faber\", Mostiště house 9, age 69; buried at the Chomle chapel ('Ad Capellam Chomlensem'); burial day not given.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a09545f6256dfb9fc83319d5a",
+   "id": "E1796",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0531",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0177",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
+  },
+  "E1797": {
+   "attributes": [],
+   "change": 1797888965,
+   "citations": [
+    "C1789"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1767",
+    "modifier": null,
+    "month": null,
+    "quality": "estimated",
+    "sort": 2366444,
+    "text": "estimated 1767",
+    "year": 1767
+   },
+   "description": "Estimated from age 2 at death on 29 Jan 1769.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0954c1836801d651f8721e4b",
+   "id": "E1797",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0533",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0177",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Birth"
+  },
+  "E1798": {
+   "attributes": [],
+   "change": 1797888965,
+   "citations": [
+    "C1789"
+   ],
+   "date": {
+    "day": 29,
+    "iso": "1769-01-29",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2367203,
+    "text": "29 January 1769",
+    "year": 1769
+   },
+   "description": "\"obiit infans nomine Maria filia Francisci Tauber ex pago Mostice aetatis suae duorum Annorum\"",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0954c7bd7b1016d020c1bde5",
+   "id": "E1798",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0533",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0177",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
+  },
+  "E1799": {
+   "attributes": [],
+   "change": 1797888966,
+   "citations": [
+    "C1790"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1737",
+    "modifier": null,
+    "month": null,
+    "quality": "estimated",
+    "sort": 2355487,
+    "text": "estimated 1737",
+    "year": 1737
+   },
+   "description": "Estimated from age 2½ at death in January 1740.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0954fca793422cec1fe3407",
+   "id": "E1799",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0534",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0177",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Birth"
+  },
+  "E1800": {
+   "attributes": [],
+   "change": 1797888966,
+   "citations": [
+    "C1790"
+   ],
+   "date": {
+    "day": 27,
+    "iso": "1740-01-27",
+    "modifier": "about",
+    "month": 1,
+    "quality": null,
+    "sort": 2356608,
+    "text": "about 27 January 1740",
+    "year": 1740
+   },
+   "description": "\"Catharina infans filia Francisci Taubr\"; margin \"Z Mostiště 27 Januar obyt Catharina aet. 2½ Ann.\" Day 27 probable (NEEDS REVIEW).",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a095506473c598beda929ddb1",
+   "id": "E1800",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0534",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0177",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
+  },
+  "E1801": {
+   "attributes": [],
+   "change": 1797888968,
+   "citations": [
+    "C1791"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1742-02",
+    "modifier": null,
+    "month": 2,
+    "quality": "estimated",
+    "sort": 2357344,
+    "text": "estimated February 1742",
+    "year": 1742
+   },
+   "description": "Estimated from age 6 months at death on 15 Aug 1742.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a09554158d4380554fe689f0",
+   "id": "E1801",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0535",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0177",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Birth"
+  },
+  "E1802": {
+   "attributes": [],
+   "change": 1797888968,
+   "citations": [
+    "C1791"
+   ],
+   "date": {
+    "day": 15,
+    "iso": "1742-08-15",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2357539,
+    "text": "15 August 1742",
+    "year": 1742
+   },
+   "description": "\"15a Augusti obiit in Domino Joannes infans filius Francisci Tauber\"; margin \"aet. 6 Mens.\"",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0955486021bac6f92a04954b",
+   "id": "E1802",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0535",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0177",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
+  },
+  "E1803": {
+   "attributes": [],
+   "change": 1797888969,
+   "citations": [
+    "C1792"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1726",
+    "modifier": null,
+    "month": null,
+    "quality": "estimated",
+    "sort": 2351469,
+    "text": "estimated 1726",
+    "year": 1726
+   },
+   "description": "Estimated from age 30 at death on 27 Apr 1756.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0955793f37a12ee32da16c29",
+   "id": "E1803",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0536",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Birth"
+  },
+  "E1804": {
+   "attributes": [],
+   "change": 1797888969,
+   "citations": [
+    "C1792"
+   ],
+   "date": {
+    "day": 27,
+    "iso": "1756-04-27",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2362543,
+    "text": "27 April 1756",
+    "year": 1756
+   },
+   "description": "\"Anna uxor Francisci Tauber … die 27 Aprilis pie in Domino obijt\"; margin \"Obijt Anna aet. 30 Annor\".",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a095581b4210ae9fce7f4c590",
+   "id": "E1804",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0536",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0177",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
+  },
+  "E1805": {
+   "attributes": [],
+   "change": 1797888973,
+   "citations": [
+    "C1795"
+   ],
+   "date": {
+    "day": 12,
+    "iso": "1758-11-12",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2363472,
+    "text": "12 November 1758",
+    "year": 1758
+   },
+   "description": "Church marriage, Radnice parish. Groom Franciscus Tauber, widower; bride Margaretha, daughter of Joseph Philip… (bride's surname NEEDS REVIEW).",
+   "families": [
+    {
+     "family": "F0232",
+     "role": "Family"
+    }
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a095613364e5a8c65f43986e2",
+   "id": "E1805",
+   "media": [],
+   "notes": [],
+   "participants": [],
+   "place": "P0177",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Marriage"
+  },
+  "E1806": {
+   "attributes": [],
+   "change": 1797888974,
+   "citations": [
+    "C1796"
+   ],
+   "date": {
+    "day": 30,
+    "iso": "1769-01-30",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2367204,
+    "text": "30 January 1769",
+    "year": 1769
+   },
+   "description": "\"cujus corpus 30 hujus … sepultum fuit\"; burial place not stated in the entry.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a09563ace3c45042627f639d8",
+   "id": "E1806",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0533",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Burial"
+  },
+  "E1807": {
+   "attributes": [],
+   "change": 1797888975,
+   "citations": [
+    "C1797"
+   ],
+   "date": {
+    "day": 28,
+    "iso": "1740-01-28",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2356609,
+    "text": "28 January 1740",
+    "year": 1740
+   },
+   "description": "\"et 28 hujus ad Capellam publicam S. Margarethae V. et M … in pago Chomle … sepulta est\".",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a095669c46c22454fa8dda170",
+   "id": "E1807",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0534",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0384",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Burial"
+  },
+  "E1808": {
+   "attributes": [],
+   "change": 1797888976,
+   "citations": [
+    "C1798"
+   ],
+   "date": {
+    "day": 16,
+    "iso": "1742-08-16",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2357540,
+    "text": "16 August 1742",
+    "year": 1742
+   },
+   "description": "\"et 16a hujus ad Capellam publicam S. Margarethae V. et M in Chomle … sepultus est\".",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0956908f1ad3dfd1ceff18f",
+   "id": "E1808",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0535",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0384",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Burial"
+  },
+  "E1809": {
+   "attributes": [],
+   "change": 1797888978,
+   "citations": [
+    "C1799"
+   ],
+   "date": {
+    "day": 28,
+    "iso": "1756-04-28",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2362544,
+    "text": "28 April 1756",
+    "year": 1756
+   },
+   "description": "\"et 28a hujus ad capellam publicam S. Margarethae V. et M. in Chomle … sepulta est.\"",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0956b971613f3b246acfba34",
+   "id": "E1809",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0536",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0384",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Burial"
   }
  },
  "families": {
@@ -122064,17 +123892,21 @@
   },
   "F0176": {
    "attributes": [],
-   "change": 1794409206,
+   "change": 1797888971,
    "children": [
     {
      "ref": "I0409"
     },
     {
      "ref": "I0410"
+    },
+    {
+     "ref": "I0352"
     }
    ],
    "citations": [
-    "C1300"
+    "C1300",
+    "C1793"
    ],
    "events": [
     {
@@ -123631,6 +125463,118 @@
    "id": "F0231",
    "media": [],
    "mother": "I0514",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Married"
+  },
+  "F0232": {
+   "attributes": [],
+   "change": 1797888974,
+   "children": [
+    {
+     "ref": "I0533"
+    }
+   ],
+   "citations": [],
+   "events": [
+    {
+     "ref": "E1805",
+     "role": "Family"
+    }
+   ],
+   "father": "I0531",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a09549c9369ad722b23bc08f2",
+   "id": "F0232",
+   "marriage": {
+    "date": {
+     "day": 12,
+     "iso": "1758-11-12",
+     "modifier": null,
+     "month": 11,
+     "quality": null,
+     "sort": 2363472,
+     "text": "12 November 1758",
+     "year": 1758
+    },
+    "event": "E1805",
+    "place": "P0177",
+    "year": 1758
+   },
+   "media": [],
+   "mother": "I0532",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Married"
+  },
+  "F0233": {
+   "attributes": [],
+   "change": 1797888969,
+   "children": [
+    {
+     "ref": "I0534"
+    },
+    {
+     "ref": "I0535"
+    }
+   ],
+   "citations": [],
+   "events": [],
+   "father": "I0531",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a095515f0727436a302985a36",
+   "id": "F0233",
+   "media": [],
+   "mother": null,
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Unknown"
+  },
+  "F0234": {
+   "attributes": [],
+   "change": 1797888970,
+   "children": [],
+   "citations": [],
+   "events": [],
+   "father": "I0531",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a09559478275465eff68eed10",
+   "id": "F0234",
+   "media": [],
+   "mother": "I0536",
    "notes": [],
    "provenance": [
     "agent-karel",
@@ -141015,6 +142959,732 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0521": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1780",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-21_150000_konecny-frank_census-1930.jpg"
+   },
+   "checksum": "29c279aeef3b44048609fd2e5a47ba69",
+   "citations": [],
+   "date": null,
+   "desc": "1930 United States Federal Census — 1930 United States Federal Census, Manitowoc, Manitowoc, Wisconsin, ED 0020, sheet 30A, 1031 N 18th St, Frank Konecny (age 5, son of Peter & Annie); Ancestry dbid 6224 record 59082743.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a05e5824d311c28741b8dcbc9",
+   "id": "O0521",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0521",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0522": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1781",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-21_150002_konecny-frank_census-1940.jpg"
+   },
+   "checksum": "ab48dcda70c6dc5924823ee74dfc8433",
+   "citations": [],
+   "date": null,
+   "desc": "1940 United States Federal Census — 1940 United States Federal Census, Manitowoc, Manitowoc, Wisconsin, ED 36-14, sheet 11A, 212 Cleveland Ave, Frank Konecny (age 15, son of widowed mother Anna); Ancestry dbid 2442 record 77108045.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a05e59b693bdc61db901ceb73",
+   "id": "O0522",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0522",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0523": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1782",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-21_150004_konecny-anna_census-1950.jpg"
+   },
+   "checksum": "d4de420613dbf6c1220eb93270c2d80e",
+   "citations": [],
+   "date": null,
+   "desc": "1950 United States Federal Census — 1950 U.S. Federal Census, Manitowoc, Manitowoc, Wisconsin, ED 36-27, Roll 3933, p. 11, 1316 Washington St, Anna Konecny (age 57, widowed, head) and daughter Mary (age 26); Ancestry dbid 62308, record 119215645, image 43290879-Wisconsin-147157-0012.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a05e5b6d740fa1b686a1d6951",
+   "id": "O0523",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0523",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0524": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1783",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-21_150006_konecny-frantisek_census-1920.jpg"
+   },
+   "checksum": "5e2eae7f87355ffb5de7c3549b70662d",
+   "citations": [],
+   "date": null,
+   "desc": "1920 United States Federal Census — 1920 U.S. Federal Census, Manitowoc, Manitowoc, Wisconsin, ED 110, sheet 6A, Frank Konsony [Konecny], age 24, b. 1896 Bohemia, shipyard welder, imm. 1912, Papers Submitted, spouse Lily; Ancestry dbid 6061, record 27918741, image 4391502_00680.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a05e5e1bd1495ea36a0eec2a9",
+   "id": "O0524",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0524",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0525": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1784",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-21_150008_konecny-frantisek_census-1930.jpg"
+   },
+   "checksum": "6bdd4dc13033df7ec6978d5bd09796fa",
+   "citations": [],
+   "date": null,
+   "desc": "1930 United States Federal Census — 1930 U.S. Federal Census, Milwaukee, Milwaukee, Wisconsin, ED 0112, sheet 22B, 458 N. 19th St, Frank Konecny (steel-company welder, naturalized, imm. 1913), wife Lillian, children Edward, John, Louis; Ancestry dbid 6224, record 58878843 (Lillian: 58878853), image 4547556_00602.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a05e6042d4ade37894dadc523",
+   "id": "O0525",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0525",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0526": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1785",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-21_150010_konecny-frantisek_census-1940.jpg"
+   },
+   "checksum": "cc514fbe9772668c766d68db80056804",
+   "citations": [],
+   "date": null,
+   "desc": "1940 United States Federal Census — 1940 U.S. Federal Census, Manitowoc, Manitowoc, Wisconsin, ED 36-26, sheet 7A, 1842 Rankin St, Frank Konecny (welder, owned home $3,500, income $2,100) and wife Lillian; Ancestry dbid 2442, record 77141760 (Lillian: 77141762), image M-T0627-04494-00882.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a05e61b6e49594a1d7f523d66",
+   "id": "O0526",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0526",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0527": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1786",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-21_150012_wacek-lillian_census-1920.jpg"
+   },
+   "checksum": "d74b73579fe9e391bfad57c9c03ec6fc",
+   "citations": [],
+   "date": null,
+   "desc": "1920 United States Federal Census — 1920 U.S. Federal Census, Manitowoc, Manitowoc, Wisconsin, ED 110, sheet 6B (continuation of Frank Konecny household from sheet 6A), Lily Konsony [Konecny]; Ancestry dbid 6061, record 27918742, image 4391502_00681.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a05e6316b6d677b1718111d79",
+   "id": "O0527",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0527",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0528": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1787",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-13_150110_tauber-frantisek-smith_add-person.jpg"
+   },
+   "checksum": "a1352195ede82a968fc36cf5c7a79226",
+   "citations": [],
+   "date": null,
+   "desc": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO04 deaths, vol 30067790 — snímek 1160-z, left page, p.224, death of Franciscus Tauber faber, 15 Apr 1772, Mostiště",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a095449373870e1bb0b83fcab",
+   "id": "O0528",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0528",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0529": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1788",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-13_150112_margaretha_wife-of-frantisek-tauber_add-person.jpg"
+   },
+   "checksum": "b59f34b200325f0897537623bf8f4f7c",
+   "citations": [],
+   "date": null,
+   "desc": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO06 marriages, vol 30067792 — snímek 0221-o, left page, p.34, marriage of Franciscus Tauber (widower) x Margaretha, 12 Nov 1758, Mostiště",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a09548248b8730d61fbd88ab",
+   "id": "O0529",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0529",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0530": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1789",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-13_150116_tauber-maria_add-person.jpg"
+   },
+   "checksum": "c96f4c9cdb1d726d958a807ce026db95",
+   "citations": [],
+   "date": null,
+   "desc": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO04 deaths, vol 30067790 — snímek 0800-z, right page, p.153, death of Maria, daughter of Franciscus Tauber of Mostiště, 29 Jan 1769",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0954b1941e1476512f2705d5",
+   "id": "O0530",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0530",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0531": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1790",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150014_tauber-catharina_add-person.jpg"
+   },
+   "checksum": "50ce117d17eee763baa417d25489d0fa",
+   "citations": [],
+   "date": null,
+   "desc": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO02 deaths, vol 30067788 — snímek 1730-z, left page, January 1740, death of Catharina, infant daughter of Franciscus Taubr of Mostiště",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0954ec25347f7f405583c368",
+   "id": "O0531",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0531",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0532": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1791",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150018_tauber-joannes_add-person.jpg"
+   },
+   "checksum": "4d2362fef807b3b95dbd15795ad0a863",
+   "citations": [],
+   "date": null,
+   "desc": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO02 deaths, vol 30067788 — snímek 1830-z, right page, 15 Aug 1742, death of Joannes, infant son of Franciscus Tauber of Mostiště; year from the 'Anno Domini 1742' heading on 1800-z L",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a095530a959aa671ece31306b",
+   "id": "O0532",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0532",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0533": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1792",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150042_tauber-anna_wife-of-frantisek_add-person.jpg"
+   },
+   "checksum": "e35f52f73ebf33a09603ba4a177fc57f",
+   "citations": [],
+   "date": null,
+   "desc": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO04 deaths, vol 30067790 — snímek 0280-z, right page, p.49, 27 Apr 1756, death of Anna, wife of Franciscus Tauber, Mostiště; year from the 'Anno Domini 1756' heading on 0270-z R p.47",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a09556a1463fcdd4e3d73189d",
+   "id": "O0533",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0533",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0534": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1793",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-07_123000_hansen-ervin_link-f0176.jpg"
+   },
+   "checksum": "3406bd772961b5eebb2ec4cffbad17a6",
+   "citations": [],
+   "date": null,
+   "desc": "The Evening Tribune (Albert Lea) — Mon 1 Nov 1954, p. 3, Albert Lea, Minnesota, \"Ervin Hansen, Life Resident Of City, Dies\"; Newspapers.com image 1025684049; Ancestry Obituary Index record 1865672268",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0955a7f12189a18d934f5bda",
+   "id": "O0534",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0534",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0535": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1794",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-13_150108_josefa_surname-kebrlova.jpg"
+   },
+   "checksum": "aa4a1fd34438210e4427fbfbd19266c7",
+   "citations": [],
+   "date": null,
+   "desc": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO08 baptisms, vol 30067794 — snímek 0510-n, right page, July 1810 baptism of Anna, daughter of Jiří Taubr, smith of Mostiště, and Josefa Kebrlová",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0955d7596cab2b0b0308ab88",
+   "id": "O0535",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0535",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0536": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1795",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-13_150114_tauber-frantisek_x_margaretha_marriage-1758.jpg"
+   },
+   "checksum": "b59f34b200325f0897537623bf8f4f7c",
+   "citations": [],
+   "date": null,
+   "desc": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO06 marriages, vol 30067792 — snímek 0221-o, left page, p.34, marriage of Franciscus Tauber (widower) x Margaretha, 12 Nov 1758, Mostiště",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0956041448ac72911efed427",
+   "id": "O0536",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0536",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0537": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1796",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-13_150118_tauber-maria_burial-1769.jpg"
+   },
+   "checksum": "c96f4c9cdb1d726d958a807ce026db95",
+   "citations": [],
+   "date": null,
+   "desc": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO04 deaths, vol 30067790 — snímek 0800-z, right page, p.153, death of Maria, daughter of Franciscus Tauber of Mostiště, 29 Jan 1769",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a09562b8b4b84806c92dcaa62",
+   "id": "O0537",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0537",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0538": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1797",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150016_tauber-catharina_burial-1740.jpg"
+   },
+   "checksum": "50ce117d17eee763baa417d25489d0fa",
+   "citations": [],
+   "date": null,
+   "desc": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO02 deaths, vol 30067788 — snímek 1730-z, left page, January 1740, death of Catharina, infant daughter of Franciscus Taubr of Mostiště",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a095651df3f67720e011d8d35",
+   "id": "O0538",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0538",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0539": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1798",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-14_150020_tauber-joannes_burial-1742.jpg"
+   },
+   "checksum": "4d2362fef807b3b95dbd15795ad0a863",
+   "citations": [],
+   "date": null,
+   "desc": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO02 deaths, vol 30067788 — snímek 1830-z, right page, 15 Aug 1742, death of Joannes, infant son of Franciscus Tauber of Mostiště; year from the 'Anno Domini 1742' heading on 1800-z L",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a09567f3744c83fbddfb029ce",
+   "id": "O0539",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0539",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0540": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1799",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150044_tauber-anna_burial-1756.jpg"
+   },
+   "checksum": "e35f52f73ebf33a09603ba4a177fc57f",
+   "citations": [],
+   "date": null,
+   "desc": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO04 deaths, vol 30067790 — snímek 0280-z, right page, p.49, 27 Apr 1756, death of Anna, wife of Franciscus Tauber, Mostiště; year from the 'Anno Domini 1756' heading on 0270-z R p.47",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0956a9b3160b48959d3f23d2",
+   "id": "O0540",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0540",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0541": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1800",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-15_150046_margaretha_surname-philipova.jpg"
+   },
+   "checksum": "22b57e3b4792d74ef8bef469e0ede242",
+   "citations": [],
+   "date": null,
+   "desc": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO06 marriages, vol 30067792 — snímek 0221-o, left page, p.34, marriage of Franciscus Tauber (widower, smith) x Margaretha, daughter of Joseph Philipp{?}, 12 Nov 1758, Mostiště; year heading 'Anno 1758' on 0211-o L p.32",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0956ceb01b79642f8ba20ee",
+   "id": "O0541",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0541",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0542": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1801",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-19_150036_konecny-william_wwii-draft-1944.jpg"
+   },
+   "checksum": "13ad89b9c406a41c391685f21a26dd7f",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Cards Young Men, 1940-1947 — Ancestry.com, U.S., World War II Draft Cards Young Men, 1940-1947; NARA St. Louis, Draft Registration Cards for Wisconsin, RG 147, Box 376 (Ancestry dbid 2238, rec 198658248); image 44047_09_00030-01021.jpg (front & back)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0957026c730f80a8a5677af2",
+   "id": "O0542",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0542",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -141026,21 +143696,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1609,
-   "events": 1556,
-   "families": 223,
-   "media": 503,
-   "notes": 2087,
-   "people": 525,
-   "places": 358,
+   "citations": 1631,
+   "events": 1571,
+   "families": 226,
+   "media": 525,
+   "notes": 2131,
+   "people": 531,
+   "places": 359,
    "repositories": 79,
-   "sources": 364
+   "sources": 369
   },
   "counts_people": {
-   "full": 381,
+   "full": 387,
    "living": 144
   },
-  "generated": "2026-12-21T08:17:05+00:00",
+  "generated": "2026-12-21T21:53:10+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -184085,6 +186755,842 @@
    "tags": [],
    "text": "2026-12-20 (karel): Harvest job H075 (staged 2026-12-20c). Emil A. Schlundt I0525, private clipping attached source-only to I0525 and I0513. Clipping 212545420 does not appear in the 20 Dec 2026 site bundle. Cited on Emil. Other couples on the 1905 license list were adults in 1905, so deceased under the 110-year rule. Emil d. 1948; Martha I0513 d. 1940.",
    "type": "Research"
+  },
+  "N2938": {
+   "attached_to": [
+    {
+     "id": "C1780",
+     "type": "citation"
+    }
+   ],
+   "change": 1797883202,
+   "flags": [],
+   "handle": "105a05e57c9a4fc214fabcb9ca05",
+   "html": "<p>Transcription (as written): 1031 N 18th St: Peter &amp; Annie Konecny household; Frank, son, age 5, b. WI.</p>",
+   "id": "N2938",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1031 N 18th St: Peter & Annie Konecny household; Frank, son, age 5, b. WI.",
+   "type": "Transcript"
+  },
+  "N2939": {
+   "attached_to": [
+    {
+     "id": "C1780",
+     "type": "citation"
+    }
+   ],
+   "change": 1797883202,
+   "flags": [],
+   "handle": "105a05e57f451bf0ec7f7f20b6b6",
+   "html": "<p>2026-12-21 (karel): Harvest job H109 (staged 2026-12-20d). Frank Konecny I0143, attached on Ancestry to 212727219870 (sidecar: Already attached on Ancestry). Not cited on I0143 in the 21 Dec 2026 site bundle. The same 1930 household is cited on Joseph I0043 as C1768 (record 59082745), a different person-record on the same sheet. Cited here on Frank. Household on the image: Peter, Annie, Joseph, Mary, Frank, William; all deceased.</p>",
+   "id": "N2939",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): Harvest job H109 (staged 2026-12-20d). Frank Konecny I0143, attached on Ancestry to 212727219870 (sidecar: Already attached on Ancestry). Not cited on I0143 in the 21 Dec 2026 site bundle. The same 1930 household is cited on Joseph I0043 as C1768 (record 59082745), a different person-record on the same sheet. Cited here on Frank. Household on the image: Peter, Annie, Joseph, Mary, Frank, William; all deceased.",
+   "type": "Research"
+  },
+  "N2940": {
+   "attached_to": [
+    {
+     "id": "C1781",
+     "type": "citation"
+    }
+   ],
+   "change": 1797883203,
+   "flags": [],
+   "handle": "105a05e594da4a3019fd033e182c",
+   "html": "<p>Transcription (as written): 212 Cleveland: Anna Konecny (48, head) with children Joseph, Mary, Frank (15, completed 8th grade), William.</p>",
+   "id": "N2940",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 212 Cleveland: Anna Konecny (48, head) with children Joseph, Mary, Frank (15, completed 8th grade), William.",
+   "type": "Transcript"
+  },
+  "N2941": {
+   "attached_to": [
+    {
+     "id": "C1781",
+     "type": "citation"
+    }
+   ],
+   "change": 1797883203,
+   "flags": [],
+   "handle": "105a05e5979c52efacd6a6c38b4a",
+   "html": "<p>2026-12-21 (karel): Harvest job H109 (staged 2026-12-20d). Frank Konecny I0143, attached on Ancestry to 212727219870. Not cited on I0143 in the 21 Dec 2026 site bundle. The same 1940 household is cited on Joseph I0043 as C1769 (record 77108042). Cited here on Frank. Household: Anna, Joseph, Mary, Frank, William; all deceased.</p>",
+   "id": "N2941",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): Harvest job H109 (staged 2026-12-20d). Frank Konecny I0143, attached on Ancestry to 212727219870. Not cited on I0143 in the 21 Dec 2026 site bundle. The same 1940 household is cited on Joseph I0043 as C1769 (record 77108042). Cited here on Frank. Household: Anna, Joseph, Mary, Frank, William; all deceased.",
+   "type": "Research"
+  },
+  "N2942": {
+   "attached_to": [
+    {
+     "id": "C1782",
+     "type": "citation"
+    }
+   ],
+   "change": 1797883204,
+   "flags": [],
+   "handle": "105a05e5af656e83804f3c2343b9",
+   "html": "<p>Transcription (as written): 1316 Washington St: Anna Konecny, head, widowed, age 57 (b. abt 1893); Mary, daughter, age 26.</p>",
+   "id": "N2942",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1316 Washington St: Anna Konecny, head, widowed, age 57 (b. abt 1893); Mary, daughter, age 26.",
+   "type": "Transcript"
+  },
+  "N2944": {
+   "attached_to": [
+    {
+     "id": "C1783",
+     "type": "citation"
+    }
+   ],
+   "change": 1797883205,
+   "flags": [],
+   "handle": "105a05e5d688127543a800bbcc87",
+   "html": "<p>Transcription (as written): Frank Konsony, age 24, b. 1896 Bohemia, welder at shipyard, imm. 1912, Papers Submitted; spouse Lily (continues on p. 6B image 4391502_00681).</p>",
+   "id": "N2944",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Frank Konsony, age 24, b. 1896 Bohemia, welder at shipyard, imm. 1912, Papers Submitted; spouse Lily (continues on p. 6B image 4391502_00681).",
+   "type": "Transcript"
+  },
+  "N2945": {
+   "attached_to": [
+    {
+     "id": "C1783",
+     "type": "citation"
+    }
+   ],
+   "change": 1797883205,
+   "flags": [],
+   "handle": "105a05e5dab81a98ed0f094c2558",
+   "html": "<p>2026-12-21 (karel): Harvest job H110 (staged 2026-12-21a). František Konecny I0149, attached on Ancestry (sidecar confirmed). Record 27918741 is not in the 21 Dec 2026 site bundle. Spouse Lily is Lillian G. Wacek I0238, died 31 May 1946.<br>Conflicts: [&#x27;Census gives birthplace Bohemia and birth year 1896 vs Gramps Moravia, 20 Aug 1895 (flagged only).&#x27;]</p>",
+   "id": "N2945",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): Harvest job H110 (staged 2026-12-21a). František Konecny I0149, attached on Ancestry (sidecar confirmed). Record 27918741 is not in the 21 Dec 2026 site bundle. Spouse Lily is Lillian G. Wacek I0238, died 31 May 1946.\nConflicts: ['Census gives birthplace Bohemia and birth year 1896 vs Gramps Moravia, 20 Aug 1895 (flagged only).']",
+   "type": "Research"
+  },
+  "N2946": {
+   "attached_to": [
+    {
+     "id": "C1784",
+     "type": "citation"
+    }
+   ],
+   "change": 1797883206,
+   "flags": [],
+   "handle": "105a05e5fd887335f76cee079ad",
+   "html": "<p>Transcription (as written): 458 N. 19th St: Frank Konecny, steel-company welder, naturalized, imm. 1913; wife Lillian; children Edward, John, Louis.</p>",
+   "id": "N2946",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 458 N. 19th St: Frank Konecny, steel-company welder, naturalized, imm. 1913; wife Lillian; children Edward, John, Louis.",
+   "type": "Transcript"
+  },
+  "N2947": {
+   "attached_to": [
+    {
+     "id": "C1784",
+     "type": "citation"
+    }
+   ],
+   "change": 1797883206,
+   "flags": [],
+   "handle": "105a05e601044cb7e59f65514070",
+   "html": "<p>2026-12-21 (karel): Harvest job H110 (staged 2026-12-21a). František Konecny I0149, attached on Ancestry (sidecar confirmed). Record 58878843 is not in the 21 Dec 2026 site bundle. Household: Frank, wife Lillian I0238, children Edward I0240, John I0301, Louis I0304; all deceased.</p>",
+   "id": "N2947",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): Harvest job H110 (staged 2026-12-21a). František Konecny I0149, attached on Ancestry (sidecar confirmed). Record 58878843 is not in the 21 Dec 2026 site bundle. Household: Frank, wife Lillian I0238, children Edward I0240, John I0301, Louis I0304; all deceased.",
+   "type": "Research"
+  },
+  "N2948": {
+   "attached_to": [
+    {
+     "id": "C1785",
+     "type": "citation"
+    }
+   ],
+   "change": 1797883206,
+   "flags": [],
+   "handle": "105a05e61559f5054697edbe2fa",
+   "html": "<p>Transcription (as written): 1842 Rankin St: Frank Konecny, welder, owned home $3,500, income $2,100; wife Lillian.</p>",
+   "id": "N2948",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1842 Rankin St: Frank Konecny, welder, owned home $3,500, income $2,100; wife Lillian.",
+   "type": "Transcript"
+  },
+  "N2949": {
+   "attached_to": [
+    {
+     "id": "C1785",
+     "type": "citation"
+    }
+   ],
+   "change": 1797883206,
+   "flags": [],
+   "handle": "105a05e617bd31165402efcf36b1",
+   "html": "<p>2026-12-21 (karel): Harvest job H110 (staged 2026-12-21a). František Konecny I0149, attached on Ancestry (sidecar confirmed). Record 77141760 is not in the 21 Dec 2026 site bundle. Household: Frank and wife Lillian I0238; both deceased.</p>",
+   "id": "N2949",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): Harvest job H110 (staged 2026-12-21a). František Konecny I0149, attached on Ancestry (sidecar confirmed). Record 77141760 is not in the 21 Dec 2026 site bundle. Household: Frank and wife Lillian I0238; both deceased.",
+   "type": "Research"
+  },
+  "N2950": {
+   "attached_to": [
+    {
+     "id": "C1786",
+     "type": "citation"
+    }
+   ],
+   "change": 1797883207,
+   "flags": [],
+   "handle": "105a05e62bd55b19bc8fa4975121",
+   "html": "<p>Transcription (as written): Sheet 6B: Lily, wife; Edward G., son. Continuation of the Frank Konecny household from sheet 6A.</p>",
+   "id": "N2950",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Sheet 6B: Lily, wife; Edward G., son. Continuation of the Frank Konecny household from sheet 6A.",
+   "type": "Transcript"
+  },
+  "N2951": {
+   "attached_to": [
+    {
+     "id": "C1786",
+     "type": "citation"
+    }
+   ],
+   "change": 1797883207,
+   "flags": [],
+   "handle": "105a05e62e597c0993f18042589a",
+   "html": "<p>2026-12-21 (karel): Harvest job H110 (staged 2026-12-21a). Lillian G. Wacek I0238, attached on Ancestry (sidecar confirmed). Record 27918742 is not in the 21 Dec 2026 site bundle. Image shows Lily, wife, and Edward G., son. Lillian died 31 May 1946; Edward George Konecny I0240 died 17 October 1997.</p>",
+   "id": "N2951",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): Harvest job H110 (staged 2026-12-21a). Lillian G. Wacek I0238, attached on Ancestry (sidecar confirmed). Record 27918742 is not in the 21 Dec 2026 site bundle. Image shows Lily, wife, and Edward G., son. Lillian died 31 May 1946; Edward George Konecny I0240 died 17 October 1997.",
+   "type": "Research"
+  },
+  "N2952": {
+   "attached_to": [
+    {
+     "id": "C1787",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888961,
+   "flags": [],
+   "handle": "105a0954430b6878587e688370fa",
+   "html": "<p>Transcription (as written): RO04 30067790 snímek 1160-z, left page, p.224, row with day &#x27;15&#x27; (under the &#x27;In Mense Aprili&#x27; heading on p.222; page header &#x27;1772&#x27;): &quot;15 | R.D. Joannes Tilp loci Capel(lanus) | ... | Franciscus Tauber faber | Cath(olicus) | Ad Capellam Chomlensem | Mostic | 9 | 69&quot;.</p>",
+   "id": "N2952",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): RO04 30067790 snímek 1160-z, left page, p.224, row with day '15' (under the 'In Mense Aprili' heading on p.222; page header '1772'): \"15 | R.D. Joannes Tilp loci Capel(lanus) | ... | Franciscus Tauber faber | Cath(olicus) | Ad Capellam Chomlensem | Mostic | 9 | 69\".",
+   "type": "Transcript"
+  },
+  "N2953": {
+   "attached_to": [
+    {
+     "id": "C1787",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888961,
+   "flags": [],
+   "handle": "105a09544562975614157ab3db1",
+   "html": "<p>2026-12-21 (karel): T-ADD H169/H171 (Ancestry entered 13 Dec 2026 AM): NEW František Tauber 212822353785, smith of Mostiště, linked as father of Jiří 212811645089; Death 15 Apr 1772 Mostiště, house 9, age 69, &#x27;Franciscus Tauber faber&#x27;; Birth abt 1703 (estimated from age 69); cited to Radnice RO 04 vol 30067790 snímek 1160-z L p.224 + media on death. Parish STEP 18 continuation a1, LOCK. No birth or baptism record exists, so the death (LOCK) is the source event; FLAG. FLAG: birth is estimated only (date_quality estimated). Not in Gramps by Ancestry ID or name (10 Dec 2026 export, 523 people). Linked to Margaretha 212822354021 (new in this batch) as spouse, per the 12 Nov 1758 marriage (RO06 0221-o). The link as father of existing Jiří I0387 is NOT filed (no update_family); see HAND-LINKS-NEW.md. Different person from František Taubr born 30 Sep 1894.<br>Conflicts: [&quot;House 9 at his death (1772) vs widow Margaretha&#x27;s &#x27;Mostiště No. 11&#x27; in 1786: noted by Parish, not a contradiction.&quot;, &#x27;Identity of the smith with the František who fathered Maria (d. 1769) rests on name and village only.&#x27;, &#x27;Birth about 1703 is estimated from the stated age 69; no birth/baptism record found.&#x27;]</p>",
+   "id": "N2953",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): T-ADD H169/H171 (Ancestry entered 13 Dec 2026 AM): NEW František Tauber 212822353785, smith of Mostiště, linked as father of Jiří 212811645089; Death 15 Apr 1772 Mostiště, house 9, age 69, 'Franciscus Tauber faber'; Birth abt 1703 (estimated from age 69); cited to Radnice RO 04 vol 30067790 snímek 1160-z L p.224 + media on death. Parish STEP 18 continuation a1, LOCK. No birth or baptism record exists, so the death (LOCK) is the source event; FLAG. FLAG: birth is estimated only (date_quality estimated). Not in Gramps by Ancestry ID or name (10 Dec 2026 export, 523 people). Linked to Margaretha 212822354021 (new in this batch) as spouse, per the 12 Nov 1758 marriage (RO06 0221-o). The link as father of existing Jiří I0387 is NOT filed (no update_family); see HAND-LINKS-NEW.md. Different person from František Taubr born 30 Sep 1894.\nConflicts: [\"House 9 at his death (1772) vs widow Margaretha's 'Mostiště No. 11' in 1786: noted by Parish, not a contradiction.\", 'Identity of the smith with the František who fathered Maria (d. 1769) rests on name and village only.', 'Birth about 1703 is estimated from the stated age 69; no birth/baptism record found.']",
+   "type": "Research"
+  },
+  "N2954": {
+   "attached_to": [
+    {
+     "id": "C1788",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888963,
+   "flags": [],
+   "handle": "105a0954796d1b636d9d6d483b54",
+   "html": "<p>Transcription (as written): RO06 30067792 snímek 0221-o, left page, p.34: margin &quot;… Tauber cum Margaretha Philipowa&quot;; body &quot;Franciscus Tauber viduus … Margaretha legitima filia Josephi Philip…&quot; (12 Nov 1758, Mostiště).</p>",
+   "id": "N2954",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): RO06 30067792 snímek 0221-o, left page, p.34: margin \"… Tauber cum Margaretha Philipowa\"; body \"Franciscus Tauber viduus … Margaretha legitima filia Josephi Philip…\" (12 Nov 1758, Mostiště).",
+   "type": "Transcript"
+  },
+  "N2955": {
+   "attached_to": [
+    {
+     "id": "C1788",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888963,
+   "flags": [],
+   "handle": "105a09547c964936b209611ddba3",
+   "html": "<p>2026-12-21 (karel): T-ADD H170 (Ancestry entered 13 Dec 2026 AM): NEW Margaretha 212822354021 (no surname, deceased) as spouse of František 212822353785; Marriage 12 Nov 1758 Mostiště, surname NEEDS REVIEW (Philipowa/Philip…), source Radnice RO 06 vol 30067792 snímek 0221-o p.34 + media. Not in Gramps (10 Dec 2026 export). Birth surname left blank (NEEDS REVIEW); married surname Tauberová given because the applier requires a surname or married surname. FLAG: no birth or baptism record; the marriage (LOCK) is the source event. No birth/death dates filed: her burial 18 May 1786 (RO08 0690-z, widow, age 60) is not reported as entered or attached on Ancestry.<br>Conflicts: [&quot;Bride&#x27;s surname NEEDS REVIEW: margin &#x27;Margaretha Philipowa&#x27;, body &#x27;filia Josephi Philip…&#x27;; ending unresolved; earlier &#x27;Fikaso&#x27; reading withdrawn. Left blank.&quot;, &quot;Not linked as Jiří&#x27;s mother on Ancestry; the 1759 baptism (RO03 0590-n) names &#x27;M: Margaretha&#x27;. H173 (mother link) is not yet done on Ancestry; see HAND-LINKS-NEW.md.&quot;]</p>",
+   "id": "N2955",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): T-ADD H170 (Ancestry entered 13 Dec 2026 AM): NEW Margaretha 212822354021 (no surname, deceased) as spouse of František 212822353785; Marriage 12 Nov 1758 Mostiště, surname NEEDS REVIEW (Philipowa/Philip…), source Radnice RO 06 vol 30067792 snímek 0221-o p.34 + media. Not in Gramps (10 Dec 2026 export). Birth surname left blank (NEEDS REVIEW); married surname Tauberová given because the applier requires a surname or married surname. FLAG: no birth or baptism record; the marriage (LOCK) is the source event. No birth/death dates filed: her burial 18 May 1786 (RO08 0690-z, widow, age 60) is not reported as entered or attached on Ancestry.\nConflicts: [\"Bride's surname NEEDS REVIEW: margin 'Margaretha Philipowa', body 'filia Josephi Philip…'; ending unresolved; earlier 'Fikaso' reading withdrawn. Left blank.\", \"Not linked as Jiří's mother on Ancestry; the 1759 baptism (RO03 0590-n) names 'M: Margaretha'. H173 (mother link) is not yet done on Ancestry; see HAND-LINKS-NEW.md.\"]",
+   "type": "Research"
+  },
+  "N2956": {
+   "attached_to": [
+    {
+     "id": "C1789",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888964,
+   "flags": [],
+   "handle": "105a0954a93db2212181fcc6b6f",
+   "html": "<p>Transcription (as written): RO04 30067790 snímek 0800-z, right page, p.153, page header &#x27;Anno 1769&#x27;, margin &#x27;Ex Pago Mostiče&#x27;: &quot;29 Januarii obiit infans nomine Maria filia Francisci Tauber ex pago Mostice aetatis suae duorum Annorum, cujus corpus 30 hujus … sepultum fuit&quot;.</p>",
+   "id": "N2956",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): RO04 30067790 snímek 0800-z, right page, p.153, page header 'Anno 1769', margin 'Ex Pago Mostiče': \"29 Januarii obiit infans nomine Maria filia Francisci Tauber ex pago Mostice aetatis suae duorum Annorum, cujus corpus 30 hujus … sepultum fuit\".",
+   "type": "Transcript"
+  },
+  "N2957": {
+   "attached_to": [
+    {
+     "id": "C1789",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888964,
+   "flags": [],
+   "handle": "105a0954ac3e14019b1aaebebdc2",
+   "html": "<p>2026-12-21 (karel): T-ADD H170 (Ancestry entered 13 Dec 2026 AM): NEW Maria Tauber 212822354642, child of František + Margaretha; birth abt 1767 (est.), death 29 Jan 1769 Mostiště aged 2, burial 30 Jan 1769 (no place), source Radnice RO 04 vol 30067790 snímek 0800-z R p.153 + media on death; name-and-village-only link note added on Ancestry as a Description fact. Parish STEP 18 #2, LOCK for the entry. Not in Gramps (10 Dec 2026 export). FLAG: no birth or baptism record (Maria&#x27;s baptism not found, STEP 18 #3 OPEN); the death (LOCK) is the source event; birth is estimated.<br>Conflicts: [&#x27;Link to František the smith rests on name and village only; the entry names no mother and no occupation (Ancestry note says the same). NEEDS REVIEW.&#x27;, &#x27;Mother assumed to be Margaretha (married 12 Nov 1758); the entry does not name the mother.&#x27;]</p>",
+   "id": "N2957",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): T-ADD H170 (Ancestry entered 13 Dec 2026 AM): NEW Maria Tauber 212822354642, child of František + Margaretha; birth abt 1767 (est.), death 29 Jan 1769 Mostiště aged 2, burial 30 Jan 1769 (no place), source Radnice RO 04 vol 30067790 snímek 0800-z R p.153 + media on death; name-and-village-only link note added on Ancestry as a Description fact. Parish STEP 18 #2, LOCK for the entry. Not in Gramps (10 Dec 2026 export). FLAG: no birth or baptism record (Maria's baptism not found, STEP 18 #3 OPEN); the death (LOCK) is the source event; birth is estimated.\nConflicts: ['Link to František the smith rests on name and village only; the entry names no mother and no occupation (Ancestry note says the same). NEEDS REVIEW.', 'Mother assumed to be Margaretha (married 12 Nov 1758); the entry does not name the mother.']",
+   "type": "Research"
+  },
+  "N2958": {
+   "attached_to": [
+    {
+     "id": "C1790",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888965,
+   "flags": [],
+   "handle": "105a0954e4d92bef40aba54dd1e5",
+   "html": "<p>Transcription (as written): RO02 30067788 snímek 1730-z, left page, page heading &#x27;Anno 1740&#x27;; margin &quot;Z Mostiště 27 Januar obyt Catharina aet. 2½ Ann.&quot;; body &quot;Ex pago Mostisst … Catharina infans filia Francisci Taubr, et 28 hujus ad Capellam publicam S. Margarethae V. et M … in pago Chomle … sepulta est&quot;. Death day in the body worn; read as 27 (probable) from the margin.</p>",
+   "id": "N2958",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): RO02 30067788 snímek 1730-z, left page, page heading 'Anno 1740'; margin \"Z Mostiště 27 Januar obyt Catharina aet. 2½ Ann.\"; body \"Ex pago Mostisst … Catharina infans filia Francisci Taubr, et 28 hujus ad Capellam publicam S. Margarethae V. et M … in pago Chomle … sepulta est\". Death day in the body worn; read as 27 (probable) from the margin.",
+   "type": "Transcript"
+  },
+  "N2959": {
+   "attached_to": [
+    {
+     "id": "C1790",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888966,
+   "flags": [],
+   "handle": "105a0954e81947708ff4f7306987",
+   "html": "<p>2026-12-21 (karel): T-ADD H172 (Ancestry entered 13 Dec 2026 evening, batch 13e): NEW Catharina Tauber 212822425079, father-only under František 212822353785 (no mother); death 27 Jan 1740 (day probable) Mostiště, burial 28 Jan at the chapel of St Margaret in Chomle, birth abt 1737 (est. from age 2½); source Radnice RO02 vol 30067788 snímek 1730-z L; inferred-link note saved on Ancestry as a Description fact. Parish STEP 20, LOCK for the event. Not in Gramps (13 Dec 2026 bundle). Staged like Maria 2026-12-13_150116: the father František is a held add_person (2026-12-13_150110), so the applier holds this one as waiting for him.<br>Conflicts: [&#x27;Link to František the smith (d. 1772) inferred from same village and surname only; the record names no mother and no occupation. NEEDS REVIEW.&#x27;, &#x27;Death day read as 27 (probable); NEEDS REVIEW on the day.&#x27;, &#x27;No mother named; father-only link as on Ancestry (H172 instruction).&#x27;]</p>",
+   "id": "N2959",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): T-ADD H172 (Ancestry entered 13 Dec 2026 evening, batch 13e): NEW Catharina Tauber 212822425079, father-only under František 212822353785 (no mother); death 27 Jan 1740 (day probable) Mostiště, burial 28 Jan at the chapel of St Margaret in Chomle, birth abt 1737 (est. from age 2½); source Radnice RO02 vol 30067788 snímek 1730-z L; inferred-link note saved on Ancestry as a Description fact. Parish STEP 20, LOCK for the event. Not in Gramps (13 Dec 2026 bundle). Staged like Maria 2026-12-13_150116: the father František is a held add_person (2026-12-13_150110), so the applier holds this one as waiting for him.\nConflicts: ['Link to František the smith (d. 1772) inferred from same village and surname only; the record names no mother and no occupation. NEEDS REVIEW.', 'Death day read as 27 (probable); NEEDS REVIEW on the day.', 'No mother named; father-only link as on Ancestry (H172 instruction).']",
+   "type": "Research"
+  },
+  "N2960": {
+   "attached_to": [
+    {
+     "id": "C1791",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888967,
+   "flags": [],
+   "handle": "105a095526db6b2acde46f62df05",
+   "html": "<p>Transcription (as written): RO02 30067788 snímek 1830-z, right page: &quot;15a Augusti obiit in Domino Joannes infans filius Francisci Tauber, et 16a hujus ad Capellam publicam S. Margarethae V. et M in Chomle … sepultus est&quot;; margin &quot;Mostiště 15 Augusti obyt Joannes aet. 6 Mens.&quot;</p>",
+   "id": "N2960",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): RO02 30067788 snímek 1830-z, right page: \"15a Augusti obiit in Domino Joannes infans filius Francisci Tauber, et 16a hujus ad Capellam publicam S. Margarethae V. et M in Chomle … sepultus est\"; margin \"Mostiště 15 Augusti obyt Joannes aet. 6 Mens.\"",
+   "type": "Transcript"
+  },
+  "N2961": {
+   "attached_to": [
+    {
+     "id": "C1791",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888967,
+   "flags": [],
+   "handle": "105a09552a3874039c457b7dcf9e",
+   "html": "<p>2026-12-21 (karel): T-ADD H172 (Ancestry entered 13 Dec 2026 evening, batch 13e): NEW Joannes Tauber 212822427365, father-only under František 212822353785 (no mother); death 15 Aug 1742 Mostiště aged 6 months, burial 16 Aug at the chapel of St Margaret in Chomle, birth abt Feb 1742 (est.); source Radnice RO02 vol 30067788 snímek 1830-z R; inferred-link note saved on Ancestry as a Description fact. Parish STEP 20, LOCK for the event. Not in Gramps (13 Dec 2026 bundle). Staged like Maria 2026-12-13_150116: the father František is a held add_person (2026-12-13_150110), so the applier holds this one as waiting for him.<br>Conflicts: [&#x27;Link to František the smith (d. 1772) inferred from same village and surname only; the record names no mother and no occupation. NEEDS REVIEW.&#x27;, &#x27;No mother named; father-only link as on Ancestry (H172 instruction).&#x27;]</p>",
+   "id": "N2961",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): T-ADD H172 (Ancestry entered 13 Dec 2026 evening, batch 13e): NEW Joannes Tauber 212822427365, father-only under František 212822353785 (no mother); death 15 Aug 1742 Mostiště aged 6 months, burial 16 Aug at the chapel of St Margaret in Chomle, birth abt Feb 1742 (est.); source Radnice RO02 vol 30067788 snímek 1830-z R; inferred-link note saved on Ancestry as a Description fact. Parish STEP 20, LOCK for the event. Not in Gramps (13 Dec 2026 bundle). Staged like Maria 2026-12-13_150116: the father František is a held add_person (2026-12-13_150110), so the applier holds this one as waiting for him.\nConflicts: ['Link to František the smith (d. 1772) inferred from same village and surname only; the record names no mother and no occupation. NEEDS REVIEW.', 'No mother named; father-only link as on Ancestry (H172 instruction).']",
+   "type": "Research"
+  },
+  "N2962": {
+   "attached_to": [
+    {
+     "id": "C1792",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888969,
+   "flags": [],
+   "handle": "105a095560913f3230a4e3844c6e",
+   "html": "<p>Transcription (as written): RO04 30067790 snímek 0280-z, right page, p.49: &quot;Mostiště [2?]a Aprilis Anna uxor Francisci Tauber … die 27 Aprilis pie in Domino obijt, et 28a hujus ad capellam publicam S. Margarethae V. et M. in Chomle … sepulta est.&quot;; margin &quot;Mostiště 27a Aprilis Obijt Anna aet. 30 Annor&quot;.</p>",
+   "id": "N2962",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): RO04 30067790 snímek 0280-z, right page, p.49: \"Mostiště [2?]a Aprilis Anna uxor Francisci Tauber … die 27 Aprilis pie in Domino obijt, et 28a hujus ad capellam publicam S. Margarethae V. et M. in Chomle … sepulta est.\"; margin \"Mostiště 27a Aprilis Obijt Anna aet. 30 Annor\".",
+   "type": "Transcript"
+  },
+  "N2963": {
+   "attached_to": [
+    {
+     "id": "C1792",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888969,
+   "flags": [],
+   "handle": "105a0955644f427df61e6c8969e4",
+   "html": "<p>2026-12-21 (karel): T-ADD H174 (15 Dec 2026 AM, batch 15a): NEW Anna 212822775431 on Ancestry as spouse of František Tauber 212822353785 (no surname, no children, no marriage fact, not marked first wife); birth abt 1726, death 27 Apr 1756 Mostiště, burial 28 Apr 1756 Chomle, Chapel of St. Margaret; cited Radnice RO04 vol 30067790 0280-z R p.49; row crop on the death. Parish STEP 22, LOCK for the death event. Not in Gramps (15 Dec 2026 bundle). No surname on Ancestry; married surname Tauberová given because the applier requires a surname or married surname (same as Margaretha 2026-12-13_150112). Spouse František is the held add_person 2026-12-13_150110, so the applier should hold this one as waiting for him.<br>Conflicts: [&quot;Ancestry note (H174, verbatim): &#x27;Link to František the smith (d. 1772) inferred from same village and surname, as for Catharina and Joannes. The record does not say first wife. Age 30 makes her too young to be the mother of Catharina (b. c.1737), so there may have been an earlier wife. NEEDS REVIEW.&#x27;&quot;, &#x27;No children linked, not marked first wife, no marriage fact (as on Ancestry).&#x27;]</p>",
+   "id": "N2963",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): T-ADD H174 (15 Dec 2026 AM, batch 15a): NEW Anna 212822775431 on Ancestry as spouse of František Tauber 212822353785 (no surname, no children, no marriage fact, not marked first wife); birth abt 1726, death 27 Apr 1756 Mostiště, burial 28 Apr 1756 Chomle, Chapel of St. Margaret; cited Radnice RO04 vol 30067790 0280-z R p.49; row crop on the death. Parish STEP 22, LOCK for the death event. Not in Gramps (15 Dec 2026 bundle). No surname on Ancestry; married surname Tauberová given because the applier requires a surname or married surname (same as Margaretha 2026-12-13_150112). Spouse František is the held add_person 2026-12-13_150110, so the applier should hold this one as waiting for him.\nConflicts: [\"Ancestry note (H174, verbatim): 'Link to František the smith (d. 1772) inferred from same village and surname, as for Catharina and Joannes. The record does not say first wife. Age 30 makes her too young to be the mother of Catharina (b. c.1737), so there may have been an earlier wife. NEEDS REVIEW.'\", 'No children linked, not marked first wife, no marriage fact (as on Ancestry).']",
+   "type": "Research"
+  },
+  "N2964": {
+   "attached_to": [
+    {
+     "id": "C1793",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888970,
+   "flags": [],
+   "handle": "105a0955a01f23a2d7062b8a1253",
+   "html": "<p>Transcription (as written): Ervin W. (&quot;Dane&quot;) Hansen, 56, life-long resident of Albert Lea died at his home, 504 St. Thomas ... He was born at Albert Lea June 7, 1898, the son of Mr. and Mrs. C. C. Hansen ... He married Edith M. Anderson Dec. 4, 1921 at Albert Lea. Survivors: two daughters - Mrs. Dick (Dorothy) Toepel, and [a second daughter - name withheld]; two grandchildren [names withheld]; preceded by Earl and Melvin Hansen, and Mrs. Ray Broholm; living siblings Mrs. Edna Shinofield, Mrs. C. T. Olson, Mrs. F. C. Adair and Russell Hansen. Hansen&#x27;s mother died in 1944 and his father in 1947. Burial Lakewood cemetery.</p>",
+   "id": "N2964",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Ervin W. (\"Dane\") Hansen, 56, life-long resident of Albert Lea died at his home, 504 St. Thomas ... He was born at Albert Lea June 7, 1898, the son of Mr. and Mrs. C. C. Hansen ... He married Edith M. Anderson Dec. 4, 1921 at Albert Lea. Survivors: two daughters - Mrs. Dick (Dorothy) Toepel, and [a second daughter - name withheld]; two grandchildren [names withheld]; preceded by Earl and Melvin Hansen, and Mrs. Ray Broholm; living siblings Mrs. Edna Shinofield, Mrs. C. T. Olson, Mrs. F. C. Adair and Russell Hansen. Hansen's mother died in 1944 and his father in 1947. Burial Lakewood cemetery.",
+   "type": "Transcript"
+  },
+  "N2965": {
+   "attached_to": [
+    {
+     "id": "C1793",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888970,
+   "flags": [],
+   "handle": "105a0955a3a121a04e031e13d9f4",
+   "html": "<p>2026-12-21 (karel): Places Ervin William Hansen I0352 (212807149623) as a Birth son of Charles Christian Hansen I0377 (212811655300) and Inger Marie Jensen I0379 (212811655323) in their existing family F0176 (7 Dec export / public site of 7 Dec 2026: children I0409 Edna Luella and I0410 Florence Marie; I0352 has no parents). Chris approved the link on 7 Dec 2026 (card t1049s5265), releasing the Ervin parent HOLD. Evidence: Ervin&#x27;s obituary, The Evening Tribune (Albert Lea), Mon 1 Nov 1954, p. 3, names him &quot;the son of Mr. and Mrs. C. C. Hansen&quot; and living sisters Mrs. Edna Shinofield and Mrs. F. C. Adair, and gives the parents&#x27; deaths as 1944 and 1947. Ancestry Obituary Index record 1865672268 was attached to Ervin as a source, and the clipping was uploaded to his gallery, on 7 Dec 2026 (harvest H030; citation already applied as 2026-12-07_100000). Edna L. Shinofield&#x27;s obituary, Albert Lea Tribune, Wed 26 Sep 1979, p. 19, names brother Ervin among those who preceded her. The 1900 and 1910 Albert Lea Ward 1 censuses (H024; records 75932595 and 12921785) list Irvin/Ervin W as a son in Charles C. Hansen&#x27;s household. add_family is not used because F0176 exists.<br>Conflicts: [&#x27;NEEDS REVIEW: parentage from 1954 obituary (son of Mr. and Mrs. C. C. Hansen), Edna Shinofield 1979 obituary and 1900/1910 censuses; no birth record yet. Birth 7 Jun 1898 (obit) vs abt 1899 (Gramps) unresolved.&#x27;]</p>",
+   "id": "N2965",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): Places Ervin William Hansen I0352 (212807149623) as a Birth son of Charles Christian Hansen I0377 (212811655300) and Inger Marie Jensen I0379 (212811655323) in their existing family F0176 (7 Dec export / public site of 7 Dec 2026: children I0409 Edna Luella and I0410 Florence Marie; I0352 has no parents). Chris approved the link on 7 Dec 2026 (card t1049s5265), releasing the Ervin parent HOLD. Evidence: Ervin's obituary, The Evening Tribune (Albert Lea), Mon 1 Nov 1954, p. 3, names him \"the son of Mr. and Mrs. C. C. Hansen\" and living sisters Mrs. Edna Shinofield and Mrs. F. C. Adair, and gives the parents' deaths as 1944 and 1947. Ancestry Obituary Index record 1865672268 was attached to Ervin as a source, and the clipping was uploaded to his gallery, on 7 Dec 2026 (harvest H030; citation already applied as 2026-12-07_100000). Edna L. Shinofield's obituary, Albert Lea Tribune, Wed 26 Sep 1979, p. 19, names brother Ervin among those who preceded her. The 1900 and 1910 Albert Lea Ward 1 censuses (H024; records 75932595 and 12921785) list Irvin/Ervin W as a son in Charles C. Hansen's household. add_family is not used because F0176 exists.\nConflicts: ['NEEDS REVIEW: parentage from 1954 obituary (son of Mr. and Mrs. C. C. Hansen), Edna Shinofield 1979 obituary and 1900/1910 censuses; no birth record yet. Birth 7 Jun 1898 (obit) vs abt 1899 (Gramps) unresolved.']",
+   "type": "Research"
+  },
+  "N2966": {
+   "attached_to": [
+    {
+     "id": "C1794",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888971,
+   "flags": [],
+   "handle": "105a0955cfbb711c565844199122",
+   "html": "<p>Transcription (as written): &quot;Anna dcera Jiřího Taubra kowáře z Mostišť a Jozeffy Kebrlowy manž.&quot; (Anna, daughter of Jiří Taubr, smith of Mostiště, and of Josefa Kebrlová, his wife).</p>",
+   "id": "N2966",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Anna dcera Jiřího Taubra kowáře z Mostišť a Jozeffy Kebrlowy manž.\" (Anna, daughter of Jiří Taubr, smith of Mostiště, and of Josefa Kebrlová, his wife).",
+   "type": "Transcript"
+  },
+  "N2967": {
+   "attached_to": [
+    {
+     "id": "C1794",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888972,
+   "flags": [],
+   "handle": "105a0955d26e1eb2b16120e8c58f",
+   "html": "<p>2026-12-21 (karel): T-ADD H169, updated 12 Dec 9:11 PM (Annie STEP 15): Ancestry 212811645115 &#x27;Josefa Kosmanda&#x27; edited in place to &#x27;Josefa Kebrlová&#x27;, 13 Dec 2026 AM; Name fact cited to Radnice RO 08 vol 30067794 snímek 0510-n R + 1 media. Gramps I0388 has first name Josefa, surname blank, married name Josefa Taubrová (10 Dec 2026 export). Birth surname Kebrlová proposed; married name unchanged. Change, so it will be held for Chris.<br>Conflicts: [&#x27;The 12 Dec 2026 staged research note 2026-12-12_172100 (held) says the maiden surname is NEEDS REVIEW and should stay blank; Annie STEP 15 (12 Dec, 9 PM) later graded Kebrle (Kebrlová) SOLID from the 1810 baptism, and H169 was updated to set it.&#x27;, &#x27;Whether Josefa is the twin Josepha Kebrle bapt. 8 Jan 1761 (DU03 2610-n) is still PROBABLE / NEEDS REVIEW (age 22 in 1786 vs 25). Her parents and birth are not proposed.&#x27;]</p>",
+   "id": "N2967",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): T-ADD H169, updated 12 Dec 9:11 PM (Annie STEP 15): Ancestry 212811645115 'Josefa Kosmanda' edited in place to 'Josefa Kebrlová', 13 Dec 2026 AM; Name fact cited to Radnice RO 08 vol 30067794 snímek 0510-n R + 1 media. Gramps I0388 has first name Josefa, surname blank, married name Josefa Taubrová (10 Dec 2026 export). Birth surname Kebrlová proposed; married name unchanged. Change, so it will be held for Chris.\nConflicts: ['The 12 Dec 2026 staged research note 2026-12-12_172100 (held) says the maiden surname is NEEDS REVIEW and should stay blank; Annie STEP 15 (12 Dec, 9 PM) later graded Kebrle (Kebrlová) SOLID from the 1810 baptism, and H169 was updated to set it.', 'Whether Josefa is the twin Josepha Kebrle bapt. 8 Jan 1761 (DU03 2610-n) is still PROBABLE / NEEDS REVIEW (age 22 in 1786 vs 25). Her parents and birth are not proposed.']",
+   "type": "Research"
+  },
+  "N2968": {
+   "attached_to": [
+    {
+     "id": "C1795",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888973,
+   "flags": [],
+   "handle": "105a0955fa643dac03974229b867",
+   "html": "<p>Transcription (as written): RO06 30067792 snímek 0221-o, left page, p.34: margin &quot;… Tauber cum Margaretha Philipowa&quot;; body &quot;Franciscus Tauber viduus … Margaretha legitima filia Josephi Philip…&quot; (12 Nov 1758, Mostiště).</p>",
+   "id": "N2968",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): RO06 30067792 snímek 0221-o, left page, p.34: margin \"… Tauber cum Margaretha Philipowa\"; body \"Franciscus Tauber viduus … Margaretha legitima filia Josephi Philip…\" (12 Nov 1758, Mostiště).",
+   "type": "Transcript"
+  },
+  "N2969": {
+   "attached_to": [
+    {
+     "id": "C1795",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888973,
+   "flags": [],
+   "handle": "105a0955fe00550756aca80a00e3",
+   "html": "<p>2026-12-21 (karel): T-ADD H170: Marriage 12 Nov 1758 Mostiště entered on Ancestry for František 212822353785 and Margaretha 212822354021, source RO06 0221-o p.34 + media. Both spouses are new in this batch, so the family František x Margaretha is entirely new. Parish STEP 17 #4b / STEP 18 #1, LOCK for couple, widower status, date and place.<br>Conflicts: [&quot;Bride&#x27;s surname NEEDS REVIEW (Philipowa / Philip…); not entered.&quot;, &#x27;František was a widower in 1758; his first wife is unknown (OPEN).&#x27;]</p>",
+   "id": "N2969",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): T-ADD H170: Marriage 12 Nov 1758 Mostiště entered on Ancestry for František 212822353785 and Margaretha 212822354021, source RO06 0221-o p.34 + media. Both spouses are new in this batch, so the family František x Margaretha is entirely new. Parish STEP 17 #4b / STEP 18 #1, LOCK for couple, widower status, date and place.\nConflicts: [\"Bride's surname NEEDS REVIEW (Philipowa / Philip…); not entered.\", 'František was a widower in 1758; his first wife is unknown (OPEN).']",
+   "type": "Research"
+  },
+  "N2970": {
+   "attached_to": [
+    {
+     "id": "C1796",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888974,
+   "flags": [],
+   "handle": "105a0956225330958653239d221",
+   "html": "<p>Transcription (as written): RO04 30067790 snímek 0800-z, right page, p.153, page header &#x27;Anno 1769&#x27;, margin &#x27;Ex Pago Mostiče&#x27;: &quot;29 Januarii obiit infans nomine Maria filia Francisci Tauber ex pago Mostice aetatis suae duorum Annorum, cujus corpus 30 hujus … sepultum fuit&quot;.</p>",
+   "id": "N2970",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): RO04 30067790 snímek 0800-z, right page, p.153, page header 'Anno 1769', margin 'Ex Pago Mostiče': \"29 Januarii obiit infans nomine Maria filia Francisci Tauber ex pago Mostice aetatis suae duorum Annorum, cujus corpus 30 hujus … sepultum fuit\".",
+   "type": "Transcript"
+  },
+  "N2971": {
+   "attached_to": [
+    {
+     "id": "C1796",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888974,
+   "flags": [],
+   "handle": "105a095625fa4a67132b3bf0ff1b",
+   "html": "<p>2026-12-21 (karel): T-ADD H170: Ancestry shows Burial 30 Jan 1769 (no place) for Maria 212822354642, source RO04 0800-z p.153.<br>Conflicts: [&#x27;Burial place not stated in the entry; none proposed.&#x27;]</p>",
+   "id": "N2971",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): T-ADD H170: Ancestry shows Burial 30 Jan 1769 (no place) for Maria 212822354642, source RO04 0800-z p.153.\nConflicts: ['Burial place not stated in the entry; none proposed.']",
+   "type": "Research"
+  },
+  "N2972": {
+   "attached_to": [
+    {
+     "id": "C1797",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888975,
+   "flags": [],
+   "handle": "105a095648342459744a9c259c56",
+   "html": "<p>Transcription (as written): RO02 30067788 snímek 1730-z, left page, page heading &#x27;Anno 1740&#x27;; margin &quot;Z Mostiště 27 Januar obyt Catharina aet. 2½ Ann.&quot;; body &quot;Ex pago Mostisst … Catharina infans filia Francisci Taubr, et 28 hujus ad Capellam publicam S. Margarethae V. et M … in pago Chomle … sepulta est&quot;. Death day in the body worn; read as 27 (probable) from the margin.</p>",
+   "id": "N2972",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): RO02 30067788 snímek 1730-z, left page, page heading 'Anno 1740'; margin \"Z Mostiště 27 Januar obyt Catharina aet. 2½ Ann.\"; body \"Ex pago Mostisst … Catharina infans filia Francisci Taubr, et 28 hujus ad Capellam publicam S. Margarethae V. et M … in pago Chomle … sepulta est\". Death day in the body worn; read as 27 (probable) from the margin.",
+   "type": "Transcript"
+  },
+  "N2973": {
+   "attached_to": [
+    {
+     "id": "C1797",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888975,
+   "flags": [],
+   "handle": "105a09564ba4129a5d58c82fdeba",
+   "html": "<p>2026-12-21 (karel): T-ADD H172: Ancestry shows burial 28 Jan at the chapel of St Margaret in Chomle for Catharina 212822425079, source RO02 30067788 1730-z L.</p>",
+   "id": "N2973",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): T-ADD H172: Ancestry shows burial 28 Jan at the chapel of St Margaret in Chomle for Catharina 212822425079, source RO02 30067788 1730-z L.",
+   "type": "Research"
+  },
+  "N2974": {
+   "attached_to": [
+    {
+     "id": "C1798",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888976,
+   "flags": [],
+   "handle": "105a0956766714c72c0a4d3298a0",
+   "html": "<p>Transcription (as written): RO02 30067788 snímek 1830-z, right page: &quot;15a Augusti obiit in Domino Joannes infans filius Francisci Tauber, et 16a hujus ad Capellam publicam S. Margarethae V. et M in Chomle … sepultus est&quot;; margin &quot;Mostiště 15 Augusti obyt Joannes aet. 6 Mens.&quot;</p>",
+   "id": "N2974",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): RO02 30067788 snímek 1830-z, right page: \"15a Augusti obiit in Domino Joannes infans filius Francisci Tauber, et 16a hujus ad Capellam publicam S. Margarethae V. et M in Chomle … sepultus est\"; margin \"Mostiště 15 Augusti obyt Joannes aet. 6 Mens.\"",
+   "type": "Transcript"
+  },
+  "N2975": {
+   "attached_to": [
+    {
+     "id": "C1798",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888976,
+   "flags": [],
+   "handle": "105a0956799227dd6d9482c6bc58",
+   "html": "<p>2026-12-21 (karel): T-ADD H172: Ancestry shows burial 16 Aug at the chapel of St Margaret in Chomle for Joannes 212822427365, source RO02 30067788 1830-z R.</p>",
+   "id": "N2975",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): T-ADD H172: Ancestry shows burial 16 Aug at the chapel of St Margaret in Chomle for Joannes 212822427365, source RO02 30067788 1830-z R.",
+   "type": "Research"
+  },
+  "N2976": {
+   "attached_to": [
+    {
+     "id": "C1799",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888977,
+   "flags": [],
+   "handle": "105a09569f674d75b1885c436741",
+   "html": "<p>Transcription (as written): RO04 30067790 snímek 0280-z, right page, p.49: &quot;Mostiště [2?]a Aprilis Anna uxor Francisci Tauber … die 27 Aprilis pie in Domino obijt, et 28a hujus ad capellam publicam S. Margarethae V. et M. in Chomle … sepulta est.&quot;; margin &quot;Mostiště 27a Aprilis Obijt Anna aet. 30 Annor&quot;.</p>",
+   "id": "N2976",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): RO04 30067790 snímek 0280-z, right page, p.49: \"Mostiště [2?]a Aprilis Anna uxor Francisci Tauber … die 27 Aprilis pie in Domino obijt, et 28a hujus ad capellam publicam S. Margarethae V. et M. in Chomle … sepulta est.\"; margin \"Mostiště 27a Aprilis Obijt Anna aet. 30 Annor\".",
+   "type": "Transcript"
+  },
+  "N2977": {
+   "attached_to": [
+    {
+     "id": "C1799",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888977,
+   "flags": [],
+   "handle": "105a0956a346384f83bd297a6b8c",
+   "html": "<p>2026-12-21 (karel): T-ADD H174: Ancestry shows Burial 28 Apr 1756, Chomle (Chapel of St. Margaret) for Anna 212822775431, source RO04 30067790 0280-z R p.49.</p>",
+   "id": "N2977",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): T-ADD H174: Ancestry shows Burial 28 Apr 1756, Chomle (Chapel of St. Margaret) for Anna 212822775431, source RO04 30067790 0280-z R p.49.",
+   "type": "Research"
+  },
+  "N2978": {
+   "attached_to": [
+    {
+     "id": "C1800",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888978,
+   "flags": [],
+   "handle": "105a0956c703f2eb2f45470b0f0",
+   "html": "<p>Transcription (as written): RO06 30067792 snímek 0221-o, left page, p.34: margin &quot;Mostištie Franz / [s?] Tauber, cum / Margaretha / Philipowa&quot;; body &quot;Mostištie 12a 9bris … honestum Viduum Franciscum Tauber fabrum ferrarium ex pago Mostištie cum honesta Margaretha legitima filia Josephi Philipp{?} …&quot; (Parish STEP 25).</p>",
+   "id": "N2978",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): RO06 30067792 snímek 0221-o, left page, p.34: margin \"Mostištie Franz / [s?] Tauber, cum / Margaretha / Philipowa\"; body \"Mostištie 12a 9bris … honestum Viduum Franciscum Tauber fabrum ferrarium ex pago Mostištie cum honesta Margaretha legitima filia Josephi Philipp{?} …\" (Parish STEP 25).",
+   "type": "Transcript"
+  },
+  "N2979": {
+   "attached_to": [
+    {
+     "id": "C1800",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888978,
+   "flags": [],
+   "handle": "105a0956c9f06e9f0c04bc3831e3",
+   "html": "<p>2026-12-21 (karel): T-ADD H178 (15 Dec 2026 11:59 AM, batch 15c): on Ancestry, Margaretha 212822354021 surname set to Philipová (alt name &#x27;Margaretha Philip&#x27;), RO06 citation on the name; margin crop attached to the existing 12 Nov 1758 marriage. Parish STEP 25: &#x27;Philipowa LOCK&#x27; as the bride&#x27;s name written in the margin. Margaretha is not in Gramps yet: her add_person 2026-12-13_150112 is held (surname blank there), so this update names her by Ancestry ID and follows 150112. Change, so it will be held for Chris.</p>",
+   "id": "N2979",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): T-ADD H178 (15 Dec 2026 11:59 AM, batch 15c): on Ancestry, Margaretha 212822354021 surname set to Philipová (alt name 'Margaretha Philip'), RO06 citation on the name; margin crop attached to the existing 12 Nov 1758 marriage. Parish STEP 25: 'Philipowa LOCK' as the bride's name written in the margin. Margaretha is not in Gramps yet: her add_person 2026-12-13_150112 is held (surname blank there), so this update names her by Ancestry ID and follows 150112. Change, so it will be held for Chris.",
+   "type": "Research"
+  },
+  "N2980": {
+   "attached_to": [
+    {
+     "id": "I0531",
+     "type": "person"
+    }
+   ],
+   "change": 1797888979,
+   "flags": [],
+   "handle": "105a0956f08668b4dae5e912a23a",
+   "html": "<p>2026-12-21 (karel): Called a widower (viduus) and blacksmith (faber ferrarius) at his marriage to Margaretha, 12 Nov 1758 (RO06 p.34), which fits the death of his wife Anna on 27 Apr 1756. Source: Radnice RO06 vol 30067792 snímek 0221-o L p.34; Anna&#x27;s death Radnice RO04 vol 30067790 snímek 0280-z R p.49. Text from the H178 brief; added on Ancestry by T-ADD H178, 15 Dec 2026.</p>",
+   "id": "N2980",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): Called a widower (viduus) and blacksmith (faber ferrarius) at his marriage to Margaretha, 12 Nov 1758 (RO06 p.34), which fits the death of his wife Anna on 27 Apr 1756. Source: Radnice RO06 vol 30067792 snímek 0221-o L p.34; Anna's death Radnice RO04 vol 30067790 snímek 0280-z R p.49. Text from the H178 brief; added on Ancestry by T-ADD H178, 15 Dec 2026.",
+   "type": "Research"
+  },
+  "N2981": {
+   "attached_to": [
+    {
+     "id": "C1801",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888979,
+   "flags": [],
+   "handle": "105a0956f83f627b326bc94b01a3",
+   "html": "<p>Transcription (as written): Front: William Konecny, white, age 18, b. 12 Nov 1926 Manitowoc WI; NOK mother Mrs. Anna Konecny; emp. part-time Carl Meyer&#x27;s gas station; reg. 13 Nov 1944 Local Board No. 1, Manitowoc County Court House.</p>",
+   "id": "N2981",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Front: William Konecny, white, age 18, b. 12 Nov 1926 Manitowoc WI; NOK mother Mrs. Anna Konecny; emp. part-time Carl Meyer's gas station; reg. 13 Nov 1944 Local Board No. 1, Manitowoc County Court House.",
+   "type": "Transcript"
+  },
+  "N2982": {
+   "attached_to": [
+    {
+     "id": "C1801",
+     "type": "citation"
+    }
+   ],
+   "change": 1797888979,
+   "flags": [],
+   "handle": "105a0956fba922250ff5a08e82f9",
+   "html": "<p>2026-12-21 (karel): Harvest job H086 (staged 2026-12-19a). William Konecny I0233, attached on Ancestry to 212806949169 (confirmed in the harvest sidecar notes). Not cited in Gramps: record/clipping id 198658248 does not appear in the 19 Dec 2026 site bundle or in earlier PM proposal batches. Cited on the person.</p>",
+   "id": "N2982",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-21 (karel): Harvest job H086 (staged 2026-12-19a). William Konecny I0233, attached on Ancestry to 212806949169 (confirmed in the harvest sidecar notes). Not cited in Gramps: record/clipping id 198658248 does not appear in the 19 Dec 2026 site bundle or in earlier PM proposal batches. Cited on the person.",
+   "type": "Research"
   }
  },
  "people": {
@@ -195695,10 +199201,12 @@
     "type": "Birth",
     "year": 1924
    },
-   "change": 1797710404,
+   "change": 1797883203,
    "citations": [
     "C1748",
-    "C1749"
+    "C1749",
+    "C1780",
+    "C1781"
    ],
    "death": {
     "date": {
@@ -196192,9 +199700,10 @@
     "type": "Birth",
     "year": 1891
    },
-   "change": 1793481380,
+   "change": 1797883204,
    "citations": [
-    "C0625"
+    "C0625",
+    "C1782"
    ],
    "death": {
     "date": {
@@ -196587,8 +200096,12 @@
     "type": "Birth",
     "year": 1895
    },
-   "change": 1796398203,
-   "citations": [],
+   "change": 1797883207,
+   "citations": [
+    "C1783",
+    "C1784",
+    "C1785"
+   ],
    "death": {
     "date": {
      "day": 4,
@@ -204057,8 +207570,10 @@
     "type": "Birth",
     "year": 1926
    },
-   "change": 1793043717,
-   "citations": [],
+   "change": 1797888980,
+   "citations": [
+    "C1801"
+   ],
    "death": {
     "date": {
      "day": 1,
@@ -204100,7 +207615,9 @@
    "families": [
     "F0112"
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "gender": "M",
    "handle": "104ebd54bf735672ae3da1b7fb9",
    "id": "I0233",
@@ -204122,13 +207639,17 @@
     "F0072"
    ],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "urls": [],
    "xref": {
@@ -204253,9 +207774,10 @@
     "type": "Birth",
     "year": 1895
    },
-   "change": 1795618908,
+   "change": 1797883207,
    "citations": [
-    "C1499"
+    "C1499",
+    "C1786"
    ],
    "death": {
     "date": {
@@ -212505,7 +216027,7 @@
     "type": "Birth",
     "year": 1899
    },
-   "change": 1797537610,
+   "change": 1797888971,
    "citations": [
     "C1670",
     "C1671",
@@ -212582,7 +216104,9 @@
     "N0827",
     "N1700"
    ],
-   "parents": [],
+   "parents": [
+    "F0176"
+   ],
    "provenance": [
     "agent-karel",
     "agent-proposed",
@@ -214915,9 +218439,10 @@
     }
    ],
    "attributes": [],
-   "change": 1797199210,
+   "change": 1797888972,
    "citations": [
-    "C1254"
+    "C1254",
+    "C1794"
    ],
    "events": [],
    "families": [
@@ -214932,13 +218457,13 @@
    "media": [],
    "name": {
     "call": "",
-    "display": "Josefa",
+    "display": "Josefa Kebrlová",
     "first": "Josefa",
     "nick": "",
     "prefix": "",
-    "sort": "Josefa",
+    "sort": "Kebrlová, Josefa",
     "suffix": "",
-    "surname": "",
+    "surname": "Kebrlová",
     "title": "",
     "type": "Birth Name"
    },
@@ -222605,6 +226130,555 @@
    "urls": [],
    "xref": {
     "ancestry": "212819283456"
+   }
+  },
+  "I0531": {
+   "alt_names": [],
+   "attributes": [],
+   "birth": {
+    "date": {
+     "day": null,
+     "iso": "1703",
+     "modifier": null,
+     "month": null,
+     "quality": "estimated",
+     "sort": 2343068,
+     "text": "estimated 1703",
+     "year": 1703
+    },
+    "event": "E1795",
+    "place": null,
+    "type": "Birth",
+    "year": 1703
+   },
+   "change": 1797888979,
+   "citations": [
+    "C1787"
+   ],
+   "death": {
+    "date": {
+     "day": 15,
+     "iso": "1772-04-15",
+     "modifier": null,
+     "month": 4,
+     "quality": null,
+     "sort": 2368375,
+     "text": "15 April 1772",
+     "year": 1772
+    },
+    "event": "E1796",
+    "place": "P0177",
+    "type": "Death",
+    "year": 1772
+   },
+   "events": [
+    {
+     "ref": "E1795",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1796",
+     "role": "Primary"
+    }
+   ],
+   "families": [
+    "F0232",
+    "F0233",
+    "F0234"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "M",
+   "handle": "105a095467ed3d2368fa703d3a0d",
+   "id": "I0531",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "František Tauber",
+    "first": "František",
+    "nick": "",
+    "prefix": "",
+    "sort": "Tauber, František",
+    "suffix": "",
+    "surname": "Tauber",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [
+    "N2980"
+   ],
+   "parents": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "ancestry": "212822353785"
+   }
+  },
+  "I0532": {
+   "alt_names": [
+    {
+     "call": "",
+     "date": null,
+     "display": "Margaretha Tauberová",
+     "first": "Margaretha",
+     "nick": "",
+     "prefix": "",
+     "sort": "Tauberová, Margaretha",
+     "suffix": "",
+     "surname": "Tauberová",
+     "title": "",
+     "type": "Married Name"
+    },
+    {
+     "call": "",
+     "date": null,
+     "display": "Margaretha Philip",
+     "first": "Margaretha",
+     "nick": "",
+     "prefix": "",
+     "sort": "Philip, Margaretha",
+     "suffix": "",
+     "surname": "Philip",
+     "title": "",
+     "type": "Also Known As"
+    }
+   ],
+   "attributes": [],
+   "change": 1797888979,
+   "citations": [
+    "C1788",
+    "C1800"
+   ],
+   "events": [],
+   "families": [
+    "F0232"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "F",
+   "handle": "105a0954947e888f2f11d924b5e",
+   "id": "I0532",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Margaretha Philipová",
+    "first": "Margaretha",
+    "nick": "",
+    "prefix": "",
+    "sort": "Philipová, Margaretha",
+    "suffix": "",
+    "surname": "Philipová",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "ancestry": "212822354021"
+   }
+  },
+  "I0533": {
+   "alt_names": [],
+   "attributes": [],
+   "birth": {
+    "date": {
+     "day": null,
+     "iso": "1767",
+     "modifier": null,
+     "month": null,
+     "quality": "estimated",
+     "sort": 2366444,
+     "text": "estimated 1767",
+     "year": 1767
+    },
+    "event": "E1797",
+    "place": "P0177",
+    "type": "Birth",
+    "year": 1767
+   },
+   "change": 1797888975,
+   "citations": [
+    "C1789"
+   ],
+   "death": {
+    "date": {
+     "day": 29,
+     "iso": "1769-01-29",
+     "modifier": null,
+     "month": 1,
+     "quality": null,
+     "sort": 2367203,
+     "text": "29 January 1769",
+     "year": 1769
+    },
+    "event": "E1798",
+    "place": "P0177",
+    "type": "Death",
+    "year": 1769
+   },
+   "events": [
+    {
+     "ref": "E1797",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1798",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1806",
+     "role": "Primary"
+    }
+   ],
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "F",
+   "handle": "105a0954ce9c1d1171977833b4b9",
+   "id": "I0533",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Maria Tauber",
+    "first": "Maria",
+    "nick": "",
+    "prefix": "",
+    "sort": "Tauber, Maria",
+    "suffix": "",
+    "surname": "Tauber",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [
+    "F0232"
+   ],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "ancestry": "212822354642"
+   }
+  },
+  "I0534": {
+   "alt_names": [],
+   "attributes": [],
+   "birth": {
+    "date": {
+     "day": null,
+     "iso": "1737",
+     "modifier": null,
+     "month": null,
+     "quality": "estimated",
+     "sort": 2355487,
+     "text": "estimated 1737",
+     "year": 1737
+    },
+    "event": "E1799",
+    "place": "P0177",
+    "type": "Birth",
+    "year": 1737
+   },
+   "change": 1797888976,
+   "citations": [
+    "C1790"
+   ],
+   "death": {
+    "date": {
+     "day": 27,
+     "iso": "1740-01-27",
+     "modifier": "about",
+     "month": 1,
+     "quality": null,
+     "sort": 2356608,
+     "text": "about 27 January 1740",
+     "year": 1740
+    },
+    "event": "E1800",
+    "place": "P0177",
+    "type": "Death",
+    "year": 1740
+   },
+   "events": [
+    {
+     "ref": "E1799",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1800",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1807",
+     "role": "Primary"
+    }
+   ],
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "F",
+   "handle": "105a09550ce83b34e40f5f1f91a0",
+   "id": "I0534",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Catharina Tauber",
+    "first": "Catharina",
+    "nick": "",
+    "prefix": "",
+    "sort": "Tauber, Catharina",
+    "suffix": "",
+    "surname": "Tauber",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [
+    "F0233"
+   ],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "ancestry": "212822425079"
+   }
+  },
+  "I0535": {
+   "alt_names": [],
+   "attributes": [],
+   "birth": {
+    "date": {
+     "day": null,
+     "iso": "1742-02",
+     "modifier": null,
+     "month": 2,
+     "quality": "estimated",
+     "sort": 2357344,
+     "text": "estimated February 1742",
+     "year": 1742
+    },
+    "event": "E1801",
+    "place": "P0177",
+    "type": "Birth",
+    "year": 1742
+   },
+   "change": 1797888977,
+   "citations": [
+    "C1791"
+   ],
+   "death": {
+    "date": {
+     "day": 15,
+     "iso": "1742-08-15",
+     "modifier": null,
+     "month": 8,
+     "quality": null,
+     "sort": 2357539,
+     "text": "15 August 1742",
+     "year": 1742
+    },
+    "event": "E1802",
+    "place": "P0177",
+    "type": "Death",
+    "year": 1742
+   },
+   "events": [
+    {
+     "ref": "E1801",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1802",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1808",
+     "role": "Primary"
+    }
+   ],
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "M",
+   "handle": "105a09555008598c88818e9ead70",
+   "id": "I0535",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Joannes Tauber",
+    "first": "Joannes",
+    "nick": "",
+    "prefix": "",
+    "sort": "Tauber, Joannes",
+    "suffix": "",
+    "surname": "Tauber",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [
+    "F0233"
+   ],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "ancestry": "212822427365"
+   }
+  },
+  "I0536": {
+   "alt_names": [
+    {
+     "call": "",
+     "date": null,
+     "display": "Anna Tauberová",
+     "first": "Anna",
+     "nick": "",
+     "prefix": "",
+     "sort": "Tauberová, Anna",
+     "suffix": "",
+     "surname": "Tauberová",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
+   "attributes": [],
+   "birth": {
+    "date": {
+     "day": null,
+     "iso": "1726",
+     "modifier": null,
+     "month": null,
+     "quality": "estimated",
+     "sort": 2351469,
+     "text": "estimated 1726",
+     "year": 1726
+    },
+    "event": "E1803",
+    "place": null,
+    "type": "Birth",
+    "year": 1726
+   },
+   "change": 1797888978,
+   "citations": [
+    "C1792"
+   ],
+   "death": {
+    "date": {
+     "day": 27,
+     "iso": "1756-04-27",
+     "modifier": null,
+     "month": 4,
+     "quality": null,
+     "sort": 2362543,
+     "text": "27 April 1756",
+     "year": 1756
+    },
+    "event": "E1804",
+    "place": "P0177",
+    "type": "Death",
+    "year": 1756
+   },
+   "events": [
+    {
+     "ref": "E1803",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1804",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1809",
+     "role": "Primary"
+    }
+   ],
+   "families": [
+    "F0234"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "F",
+   "handle": "105a09558b75539d5bfd1f258feb",
+   "id": "I0536",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Anna",
+    "first": "Anna",
+    "nick": "",
+    "prefix": "",
+    "sort": "Anna",
+    "suffix": "",
+    "surname": "",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "ancestry": "212822775431"
    }
   }
  },
@@ -232566,6 +236640,38 @@
    "long": null,
    "media": [],
    "name": "Lakewood",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed",
+    "needs-place"
+   ],
+   "type": "Unknown",
+   "urls": []
+  },
+  "P0384": {
+   "alt_names": [],
+   "citations": [],
+   "code": "",
+   "display": "Chapel of St. Margaret, Chomle, Rokycany, Bohemia",
+   "enclosed_by": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a095663a320a6a5dc574b2e21",
+   "hierarchy": [
+    "P0384"
+   ],
+   "id": "P0384",
+   "lat": null,
+   "long": null,
+   "media": [],
+   "name": "Chapel of St. Margaret, Chomle, Rokycany, Bohemia",
    "notes": [],
    "provenance": [
     "agent-karel",
@@ -243225,7 +247331,9 @@
    "citations": [
     "C1564",
     "C1697",
-    "C1769"
+    "C1769",
+    "C1781",
+    "C1785"
    ],
    "flags": [
     "agent-proposed"
@@ -243260,7 +247368,8 @@
    "citations": [
     "C1566",
     "C1570",
-    "C1571"
+    "C1571",
+    "C1793"
    ],
    "flags": [
     "agent-proposed"
@@ -244531,7 +248640,8 @@
    "attributes": {},
    "author": "",
    "citations": [
-    "C1698"
+    "C1698",
+    "C1782"
    ],
    "flags": [
     "agent-proposed"
@@ -244911,7 +249021,8 @@
     "C1763",
     "C1764",
     "C1765",
-    "C1766"
+    "C1766",
+    "C1801"
    ],
    "flags": [
     "agent-proposed"
@@ -245145,7 +249256,9 @@
    "attributes": {},
    "author": "",
    "citations": [
-    "C1768"
+    "C1768",
+    "C1780",
+    "C1784"
    ],
    "flags": [
     "agent-proposed"
@@ -245342,6 +249455,181 @@
     "agent-proposed"
    ],
    "title": "The Manitowoc Pilot (Manitowoc, Wisconsin)"
+  },
+  "S0374": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1783",
+    "C1786"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a05e5d11b51f7a3faa8d186e3",
+   "id": "S0374",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0001"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "1920 United States Federal Census"
+  },
+  "S0375": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1787",
+    "C1789",
+    "C1792",
+    "C1796",
+    "C1799"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a09543fd4337b37891d29ebf7",
+   "id": "S0375",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0007"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO04 deaths, vol 30067790"
+  },
+  "S0376": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1788",
+    "C1795",
+    "C1800"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a095472ad1f5ef9ed760e689f",
+   "id": "S0376",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0007"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO06 marriages, vol 30067792"
+  },
+  "S0377": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1790",
+    "C1791",
+    "C1797",
+    "C1798"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0954e01543a357697235c3c6",
+   "id": "S0377",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0007"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO02 deaths, vol 30067788"
+  },
+  "S0378": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1794"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a0955cb565e42f6c163608d0b",
+   "id": "S0378",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0007"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO08 baptisms, vol 30067794"
   }
  }
 }
