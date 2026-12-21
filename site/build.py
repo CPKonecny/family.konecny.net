@@ -41,6 +41,15 @@ ROOT = os.path.abspath(os.path.join(HERE, ".."))
 TIER_RANK = {"record": 0, "index": 1, "compiled": 2, "tree": 3, "oral": 4, "ai-draft": 5}
 TIER_LABEL = {"record": "record", "index": "index", "compiled": "compiled", "tree": "tree", "oral": "oral", "ai-draft": "AI draft"}
 CONF_LABEL = ["very low", "low", "normal", "high", "very high"]
+CAVEAT_NOTE = re.compile(r"^Caveat \((?P<who>[^,)]*),\s*(?P<when>[0-9-]{10})\):\s*(?P<text>.*)$", re.S)
+
+
+def caveat_of(note: dict) -> dict:
+    """A caveat note ("Caveat (karel, 2026-12-13): ...") as {text, who, when}, for the line beside a fact."""
+    m = CAVEAT_NOTE.match(note.get("text") or "")
+    if not m:
+        return {"text": (note.get("text") or "").strip(), "who": "", "when": "", "id": note.get("id")}
+    return {"text": " ".join(m["text"].split()), "who": m["who"].strip(), "when": m["when"], "id": note.get("id")}
 EVENT_LABEL = {
     "Birth": "Born", "Baptism": "Baptized", "Christening": "Christened", "Adult Christening": "Christened as an adult",
     "Death": "Died", "Burial": "Buried", "Cremation": "Cremated", "Cause Of Death": "Cause of death",
@@ -650,9 +659,11 @@ class Site:
             label = f"{label} ({role.lower()})"
         cits = list(dict.fromkeys(list(e.get("citations", [])) + list(ref_citations)))
         notes = list(dict.fromkeys(list(e.get("notes", [])) + list(ref_notes)))
+        rows = self.ladder(cits)
         return {
             "event": e, "label": label, "date": e.get("date"), "place": self.places.get(e.get("place")) if e.get("place") else None,
-            "description": e.get("description") or "", "citations": self.ladder(cits), "notes": [self.notes[n] for n in notes if n in self.notes],
+            "description": e.get("description") or "", "citations": rows, "notes": [self.notes[n] for n in notes if n in self.notes],
+            "caveats": list({c["text"]: c for r in rows for c in r["caveats"]}.values()),
             "media": [self.media[m["ref"]] for m in e.get("media", []) if m["ref"] in self.media],
             "review": review_label(e), "spouse": spouse, "family": family, "role": role,
             "crossing": e["type"] in CROSSING_TYPES,
@@ -671,15 +682,20 @@ class Site:
                 tier = estimate_tier((src or {}).get("title", ""), bool(c.get("media")))
                 est = tier is not None
             label = TIER_LABEL.get(tier, "unclassified") + (" · est." if est else "")
+            notes = [self.notes[n] for n in c.get("notes", []) if n in self.notes]
             rows.append({
                 "citation": c, "source": src, "tier": tier, "tier_label": label, "tier_est": est,
                 "rank": TIER_RANK.get(tier, 9), "confidence": c.get("confidence", 2),
                 "conf_label": CONF_LABEL[max(0, min(4, int(c.get("confidence", 2) or 0)))],
+                # rated: someone gave it a tier and a confidence (Karel, the validator, or a rating pass);
+                # an imported citation with no tier carries only Gramps' default confidence
+                "rated": bool(c.get("tier")),
                 "review": review_label(c),
                 "has_image": bool(c.get("media")), "public_image": any(self.media.get(m["ref"], {}).get("access") == "public" for m in c.get("media", [])),
-                "notes": [self.notes[n] for n in c.get("notes", []) if n in self.notes],
+                "notes": [n for n in notes if not n.get("caveat")],
+                "caveats": [caveat_of(n) for n in notes if n.get("caveat")],
             })
-        rows.sort(key=lambda r: (r["rank"], -int(r["confidence"] or 0)))
+        rows.sort(key=lambda r: (r["rank"], -int(r["confidence"] or 0) if r["rated"] else 1))
         return rows
 
     def review_summary(self, facts: list[dict]) -> dict:
@@ -1106,7 +1122,8 @@ def main(argv=None) -> int:
               line_color=site.line_of(p), title=site.shown_name(p), also=site.also_names(p), on_lines=line_members.get(p["id"], []),
               notes=[site.notes[n] for n in p.get("notes", []) if n in site.notes],
               media=[site.media[m["ref"]] for m in p.get("media", []) if m["ref"] in site.media],
-              name_citations=site.ladder(p.get("name", {}).get("citations", [])), nav="people")
+              name_citations=site.ladder(p.get("name", {}).get("citations", [])),
+              evidence=site.ladder(p.get("citations", [])) if p["status"] == "full" else [], nav="people")
 
     # families
     for f in site.families.values():
@@ -1123,6 +1140,7 @@ def main(argv=None) -> int:
         title = " & ".join(site.shown_name(x) for x in (father, mother) if x) or "Family"
         write(f"family/{f['id']}/index.html", "family.html", f=f, father=father, mother=mother, facts=facts,
               children=children, kids_note=any(c["person"].get("minor") for c in children), title=title, notes=[site.notes[n] for n in f.get("notes", []) if n in site.notes],
+              evidence=site.ladder(f.get("citations", [])) if f.get("status") == "full" else [],
               media=[site.media[m["ref"]] for m in f.get("media", []) if m["ref"] in site.media], nav="people")
 
     # citations
@@ -1146,7 +1164,7 @@ def main(argv=None) -> int:
         row = site.ladder([c["id"]])[0]
         write(f"citation/{c['id']}/index.html", "citation.html", c=c, src=src, used=used, row=row,
               media=[site.media[m["ref"]] for m in c.get("media", []) if m["ref"] in site.media],
-              notes=[site.notes[n] for n in c.get("notes", []) if n in site.notes],
+              notes=[site.notes[n] for n in c.get("notes", []) if n in site.notes and not site.notes[n].get("caveat")],
               title=(src["title"] if src else "Citation") + (f" — {c['page']}" if c.get("page") else ""), nav="sources")
 
     # sources

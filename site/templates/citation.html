@@ -12,7 +12,7 @@
     <h2>Weight of this evidence</h2>
     <dl class="kinlist">
       <div><dt>Tier</dt><dd>{{ row.tier_label }}{% if not c.tier %} <span class="muted">— not yet classified; see <a href="/about/">how tiers work</a></span>{% endif %}</dd></div>
-      <div><dt>Confidence</dt><dd><span class="conf">{{ c.confidence|dots }}</span> {{ row.conf_label }}</dd></div>
+      <div><dt>Confidence</dt><dd>{% if row.rated %}<span class="conf">{{ c.confidence|dots }}</span> {{ row.conf_label }}{% else %}<span class="conf unrated">not rated yet</span> <span class="muted">— imported from the family's Ancestry tree; it is rated when someone checks the record</span>{% endif %}</dd></div>
       <div><dt>Review</dt><dd>{{ stamp(c) }}{% if c.flags %} <span class="muted">{{ c.flags|join(', ') }}</span>{% endif %}</dd></div>
       {% if c.source_type or c.information or c.evidence %}
       <div><dt>Analysis</dt><dd>{% if c.source_type %}{{ c.source_type }} source{% endif %}{% if c.information %} · {{ c.information }} information{% endif %}{% if c.evidence %} · {{ c.evidence }} evidence{% endif %}</dd></div>
@@ -23,6 +23,13 @@
       {% if src and src.repositories %}<div><dt>Held at</dt><dd>{% for r in src.repositories %}{{ site.repositories[r.ref].name if r.ref in site.repositories else r.ref }}{% if r.call_number %} ({{ r.call_number }}){% endif %}{% if not loop.last %}; {% endif %}{% endfor %}</dd></div>{% endif %}
     </dl>
   </section>
+
+  {% if row.caveats %}
+  <section class="caveats" id="caveats">
+    <h2>Caveats</h2>
+    {% for cv in row.caveats %}<p class="caveat">{{ cv.text|typo }}{% if cv.when %} <span class="cvwho">— {{ cv.who|capitalize }}, {{ cv.when }}</span>{% endif %}</p>{% endfor %}
+  </section>
+  {% endif %}
 
   {% if media %}
   <section class="gallery">

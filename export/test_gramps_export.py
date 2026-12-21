@@ -118,6 +118,26 @@ class Tree:
                                 "text": {"string": text, "tags": []}, "private": private, "tag_list": [], "change": 1})
         return h
 
+    def source(self, title):
+        h = self._h("sources")
+        self.t["sources"].append({"handle": h, "gramps_id": f"S{self.n['sources']:04d}", "title": title, "author": "", "pubinfo": "",
+                                  "abbrev": "", "reporef_list": [], "note_list": [], "media_list": [], "attribute_list": [],
+                                  "tag_list": [], "private": False, "change": 1})
+        return h
+
+    def citation(self, source, page, confidence=2, tier=None, notes=(), on=()):
+        """A citation of source; tier None is how an imported one comes. on: the handles of what it is attached to."""
+        h = self._h("citations")
+        self.t["citations"].append({"handle": h, "gramps_id": f"C{self.n['citations']:04d}", "source_handle": source, "page": page,
+                                    "confidence": confidence, "date": None, "note_list": list(notes), "media_list": [],
+                                    "attribute_list": [{"type": "Tier", "value": tier, "private": False}] if tier else [],
+                                    "tag_list": [], "private": False, "change": 1})
+        for table in ("people", "families", "events"):
+            for o in self.t[table]:
+                if o["handle"] in on:
+                    o["citation_list"].append(h)
+        return h
+
     def medium(self, desc):
         h = self._h("media")
         self.t["media"].append({"handle": h, "gramps_id": f"O{self.n['media']:04d}", "path": "photos/x.jpg",
@@ -126,7 +146,7 @@ class Tree:
         return h
 
     def gid(self, h):
-        for table in ("people", "families", "events", "notes", "media"):
+        for table in ("people", "families", "events", "notes", "media", "citations"):
             for o in self.t[table]:
                 if o["handle"] == h:
                     return o["gramps_id"]
@@ -344,6 +364,58 @@ def test_the_date_rule_leans_late(work):
     for d in (D(2008), D(2008, 2), D(2008, 11, 23), D(2005, mod=3), D(2005, q=2), D(2000, mod=2), D(2010, mod=1),
               D(2010, 3, 1, mod=8), D(2001, mod=4, end=(0, 0, 2009)), D(2001, mod=5, end=(1, 6, 2009)), D(2012, 7, mod=7)):
         assert gx.latest_birth_of(d) == ap.latest_birth_of(d), d
+
+
+def test_ratings_and_caveats_are_shown_beside_the_facts(work):
+    """Caveat notes (applier 0.4.0) are marked in the bundle and shown beside the fact, the family's own sources show
+    on its page, an imported citation with no tier says "not rated yet", and a caveat naming a living person stays off."""
+    t, h = lindqvist()
+    src = t.source("Parish register of the lake parish")
+    anton = next(p for p in t.t["people"] if p["handle"] == h["anton"])
+    ebba = next(p for p in t.t["people"] if p["handle"] == h["ebba"])
+    birth, ebba_birth = anton["event_ref_list"][0]["ref"], ebba["event_ref_list"][0]["ref"]
+    why = t.note("2026-12-13 (karel): the register names Anton and his father.")
+    cav = t.note("Caveat (karel, 2026-12-13): The year is written over; it may be 1901.")
+    live = t.note("Caveat (karel, 2026-12-13): Erik Lindqvist remembers it differently.")
+    fam_cav = t.note("Caveat (karel, 2026-12-13): Only the parish book links Erik to this couple.")
+    rated = t.citation(src, "p. 12", 3, tier="record", notes=[why, cav, live], on=[birth])
+    unrated = t.citation(src, "p. 40", 2, on=[ebba_birth])
+    fam = next(f for f in t.t["families"] if f["father_handle"] == h["anton"])
+    linked = t.citation(src, "p. 77", 2, tier="index", notes=[fam_cav], on=[fam["handle"]])
+    rc, B, _text, report, err, out = run_export(t, work)
+    assert rc == 0, report[-3000:] + err
+    N = B["notes"]
+    assert N[t.gid(cav)].get("caveat") is True and N[t.gid(fam_cav)].get("caveat") is True
+    assert "caveat" not in N[t.gid(why)]
+    assert t.gid(live) not in N, "a caveat that names a living person is held back like any note"
+    assert B["citations"][t.gid(unrated)]["tier"] is None and B["citations"][t.gid(rated)]["tier"] == "record"
+    try:
+        import jinja2, markdown  # noqa: F401
+    except ImportError:
+        print("    (site part skipped: jinja2/markdown not installed)")
+        return
+    cfg = json.load(open(ROOT / "site" / "config.json", encoding="utf-8"))
+    cfg.update({"lines": [], "root_person": t.gid(h["erik"])})
+    cfg_path = os.path.join(work, "config.json")
+    json.dump(cfg, open(cfg_path, "w", encoding="utf-8"))
+    site = os.path.join(work, "_site")
+    r = subprocess.run([sys.executable, str(ROOT / "site" / "build.py"), "--bundle", os.path.join(out, "data", "bundle.json"),
+                        "--media", os.path.join(out, "media"), "--config", cfg_path, "--content", os.path.join(out, "content"),
+                        "--out", site], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    page = open(os.path.join(site, "person", t.gid(h["anton"]), "index.html"), encoding="utf-8").read()
+    assert '<span class="cvlabel">Caveat</span> The year is written over; it may be 1901. <span class="cvwho">— Karel, 2026-12-13</span>' in page, page
+    assert "very high" not in page and '<span class="conflabel">high</span>' in page
+    assert "not rated yet" not in page and "remembers it differently" not in page
+    assert "not rated yet" in open(os.path.join(site, "person", t.gid(h["ebba"]), "index.html"), encoding="utf-8").read(), \
+        "an imported citation with no tier has no rating"
+    fpage = open(os.path.join(site, "family", B["people"][t.gid(h["anton"])]["families"][0], "index.html"), encoding="utf-8").read()
+    assert "Evidence for this family" in fpage and "Only the parish book links Erik to this couple." in fpage, fpage
+    cpage = open(os.path.join(site, "citation", t.gid(rated), "index.html"), encoding="utf-8").read()
+    assert "<h2>Caveats</h2>" in cpage and "The year is written over" in cpage
+    assert cpage.count("The year is written over") == 1, "the caveat is not repeated among the notes"
+    upage = open(os.path.join(site, "citation", t.gid(unrated), "index.html"), encoding="utf-8").read()
+    assert "not rated yet" in upage
 
 
 def test_the_site_shows_the_placeholder_and_the_labels(work):

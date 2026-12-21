@@ -71,6 +71,9 @@
     {% if name_citations %}
     <details class="ev namecit"><summary>Name · {{ name_citations|length }} source{{ 's' if name_citations|length != 1 }}</summary>{{ ladder(name_citations) }}</details>
     {% endif %}
+    {% if evidence %}
+    <details class="ev personcit"{% if evidence|selectattr('caveats')|list %} open{% endif %}><summary>This person · {{ evidence|length }} source{{ 's' if evidence|length != 1 }}</summary>{{ ladder(evidence) }}</details>
+    {% endif %}
     {% if facts %}
     <ol class="facts">
       {% for f in facts %}{{ fact(f) }}{% endfor %}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""apply_proposals.py  v0.3.4  (2026-12-13)
+"""apply_proposals.py  v0.4.0  (2026-12-13)
 
 Promotes Karel's proposal files into the Gramps master, and applies validator verdicts.
 
@@ -20,18 +20,26 @@ Login: GRAMPS_USER / GRAMPS_PASS from the environment (cron), else from .applier
 else prompted (never stored here). The proposal format is described in tools/PROPOSALS.md.
 
 Additions: add_person, add_family (with the marriage, if wanted), add_event (person or family events),
-add_citation, add_note, add_media.
+add_citation (on a person, event or family), add_note, add_media.
 Changes to what is already in the tree: update_person, update_family, update_event, merge_family, merge_event,
-set_private.
+set_private, and rate (a new tier, confidence and caveats for citations that are there).
+
+Every claim (add_person, add_family, add_event, update_person, update_family, update_event) carries a
+confidence, 0-4, on the file or its citation, and may carry caveats. What goes in is written to Gramps with
+its citation, its rating, the reasoning and the caveats (a public note beginning "Caveat"). A claim filed
+with no citation is cited to the Ancestry tree (tier "tree") and so is rated 1 at most.
 
 What is never applied without Chris's approval (it goes to held/ and waits):
-  * every change action, except an update_family that only puts people who have neither parents nor children
-    in the tree yet into a family that is there, when nobody in that family is private or held by the next points;
-  * anything about a private person, or someone who may be living: no death, burial or cremation in the tree,
-    and born in the last 100 years or with nothing at all to date them (any dated event of their own, of a family
-    they head, of their children, partner or parents counts);
-  * anything about someone born in the last 100 years who died before 50 (Chris decides on young deaths);
+  * living people: anything about a private person, or someone who may be living (no death, burial or
+    cremation in the tree, and born in the last 100 years or with nothing at all to date them: any dated event
+    of their own, of a family they head, of their children, partner or parents counts), or someone born in the
+    last 100 years who died before 50; and anything that makes a record private or public;
+  * a claim rated 0 or 1 (very low, low), which includes every claim with no citation;
+  * merges (merge_family, merge_event);
+  * Chris's own line: a correction to a record of his or of one of his ancestors (update_person, update_event,
+    update_family with "set"), and anything that gives him or one of his ancestors new parents;
   * anything that depends on a person whose own proposal is waiting.
+Everything else goes in at once. A rate proposal always does: it records how sure we are, and claims nothing.
 An approval is tied to the exact content of the file and is kept outside the proposals folder, so a
 proposal that is edited after it was approved has to be approved again.
 
@@ -76,7 +84,7 @@ from pathlib import Path
 
 import requests
 
-VERSION = "0.3.4"
+VERSION = "0.4.0"
 BASE = os.environ.get("GRAMPS_API", "http://127.0.0.1:5055/api")
 HERE = Path(__file__).resolve().parent
 APPROVALS = Path(os.environ.get("APPLIER_APPROVALS", os.path.expanduser("~/.config/family-site/approved-proposals.txt")))
@@ -85,6 +93,12 @@ DRY = ONE = False
 RECENT_YEARS = 100          # born this recently and no death in the tree (or nothing to date them): Chris approves first
 YOUNG_DEATH_AGE = 50        # born within RECENT_YEARS and died before this age: Chris approves first too
 NOT_A_LIFE_EVENT = re.compile(r"(?i)research|note|^_")      # event types that say nothing about when someone lived
+LOW_CONFIDENCE = 1          # a claim rated this or lower (0 very low, 1 low) waits for Chris
+CONF_WORD = ("very low", "low", "normal", "high", "very high")
+DIRECT_ROOT = os.environ.get("APPLIER_ROOT", "I0141")       # Chris (site/config.json root_person): his ancestors are "the direct line"
+TREE_SOURCE = "Konecny Family Tree (Ancestry)"             # what a claim filed with no record stands on
+CAVEAT = "Caveat"                                          # caveat notes begin "Caveat (karel, 2026-12-13): ..."; the export shows them
+MAX_RATINGS = 100
 
 AGENT_TAGS = {"karel": ["agent-karel", "agent-proposed"], "validator": ["agent-validator"]}
 MINOR_TAG = "minor"         # set by the applier from birth dates; the export shows these people as "Living child"
@@ -93,7 +107,9 @@ TAG_COLORS = {"minor": "#607d8b", "agent-karel": "#3f51b5", "agent-proposed": "#
               "ai-validated": "#8bc34a", "needs-human": "#f44336", "reviewed": "#4caf50",
               "sync-to-ancestry": "#9c27b0", "unreviewed": "#ff9800", "needs-place": "#795548"}
 ADDS = {"add_person", "add_family", "add_event", "add_citation", "add_note", "add_media"}
-CHANGES = {"update_person", "update_family", "update_event", "merge_family", "merge_event", "set_private"}
+CHANGES = {"update_person", "update_family", "update_event", "merge_family", "merge_event", "set_private", "rate"}
+CLAIMS = {"add_person", "add_family", "add_event", "update_person", "update_family", "update_event"}   # need a rating
+MERGES = {"merge_family", "merge_event"}
 SUPPORTED = ADDS | CHANGES
 # names an agent might reach for, and what the thing is called here (used only to make a rejection helpful)
 OTHER_NAMES = {
@@ -105,6 +121,7 @@ OTHER_NAMES = {
     "remove_event": "merge_event, which folds a duplicate into the event that is kept",
     "edit_event": "update_event", "change_event": "update_event", "replace_event": "update_event",
     "add_marriage": "add_event with type Marriage, or family.marriage in add_family",
+    "rate_citation": "rate", "rate_citations": "rate", "set_confidence": "rate", "rerate": "rate",
 }
 FIRST = {"add_person": 0, "add_family": 1}
 FAMILY_EVENTS = {"Marriage", "Marriage Banns", "Marriage License", "Marriage Contract", "Marriage Settlement",
@@ -365,6 +382,8 @@ class Tree:
         self.deferred = {}          # spouse's Ancestry ID -> people already added who named that spouse
         self.batch_names = {}       # Ancestry ID -> name, for the new people of this batch (to describe proposals)
         self.made = set()           # handles of what this run created: a family one proposal made is new to the next
+        self._citations = None      # Gramps ID -> citation, read when a rate proposal first needs them
+        self._direct = None         # handles of Chris and his ancestors, worked out when first needed
 
     # ----- what we remember of the tree, kept in step with what we write -----
     def index_person(self, p):
@@ -395,9 +414,12 @@ class Tree:
             self.index_person(old)
         elif endpoint == "events":
             self.events[old.get("gramps_id")] = old
+        if endpoint in ("people", "families"):
+            self._direct = None                         # a new link may make someone an ancestor of Chris's
         return old
 
     def forget(self, endpoint, handle):
+        self._direct = None
         if endpoint == "families":
             gone = self.fam_h.pop(handle, None)
             self.families[:] = [f for f in self.families if f is not gone]
@@ -600,6 +622,28 @@ class Tree:
     def recent(self, person, also=()):
         """True for someone Chris approves proposals about first (see why_recent)."""
         return bool(self.why_recent(person, also))
+
+    def citation(self, gid):
+        """A citation by Gramps ID (read from Gramps the first time a proposal names one)."""
+        if self._citations is None:
+            self._citations = {c["gramps_id"]: c for c in self.api.all("citations")}
+        return self._citations.get(str(gid or "").strip())
+
+    def direct_line(self):
+        """Handles of Chris (DIRECT_ROOT) and of every ancestor of his in the tree, by any parent link."""
+        if self._direct is None:
+            root = self.by_gid.get(DIRECT_ROOT)
+            seen, todo = set(), [root["handle"]] if root else []
+            while todo:
+                h = todo.pop()
+                if h in seen:
+                    continue
+                seen.add(h)
+                for fh in (self.people_h.get(h) or {}).get("parent_family_list", []):
+                    fam = self.fam_h.get(fh) or {}
+                    todo += [x for x in (fam.get("father_handle"), fam.get("mother_handle")) if x]
+            self._direct = seen
+        return self._direct
 
     def place_text(self, handle):
         return self.place_names.get(handle, "") if handle else ""
@@ -1062,6 +1106,78 @@ def merge_pair(p, owner, tree):
 
 
 # ---------- validation ----------
+def caveat_text(p):
+    """The caveats of a proposal (or of one rating), as one line of text."""
+    c = p.get("caveats")
+    if isinstance(c, list):
+        c = "; ".join(str(x).strip() for x in c if str(x).strip())
+    return " ".join(str(c or "").split())
+
+
+def rating(p):
+    """A proposal's confidence, 0-4: its own, else its citation's; None if it has neither. A claim with no
+    citation stands on the Ancestry tree, so it counts as 1 at most."""
+    conf = next((v for v in (p.get("confidence"), (p.get("citation") or {}).get("confidence")) if v is not None), None)
+    if conf is None or isinstance(conf, bool) or not isinstance(conf, int) or not 0 <= conf <= 4:
+        return None
+    return conf if p.get("citation") or p.get("action") not in CLAIMS else min(conf, TIER_MAX_CONF["tree"])
+
+
+def check_rating(p, errs):
+    """The rating and caveats of a proposal. A citation with no confidence of its own takes the file's."""
+    conf, c = p.get("confidence"), p.get("citation")
+    if conf is not None and (isinstance(conf, bool) or not isinstance(conf, int) or not 0 <= conf <= 4):
+        errs.append("confidence must be a whole number from 0 (very low) to 4 (very high)")
+        return
+    if isinstance(c, dict):
+        if conf is not None and c.get("confidence") is None:
+            c["confidence"] = conf
+        elif conf is not None and c.get("confidence") != conf:
+            errs.append(f"two ratings: confidence {conf} and citation.confidence {c.get('confidence')}; give one")
+    if p.get("action") in CLAIMS and conf is None and not (isinstance(c, dict) and c.get("confidence") is not None):
+        errs.append("confidence missing: rate the claim 0-4 (0 very low, 1 low, 2 normal, 3 high, 4 very high)")
+    if "caveats" in p and not isinstance(p["caveats"], (str, list)):
+        errs.append("caveats must be text (or a list of texts)")
+
+
+def check_ratings(p, tree, errs):
+    """A rate proposal: a list of {citation, tier, confidence, caveats, reasoning, transcription, image}."""
+    items = p.get("ratings")
+    if not isinstance(items, list) or not items:
+        errs.append("ratings must be a list of {citation, tier, confidence, caveats}")
+        return
+    if len(items) > MAX_RATINGS:
+        errs.append(f"at most {MAX_RATINGS} ratings in one file (this one has {len(items)})")
+    seen = set()
+    for i, r in enumerate(items, 1):
+        if not isinstance(r, dict):
+            errs.append(f"rating {i}: must be {{citation, tier, confidence, …}}")
+            continue
+        cid = str(r.get("citation") or "").strip()
+        c = tree.citation(cid)
+        what = f"rating {i} ({cid or 'no citation named'})"
+        if not c:
+            errs.append(f"{what}: citation not found in Gramps")
+            continue
+        if cid in seen:
+            errs.append(f"{what}: rated twice in this file")
+        seen.add(cid)
+        tier, conf = r.get("tier"), r.get("confidence")
+        if tier not in TIER_MAX_CONF:
+            errs.append(f"{what}: tier must be one of {', '.join(TIER_MAX_CONF)}")
+        if isinstance(conf, bool) or not isinstance(conf, int) or not 0 <= conf <= 4:
+            errs.append(f"{what}: confidence must be a whole number 0-4")
+        elif tier in TIER_MAX_CONF and conf > TIER_MAX_CONF[tier]:
+            errs.append(f"{what}: confidence {conf} too high for tier {tier}")
+        if tier == "record" and not (c.get("media_list") or r.get("image")):
+            errs.append(f"{what}: tier 'record' needs the record's image (give image, a file in the inbox)")
+        if r.get("image") and not any((d / r["image"]).exists() for d in (INBOX, HELD, APPLIED)):
+            errs.append(f"{what}: image file {r['image']} not in inbox (or held/, applied/)")
+        for k in ("caveats", "reasoning", "transcription"):
+            if k in r and not isinstance(r[k], (str, list) if k == "caveats" else str):
+                errs.append(f"{what}: {k} must be text")
+
+
 def check_citation(c, errs):
     for k in ("source_title", "page", "confidence", "tier"):
         if k not in c: errs.append(f"citation.{k} missing")
@@ -1136,11 +1252,15 @@ def validate(p, tree, batch_ids=None, batch_links=frozenset()):
     if act not in SUPPORTED:
         errs.append(f"action {act} not supported" + (f": use {OTHER_NAMES[act]} (see tools/PROPOSALS.md)" if act in OTHER_NAMES else ""))
     if not p.get("reasoning"): errs.append("reasoning missing")
-    if p.get("ancestry_attached") is not True and not research_note_only(p):
+    if p.get("ancestry_attached") is not True and not research_note_only(p) and act != "rate":
         errs.append("ancestry_attached must be true (attach on Ancestry first)")
+    check_rating(p, errs)
     if p.get("citation") and act in {"add_person", "add_family", "add_event", "add_citation", "add_media",
                                      "update_person", "update_family", "update_event"}:
         check_citation(p["citation"], errs)
+    if act == "rate":
+        check_ratings(p, tree, errs)
+        return errs, waits
 
     if act == "add_person":
         pe = p.get("person") or {}
@@ -1301,7 +1421,10 @@ def validate(p, tree, batch_ids=None, batch_links=frozenset()):
             else: errs.append(why)
         return errs, waits
 
-    who = person(p.get("subject"), "subject")
+    on_family = act == "add_citation" and p.get("family")
+    who = person(p.get("subject"), "subject", required=not on_family)
+    if on_family and not tree.find_family(p["family"])[0]:
+        errs.append(tree.find_family(p["family"])[1])
 
     if act == "update_person":
         s = p.get("set")
@@ -1370,6 +1493,21 @@ def new_person_recent(p, tree):
     return f"may be living ({name}, born {min(limits)} or earlier)" if min(limits) >= cutoff else None
 
 
+def family_people(fam, tree, add=(), set_parents=()):
+    """A family's partners (and any a change names), its children and those a change adds, each with the
+    limits on their year of birth that the family implies."""
+    have = [x for x in (tree.people_h.get(r["ref"]) for r in fam.get("child_ref_list", [])) if x]
+    kids = [x for x in add if x and x["handle"] not in {h["handle"] for h in have}]
+    parents = [x for x in (tree.people_h.get(h) for h in (fam.get("father_handle"), fam.get("mother_handle")) if h) if x]
+    parents += [x for x in set_parents if x and x["handle"] not in {o["handle"] for o in parents}]
+    out = [(par, [y - 12 for k in kids for y in tree.years(k, BIRTHLIKE) + tree.lived_by(k)]) for par in parents]
+    for k in kids:
+        lim = [b + 70 for b in (tree.latest_birth(par) for par in parents) if b]
+        lim += [y + 1 for par in parents for y in tree.years(par, DEATHLIKE)]
+        out.append((k, lim))
+    return out + [(x, []) for x in have]
+
+
 def people_touched(p, tree):
     """The people already in the tree that a proposal is about, each with the limits on their year of birth that
     the proposal itself implies (a woman filed as the mother of a child born in 1882 was not born after 1870)."""
@@ -1394,65 +1532,81 @@ def people_touched(p, tree):
                         [y + 40 for o in parents if o is not person for y in born(o)]))
         for person in kids:
             out.append((person, [y + 70 for o in parents for y in born(o)] + [y + 1 for o in parents for y in died(o)]))
+    elif act == "update_family" or (act in ("update_event", "add_citation") and p.get("family")):
+        fam, _ = tree.find_family(p.get("family"))
+        s = p.get("set") or {}
+        if fam:
+            out = family_people(fam, tree, [tree.find(c) for c in p.get("add_children") or []],
+                                [tree.find(s.get("father")), tree.find(s.get("mother"))])
     else:
         out = [(x, []) for x in (tree.find(p.get("subject")), tree.find(p.get("spouse"))) if x]
     return out
 
 
-def plain_child_link(p, tree):
-    """For an update_family that does nothing but put people who have neither parents nor children in the tree
-    yet into a family that is there: (the family, its people with the limits on their year of birth that the
-    link implies). None for any other change, which always waits for Chris: a parent filled in or swapped,
-    privacy or type, a relationship corrected, a second family for someone, merges, and a link that gives
-    someone's descendants new ancestors (it extends a line, perhaps Chris's own)."""
-    if p.get("action") != "update_family" or p.get("set") or not p.get("add_children"):
+def direct_line_change(p, tree):
+    """Why a proposal changes Chris's own line, or None: it corrects a record of his or of an ancestor's, or
+    gives him or an ancestor new parents. Additions about them (events, citations, notes, brothers and
+    sisters, other marriages) are not changes to the line."""
+    line, act = tree.direct_line(), p.get("action")
+    if not line:
         return None
-    fam, _ = tree.find_family(p.get("family"))
-    kids = [tree.find(c) for c in p["add_children"]]
-    if not fam or not all(kids):
-        return None
-    have = {r["ref"] for r in fam.get("child_ref_list", [])}
-    has_children = lambda x: any((tree.fam_h.get(fh) or {}).get("child_ref_list") for fh in x.get("family_list", []))
-    if any(k["handle"] in have or k.get("parent_family_list") or has_children(k) for k in kids):
-        return None
-    parents = [x for x in (tree.people_h.get(h) for h in (fam.get("father_handle"), fam.get("mother_handle")) if h) if x]
-    others = [x for x in (tree.people_h.get(h) for h in have) if x]
-    out = [(par, [y - 12 for k in kids for y in tree.years(k, {"Birth", "Baptism", "Christening"}) + tree.lived_by(k)])
-           for par in parents]
+    on = lambda x: bool(x) and x["handle"] in line
+    if act == "update_person" and on(tree.find(p.get("subject"))):
+        return f"corrects a record on your direct line ({person_label(tree.find(p.get('subject')))})"
+    if act == "update_event":
+        if p.get("family"):
+            fam, _ = tree.find_family(p["family"])
+            if fam and any(h in line for h in (fam.get("father_handle"), fam.get("mother_handle")) if h):
+                return f"corrects an event of {fam.get('gramps_id')}, a family on your direct line"
+        elif on(tree.find(p.get("subject"))):
+            return f"corrects an event on your direct line ({person_label(tree.find(p.get('subject')))})"
+    kids = []
+    if act == "update_family":
+        fam, _ = tree.find_family(p.get("family"))
+        members = [fam.get("father_handle"), fam.get("mother_handle")] + [r["ref"] for r in fam.get("child_ref_list", [])] if fam else []
+        if p.get("set") and any(h in line for h in members if h):
+            return f"changes {fam.get('gramps_id')}, a family on your direct line"
+        kids = [tree.find(c) for c in p.get("add_children") or []]
+    elif act == "add_family":
+        kids = [tree.find(str(c)) for c in (p.get("family") or {}).get("children_ancestry_ids") or []]
     for k in kids:
-        lim = [b + 70 for b in (tree.latest_birth(par) for par in parents) if b]
-        lim += [y + 1 for par in parents for y in tree.years(par, {"Death", "Burial", "Cremation"})]
-        out.append((k, lim))
-    return fam, out + [(x, []) for x in others]
+        if on(k):
+            return f"gives {person_label(k)}, on your direct line, new parents"
+    return None
 
 
 def needs_approval(p, tree):
-    """Why Chris has to approve this proposal first, or None if it may be applied as it is."""
-    if p.get("action") in CHANGES:
-        link = plain_child_link(p, tree)
-        if not link:
-            return "changes a record that is already in the tree"
-        fam, people = link
-        if fam.get("private"):
-            return f"puts a child into a private family ({fam.get('gramps_id')})"
-        for person, limits in people:
-            why = tree.why_recent(person, limits)
-            if why:
-                return f"puts a child into {fam.get('gramps_id')}, where someone {why}"
+    """Why Chris has to approve this proposal first, or None if it goes in at once, with its rating and caveats."""
+    act = p.get("action")
+    if act == "rate":
         return None
-    if p.get("action") == "add_person" and (p.get("person") or {}).get("private"):
+    if act == "set_private" or (act in ("update_person", "update_family", "update_event") and "private" in (p.get("set") or {})):
+        return "makes a record private or public"
+    if act in MERGES:
+        return "merges two records"
+    if act == "add_person" and (p.get("person") or {}).get("private"):
         return "adds a private person"
+    if act == "update_family" or (act in ("update_event", "add_citation") and p.get("family")):
+        fam, _ = tree.find_family(p.get("family"))
+        if fam and fam.get("private"):
+            return f"is about a private family ({fam.get('gramps_id')})"
     for person, limits in people_touched(p, tree):
         if person.get("private"):
             return f"about a private record ({person_label(person)})"
         why = tree.why_recent(person, limits)
         if why:
             return f"about someone who {why}"
-    if p.get("action") == "add_person":
+    if act == "add_person":
         why = new_person_recent(p, tree)
         if why:
             return f"adds someone who {why}"
-    return None
+    if act in CLAIMS:
+        conf = rating(p)
+        if not p.get("citation"):
+            return f"has no citation, so it stands on the Ancestry tree and is rated {conf} ({CONF_WORD[conf]}) at most"
+        if conf <= LOW_CONFIDENCE:
+            return f"is rated {conf} ({CONF_WORD[conf]})"
+    return direct_line_change(p, tree)
 
 
 def file_hash(path):
@@ -1625,8 +1779,19 @@ def describe(p, tree):
                 words = " ".join(str((obj.get("text") or {}).get("string") or "").split())
                 text = f"note    {obj.get('gramps_id')} on {', '.join(on) or 'nothing'}: “{words[:110]}{'…' if len(words) > 110 else ''}”"
             lines.append("    " + text + ("   (already so)" if bool(obj.get("private")) == want else ""))
+    elif act == "rate":
+        lines.append(f"RATE  {len(p.get('ratings') or [])} citation(s)")
+        for r in p.get("ratings") or []:
+            c = tree.citation(r.get("citation")) or {}
+            src = next((t for t, h in tree.sources.items() if h == c.get("source_handle")), "?")
+            conf = r.get("confidence")
+            lines.append(f"    {r.get('citation')} ({src[:60]}; {c.get('page') or 'no page'}) -> {r.get('tier')}, {conf}"
+                         + (f" ({CONF_WORD[conf]})" if isinstance(conf, int) and 0 <= conf <= 4 else "")
+                         + (f"; caveats: {caveat_text(r)[:160]}" if caveat_text(r) else ""))
     else:
         subject = who(p.get("subject"))
+        if act == "add_citation" and p.get("family"):
+            subject = family_label(tree.find_family(p["family"])[0], tree) if tree.find_family(p["family"])[0] else str(p["family"])
         if act == "add_event":
             e = p.get("event") or {}
             what = " ".join(x for x in (e.get("type", "?"), proposal_date(e), ("in " + e["place"]) if e.get("place") else "") if x)
@@ -1639,7 +1804,12 @@ def describe(p, tree):
             lines.append(f"{'ADD CITATION' if act == 'add_citation' else 'ADD MEDIA'}  for {subject}")
     c = p.get("citation") or {}
     if c:
-        lines.append(f"    source: {c.get('source_title', '?')}, {c.get('page', '')}".rstrip(", "))
+        lines.append(f"    source: {c.get('source_title', '?')}, {c.get('page', '')}".rstrip(", ") + f"  [tier {c.get('tier', '?')}]")
+    conf = rating(p)
+    if conf is not None and act != "rate":
+        lines.append(f"    rated {conf} ({CONF_WORD[conf]})" + ("" if c or act not in CLAIMS else ": no citation, so the Ancestry tree is its source"))
+    if caveat_text(p):
+        lines.append(f"    caveats: {caveat_text(p)[:300]}")
     if p.get("reasoning"):
         lines.append(f"    Karel's reason: {' '.join(str(p['reasoning']).split())[:300]}")
     return "\n".join(lines)
@@ -1670,6 +1840,8 @@ def build_citation(p, tree, api, tags, fname, handles):
         note_hs.append(api.post("notes/", note("Transcription (as written): " + c["transcription"], "Transcript")))
     note_hs.append(api.post("notes/", note(f"{date.today()} ({p['agent']}): {p['reasoning']}"
                                          + (f"\nConflicts: {p['conflicts']}" if p.get("conflicts") else ""))))
+    if caveat_text(p):
+        note_hs.append(api.post("notes/", note(f"{CAVEAT} ({p['agent']}, {date.today()}): {caveat_text(p)}")))
     media_h = None
     if c.get("image"):
         img = next(d / c["image"] for d in (INBOX, HELD, APPLIED) if (d / c["image"]).exists())
@@ -1695,6 +1867,41 @@ def build_citation(p, tree, api, tags, fname, handles):
     if c.get("date"): cit["date"] = gramps_date(c["date"])
     cit_h = api.post("citations/", cit); handles["citation"] = cit_h
     return cit_h
+
+def rate_citations(p, tree, api, tags, handles):
+    """A rate proposal: each citation gets its new tier and confidence, a note saying who rated it and why, and
+    its caveats, transcription and image when given. The undo file keeps what each one was."""
+    done = []
+    for r in p["ratings"]:
+        c = tree.citation(r["citation"])
+        conf, tier = int(r["confidence"]), r["tier"]
+        why = " ".join(str(r.get("reasoning") or p["reasoning"]).split())
+        notes = [api.post("notes/", note(f"{date.today()} ({p['agent']}): rated {tier}, {conf} ({CONF_WORD[conf]}). {why}"))]
+        if caveat_text(r):
+            notes.append(api.post("notes/", note(f"{CAVEAT} ({p['agent']}, {date.today()}): {caveat_text(r)}")))
+        if r.get("transcription"):
+            notes.append(api.post("notes/", note("Transcription (as written): " + r["transcription"], "Transcript")))
+        media_h = None
+        if r.get("image"):
+            img = next(d / r["image"] for d in (INBOX, HELD, APPLIED) if (d / r["image"]).exists())
+            media_h = api.post("media/", None, raw=img.read_bytes(), mime=mimetypes.guess_type(img.name)[0] or "application/octet-stream")
+        was = []
+        def fn(o, conf=conf, tier=tier, notes=notes, media_h=media_h, was=was):
+            old_tier = next((a.get("value") for a in o.get("attribute_list", []) if tname(a) == "Tier"), None)
+            was.append(f"{old_tier or 'no tier'}, {o.get('confidence')}")
+            o["confidence"] = conf
+            o["attribute_list"] = [a for a in o.get("attribute_list", []) if tname(a) != "Tier"] + [attr("Tier", tier, "SrcAttribute")]
+            o["note_list"] = o.get("note_list", []) + notes
+            if media_h:
+                o["media_list"] = o.get("media_list", []) + [{"_class": "MediaRef", "ref": media_h, "private": False, "rect": []}]
+            add_tags(o, tags)
+        now = api.modify("citations", c["handle"], fn)
+        if now and tree._citations is not None:
+            tree._citations[c["gramps_id"]] = {**c, **now}
+        done.append(f"{c['gramps_id']} {was[0] if was else '?'} -> {tier}, {conf}")
+    handles["rated"] = done
+    return handles, f"{len(done)} citation(s)"
+
 
 def place_handle(name, tree, api, tags, handles):
     if not name: return None
@@ -1786,6 +1993,11 @@ def apply(p, tree, api, fname):
     tags = [tree.tag(t) for t in AGENT_TAGS[p["agent"]]]
     handles = {}
     act = p["action"]
+    if act in CLAIMS and not p.get("citation"):        # approved with no record: it stands on the Ancestry tree
+        p = dict(p, citation={"source_title": TREE_SOURCE, "page": f"as shown on Ancestry, {date.today():%d %b %Y}",
+                              "tier": "tree", "confidence": rating(p), "repository": "Ancestry.com"})
+    if act == "rate":
+        return rate_citations(p, tree, api, tags, handles)
 
     if act == "add_person":
         pe = p["person"]; rel = p.get("relations") or {}
@@ -2037,7 +2249,7 @@ def apply(p, tree, api, fname):
         handles["private" if want else "public"] = done or "nothing (already so)"
         return handles, f"{len(seen)} record(s)"
 
-    person = tree.find(p["subject"])
+    person = tree.find(p.get("subject"))
     cit_h = build_citation(p, tree, api, tags, fname, handles) \
         if p.get("citation") and act in {"add_event", "add_citation", "add_media", "update_person"} else None
 
@@ -2099,6 +2311,11 @@ def apply(p, tree, api, fname):
                             {"_class": "EventRef", "ref": ev_h, "role": e.get("role", "Primary"), "private": False}, tags)
 
     elif act == "add_citation":
+        if p.get("family"):
+            fam, why = tree.find_family(p["family"])
+            if not fam: raise Refused(why)
+            api.add_ref("families", fam["handle"], "citation_list", cit_h, tags)
+            return handles, family_label(fam, tree)
         if p.get("event_gramps_id"):
             ev = tree.events.get(p["event_gramps_id"])
             if not ev: raise Refused(f"event {p['event_gramps_id']} not found")
@@ -2253,10 +2470,11 @@ def mark_pending(persons, tree, approved):
 
 
 def move_image(p, dest):
-    img = (p.get("citation") or {}).get("image")
-    for d in (INBOX, HELD):
-        if img and d != dest and (d / img).exists():
-            shutil.move(str(d / img), dest / img)
+    imgs = [(p.get("citation") or {}).get("image")] + [r.get("image") for r in p.get("ratings") or [] if isinstance(r, dict)]
+    for img in filter(None, imgs):
+        for d in (INBOX, HELD):
+            if d != dest and (d / img).exists():
+                shutil.move(str(d / img), dest / img)
 
 
 def write_undo(f, p, api):
@@ -2289,6 +2507,8 @@ def records_changed(p, tree):
         out.append(tree.find_family(p["family"])[0] if p.get("family") else tree.find(p.get("subject")))
     elif act == "set_private":
         out += [tree.record(ref)[1] for ref in p.get("records") or []]
+    elif act == "rate":
+        out += [tree.citation(r.get("citation")) for r in p.get("ratings") or [] if isinstance(r, dict)]
     return {x["gramps_id"] for x in out if x}
 
 
