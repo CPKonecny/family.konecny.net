@@ -1,0 +1,67 @@
+name: Merge a content pull request when its check passes
+
+# Research-board and story pull requests change content/ only, and check.yml builds each one as it would be after
+# merging: the stories name no living person, no card is hidden, no child is named, nothing outside content/ is
+# touched. What that check cannot judge is whether the research is right, which is why a person may want to read a
+# pull request first, and why this is a switch and not the rule. Without it the board on the live site is as old as
+# the last click (the 26 November 2026 pull request was still open on 16 December).
+#
+# With the repository variable AUTO_MERGE_CONTENT set to "true" (Settings -> Secrets and variables -> Actions ->
+# Variables), this workflow merges such a pull request as soon as its check passes and then starts the site build.
+# Without the variable it does nothing, and pull requests wait for Chris as before.
+#
+# It only ever merges a pull request that: comes from a karel/ or cursor/ branch of this repository (never a fork),
+# targets main, is not a draft, has not moved on since the check ran, and changes files under content/ only.
+
+on:
+  workflow_run:
+    workflows: ["Check a pull request"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: automerge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      vars.AUTO_MERGE_CONTENT == 'true' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (startsWith(github.event.workflow_run.head_branch, 'karel/') || startsWith(github.event.workflow_run.head_branch, 'cursor/'))
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find the pull request, look once more at what it changes, and merge it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          pr=$(gh pr list --repo "$REPO" --head "$HEAD_BRANCH" --base main --state open \
+                 --json number,headRefOid,isDraft --jq '.[0] // empty')
+          if [ -z "$pr" ]; then echo "No open pull request from $HEAD_BRANCH to main."; exit 0; fi
+          number=$(echo "$pr" | jq -r .number)
+          if [ "$(echo "$pr" | jq -r .isDraft)" = "true" ]; then echo "#$number is a draft."; exit 0; fi
+          if [ "$(echo "$pr" | jq -r .headRefOid)" != "$HEAD_SHA" ]; then
+            echo "#$number has moved on since this check ran; the check on the newer commit decides."; exit 0
+          fi
+          files=$(gh pr view "$number" --repo "$REPO" --json files,changedFiles)
+          if [ "$(echo "$files" | jq '.files | length')" != "$(echo "$files" | jq '.changedFiles')" ]; then
+            echo "#$number changes more files than can be listed here, so it waits for a person."; exit 0
+          fi
+          outside=$(echo "$files" | jq -r '.files[].path' | grep -v '^content/' || true)
+          if [ -n "$outside" ]; then
+            echo "#$number changes files outside content/, so it waits for a person:"; echo "$outside"; exit 0
+          fi
+          gh pr merge "$number" --repo "$REPO" --merge --match-head-commit "$HEAD_SHA"
+          echo "Merged #$number."
+          # a merge made by this workflow's own token does not start the site build by itself
+          gh workflow run pages.yml --repo "$REPO" --ref main

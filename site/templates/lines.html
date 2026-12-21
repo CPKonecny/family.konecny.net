@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% from "_macros.html" import plink %}
+{% block description %}The family's lines, each traced one generation at a time from today back to the earliest ancestor the records reach.{% endblock %}
+{% block body %}
+<article class="linesidx">
+  <header class="phead"><p class="eyebrow">Lineages</p><h1>The family lines</h1>
+  <p class="span muted">Each line is a route: one station for every generation, from today back to the earliest ancestor the records reach, with the ocean crossing marked where there was one. A line ends where the evidence does.</p></header>
+  {% for side in sides %}
+  <section class="lines">
+    {% if side.title %}<h2 class="sidehead">{{ side.title }}{% if side.subtitle %} <small>{{ side.subtitle|typo }}</small>{% endif %}</h2>{% endif %}
+    <div class="lgrid">
+      {% for l in side.lines %}
+      {% set last = l.stations[-1] %}
+      {% set cross = l.stations|selectattr('crossing')|list %}
+      <article class="lcard c-{{ l.color }}">
+        <span class="band" aria-hidden="true"></span>
+        <h3><a href="/line/{{ l.slug }}/">{{ l.title }}</a></h3>
+        <p class="ls">{{ l.subtitle }}</p>
+        <dl class="lfacts">
+          <div><dt>Generations</dt><dd>{{ l.generations }}</dd></div>
+          <div><dt>Back to</dt><dd>{{ plink(last.person) }}{% if last.birth_place %} <span class="muted">· {{ last.birth_place }}</span>{% endif %}</dd></div>
+          {% if cross %}<div><dt>Crossed</dt><dd>{% for s in cross[:2] %}{{ s.person.name.call or (s.person.name.first or '').split(' ')[0] }}{% if s.crossing.date and s.crossing.date.year %}, {{ s.crossing.date.year }}{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</dd></div>{% endif %}
+        </dl>
+        <p class="lgo"><a href="/line/{{ l.slug }}/">The line, station by station</a> · <a href="/tree/#long-{{ l.stations[0].person.id }}-{{ l.slug }}">Fly it in the tree</a></p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+  <p class="muted small">Looking for someone who is not on a direct line? <a href="/people/">Everyone is in the index</a>, and the <a href="/tree/">tree</a> shows brothers, sisters and cousins.</p>
+</article>
+{% endblock %}

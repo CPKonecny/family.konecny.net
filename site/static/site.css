@@ -78,15 +78,16 @@ time { font-variant-numeric: tabular-nums; }
 .eyebrow a:hover { color: var(--ink); text-decoration: underline; }
 
 /* header */
-.top { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand theme" "nav nav"; gap: 6px 12px; align-items: center; padding-block: 14px 8px; border-bottom: 1px solid var(--rule); max-width: 1100px; margin: 0 auto; }
+.top { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "brand nav tools"; gap: 6px 22px; align-items: center; padding-block: 12px 9px; border-bottom: 1px solid var(--rule); max-width: 1100px; margin: 0 auto; }
 .brand { grid-area: brand; text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
 .brand:hover .wm { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .wm i { font-style: normal; color: var(--t-konecny); }
-.nav { grid-area: nav; display: flex; flex-wrap: wrap; gap: 2px 16px; font-family: var(--display); font-size: 0.95rem; }
+.nav { grid-area: nav; display: flex; flex-wrap: nowrap; gap: 2px 16px; min-width: 0; overflow-x: auto; scrollbar-width: none; font-family: var(--display); font-size: 0.95rem; }
+.nav::-webkit-scrollbar { display: none; }
 .nav a { color: var(--ink); text-decoration: none; white-space: nowrap; padding: 4px 0; border-bottom: 2px solid transparent; }
 .nav a:hover { border-bottom-color: var(--ink); }
 .nav a[aria-current="page"] { border-bottom-color: var(--t-konecny); font-weight: 700; }
-.theme { grid-area: theme; display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 2px; background: var(--card); }
+.theme { display: inline-flex; flex: none; border: 1px solid var(--rule); border-radius: 999px; padding: 2px; background: var(--card); }
 .theme button { border: 0; background: transparent; color: var(--muted); font: 500 0.72rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; cursor: pointer; }
 .theme button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 main { max-width: 1100px; margin: 0 auto; }

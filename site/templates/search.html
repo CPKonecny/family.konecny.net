@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block description %}Search the family site: people, places, stories, research questions and sources.{% endblock %}
+{% block body %}
+<article class="prose searchpage">
+  <header class="phead"><p class="eyebrow">Search</p><h1>Search the site</h1></header>
+  <form class="find gs-page" action="/search/" method="get" role="search" data-gs-page data-src="/data/search.json">
+    <label class="vh" for="sp-q">Search for a person, a place, a story or a source</label>
+    <input id="sp-q" name="q" type="search" placeholder="A name, a village, a ship, a census …" autocomplete="off" spellcheck="false" autofocus>
+    <button type="submit">Search</button>
+  </form>
+  <p class="muted small">Accents do not matter: “Konecny” finds Konečný, “Stitna” finds Štítná. A married name finds the person under her birth name.</p>
+  <div id="sp-out" aria-live="polite"></div>
+  <noscript><p>Search needs JavaScript. Everyone is also listed, A to Z, on the <a href="/people/">People</a> page, every town on <a href="/places/">Places</a> and every source on <a href="/sources/">Sources</a>.</p></noscript>
+</article>
+{% endblock %}

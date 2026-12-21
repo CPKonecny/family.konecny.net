@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import plink, stamp %}
+{% from "_macros.html" import plink %}
 {% block bodyclass %}home{% endblock %}
 {% block body %}
 <section class="mast">
@@ -7,34 +7,39 @@
   <h1 class="wordmark">Kone<i>č</i>ný<br>→ Konecny</h1>
   <p class="tagline">{{ cfg.tagline|typo }}</p>
   <div class="threads" aria-hidden="true">{% for l in lines %}<i class="c-{{ l.color }}"></i>{% endfor %}</div>
-  <form class="find" action="/people/" method="get" role="search">
-    <label class="vh" for="home-q">Find a person by name</label>
-    <input id="home-q" name="q" type="search" placeholder="Find a person — Konečný, Tauber, Wood …" autocomplete="off" spellcheck="false">
+  <form class="find gs-home" action="/search/" method="get" role="search" data-gs data-src="/data/search.json">
+    <label class="vh" for="home-q">Search for a person, a place or a story</label>
+    <input id="home-q" name="q" type="search" placeholder="Find a person, a place, a story …" autocomplete="off" spellcheck="false" aria-controls="home-results" aria-autocomplete="list">
     <button type="submit">Find</button>
+    <ul class="gs-results" id="home-results" hidden></ul>
   </form>
 </section>
 
 {% if body %}<section class="prose intro">{{ body|md|safe }}</section>{% endif %}
 
-{% if tree_people %}
-<section class="lines storyhome treehome">
-  <h2 class="sidehead"><a href="/tree/">The family tree</a> <small>everyone in one view</small></h2>
-  <div class="linegrid">
-    <a class="linecard storycard c-neutral" href="/tree/">
-      <span class="band" aria-hidden="true"></span>
-      <span class="lt">Walk back through the generations</span>
-      <span class="ls">Stand with anyone in the family and see their parents, grandparents and everyone behind them, as far as the records go. Or open the same people as a tree or a fan.</span>
-      <span class="lm">{{ tree_people }} people · long view · tree · fan</span>
-    </a>
-    {% if map_people %}<a class="linecard storycard c-neutral" href="/map/">
-      <span class="band" aria-hidden="true"></span>
-      <span class="lt">Follow the family across the map</span>
-      <span class="ls">Slide through the years and watch where everyone was: the villages of Bohemia, the crossing, Plymouth, Wisconsin. Or see every dated life as a line on one long time scale.</span>
-      <span class="lm">{{ map_people }} people · {{ map_places }} places · map · lifelines</span>
-    </a>{% endif %}
-  </div>
+<section class="doors" aria-label="Start here">
+  {% if tree_people %}<a class="door c-neutral" href="/tree/">
+    <span class="band" aria-hidden="true"></span>
+    <span class="dk">Start here</span>
+    <span class="dt">The family tree</span>
+    <span class="ds">Stand with anyone and walk back through their parents and grandparents, as far as the records go. Tap “This is me” and it starts from you.</span>
+    <span class="dm">{{ tree_people }} people · long view · tree · fan</span>
+  </a>{% endif %}
+  {% if map_people %}<a class="door c-neutral" href="/map/">
+    <span class="band" aria-hidden="true"></span>
+    <span class="dk">Watch it move</span>
+    <span class="dt">Map and lifelines</span>
+    <span class="ds">Slide through four centuries and see where everyone was: Plymouth, the villages of Bohemia and Moravia, the crossings, Wisconsin.</span>
+    <span class="dm">{{ map_people }} people · {{ map_places }} places</span>
+  </a>{% endif %}
+  {% if stories %}<a class="door c-neutral" href="/stories/">
+    <span class="band" aria-hidden="true"></span>
+    <span class="dk">Read</span>
+    <span class="dt">Family stories</span>
+    <span class="ds">{% for s in stories.sections %}{{ s.heading|story }}{% if not loop.last %} · {% endif %}{% endfor %}</span>
+    <span class="dm">{{ stories.sections|length }} chapters, each from a record or a book</span>
+  </a>{% endif %}
 </section>
-{% endif %}
 
 {% for side in sides %}
 <section class="lines">
@@ -52,46 +57,33 @@
 </section>
 {% endfor %}
 
-{% if stories %}
-<section class="lines storyhome">
-  <h2 class="sidehead"><a href="/stories/">Family stories</a> <small>{{ stories.summary.split('. ')[0]|story }}</small></h2>
-  <div class="linegrid">
-    {% for s in stories.sections %}
-    <a class="linecard storycard c-neutral" href="/stories/{{ s.id }}/">
-      <span class="band" aria-hidden="true"></span>
-      <span class="lt">{{ s.heading|story }}</span>
-      {% if s.lede %}<span class="ls">{{ s.lede|story }}</span>{% endif %}
-    </a>
-    {% endfor %}
+<section class="band2">
+  {% if has_days %}
+  <div class="today" id="today" data-src="/data/days.json" hidden>
+    <h2 class="eyebrow">On this day in the family</h2>
+    <ul class="daylist" id="today-list"></ul>
+    <p class="muted small" id="today-note"></p>
   </div>
+  {% endif %}
+  {% if asks %}
+  <div class="help">
+    <h2 class="eyebrow">Can you help?</h2>
+    <ul class="helplist">
+      {% for it in asks %}<li class="c-{{ it.color }}"><a href="/research/{{ it.id }}/">{{ it.title|typo }}</a> <span class="muted">— {{ it.ask|typo }}</span></li>{% endfor %}
+    </ul>
+    <p class="muted small">A photograph, a letter, a name or a date is enough to start. <a href="/research/">All {{ health.open }} open questions →</a></p>
+  </div>
+  {% endif %}
 </section>
-{% endif %}
 
-<section class="stats">
-  <dl>
-    <div><dt>People</dt><dd>{{ stats.people_full + stats.people_living }}<small>{{ stats.people_full }} with their records · {{ stats.people_living }} living, name only</small></dd></div>
-    <div><dt>Facts</dt><dd>{{ rs.total }}<small>{{ rs.human }} reviewed · {{ rs.ai }} AI-checked · {{ rs.un }} unreviewed</small></dd></div>
-    <div><dt>Citations</dt><dd>{{ stats.citations }}<small> from {{ stats.sources }} sources</small></dd></div>
-    <div><dt>Places</dt><dd>{{ stats.places }}<small>every place the records name</small></dd></div>
-  </dl>
-</section>
-
-{% if asks %}
-<section class="help">
-  <h2 class="eyebrow">Can you help?</h2>
-  <ul class="helplist">
-    {% for it in asks %}<li class="c-{{ it.color }}"><a href="/research/#{{ it.id }}">{{ it.title|typo }}</a> <span class="muted">— {{ it.ask|typo }}</span></li>{% endfor %}
-  </ul>
-  <p class="muted small">A photograph, a letter, a name or a date is enough to start. <a href="/research/">All open questions →</a></p>
-</section>
-{% endif %}
-
-<section class="howto">
-  <h2 class="eyebrow">How to read a fact here</h2>
-  <div class="howgrid">
-    <div><b>Every fact carries its evidence.</b> Under each fact is its best source; “All evidence” opens the rest, ranked by how good they are: a <em>record</em> read from the original image outranks an <em>index</em>, which outranks a <em>compiled</em> genealogy, which outranks a member <em>tree</em> or family memory.</div>
-    <div><b>Review state is shown as it is.</b> <span class="stamp human">reviewed</span> means a person checked the fact against its source; <span class="stamp ai">AI-checked</span> means an automated checker found no conflict; <span class="stamp un">unreviewed</span> means nobody has looked yet. Most of the imported tree starts unreviewed, and the site says so.</div>
-    <div><b>Living people appear by name only.</b> No dates, places, photos or documents, and anything marked private in the research database stays off this site. Record images from Ancestry and FamilySearch stay behind the family login; our transcriptions and reasoning are public.</div>
+<section class="more">
+  <h2 class="eyebrow">More to explore</h2>
+  <div class="moregrid">
+    <a href="/numbers/"><b>By the numbers</b><span>{% if crossings %}{{ crossings }} crossings on record, the longest lives, the largest families{% else %}The longest lives, the largest families, where we were born{% endif %}</span></a>
+    <a href="/people/"><b>Everyone, A to Z</b><span>{{ stats.people_full + stats.people_living }} people; {{ stats.people_full }} with their records, {{ stats.people_living }} living by name only</span></a>
+    <a href="/records/"><b>The records</b><span>{{ stats.citations }} citations from {{ stats.sources }} sources, and every place they name</span></a>
+    <a href="/research/"><b>The research</b><span>{{ health.open }} questions open{% if health.asks %}, {{ health.asks }} where the family can help{% endif %}</span></a>
+    <a href="/cs/" lang="cs"><b>Česky</b><span>Vítejte — krátký průvodce pro českou rodinu</span></a>
   </div>
 </section>
 
@@ -103,4 +95,5 @@
   </ul>
 </section>
 {% endif %}
+<script src="{{ asset('pages.js') }}" defer></script>
 {% endblock %}

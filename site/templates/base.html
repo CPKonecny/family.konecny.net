@@ -1,38 +1,47 @@
 <!doctype html>
-<html lang="en">
+<html lang="{% block lang %}en{% endblock %}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{% if title %}{{ title }} · {% endif %}{{ cfg.site_name }}</title>
 <meta name="description" content="{% block description %}{{ cfg.tagline }}{% endblock %}">
 {% block head %}{% endblock %}
-<meta name="robots" content="index,follow">
+{# a living relative's page is a name and family links: it is for the family, not for search engines #}
+{% set _living = (p is defined and p is mapping and p.status is defined and p.status != 'full') or (f is defined and f is mapping and f.status is defined and f.status != 'full') %}
+<meta name="robots" content="{{ 'noindex' if _living or (noindex is defined and noindex) else 'index,follow' }}">
 <meta name="theme-color" content="#eeefe9" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f171e" media="(prefers-color-scheme: dark)">
 <link rel="preload" href="/static/fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/static/fonts/source-serif-4-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/static/site.css">
+<link rel="stylesheet" href="{{ asset('site.css') }}">
+<link rel="stylesheet" href="{{ asset('pages.css') }}">
 {% block styles %}{% endblock %}
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
 <script>try{var t=localStorage.getItem('fk-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}</script>
 </head>
 {% set current = nav|default('') %}
+{% set navkey = {'places': 'records', 'sources': 'records'}.get(current, current) %}
 <body class="{% block bodyclass %}{% endblock %}">
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <a class="brand" href="/"{% if current == 'home' %} aria-current="page"{% endif %}><span class="wm">Kone<i>č</i>ný → Konecny</span></a>
   <nav class="nav" aria-label="Site">
-    <a href="/tree/"{% if current == 'tree' %} aria-current="page"{% endif %}>Tree</a>
-    <a href="/map/"{% if current == 'map' %} aria-current="page"{% endif %}>Map</a>
-    <a href="/people/"{% if current == 'people' %} aria-current="page"{% endif %}>People</a>
-    <a href="/places/"{% if current == 'places' %} aria-current="page"{% endif %}>Places</a>
-    <a href="/sources/"{% if current == 'sources' %} aria-current="page"{% endif %}>Sources</a>
-    <a href="/stories/"{% if current == 'stories' %} aria-current="page"{% endif %}>Stories</a>
-    <a href="/research/"{% if current == 'research' %} aria-current="page"{% endif %}>Research</a>
-    <a href="/about/"{% if current == 'about' %} aria-current="page"{% endif %}>About</a>
+    {% for key, href, label in [('lines', '/lines/', 'Lines'), ('tree', '/tree/', 'Tree'), ('map', '/map/', 'Map'), ('stories', '/stories/', 'Stories'), ('people', '/people/', 'People'), ('records', '/records/', 'Records'), ('research', '/research/', 'Research'), ('about', '/about/', 'About')] %}
+    <a href="{{ href }}"{% if navkey == key %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
   </nav>
-  <div class="theme" role="group" aria-label="Theme">
-    <button type="button" data-theme-set="system" aria-pressed="true" title="Follow the device">Auto</button><button type="button" data-theme-set="light" aria-pressed="false">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+  <div class="tools">
+    <div class="gs" id="gs" data-src="/data/search.json">
+      <a class="gs-open" href="/search/" aria-label="Search the site" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.8 12.8 17.5 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+      <form class="gs-form" action="/search/" method="get" role="search">
+        <label class="vh" for="gs-q">Search the site</label>
+        <input id="gs-q" name="q" type="search" placeholder="Search names, places, stories" autocomplete="off" spellcheck="false" aria-controls="gs-results" aria-autocomplete="list">
+        <ul class="gs-results" id="gs-results" hidden></ul>
+      </form>
+    </div>
+    <div class="theme" role="group" aria-label="Theme">
+      <button type="button" data-theme-set="system" aria-pressed="true" title="Follow the device">Auto</button><button type="button" data-theme-set="light" aria-pressed="false">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+    </div>
   </div>
 </header>
 <main id="main" class="{% block mainclass %}{% endblock %}">
@@ -40,22 +49,29 @@
 </main>
 {% block footer %}
 <footer class="foot">
-  <nav class="footnav" aria-label="Site, repeated">
-    <a href="/">Home</a>
-    <a href="/tree/">Tree</a>
-    <a href="/map/">Map and lifelines</a>
-    {% for l in lines %}<a class="c-{{ l.color }}" href="/line/{{ l.slug }}/">{{ l.title|replace('The ', '')|replace(', back to the Mayflower', '') }}</a>{% endfor %}
-    <a href="/people/">People</a>
-    <a href="/places/">Places</a>
-    <a href="/sources/">Sources</a>
-    <a href="/stories/">Family stories</a>
-    <a href="/research/">Research</a>
-    <a href="/about/">About</a>
+  <nav class="footcols" aria-label="Site, repeated">
+    <div><p class="eyebrow">Explore</p>
+      <a href="/tree/">The family tree</a>
+      <a href="/map/">Map and lifelines</a>
+      <a href="/stories/">Family stories</a>
+      <a href="/numbers/">By the numbers</a></div>
+    <div><p class="eyebrow">The lines</p>
+      {% for l in lines %}<a class="c-{{ l.color }}" href="/line/{{ l.slug }}/">{{ l.title|replace('The ', '')|replace(', back to the Mayflower', '') }}</a>{% endfor %}</div>
+    <div><p class="eyebrow">Look up</p>
+      <a href="/people/">People</a>
+      <a href="/places/">Places</a>
+      <a href="/sources/">Sources</a>
+      <a href="/search/">Search</a></div>
+    <div><p class="eyebrow">The research</p>
+      <a href="/research/">Where it stands</a>
+      <a href="/research/health/">Checks on the data</a>
+      <a href="/about/">How this site works</a>
+      <a href="/cs/" lang="cs" hreflang="cs">Česky</a></div>
   </nav>
-  <p>{{ cfg.site_name }} · built {{ now }} from the research database as of {{ meta.generated[:10] }} · {{ meta.counts_people.full + meta.counts_people.living }} people: {{ meta.counts_people.full }} with their records, {{ meta.counts_people.living }} living by name only.</p>
-  <p>Review states are shown as they stand in the database: <span class="stamp human">reviewed</span> by a person, <span class="stamp ai">AI-checked</span> against its own citation, <span class="stamp un">unreviewed</span> not yet checked, <span class="stamp needs">needs a look</span> flagged by the checker. <a href="/about/">How this site works</a>.</p>
+  <p>{{ cfg.site_name }} · built {{ now }} from the research database as of {{ updated }} · {{ meta.counts_people.full + meta.counts_people.living }} people: {{ meta.counts_people.full }} with their records, {{ meta.counts_people.living }} living by name only. Every fact shows its sources and whether anyone has checked it; <a href="/about/">how to read them</a>.</p>
 </footer>
 {% endblock %}
-<script src="/static/site.js" defer></script>
+<script src="{{ asset('site.js') }}" defer></script>
+<script src="{{ asset('search.js') }}" defer></script>
 </body>
 </html>

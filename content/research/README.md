@@ -10,7 +10,8 @@ Fields:
 | `status` | yes | `now` (being worked on), `next` (queued), `open` (known, not started), `stuck` (tried, blocked), `done` |
 | `line` | yes | `konecny`, `tauber`, `wood`, `toepel`, `hansen`, `morris`, or `all` |
 | `title` | yes | one line, family-readable |
-| `summary` | yes | two to four sentences in plain words: what the question is and why it matters |
+| `summary` | yes | two to four sentences in plain words: what the question is and why it matters. Aim for under 500 characters; a summary that has grown past 800 belongs in `detail` |
+| `short` | no | one sentence, under 200 characters, for the index: where the question stands today. Without it the index shows the first sentence or two of `summary` |
 | `detail` | no | the researcher’s detail — registers, signatures, search order; shown collapsed |
 | `ask` | no | what a family member could provide; the page lists these first, with a mail link |
 | `owner` | no | `Karel`, `Chris`, `family` … |
@@ -27,4 +28,6 @@ Rules:
 - Change another entry's wording only to correct a fact or to remove a living person's details.
 - Write for the family, not the archive: the `summary` should make sense to a cousin; put signatures and image numbers in `detail`.
 - Mark items `done` rather than deleting them, and keep the summary describing what was found.
-- The “Flagged by the checker” list and the activity counts on the page are generated from the database; they are not in this file.
+- The “Flagged by the checker” list and the activity counts are generated from the database; they are not in this file. They are on `/research/health/`, with the nightly consistency checks.
+- Every card has its own page (`/research/R35/`), and the index shows only the id, the title and a line or two. Lead the `summary` with where the question stands now, then what is still missing; keep the record-by-record account in `detail`, which the card's page breaks into paragraphs.
+- A card's page also shows, without anyone editing the card, the newest dated research notes on the people in `people` (notes that begin `2026-12-13 (karel): …`) and the facts flagged on them. So list in `people` everyone the question is about, and put each day's finds in the database notes first: the card then needs changing only when the state of the question changes.

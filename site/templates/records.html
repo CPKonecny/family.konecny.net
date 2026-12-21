@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block description %}The records behind the family tree: every source cited, every place the records name, and how to read the evidence on a fact.{% endblock %}
+{% block body %}
+<article class="prose recordsidx">
+  <header class="phead"><p class="eyebrow">Records</p><h1>The records behind the tree</h1>
+  <p class="span muted">Nothing on this site is asserted without saying where it comes from. These are the sources, the places they name, and how to read the evidence on a fact.</p></header>
+
+  <div class="moregrid big">
+    <a href="/sources/"><b>Sources</b><span>{{ stats.sources }} sources: censuses, parish registers, ship lists, newspapers, published genealogies. {{ stats.citations }} citations drawn from them.</span></a>
+    <a href="/places/"><b>Places</b><span>{{ towns }} towns and villages in {{ countries }} countries, each with the events recorded there.</span></a>
+    <a href="/map/"><b>On the map</b><span>The same places year by year, with everyone who was there.</span></a>
+    <a href="/research/health/"><b>Checks on the data</b><span>What the nightly checks and the automated checker found.</span></a>
+  </div>
+
+  <h2>How to read a fact</h2>
+  <div class="howgrid">
+    <div><b>Every fact carries its evidence.</b> Under each fact is its best source; “All evidence” opens the rest, ranked by how good they are: a <em>record</em> read from the original image outranks an <em>index</em>, which outranks a <em>compiled</em> genealogy, which outranks a member <em>tree</em> or family memory.</div>
+    <div><b>Review state is shown as it is.</b> <span class="stamp human">reviewed</span> means a person checked the fact against its source; <span class="stamp ai">AI-checked</span> means an automated checker found no conflict; <span class="stamp un">unreviewed</span> means nobody has looked yet; <span class="stamp needs">needs a look</span> means the checker found something that does not line up.</div>
+    <div><b>Living people appear by name only.</b> No dates, places, photos or documents; children under 18 are not named at all. Record images from Ancestry and FamilySearch stay behind the family login; our transcriptions and reasoning are public.</div>
+  </div>
+
+  <h2>Where the evidence stands</h2>
+  <dl class="kinlist">
+    <div><dt>Facts</dt><dd>{{ rs.total }} — {{ rs.human }} reviewed by a person, {{ rs.ai }} AI-checked, {{ rs.un }} unreviewed{% if rs.needs %} ({{ rs.needs }} flagged for a look){% endif %}</dd></div>
+    <div><dt>Citations</dt><dd>{{ stats.citations }} from {{ stats.sources }} sources — {{ cit_rev.get('human', 0) }} reviewed, {{ cit_rev.get('ai', 0) }} AI-checked, {{ cit_rev.get('un', 0) + cit_rev.get('needs', 0) }} unreviewed</dd></div>
+    <div><dt>Images</dt><dd>{{ stats.media_public }} public, {{ stats.media_login }} behind the family login</dd></div>
+  </dl>
+  <p class="muted">The tiers and the review states are explained in full on <a href="/about/">How this site works</a>.</p>
+</article>
+{% endblock %}

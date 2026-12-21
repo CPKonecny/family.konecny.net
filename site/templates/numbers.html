@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "_macros.html" import plink, placelink %}
+{% block description %}The family in numbers: every crossing on record, the longest lives, the largest families, the commonest names, and where and when we were born.{% endblock %}
+{% block body %}
+<article class="prose numbers">
+  <header class="phead"><p class="eyebrow">By the numbers</p><h1>The family, counted</h1>
+  <p class="span muted">Worked out each night from the research database, for the {{ stats.people_full }} people shown with their records. The living are not counted in anything that has a date or a place in it.</p></header>
+
+  <nav class="jumps row" aria-label="Sections">
+    {% if n.crossings %}<a href="#crossings">The crossings</a>{% endif %}<a href="#lives">Longest lives</a><a href="#families">Largest families</a><a href="#names">Names</a><a href="#born">Born where and when</a><a href="#earliest">Furthest back</a>
+  </nav>
+
+  {% if n.crossings %}
+  <section id="crossings">
+    <h2>The crossings</h2>
+    <p class="muted">Every arrival and departure the records give a date for, in order. A crossing with no passenger list or naturalization paper behind it yet is not here; the <a href="/stories/">stories</a> tell the earlier ones.</p>
+    <ol class="xings">
+      {% for c in n.crossings %}
+      <li class="c-{{ site.line_of(c.person) }}">
+        <span class="xy">{{ c.date.year }}</span>
+        <span class="xw">{{ plink(c.person, years=False) }} <span class="muted">{{ c.verb }}{% if c.town %}{{ ' at ' if c.verb == 'arrived' else ' from ' }}{{ c.town }}{% endif %}{% if c.date.text and c.date.text != c.date.year|string %}, {{ c.date.text }}{% endif %}</span></span>
+        {% if c.text %}<span class="xt">{{ c.text|typo }}</span>{% endif %}
+        {% if c.also %}<span class="xt xalso">Other records give {{ c.also|join(' and ') }}.</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  <section id="lives">
+    <h2>The longest lives</h2>
+    <ol class="ranked">
+      {% for r in n.lives %}<li><b>{{ r.age }}</b> <span>{{ plink(r.person) }}{% if not r.exact %} <span class="muted small">· to the year</span>{% endif %}</span></li>{% endfor %}
+    </ol>
+    <p class="muted small">Only where both a birth and a death are on record.</p>
+  </section>
+
+  <section id="families">
+    <h2>The largest families</h2>
+    <ol class="ranked">
+      {% for r in n.families %}<li><b>{{ r.n }}</b> <span><a href="/family/{{ r.family.id }}/">{% if r.father %}{{ r.father|shown }}{% endif %}{% if r.father and r.mother %} and {% endif %}{% if r.mother %}{{ r.mother|shown }}{% endif %}</a>{% if r.from %} <span class="yrs">first child {{ r.from }}</span>{% endif %}</span></li>{% endfor %}
+    </ol>
+    <p class="muted small">Children on record, including those who died young.</p>
+  </section>
+
+  <section id="names">
+    <h2>The names we keep using</h2>
+    <div class="twocol">
+      <div><h3>Men</h3><ol class="ranked">{% for name, k in n.names.M %}<li><b>{{ k }}</b> <a href="/search/?q={{ name|urlencode }}">{{ name }}</a></li>{% endfor %}</ol></div>
+      <div><h3>Women</h3><ol class="ranked">{% for name, k in n.names.F %}<li><b>{{ k }}</b> <a href="/search/?q={{ name|urlencode }}">{{ name }}</a></li>{% endfor %}</ol></div>
+    </div>
+    <p class="muted small">First given names as the records write them, so Jan, Johann and John are counted apart.</p>
+  </section>
+
+  <section id="born">
+    <h2>Born where, and when</h2>
+    <div class="twocol">
+      <div>
+        <h3>Where</h3>
+        <ul class="bars">{% for b in n.born %}<li><span class="bl">{{ b.country }}</span><span class="bb" aria-hidden="true"><i style="width:{{ b.pct }}%"></i></span><span class="bn">{{ b.n }}</span></li>{% endfor %}</ul>
+        <p class="muted small">By today’s borders, from the birthplace on record. <a href="/places/">Every place</a>.</p>
+      </div>
+      <div>
+        <h3>When</h3>
+        <ul class="bars">{% for s in n.spans %}<li><span class="bl">{{ s.from }}–{{ s.from + 49 }}</span><span class="bb" aria-hidden="true"><i style="width:{{ s.pct }}%"></i></span><span class="bn">{{ s.n }}</span></li>{% endfor %}</ul>
+        <p class="muted small">{{ n.dated }} births with a year on record. <a href="/map/#lives-1900">All of them on one time scale</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="earliest">
+    <h2>Furthest back on each line</h2>
+    <dl class="kinlist wide">
+      {% for e in n.earliest %}<div><dt><a class="c-{{ e.line.color }} covl" href="/line/{{ e.line.slug }}/">{{ e.line.title|replace('The ', '')|replace(', back to the Mayflower', '') }}</a></dt><dd>{{ plink(e.person) }} <span class="muted">· generation {{ e.gen }}</span></dd></div>{% endfor %}
+    </dl>
+  </section>
+</article>
+{% endblock %}

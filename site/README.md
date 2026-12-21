@@ -1,0 +1,51 @@
+# The site: what was added in December 2026
+
+How the pages under `site/` are made is in the top-level `README.md` ("Build locally", "What the site shows", "The tree
+explorer", "The map and the lifelines"). This file describes the pieces added with site update 23 (16 December 2026):
+the header and search, the hubs for lines and records, a page for every research card, the nightly checks on the data,
+and the opt-in merge of content pull requests. It lives here, not in the top-level README, so that update 23 and the
+applier update before it (22) merge in either order; fold it into the README when both are in.
+
+| File | What it does |
+|---|---|
+| `site/sitedata.py` | the data behind search, On this day, the numbers page, places by town, the research cards, a life in a few sentences |
+| `site/checks.py` | the nightly consistency checks; also a command (`python3 site/checks.py`, `--csv`, `--level`) |
+| `site/test_site.py` | tests for both, and for the privacy rules of the pages they feed (`python3 site/test_site.py`) |
+| `site/static/search.js`, `pages.js`, `pages.css` | search in the browser; the research filters and On this day; the styles for all of it |
+| `site/templates/` | new: `lines`, `records`, `numbers`, `search`, `cs`, `health`, `research_card`, `_brief`; rewritten: `base`, `home`, `research`, `places` |
+
+## Finding things: the header, search, the hubs
+
+Every page has the same header: Lines, Tree, Map, Stories, People, Records, Research, About, and a search box. On a phone the nav is one row that scrolls sideways and the search box opens from the magnifier; the footer repeats everything in four columns.
+
+- **Search** (`site/static/search.js`, `/data/search.json`, about 75 KB, written by `search_index()` in `site/sitedata.py`). One index holds everyone's name as the site shows it, with married and alternate names; every town; every source title; and the stories, lines and research questions. It is fetched the first time a search box is used and searched in the browser: nothing typed is sent anywhere, and there is still no third-party request. Accents are folded (“Stitna” finds Štítná), every word typed must match, and `/search/?q=…` lists everything. The living are in the index by name only, as everywhere; children under 18 are not in it at all. `site/test_site.py` checks both.
+- **`/lines/`** is the hub for the lineage routes, **`/records/`** for sources, places and how to read a fact. Places and Sources light up “Records” in the nav.
+- **`/places/`** shows each town once, by country. The database keeps a place record for every way a record spells a town (“Two Rivers, Wisconsin”, “Two Rivers, Manitowoc County, Wisconsin, USA”); `place_groups()` gathers them with the same rule the map uses (`checks.town_of`), and a town's entry opens to its records. `/places/#t-two-rivers-united-states` links to a town.
+- **A life in a few sentences** opens each person page (`templates/_brief.html`, `brief()` in `sitedata.py`): born, arrived, married, died, built from the facts the page already shows. Nothing is written for the living.
+- **A living relative's page is marked `noindex`** and left out of `sitemap.xml`: it is a name and family links, for the family, not for search engines. `base.html` decides that from the page's own data, so no template has to remember it. People shown in full, the lines, stories and research cards are in the sitemap.
+- **`/numbers/`** counts the family each night: every dated crossing (one row per person; a census year that disagrees with the passenger list is said beside it, not listed as another crossing), the longest lives, the largest families, the names we keep using, and where and when we were born. Only people shown in full are counted in anything with a date or a place.
+- **“On this day in the family”** on the home page reads `/data/days.json` (exact birth, marriage and death dates of people shown in full) against the visitor's own date, so it is right at midnight wherever they are.
+- **`/cs/`** is a short guide in Czech for the relatives in the Czech Republic. Its two paragraphs of family facts are written out in the template (`templates/cs.html`), not generated: change them there if the research changes them.
+- `site/static/pages.css` holds the styles for all of this and loads after `site.css`; it restyles nothing about a fact, an evidence ladder or a citation.
+
+## The research board, card by card
+
+`/research/` is an index: each card is its id, line, status, title and one or two sentences, with filters for line and status (and “asking for help”). The index line is the card's `short` field if it has one, otherwise the first sentence or two of its `summary` (`short_text()`). `/research/#R35` still lands on the card, so older links and the tree's brick-wall markers work.
+
+Each card has its own page, `/research/R35/`: the whole summary, the ask, the people, the researcher's detail broken into paragraphs (the words are untouched), and two parts nobody keeps by hand:
+
+- **Newest notes in the research database**: the latest dated research notes on the card's people, straight from the bundle. A card that has not been edited for three weeks still shows what was found last night.
+- **Flagged by the checker**: the facts on those people that carry a needs-a-look stamp.
+
+## Checks on the data
+
+`site/checks.py` reads the bundle for things that cannot be right or that someone should look at: dates in the wrong order, a parent too young or no longer alive, a marriage that does not fit, people shown as living who certainly are not, two dates on record for one birth, a date stored as text, a nickname, rank or married name inside a name, people linked to no one, people shown in full with no dates, a direct ancestor's birth or death with no source, places the map cannot find, and one town recorded many ways. Each check has a level: *cannot be right*, *needs a decision*, *housekeeping*.
+
+- The build runs them on every night's export and shows the result at **`/research/health/`**, with the checker's flagged facts, the share of each line's facts that have a source, and the activity table (these last three used to be on `/research/`).
+- `python3 site/checks.py` prints the same list; `--csv worklist.csv` writes it as a worklist with what a proposal file would have to do for each finding. It changes nothing.
+- A living person or a child under 18 is never the subject of a finding. The one list that names people shown as living is of people who certainly are not (the husband, wife or parent of someone born so long ago that they would be over 110).
+- `tools/check_tree.py` (unlinked people, split families, doubled events, with the repairing proposal) is still there; the checks page is the standing list, that tool the repair kit.
+
+## Content pull requests can merge themselves (off until switched on)
+
+A board or story pull request changes `content/` only, and `check.yml` builds it as it would be after merging: the stories name no living person, no card is hidden, no child is named, nothing outside `content/` is touched. What the check cannot judge is whether the research in it is right; that is the reason for a person to read it first, and the reason this is a switch and not the rule. Without it, the board on the live site is as old as the last click: the 26 November 2026 pull request was still open, and still growing, on 16 December. `.github/workflows/automerge.yml` merges such a pull request as soon as its check passes, then starts the site build. **It does nothing until the repository variable `AUTO_MERGE_CONTENT` is set to `true`** (GitHub → Settings → Secrets and variables → Actions → Variables). It merges only a pull request from a `karel/` or `cursor/` branch of this repository, to `main`, not a draft, unchanged since its check ran, and touching nothing outside `content/`; anything else waits for Chris as before. (`check.yml` now holds `karel/` branches to `content/` only, as it always has `cursor/` branches, and runs `site/test_site.py` on every pull request.) The workflow has not yet run on GitHub: the first merge after switching it on is worth watching in the Actions tab.

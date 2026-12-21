@@ -1,92 +1,68 @@
 {% extends "base.html" %}
 {% from "_macros.html" import plink %}
-{% macro card(it, show_status=False, anchor=True) -%}
-<article class="bcard c-{{ it.color }}"{% if anchor %} id="{{ it.id }}"{% endif %}>
+{% set STATUS = {'now': 'Working on now', 'next': 'Up next', 'open': 'Open', 'stuck': 'Stuck', 'done': 'Settled'} %}
+{% macro card(it) -%}
+<article class="rcard c-{{ it.color }}" id="{{ it.id }}" data-line="{{ it.line or 'all' }}" data-status="{{ it.status }}"{% if it.ask %} data-ask="1"{% endif %}>
   <span class="band" aria-hidden="true"></span>
-  <p class="bmeta"><span class="bid">{{ it.id }}</span>{% if it.line_short %} · {{ it.line_short }}{% endif %}{% if show_status %} · {{ it.status }}{% endif %}{% if it.owner %} · {{ it.owner }}{% endif %}{% if it.status == 'done' and it.done_txt %} · {{ it.done_txt }}{% elif it.since_txt %} · since {{ it.since_txt }}{% endif %}</p>
-  <h3>{{ it.title|typo }}</h3>
-  <p>{{ it.summary|typo }}</p>
-  {% if it.ask %}<p class="bask"><b>Can you help?</b> {{ it.ask|typo }} {% if cfg.contact_email %}<a class="mail" data-u="{{ cfg.contact_email.split('@')[0] }}" data-d="{{ cfg.contact_email.split('@')[1] }}" data-s="family.konecny.net {{ it.id }}: {{ it.title }}" href="/about/">write to Chris</a>{% else %}Write to Chris.{% endif %}</p>{% endif %}
-  {% if it.people %}<p class="bpeople">{% for p in it.people %}{{ plink(p) }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
-  {% if it.detail %}<details class="ev"><summary>Researcher’s detail</summary><p class="bdetail">{{ it.detail|typo }}</p></details>{% endif %}
+  <p class="bmeta"><span class="bid">{{ it.id }}</span>{% if it.line_short %} · {{ it.line_short }}{% endif %} · <span class="rstatus s-{{ it.status }}">{{ STATUS.get(it.status, it.status) }}</span>{% if it.status == 'done' and it.done_txt %} · {{ it.done_txt }}{% endif %}</p>
+  <h3><a href="/research/{{ it.id }}/">{{ it.title|typo }}</a></h3>
+  <p class="rshort">{{ it.short|typo }}</p>
+  <p class="rfoot">{% if it.ask %}<span class="rask">Can you help?</span>{% endif %}{% for p in it.people[:3] %}{{ plink(p, years=False) }}{% if not loop.last %} · {% endif %}{% endfor %}{% if it.people|length > 3 %} <span class="muted">+{{ it.people|length - 3 }}</span>{% endif %}</p>
 </article>
 {%- endmacro %}
 {% block body %}
 <article class="prose research">
   <header class="phead"><p class="eyebrow">Research</p><h1>Where the research stands</h1>
-  <p class="span muted">What is being worked on, what comes next, what is still open, and where the family can help. The cards are kept by hand{% if board_changed %} and were last changed on <b>{{ board_changed }}</b>{% if board_age and board_age > 1 %} ({{ board_age }} days ago){% endif %}{% endif %}; the counts come from the research database, updated {{ updated }}.</p></header>
+  <p class="span muted">Every open question has a card: what is known, what is still missing, and where a relative could help. Open a card for the detail. The cards are kept by hand{% if board_changed %} and were last changed on <b>{{ board_changed }}</b>{% if board_age and board_age > 1 %} ({{ board_age }} days ago){% endif %}{% endif %}; the counts come from the research database, updated {{ updated }}.</p></header>
 
-  <nav class="jumps row" aria-label="Sections">
-    {% if asks %}<a href="#help">Can you help?</a>{% endif %}
-    {% if board.now %}<a href="#now">Now</a>{% endif %}
-    {% if board.next %}<a href="#next">Up next</a>{% endif %}
-    {% if board.open %}<a href="#open">Open</a>{% endif %}
-    {% if board.stuck %}<a href="#stuck">Stuck</a>{% endif %}
-    <a href="#flagged">Flagged</a>
-    <a href="#activity">Activity</a>
-    {% if board.done %}<a href="#settled">Settled</a>{% endif %}
-  </nav>
+  <div class="kpis">
+    <a href="#board"><b>{{ health.open }}</b><span>questions open</span></a>
+    <a href="#help"><b>{{ health.asks }}</b><span>where the family can help</span></a>
+    <a href="/research/health/#flagged"><b>{{ health.flagged }}</b><span>facts the checker flagged</span></a>
+    <a href="/research/health/"><b>{{ health.fix + health.look }}</b><span>things the nightly checks found{% if health.fix %}, {{ health.fix }} that cannot be right{% endif %}</span></a>
+  </div>
 
   {% if asks %}
   <section class="bsec asks" id="help">
     <h2 class="eyebrow">Can you help?</h2>
     <p class="muted">Things a relative may know or have that the records don’t. A photograph, a letter, a name or a date is enough to start; write to Chris and mention the code.</p>
-    <div class="bgrid">{% for it in asks %}{{ card(it, show_status=True, anchor=False) }}{% endfor %}</div>
+    <ul class="asklist">
+      {% for it in asks %}<li class="c-{{ it.color }}"><a href="/research/{{ it.id }}/"><span class="bid">{{ it.id }}</span> {{ it.title|typo }}</a><span class="askq">{{ it.ask|typo }}</span></li>{% endfor %}
+    </ul>
   </section>
   {% endif %}
 
-  {% if board.now %}
-  <section class="bsec" id="now">
-    <h2 class="eyebrow">Working on now</h2>
-    <div class="bgrid">{% for it in board.now %}{{ card(it) }}{% endfor %}</div>
-  </section>
-  {% endif %}
-
-  {% if board.next %}
-  <section class="bsec" id="next">
-    <h2 class="eyebrow">Up next</h2>
-    <div class="bgrid">{% for it in board.next %}{{ card(it) }}{% endfor %}</div>
-  </section>
-  {% endif %}
-
-  {% if board.open %}
-  <section class="bsec" id="open">
-    <h2 class="eyebrow">Open questions</h2>
-    <div class="bgrid">{% for it in board.open %}{{ card(it) }}{% endfor %}</div>
-  </section>
-  {% endif %}
-
-  {% if board.stuck %}
-  <section class="bsec" id="stuck">
-    <h2 class="eyebrow">Stuck</h2>
-    <div class="bgrid">{% for it in board.stuck %}{{ card(it) }}{% endfor %}</div>
-  </section>
-  {% endif %}
-
-  <section class="bsec" id="flagged">
-    <h2 class="eyebrow">Flagged by the checker</h2>
-    {% if flagged %}
-    <p class="muted">{{ flagged_total }} facts on {{ flagged|length }} people carry a <span class="stamp needs">needs a look</span> stamp: the automated check found something that does not line up with the record. Most are small; each is cleared by a person. Open the person to see which facts.</p>
-    <ul class="flist">{% for r in flagged %}<li>{{ plink(r.person) }} <span class="muted">— {{ r.facts|length }}: {{ r.facts|join(', ') }}</span></li>{% endfor %}</ul>
-    {% else %}<p class="muted">Nothing is flagged at the moment.</p>{% endif %}
+  <section class="bsec" id="board">
+    <h2 class="eyebrow">The questions</h2>
+    <div class="rfilter" id="rfilter" hidden>
+      <div class="rf-row" role="group" aria-label="Line">
+        <button type="button" data-f-line="" aria-pressed="true">All lines</button>
+        {% for l in lines %}{% if l.slug in ['konecny', 'tauber', 'wood', 'toepel', 'hansen', 'morris'] %}<button type="button" class="c-{{ l.color }}" data-f-line="{{ l.slug }}" aria-pressed="false">{{ l.title|replace('The ', '')|replace(' line', '')|replace(', back to the Mayflower', '')|replace(' and Král', '')|replace(' and Jensen', '') }}</button>{% endif %}{% endfor %}
+        <button type="button" data-f-line="all" aria-pressed="false">General</button>
+      </div>
+      <div class="rf-row" role="group" aria-label="Status">
+        <button type="button" data-f-status="" aria-pressed="true">Any status</button>
+        {% for st in ['now', 'next', 'open', 'stuck'] %}{% if board[st] %}<button type="button" data-f-status="{{ st }}" aria-pressed="false">{{ STATUS[st] }} <small>{{ board[st]|length }}</small></button>{% endif %}{% endfor %}
+        <button type="button" data-f-ask="1" aria-pressed="false">Asking for help</button>
+      </div>
+      <p class="muted small" id="rcount" aria-live="polite"></p>
+    </div>
+    <div class="rgrid" id="rgrid">{% for it in cards %}{{ card(it) }}{% endfor %}</div>
+    <p class="muted" id="rempty" hidden>No card matches. <button type="button" class="linklike" id="rclear">Show them all</button></p>
   </section>
 
-  <section class="bsec stats" id="activity">
-    <h2 class="eyebrow">Activity</h2>
-    <table class="activity">
-      <caption>Worked on in the last…</caption>
-      <thead><tr><th scope="col"><span class="vh">What</span></th>{% for c in activity_cols %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
-      <tbody>{% for r in activity %}<tr><th scope="row">{{ r.label }}</th>{% for n in r.counts %}<td>{{ n }}</td>{% endfor %}</tr>{% endfor %}</tbody>
-    </table>
-    <p class="activity-note">Records edited or added in the research database, counted at {{ updated }}, {{ updated_time }}. {{ stats.people_full + stats.people_living }} people on the site, {{ stats.people_full }} with their records; {{ rs.total }} facts, {{ rs.ai }} AI-checked and {{ rs.human }} reviewed by a person; {{ stats.citations }} citations from {{ stats.sources }} sources.</p>
-    {% if recent %}<p class="muted">Recently worked on: {% for p in recent %}{{ plink(p, years=False) }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
-  </section>
-
-  {% if board.done %}
+  {% if settled %}
   <section class="bsec done" id="settled">
     <h2 class="eyebrow">Settled recently</h2>
-    <div class="bgrid">{% for it in board.done[:10] %}{{ card(it) }}{% endfor %}</div>
+    <div class="rgrid">{% for it in settled %}{{ card(it) }}{% endfor %}</div>
   </section>
   {% endif %}
+
+  <section class="bsec" id="database">
+    <h2 class="eyebrow">Behind the cards</h2>
+    <p class="muted">The research database is read every night for <a href="/research/health/">dates that cannot be right and other loose ends</a>, and an automated checker compares facts with the records cited for them; what both found is on the <a href="/research/health/">checks page</a>, with how much of each line has a source. {{ stats.people_full + stats.people_living }} people are on the site, {{ stats.people_full }} with their records; {{ rs.total }} facts, {{ rs.ai }} AI-checked and {{ rs.human }} reviewed by a person; {{ stats.citations }} citations from {{ stats.sources }} sources.</p>
+    {% if recent %}<p class="muted">Recently worked on: {% for p in recent %}{{ plink(p, years=False) }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+  </section>
 </article>
+<script src="{{ asset('pages.js') }}" defer></script>
 {% endblock %}

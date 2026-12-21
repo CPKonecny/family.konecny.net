@@ -37,6 +37,10 @@ except ImportError:  # pragma: no cover
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
+if HERE not in sys.path:          # checks.py and sitedata.py sit beside this file
+    sys.path.insert(0, HERE)
+import checks                     # noqa: E402  the consistency checks shown at /research/health/
+import sitedata                   # noqa: E402  search, on this day, the numbers page, places by town, the board's cards
 
 TIER_RANK = {"record": 0, "index": 1, "compiled": 2, "tree": 3, "oral": 4, "ai-draft": 5}
 TIER_LABEL = {"record": "record", "index": "index", "compiled": "compiled", "tree": "tree", "oral": "oral", "ai-draft": "AI draft"}
@@ -1057,6 +1061,10 @@ def main(argv=None) -> int:
         with open(full, "w", encoding="utf-8") as f:
             f.write(tpl.render(**ctx))
 
+    env.globals["brief"] = lambda person: sitedata.brief(site, person)     # templates/_brief.html
+    env.filters["slug"] = sitedata.slug
+    env.filters["paras"] = sitedata.paragraphs
+
     # lines
     lines = [ln for ln in (site.build_line(l) for l in cfg.get("lines", [])) if ln]
     env.globals["lines"] = lines
@@ -1068,6 +1076,12 @@ def main(argv=None) -> int:
     for ln in lines:
         write(f"line/{ln['slug']}/index.html", "line.html", line=ln, title=ln["title"],
               others=[x for x in lines if x["slug"] != ln["slug"]], nav="lines")
+    line_sides = []
+    for sd in cfg.get("sides") or [{"key": None, "title": "", "subtitle": ""}]:
+        ls = [l for l in lines if l.get("side") == sd["key"] or sd["key"] is None]
+        if ls:
+            line_sides.append({**sd, "lines": ls})
+    write("lines/index.html", "lines.html", sides=line_sides, title="The family lines", nav="lines")
 
     # stories — hand-maintained pages; the nightly export never writes content/stories/
     stories = load_stories(args.content)
@@ -1201,7 +1215,9 @@ def main(argv=None) -> int:
     write("people/index.html", "people.html", by_letter=by_letter, title="People", total=len(people_sorted),
           living=sum(1 for p in people_sorted if p["status"] == "living"), nav="people")
     place_rows = [{"place": pl, "n": len(site.place_events.get(pl["id"], []))} for pl in places_sorted]
-    write("places/index.html", "places.html", rows=place_rows, title="Places", nav="places")
+    groups = sitedata.place_groups(site)          # one entry per town, the database's place records under it
+    write("places/index.html", "places.html", rows=place_rows, groups=groups,
+          towns=sum(len(c["towns"]) for c in groups), title="Places", nav="places")
     src_rows = [{"source": s, "n": len(s.get("citations", []))} for s in sources_sorted]
     write("sources/index.html", "sources.html", rows=src_rows, title="Sources", nav="sources")
 
@@ -1295,10 +1311,39 @@ def main(argv=None) -> int:
         board_age = (dt.datetime.now(tz).date() - board_changed.date()).days
         if board_age > 2:
             site.warnings.append(f"research board: the cards last changed {board_age} days ago ({board_changed:%d %b %Y})")
+    # the board's cards: a short line each for the index, their newest dated notes, the facts flagged on their people
+    sitedata.enrich_board(site, board, {pid: sorted(set(v)) for pid, v in flagged.items()})
+    working = [it for st in ("now", "next", "open", "stuck") for it in by_status.get(st, [])]
+    settled = by_status.get("done", [])
+    cards = [it for it in working + settled if re.fullmatch(r"[A-Za-z]+[0-9]+", str(it.get("id") or ""))]
+    # the consistency checks (site/checks.py): every night's export is read for dates that cannot be right, people
+    # shown as living who are not, towns recorded many ways. `python3 site/checks.py` prints the same list.
+    findings = checks.run_checks(bundle, root=site.resolve(cfg.get("root_person") or ""))
+    for r in findings:
+        r["persons"] = [site.people[i] for i in r["people"] if i in site.people and not site.people[i].get("minor")]
+        r["fam"] = site.families.get(r["family"]) if r.get("family") else None
+        r["pl"] = site.places.get(r["place"]) if r.get("place") else None
+        lead = r["persons"][0]["name"]["display"] if r["persons"] else ""
+        r["rest"] = r["text"][len(lead):].lstrip(": ") if lead and r["text"].startswith(lead) else r["text"]
+    check_groups = []
+    for key, (ctitle, what, level) in checks.CHECKS.items():
+        rows = [r for r in findings if r["check"] == key]
+        if rows:
+            check_groups.append({"key": key, "title": ctitle, "what": what, "level": level,
+                                 "label": checks.LEVEL_LABEL[level], "rows": rows})
+    levels = collections.Counter(r["level"] for r in findings)
+    health = {"fix": levels.get("fix", 0), "look": levels.get("look", 0), "tidy": levels.get("tidy", 0),
+              "flagged": sum(len(r["facts"]) for r in flagged_rows), "flagged_people": len(flagged_rows),
+              "open": len(working), "asks": len(asks)}
     write("research/index.html", "research.html", board_changed=board_changed.strftime("%-d %B %Y") if board_changed else None,
-          board_age=board_age, board=by_status, asks=asks, flagged=flagged_rows,
-          flagged_total=sum(len(r["facts"]) for r in flagged_rows), activity=activity, activity_cols=activity_cols,
+          board_age=board_age, board=by_status, cards=working, settled=settled[:10], asks=asks, health=health,
           recent=recent, stats=stats, rs=rs, title="Research", nav="research")
+    for i, it in enumerate(cards):
+        write(f"research/{it['id']}/index.html", "research_card.html", it=it, prev=cards[i - 1] if i else None,
+              next=cards[i + 1] if i + 1 < len(cards) else None, title=f"{it['id']} · {it['title']}", nav="research")
+    write("research/health/index.html", "health.html", groups=check_groups, health=health, flagged=flagged_rows,
+          coverage=sitedata.coverage(site, lines), activity=activity, activity_cols=activity_cols, recent=recent,
+          stats=stats, rs=rs, title="Checks on the data", nav="research")
     write("questions/index.html", "redirect.html", target="/research/", title="Research")
     # the tree explorer: one page, and the small data file it draws from
     tree = tree_data(site, lines, board)
@@ -1309,9 +1354,20 @@ def main(argv=None) -> int:
     on_map = sum(1 for p in lives["people"] if p["e"])
     if on_map:
         write("map/index.html", "map.html", title="Map and lifelines", nav="map")
+    # by the numbers, the records hub, search, the page for the Czech family
+    nums = sitedata.numbers(site, lines)
+    write("numbers/index.html", "numbers.html", n=nums, stats=stats, rs=rs, title="By the numbers", nav="numbers")
+    write("records/index.html", "records.html", stats=stats, rs=rs, cit_rev=cit_rev,
+          countries=sum(1 for c in groups if not c["country"].startswith("Not yet")),
+          towns=sum(len(c["towns"]) for c in groups), title="Records", nav="records")
+    write("search/index.html", "search.html", title="Search", nav="search", noindex=True)
+    write("cs/index.html", "cs.html", title="Vítejte", nav="cs", stories=stories)
+    days = sitedata.days_index(site)
+    search = sitedata.search_index(site, lines, stories, cards, groups)
     write("index.html", "home.html", sides=sides, lines=lines, stats=stats, rs=rs, recent=recent,
           stories=stories, asks=asks[:3], body=content("home.md"), title=None, nav="home",
-          tree_people=len(tree["P"]) if tree["root"] else 0, map_people=on_map, map_places=len(lives["places"]))
+          tree_people=len(tree["P"]) if tree["root"] else 0, map_people=on_map, map_places=len(lives["places"]),
+          health=health, crossings=len(nums["crossings"]), has_days=bool(days))
     write("404.html", "404.html", title="Not found")
 
     # static, data, media, CNAME
@@ -1323,6 +1379,26 @@ def main(argv=None) -> int:
         json.dump(tree, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(out, "data", "lives.json"), "w", encoding="utf-8") as f:
         json.dump(lives, f, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(out, "data", "search.json"), "w", encoding="utf-8") as f:
+        json.dump(search, f, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(out, "data", "days.json"), "w", encoding="utf-8") as f:
+        json.dump(days, f, ensure_ascii=False, separators=(",", ":"))
+    # for search engines: the pages worth finding. The living have a name-only page each, marked noindex and left
+    # out here; so are the citation pages, which are reached from the facts they support.
+    urls = ["/", "/lines/", "/tree/", "/map/", "/stories/", "/numbers/", "/people/", "/places/", "/sources/", "/records/",
+            "/research/", "/research/health/", "/about/", "/cs/"]
+    urls += [f"/line/{ln['slug']}/" for ln in lines]
+    urls += [f"/stories/{sec['id']}/" for sec in (stories or {}).get("sections", [])] if stories else []
+    urls += [f"/research/{it['id']}/" for it in cards]
+    urls += [f"/person/{p['id']}/" for p in people_sorted if p["status"] == "full"]
+    urls += [f"/family/{f['id']}/" for f in site.families.values() if f.get("status") == "full"]
+    urls += [f"/place/{pl['id']}/" for pl in places_sorted] + [f"/source/{s['id']}/" for s in sources_sorted]
+    site_url = (cfg.get("site_url") or "").rstrip("/")
+    if site_url:
+        with open(os.path.join(out, "sitemap.xml"), "w", encoding="utf-8") as f:
+            f.write(sitedata.sitemap(site_url, urls, exported.strftime("%Y-%m-%d")))
+        with open(os.path.join(out, "robots.txt"), "w", encoding="utf-8") as f:
+            f.write(f"User-agent: *\nAllow: /\nSitemap: {site_url}/sitemap.xml\n")
     if os.path.isdir(args.media):
         shutil.copytree(args.media, os.path.join(out, "media"), dirs_exist_ok=True)
     cname = os.path.join(ROOT, "CNAME")
