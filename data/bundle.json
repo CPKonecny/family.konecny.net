@@ -58335,6 +58335,629 @@
    ],
    "tier": "record",
    "url": "https://www.newspapers.com/image/372780926/"
+  },
+  "C1768": {
+   "ancestry_record_id": "",
+   "change": 1797796802,
+   "cited_by": [
+    {
+     "id": "I0043",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1930",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2425978,
+    "text": "1930",
+    "year": 1930
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d265ea0ec17bc0cf7552450",
+   "id": "C1768",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0509"
+    }
+   ],
+   "notes": [
+    "N2914",
+    "N2915"
+   ],
+   "page": "1930 U.S. Federal Census, Manitowoc, Manitowoc, Wisconsin, p. 30A, ED 0020, FHL microfilm 2342315, 1031 N 18th St, Peter & Annie Konecny household (son Joseph age 8); Ancestry.com dbid 6224, rec 59082745.",
+   "proposal_file": "2026-12-20_150000_konecny-joseph_census-1930.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0368",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6224/records/59082745"
+  },
+  "C1769": {
+   "ancestry_record_id": "",
+   "change": 1797796803,
+   "cited_by": [
+    {
+     "id": "I0043",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1940",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2429630,
+    "text": "1940",
+    "year": 1940
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d266050b78b39315a9734625",
+   "id": "C1769",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0510"
+    }
+   ],
+   "notes": [
+    "N2916",
+    "N2917"
+   ],
+   "page": "1940 U.S. Federal Census, Manitowoc, Manitowoc, Wisconsin, Roll m-t0627-04494, p. 11A, ED 36-14, 212 Cleveland, widowed head Anna Konecny household (son Joseph age 18); Ancestry.com dbid 2442, rec 77108042.",
+   "proposal_file": "2026-12-20_150002_konecny-joseph_census-1940.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0314",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2442/records/77108042"
+  },
+  "C1770": {
+   "ancestry_record_id": "",
+   "change": 1797796804,
+   "cited_by": [
+    {
+     "id": "I0230",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 8,
+    "iso": "2007-02-08",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2454140,
+    "text": "8 February 2007",
+    "year": 2007
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d26628dc631e3029d92499cf",
+   "id": "C1770",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0511"
+    }
+   ],
+   "notes": [
+    "N2918"
+   ],
+   "page": "Herald Times Reporter, Thu 8 Feb 2007, p. 3, death notice of Mary K. Matheys; Newspapers.com page image 292812156, private clipping 212549391.",
+   "proposal_file": "2026-12-20_150004_matheys-mary_death-notice-2007-02-08.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0369",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/292812156/"
+  },
+  "C1771": {
+   "ancestry_record_id": "",
+   "change": 1797796805,
+   "cited_by": [
+    {
+     "id": "I0240",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 2,
+    "iso": "1992-05-02",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2448745,
+    "text": "2 May 1992",
+    "year": 1992
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d2664888175f4fabebdec777",
+   "id": "C1771",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0512"
+    }
+   ],
+   "notes": [
+    "N2920",
+    "N2921"
+   ],
+   "page": "Herald-Times-Reporter (Manitowoc, WI), Sat 2 May 1992, p. 5, golden anniversary of Ed and Gert Konecny; Newspapers.com page image 1029122740, private clipping 212549861.",
+   "proposal_file": "2026-12-20_150006_konecny-edward_golden-anniversary-1992.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0370",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1029122740/"
+  },
+  "C1772": {
+   "ancestry_record_id": "",
+   "change": 1797796806,
+   "cited_by": [
+    {
+     "id": "I0199",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 8,
+    "iso": "1915-01-08",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2420506,
+    "text": "8 January 1915",
+    "year": 1915
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d26671de608bb1de910d2792",
+   "id": "C1772",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0513"
+    }
+   ],
+   "notes": [
+    "N2922",
+    "N2923"
+   ],
+   "page": "The Edwardsville Intelligencer (Edwardsville, IL), 1915-01-08, p. 1; Newspapers.com page image 1304142129, private clipping 212544545.",
+   "proposal_file": "2026-12-20_150008_tauber-josef_coroner-list-1915.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0371",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1304142129/"
+  },
+  "C1773": {
+   "ancestry_record_id": "",
+   "change": 1797796807,
+   "cited_by": [
+    {
+     "id": "I0199",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 19,
+    "iso": "1914-12-19",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2420486,
+    "text": "19 December 1914",
+    "year": 1914
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d266942221c7ac8963e6e79e",
+   "id": "C1773",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0514"
+    }
+   ],
+   "notes": [
+    "N2924",
+    "N2925"
+   ],
+   "page": "The Edwardsville Intelligencer (Edwardsville, IL), 1914-12-19, p. 8; Newspapers.com page image 1304141801, private clipping 212544900.",
+   "proposal_file": "2026-12-20_150010_tauber-josef_guardianship-1914.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0371",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1304141801/"
+  },
+  "C1774": {
+   "ancestry_record_id": "",
+   "change": 1797796808,
+   "cited_by": [
+    {
+     "id": "I0199",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 22,
+    "iso": "1914-07-22",
+    "modifier": null,
+    "month": 7,
+    "quality": null,
+    "sort": 2420336,
+    "text": "22 July 1914",
+    "year": 1914
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d266b7d27c97c5a0cd19b64b",
+   "id": "C1774",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0515"
+    }
+   ],
+   "notes": [
+    "N2926",
+    "N2927"
+   ],
+   "page": "The Edwardsville Intelligencer (Edwardsville, IL), 1914-07-22, p. 8; Newspapers.com page image 1304176982, private clipping 212544838.",
+   "proposal_file": "2026-12-20_150012_tauber-josef_probate-citation-1914.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0371",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1304176982/"
+  },
+  "C1775": {
+   "ancestry_record_id": "",
+   "change": 1797796809,
+   "cited_by": [
+    {
+     "id": "I0199",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 24,
+    "iso": "1915-06-24",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2420673,
+    "text": "24 June 1915",
+    "year": 1915
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d266db3c82b26621e930692",
+   "id": "C1775",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0516"
+    }
+   ],
+   "notes": [
+    "N2928",
+    "N2929"
+   ],
+   "page": "The Edwardsville Intelligencer (Edwardsville, IL), 1915-06-24, p. 8; Newspapers.com page image 1304136534, private clipping 212544921.",
+   "proposal_file": "2026-12-20_150014_tauber-josef_probate-final-1915.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0371",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1304136534/"
+  },
+  "C1776": {
+   "ancestry_record_id": "",
+   "change": 1797796809,
+   "cited_by": [
+    {
+     "id": "I0199",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 7,
+    "iso": "1915-01-07",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2420505,
+    "text": "7 January 1915",
+    "year": 1915
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d266fe06439d909063b00982",
+   "id": "C1776",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0517"
+    }
+   ],
+   "notes": [
+    "N2930",
+    "N2931"
+   ],
+   "page": "The Edwardsville Intelligencer (Edwardsville, IL), 1915-01-07, p. 5; Newspapers.com page image 1304142119, private clipping 212544860.",
+   "proposal_file": "2026-12-20_150016_tauber-josef_probate-sale-1915.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0371",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1304142119/"
+  },
+  "C1777": {
+   "ancestry_record_id": "",
+   "change": 1797796810,
+   "cited_by": [
+    {
+     "id": "I0199",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1915-01-12",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2420510,
+    "text": "12 January 1915",
+    "year": 1915
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d2671fec29ab1d78e3ed1fc8",
+   "id": "C1777",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0518"
+    }
+   ],
+   "notes": [
+    "N2932",
+    "N2933"
+   ],
+   "page": "The Edwardsville Intelligencer (Edwardsville, IL), 1915-01-12, p. 6; Newspapers.com page image 1304142215, private clipping 212544880.",
+   "proposal_file": "2026-12-20_150018_tauber-josef_probate-claims-1915.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0371",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1304142215/"
+  },
+  "C1778": {
+   "ancestry_record_id": "",
+   "change": 1797796811,
+   "cited_by": [
+    {
+     "id": "I0242",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 3,
+    "iso": "1939-11-03",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2429571,
+    "text": "3 November 1939",
+    "year": 1939
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d2673f63179eee61394b6a9a",
+   "id": "C1778",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0519"
+    }
+   ],
+   "notes": [
+    "N2934",
+    "N2935"
+   ],
+   "page": "The Pantagraph (Bloomington, IL), Fri 3 Nov 1939, p. 17, 'Car Inspector Killed' (Tony Tauber, Chicago & Alton RR); Newspapers.com page image 69133286, private clipping 212556552.",
+   "proposal_file": "2026-12-20_150020_tauber-antonin_death-notice-1939.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0372",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/69133286/"
+  },
+  "C1779": {
+   "ancestry_record_id": "",
+   "change": 1797796812,
+   "cited_by": [
+    {
+     "id": "I0525",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 1,
+    "iso": "1905-06-01",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2416998,
+    "text": "1 June 1905",
+    "year": 1905
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d2675d6446dfecf8a1082245",
+   "id": "C1779",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0520"
+    }
+   ],
+   "notes": [
+    "N2936",
+    "N2937"
+   ],
+   "page": "The Manitowoc Pilot (Manitowoc, WI), Thu 1 Jun 1905, p. 8, 'Marriage Licenses' (Emil A. Schlundt of Bayfield and Martha Jenisch [Jentsch] of Manitowoc); Newspapers.com page image 826564770, private clipping 212545420.",
+   "proposal_file": "2026-12-20_150022_schlundt-emil_marriage-license-1905.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0373",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/826564770/"
   }
  },
  "events": {
@@ -139996,6 +140619,402 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0509": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1768",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-20_150000_konecny-joseph_census-1930.jpg"
+   },
+   "checksum": "29c279aeef3b44048609fd2e5a47ba69",
+   "citations": [],
+   "date": null,
+   "desc": "1930 United States Federal Census — 1930 U.S. Federal Census, Manitowoc, Manitowoc, Wisconsin, p. 30A, ED 0020, FHL microfilm 2342315, 1031 N 18th St, Peter & Annie Konecny household (son Joseph age 8); Ancestry.com dbid 6224, rec 59082745.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d265e2b87c1ee61067a42ba8",
+   "id": "O0509",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0509",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0510": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1769",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-20_150002_konecny-joseph_census-1940.jpg"
+   },
+   "checksum": "ab48dcda70c6dc5924823ee74dfc8433",
+   "citations": [],
+   "date": null,
+   "desc": "1940 United States Federal Census — 1940 U.S. Federal Census, Manitowoc, Manitowoc, Wisconsin, Roll m-t0627-04494, p. 11A, ED 36-14, 212 Cleveland, widowed head Anna Konecny household (son Joseph age 18); Ancestry.com dbid 2442, rec 77108042.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d265fb0762dd343c7eb86dad",
+   "id": "O0510",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0510",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0511": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1770",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-20_150004_matheys-mary_death-notice-2007-02-08.jpg"
+   },
+   "checksum": "dc9a2a999ed69768ef8174992fbed0c1",
+   "citations": [],
+   "date": null,
+   "desc": "Herald Times Reporter (Manitowoc, Wisconsin) — Herald Times Reporter, Thu 8 Feb 2007, p. 3, death notice of Mary K. Matheys; Newspapers.com page image 292812156, private clipping 212549391.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d2661eda26e6030c58aa0694",
+   "id": "O0511",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0511",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0512": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1771",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-20_150006_konecny-edward_golden-anniversary-1992.jpg"
+   },
+   "checksum": "f2a8183381c2872f7eacc9527a7d5485",
+   "citations": [],
+   "date": null,
+   "desc": "Herald-Times-Reporter (Manitowoc, Wisconsin) — Herald-Times-Reporter (Manitowoc, WI), Sat 2 May 1992, p. 5, golden anniversary of Ed and Gert Konecny; Newspapers.com page image 1029122740, private clipping 212549861.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d266410c81635f8375e45ff",
+   "id": "O0512",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0512",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0513": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1772",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-20_150008_tauber-josef_coroner-list-1915.jpg"
+   },
+   "checksum": "6bdf8a1fc0f7d7c62618d2a2e88ca48f",
+   "citations": [],
+   "date": null,
+   "desc": "The Edwardsville Intelligencer (Edwardsville, Illinois) — The Edwardsville Intelligencer (Edwardsville, IL), 1915-01-08, p. 1; Newspapers.com page image 1304142129, private clipping 212544545.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d266674d516c29b1e3d304b2",
+   "id": "O0513",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0513",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0514": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1773",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-20_150010_tauber-josef_guardianship-1914.jpg"
+   },
+   "checksum": "07e23fad0fa5450e189e7977c68f480e",
+   "citations": [],
+   "date": null,
+   "desc": "The Edwardsville Intelligencer (Edwardsville, Illinois) — The Edwardsville Intelligencer (Edwardsville, IL), 1914-12-19, p. 8; Newspapers.com page image 1304141801, private clipping 212544900.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d2668acf2e7f3136440034c6",
+   "id": "O0514",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0514",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0515": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1774",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-20_150012_tauber-josef_probate-citation-1914.jpg"
+   },
+   "checksum": "924ab87c829791b47316205a98641050",
+   "citations": [],
+   "date": null,
+   "desc": "The Edwardsville Intelligencer (Edwardsville, Illinois) — The Edwardsville Intelligencer (Edwardsville, IL), 1914-07-22, p. 8; Newspapers.com page image 1304176982, private clipping 212544838.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d266ad36779dc9663121b132",
+   "id": "O0515",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0515",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0516": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1775",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-20_150014_tauber-josef_probate-final-1915.jpg"
+   },
+   "checksum": "4bcfc1797f0dd22b41ab99fb93d636ea",
+   "citations": [],
+   "date": null,
+   "desc": "The Edwardsville Intelligencer (Edwardsville, Illinois) — The Edwardsville Intelligencer (Edwardsville, IL), 1915-06-24, p. 8; Newspapers.com page image 1304136534, private clipping 212544921.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d266d1ca542e334e93ac201f",
+   "id": "O0516",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0516",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0517": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1776",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-20_150016_tauber-josef_probate-sale-1915.jpg"
+   },
+   "checksum": "5b6fd36e6233e0d3b21a00e4f4a1c2a7",
+   "citations": [],
+   "date": null,
+   "desc": "The Edwardsville Intelligencer (Edwardsville, Illinois) — The Edwardsville Intelligencer (Edwardsville, IL), 1915-01-07, p. 5; Newspapers.com page image 1304142119, private clipping 212544860.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d266f51f269e32cb14a77d07",
+   "id": "O0517",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0517",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0518": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1777",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-20_150018_tauber-josef_probate-claims-1915.jpg"
+   },
+   "checksum": "4ecba47a07221ce3c13f219f66d47262",
+   "citations": [],
+   "date": null,
+   "desc": "The Edwardsville Intelligencer (Edwardsville, Illinois) — The Edwardsville Intelligencer (Edwardsville, IL), 1915-01-12, p. 6; Newspapers.com page image 1304142215, private clipping 212544880.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d26714a640b6f3b39cbe784a",
+   "id": "O0518",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0518",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0519": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1778",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-20_150020_tauber-antonin_death-notice-1939.jpg"
+   },
+   "checksum": "ac8458f5cbfe8fda7259f280185a4fc8",
+   "citations": [],
+   "date": null,
+   "desc": "The Pantagraph (Bloomington, Illinois) — The Pantagraph (Bloomington, IL), Fri 3 Nov 1939, p. 17, 'Car Inspector Killed' (Tony Tauber, Chicago & Alton RR); Newspapers.com page image 69133286, private clipping 212556552.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d267388f116247c77d61f8bc",
+   "id": "O0519",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0519",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0520": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1779",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-20_150022_schlundt-emil_marriage-license-1905.jpg"
+   },
+   "checksum": "e9670baac598a93c56efbef47a42f837",
+   "citations": [],
+   "date": null,
+   "desc": "The Manitowoc Pilot (Manitowoc, Wisconsin) — The Manitowoc Pilot (Manitowoc, WI), Thu 1 Jun 1905, p. 8, 'Marriage Licenses' (Emil A. Schlundt of Bayfield and Martha Jenisch [Jentsch] of Manitowoc); Newspapers.com page image 826564770, private clipping 212545420.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d26753ac22c8e808412e9d2e",
+   "id": "O0520",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0520",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -140007,21 +141026,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1597,
+   "citations": 1609,
    "events": 1556,
    "families": 223,
-   "media": 491,
-   "notes": 2064,
+   "media": 503,
+   "notes": 2087,
    "people": 525,
    "places": 358,
    "repositories": 79,
-   "sources": 358
+   "sources": 364
   },
   "counts_people": {
    "full": 381,
    "living": 144
   },
-  "generated": "2026-12-20T08:17:04+00:00",
+  "generated": "2026-12-21T08:17:05+00:00",
   "generator": "gramps_export.py 0.4.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -140046,7 +141065,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-20",
+  "today": "2026-12-21",
   "tree": "Konecny"
  },
  "notes": {
@@ -182629,6 +183648,443 @@
    "tags": [],
    "text": "2026-12-19 (karel): Harvest job H066 (staged 2026-12-19c). Václav Tauber I0198, attached on Ancestry to 212806421664 (confirmed in the harvest sidecar notes). Not cited in Gramps: record/clipping id 212497498 does not appear in the 19 Dec 2026 site bundle or in earlier PM proposal batches. Cited on the person.",
    "type": "Research"
+  },
+  "N2914": {
+   "attached_to": [
+    {
+     "id": "C1768",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796802,
+   "flags": [],
+   "handle": "1059d265dcbe33e22306c6dbcb2e",
+   "html": "<p>Transcription (as written): 1031 N 18th St, Manitowoc, WI: Peter Konecny, wife Annie, son Joseph age 8 (est. b. abt 1922).</p>",
+   "id": "N2914",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1031 N 18th St, Manitowoc, WI: Peter Konecny, wife Annie, son Joseph age 8 (est. b. abt 1922).",
+   "type": "Transcript"
+  },
+  "N2915": {
+   "attached_to": [
+    {
+     "id": "C1768",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796802,
+   "flags": [],
+   "handle": "1059d265dfc24a09e6c44cc5d74c",
+   "html": "<p>2026-12-20 (karel): Harvest job H108 (staged 2026-12-19d). Joseph Konecny I0043, attached on Ancestry to 212794955128 (confirmed in the harvest sidecar notes). Not cited in Gramps: record 59082745 does not appear in the 20 Dec 2026 site bundle or in earlier PM proposal batches. Cited on the person. Household named in the sidecar: Peter Konecny, wife Annie, son Joseph; Peter I0145 and Anna I0146 are deceased.<br>Conflicts: [&#x27;Age 8 implies abt 1922 vs tree 1 Dec 1921 (minor census age rounding).&#x27;]</p>",
+   "id": "N2915",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-20 (karel): Harvest job H108 (staged 2026-12-19d). Joseph Konecny I0043, attached on Ancestry to 212794955128 (confirmed in the harvest sidecar notes). Not cited in Gramps: record 59082745 does not appear in the 20 Dec 2026 site bundle or in earlier PM proposal batches. Cited on the person. Household named in the sidecar: Peter Konecny, wife Annie, son Joseph; Peter I0145 and Anna I0146 are deceased.\nConflicts: ['Age 8 implies abt 1922 vs tree 1 Dec 1921 (minor census age rounding).']",
+   "type": "Research"
+  },
+  "N2916": {
+   "attached_to": [
+    {
+     "id": "C1769",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796803,
+   "flags": [],
+   "handle": "1059d265f4e75a0f211454933da8",
+   "html": "<p>Transcription (as written): 212 Cleveland, Manitowoc, WI: Anna Konecny (widowed head), son Joseph age 18 (est. b. abt 1922).</p>",
+   "id": "N2916",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 212 Cleveland, Manitowoc, WI: Anna Konecny (widowed head), son Joseph age 18 (est. b. abt 1922).",
+   "type": "Transcript"
+  },
+  "N2917": {
+   "attached_to": [
+    {
+     "id": "C1769",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796803,
+   "flags": [],
+   "handle": "1059d265f7df73ca9e2d0b9a9a88",
+   "html": "<p>2026-12-20 (karel): Harvest job H108 (staged 2026-12-19d). Joseph Konecny I0043, attached on Ancestry to 212794955128 (confirmed in the harvest sidecar notes). Not cited in Gramps: record 77108042 does not appear in the 20 Dec 2026 site bundle or in earlier PM proposal batches. Cited on the person. Household named in the sidecar: widowed head Anna Konecny and son Joseph; Anna I0146 is deceased.<br>Conflicts: [&#x27;Age 18 implies abt 1922 vs tree 1 Dec 1921 (minor census age rounding).&#x27;]</p>",
+   "id": "N2917",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-20 (karel): Harvest job H108 (staged 2026-12-19d). Joseph Konecny I0043, attached on Ancestry to 212794955128 (confirmed in the harvest sidecar notes). Not cited in Gramps: record 77108042 does not appear in the 20 Dec 2026 site bundle or in earlier PM proposal batches. Cited on the person. Household named in the sidecar: widowed head Anna Konecny and son Joseph; Anna I0146 is deceased.\nConflicts: ['Age 18 implies abt 1922 vs tree 1 Dec 1921 (minor census age rounding).']",
+   "type": "Research"
+  },
+  "N2918": {
+   "attached_to": [
+    {
+     "id": "C1770",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796803,
+   "flags": [],
+   "handle": "1059d26617962b0eca3020d8eb86",
+   "html": "<p>Transcription (as written): Mary K. Matheys, age 82, a resident of 2511 8th St., Two Rivers, entered into eternal life on Tuesday, Feb. 6, 2007, at Aurora Medical Center in Two Rivers.</p>",
+   "id": "N2918",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Mary K. Matheys, age 82, a resident of 2511 8th St., Two Rivers, entered into eternal life on Tuesday, Feb. 6, 2007, at Aurora Medical Center in Two Rivers.",
+   "type": "Transcript"
+  },
+  "N2920": {
+   "attached_to": [
+    {
+     "id": "C1771",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796804,
+   "flags": [],
+   "handle": "1059d2663a6d4423ed2c6534b5f1",
+   "html": "<p>Transcription (as written): MANITOWOC — Ed and Gert Konecny, 1515 Grand Avenue, Manitowoc, celebrated their golden anniversary May 1 with a dinner at Kasper&#x27;s Supper Club followed by the Lawrence Welk concert at the Capitol Civic Centre. The former Gertrude Irene Karl, born November 27, 1920, and Konecny, born November 27, 1918, were married May 7, 1942 at Holy Innocents Church,</p>",
+   "id": "N2920",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): MANITOWOC — Ed and Gert Konecny, 1515 Grand Avenue, Manitowoc, celebrated their golden anniversary May 1 with a dinner at Kasper's Supper Club followed by the Lawrence Welk concert at the Capitol Civic Centre. The former Gertrude Irene Karl, born November 27, 1920, and Konecny, born November 27, 1918, were married May 7, 1942 at Holy Innocents Church,",
+   "type": "Transcript"
+  },
+  "N2921": {
+   "attached_to": [
+    {
+     "id": "C1771",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796804,
+   "flags": [],
+   "handle": "1059d2663dea4eeabc9f81b36a7d",
+   "html": "<p>2026-12-20 (karel): Harvest job H068 (staged 2026-12-20b). Edward George Konecny I0240, saved source-only on Ancestry 212806949489. Clipping 212549861 does not appear in the 20 Dec 2026 site bundle. Cited on the person. The staged clip names Ed and Gert Konecny only; both are deceased (Edward d. 17 Oct 1997, Gertrude I0302 d. 4 Feb 1998). The clip is cut off at the bottom after Holy Innocents Church.</p>",
+   "id": "N2921",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-20 (karel): Harvest job H068 (staged 2026-12-20b). Edward George Konecny I0240, saved source-only on Ancestry 212806949489. Clipping 212549861 does not appear in the 20 Dec 2026 site bundle. Cited on the person. The staged clip names Ed and Gert Konecny only; both are deceased (Edward d. 17 Oct 1997, Gertrude I0302 d. 4 Feb 1998). The clip is cut off at the bottom after Holy Innocents Church.",
+   "type": "Research"
+  },
+  "N2922": {
+   "attached_to": [
+    {
+     "id": "C1772",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796805,
+   "flags": [],
+   "handle": "1059d2665bf452d6fb807159d48c",
+   "html": "<p>Transcription (as written): &quot;12—Jos. Tauber, Collinsville suicide by shooting.&quot; (in coroner&#x27;s 1914 year-end list, &#x27;More than two hundred tragedies claim coroner&#x27;s attention in 1914&#x27;)</p>",
+   "id": "N2922",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"12—Jos. Tauber, Collinsville suicide by shooting.\" (in coroner's 1914 year-end list, 'More than two hundred tragedies claim coroner's attention in 1914')",
+   "type": "Transcript"
+  },
+  "N2923": {
+   "attached_to": [
+    {
+     "id": "C1772",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796805,
+   "flags": [],
+   "handle": "1059d26660f4745ac7688fb205d9",
+   "html": "<p>2026-12-20 (karel): Harvest job H067 (staged 2026-12-20a). Josef Tauber I0199, confirmed on Ancestry profile 212806421665 sources list. Clipping 212544545 does not appear in the 20 Dec 2026 site bundle or earlier PM batches. Cited on the person. People named in this 1914-1915 notice were adults or minors then, so none can be living under the 110-year rule.<br>Conflicts: [&#x27;Supports tree Death 12 Mar 1914 (coroner list); conflicts with Find a Grave alternate 19 May 1914 (already flagged in tree research note).&#x27;]</p>",
+   "id": "N2923",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-20 (karel): Harvest job H067 (staged 2026-12-20a). Josef Tauber I0199, confirmed on Ancestry profile 212806421665 sources list. Clipping 212544545 does not appear in the 20 Dec 2026 site bundle or earlier PM batches. Cited on the person. People named in this 1914-1915 notice were adults or minors then, so none can be living under the 110-year rule.\nConflicts: ['Supports tree Death 12 Mar 1914 (coroner list); conflicts with Find a Grave alternate 19 May 1914 (already flagged in tree research note).']",
+   "type": "Research"
+  },
+  "N2924": {
+   "attached_to": [
+    {
+     "id": "C1773",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796806,
+   "flags": [],
+   "handle": "1059d266820c5d43f95992d7be25",
+   "html": "<p>Transcription (as written): Mary Tauber et al, minors; letters ordered issued to William B. Rasplica, bond of $6,000 with Victor Bouse, Wm. Hellartin and Martin H. Fulton sureties having been approved.</p>",
+   "id": "N2924",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Mary Tauber et al, minors; letters ordered issued to William B. Rasplica, bond of $6,000 with Victor Bouse, Wm. Hellartin and Martin H. Fulton sureties having been approved.",
+   "type": "Transcript"
+  },
+  "N2925": {
+   "attached_to": [
+    {
+     "id": "C1773",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796806,
+   "flags": [],
+   "handle": "1059d2668573737129275dde595f",
+   "html": "<p>2026-12-20 (karel): Harvest job H067 (staged 2026-12-20a). Josef Tauber I0199, confirmed on Ancestry profile 212806421665 sources list. Clipping 212544900 does not appear in the 20 Dec 2026 site bundle or earlier PM batches. Cited on the person. People named in this 1914-1915 notice were adults or minors then, so none can be living under the 110-year rule.<br>Conflicts: [&#x27;Matches tree Probate fact (guardianship 19 Dec 1914).&#x27;]</p>",
+   "id": "N2925",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-20 (karel): Harvest job H067 (staged 2026-12-20a). Josef Tauber I0199, confirmed on Ancestry profile 212806421665 sources list. Clipping 212544900 does not appear in the 20 Dec 2026 site bundle or earlier PM batches. Cited on the person. People named in this 1914-1915 notice were adults or minors then, so none can be living under the 110-year rule.\nConflicts: ['Matches tree Probate fact (guardianship 19 Dec 1914).']",
+   "type": "Research"
+  },
+  "N2926": {
+   "attached_to": [
+    {
+     "id": "C1774",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796807,
+   "flags": [],
+   "handle": "1059d266a4724dd04f07a289d18c",
+   "html": "<p>Transcription (as written): Issued Citation. Upon petition of William B. Rasplica, as administrator of the estate of the late Joseph Tauber, of Glen Carbon, Probate Judge J. P. Streuber at Edwardsville today issued a citation against Tony Trauber and Elizabeth Trauber, both of Glen Carbon. Rasplica alleges in his petition that the Traubers hold personal property which is a part of the estate of Joseph Tauber. ... The citation is made returnable within ten days.</p>",
+   "id": "N2926",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Issued Citation. Upon petition of William B. Rasplica, as administrator of the estate of the late Joseph Tauber, of Glen Carbon, Probate Judge J. P. Streuber at Edwardsville today issued a citation against Tony Trauber and Elizabeth Trauber, both of Glen Carbon. Rasplica alleges in his petition that the Traubers hold personal property which is a part of the estate of Joseph Tauber. ... The citation is made returnable within ten days.",
+   "type": "Transcript"
+  },
+  "N2927": {
+   "attached_to": [
+    {
+     "id": "C1774",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796807,
+   "flags": [],
+   "handle": "1059d266a82a44c61f8de5c034ea",
+   "html": "<p>2026-12-20 (karel): Harvest job H067 (staged 2026-12-20a). Josef Tauber I0199, confirmed on Ancestry profile 212806421665 sources list. Clipping 212544838 does not appear in the 20 Dec 2026 site bundle or earlier PM batches. Cited on the person. People named in this 1914-1915 notice were adults or minors then, so none can be living under the 110-year rule.<br>Conflicts: [&#x27;Place given as Glen Carbon (tree: Collinsville) - likely same man (Glen Carbon/Collinsville area); NEEDS REVIEW. NOTE: Save-to-Ancestry step accidentally saved the citation twice (duplicate media/source entries on 212806421665); needs Chris OK to remove one.&#x27;]</p>",
+   "id": "N2927",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-20 (karel): Harvest job H067 (staged 2026-12-20a). Josef Tauber I0199, confirmed on Ancestry profile 212806421665 sources list. Clipping 212544838 does not appear in the 20 Dec 2026 site bundle or earlier PM batches. Cited on the person. People named in this 1914-1915 notice were adults or minors then, so none can be living under the 110-year rule.\nConflicts: ['Place given as Glen Carbon (tree: Collinsville) - likely same man (Glen Carbon/Collinsville area); NEEDS REVIEW. NOTE: Save-to-Ancestry step accidentally saved the citation twice (duplicate media/source entries on 212806421665); needs Chris OK to remove one.']",
+   "type": "Research"
+  },
+  "N2928": {
+   "attached_to": [
+    {
+     "id": "C1775",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796808,
+   "flags": [],
+   "handle": "1059d266c7e53d01488ae65e6e13",
+   "html": "<p>Transcription (as written): Joseph Tauber, deceased; report showing balance of $1576.80 approved and administrator is ordered discharged.</p>",
+   "id": "N2928",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Joseph Tauber, deceased; report showing balance of $1576.80 approved and administrator is ordered discharged.",
+   "type": "Transcript"
+  },
+  "N2929": {
+   "attached_to": [
+    {
+     "id": "C1775",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796808,
+   "flags": [],
+   "handle": "1059d266cc2b183069d77df0c137",
+   "html": "<p>2026-12-20 (karel): Harvest job H067 (staged 2026-12-20a). Josef Tauber I0199, confirmed on Ancestry profile 212806421665 sources list. Clipping 212544921 does not appear in the 20 Dec 2026 site bundle or earlier PM batches. Cited on the person. People named in this 1914-1915 notice were adults or minors then, so none can be living under the 110-year rule.</p>",
+   "id": "N2929",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-20 (karel): Harvest job H067 (staged 2026-12-20a). Josef Tauber I0199, confirmed on Ancestry profile 212806421665 sources list. Clipping 212544921 does not appear in the 20 Dec 2026 site bundle or earlier PM batches. Cited on the person. People named in this 1914-1915 notice were adults or minors then, so none can be living under the 110-year rule.",
+   "type": "Research"
+  },
+  "N2930": {
+   "attached_to": [
+    {
+     "id": "C1776",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796809,
+   "flags": [],
+   "handle": "1059d266eb5c354933cd4c9c06c5",
+   "html": "<p>Transcription (as written): Joseph Tauber, deceased, report of sale of personal property amounting to $99.60 is approved.</p>",
+   "id": "N2930",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Joseph Tauber, deceased, report of sale of personal property amounting to $99.60 is approved.",
+   "type": "Transcript"
+  },
+  "N2931": {
+   "attached_to": [
+    {
+     "id": "C1776",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796809,
+   "flags": [],
+   "handle": "1059d266ef2b27ff1381596bb464",
+   "html": "<p>2026-12-20 (karel): Harvest job H067 (staged 2026-12-20a). Josef Tauber I0199, confirmed on Ancestry profile 212806421665 sources list. Clipping 212544860 does not appear in the 20 Dec 2026 site bundle or earlier PM batches. Cited on the person. People named in this 1914-1915 notice were adults or minors then, so none can be living under the 110-year rule.</p>",
+   "id": "N2931",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-20 (karel): Harvest job H067 (staged 2026-12-20a). Josef Tauber I0199, confirmed on Ancestry profile 212806421665 sources list. Clipping 212544860 does not appear in the 20 Dec 2026 site bundle or earlier PM batches. Cited on the person. People named in this 1914-1915 notice were adults or minors then, so none can be living under the 110-year rule.",
+   "type": "Research"
+  },
+  "N2932": {
+   "attached_to": [
+    {
+     "id": "C1777",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796810,
+   "flags": [],
+   "handle": "1059d2670ccf105c6918b8238e50",
+   "html": "<p>Transcription (as written): Probate Proceedings. ... Jos. Tauber, deceased; claims presented and allowed.</p>",
+   "id": "N2932",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Probate Proceedings. ... Jos. Tauber, deceased; claims presented and allowed.",
+   "type": "Transcript"
+  },
+  "N2933": {
+   "attached_to": [
+    {
+     "id": "C1777",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796810,
+   "flags": [],
+   "handle": "1059d2670fb75b4d6522a64e1eb4",
+   "html": "<p>2026-12-20 (karel): Harvest job H067 (staged 2026-12-20a). Josef Tauber I0199, confirmed on Ancestry profile 212806421665 sources list. Clipping 212544880 does not appear in the 20 Dec 2026 site bundle or earlier PM batches. Cited on the person. People named in this 1914-1915 notice were adults or minors then, so none can be living under the 110-year rule.</p>",
+   "id": "N2933",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-20 (karel): Harvest job H067 (staged 2026-12-20a). Josef Tauber I0199, confirmed on Ancestry profile 212806421665 sources list. Clipping 212544880 does not appear in the 20 Dec 2026 site bundle or earlier PM batches. Cited on the person. People named in this 1914-1915 notice were adults or minors then, so none can be living under the 110-year rule.",
+   "type": "Research"
+  },
+  "N2934": {
+   "attached_to": [
+    {
+     "id": "C1778",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796811,
+   "flags": [],
+   "handle": "1059d26732e04ae1941c6071070d",
+   "html": "<p>Transcription (as written): Car Inspector Killed — Word has been received [here of] the accidental death Wednesday [of] Tony Tauber, Chicago, Alton [rail]road car inspector, during [switching operations at Glenn] (right edge clipped on original page scan).</p>",
+   "id": "N2934",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Car Inspector Killed — Word has been received [here of] the accidental death Wednesday [of] Tony Tauber, Chicago, Alton [rail]road car inspector, during [switching operations at Glenn] (right edge clipped on original page scan).",
+   "type": "Transcript"
+  },
+  "N2935": {
+   "attached_to": [
+    {
+     "id": "C1778",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796811,
+   "flags": [],
+   "handle": "1059d267355167147a76fd2b0006",
+   "html": "<p>2026-12-20 (karel): Harvest job H068 (staged 2026-12-20c). Antonín Tauber I0242, attached via Save to Ancestry to 212806421670. Clipping 212556552 does not appear in the 20 Dec 2026 site bundle. Cited on the person. The visible clip names Tony Tauber and no relatives.</p>",
+   "id": "N2935",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-20 (karel): Harvest job H068 (staged 2026-12-20c). Antonín Tauber I0242, attached via Save to Ancestry to 212806421670. Clipping 212556552 does not appear in the 20 Dec 2026 site bundle. Cited on the person. The visible clip names Tony Tauber and no relatives.",
+   "type": "Research"
+  },
+  "N2936": {
+   "attached_to": [
+    {
+     "id": "C1779",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796811,
+   "flags": [],
+   "handle": "1059d2674e0dd1c1f4d5d3c5d0b",
+   "html": "<p>Transcription (as written): Marriage Licenses. The following marriage licenses have been issued by County Clerk Schaffland during the past week: Emil A. Schlundt of Bayfield and Martha Jenisch of this city; Gustav Schmidt of Milwaukee and Lena Broecker of Mishicot; John Maas of Newton and Mary Herzog of this city; John Schafer of Rantoul and Lizzie Schneider of Rockland; Herman Klamm and Rosa Ellermann, both of Cato; Wm. Wolf of West Bend, Prunetta Roesh of Kiel; Louis E. Lippert of Newton and Emma Behn of Liberty; Wm. Rauber and Augusta Stock, both of Newton.</p>",
+   "id": "N2936",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Marriage Licenses. The following marriage licenses have been issued by County Clerk Schaffland during the past week: Emil A. Schlundt of Bayfield and Martha Jenisch of this city; Gustav Schmidt of Milwaukee and Lena Broecker of Mishicot; John Maas of Newton and Mary Herzog of this city; John Schafer of Rantoul and Lizzie Schneider of Rockland; Herman Klamm and Rosa Ellermann, both of Cato; Wm. Wolf of West Bend, Prunetta Roesh of Kiel; Louis E. Lippert of Newton and Emma Behn of Liberty; Wm. Rauber and Augusta Stock, both of Newton.",
+   "type": "Transcript"
+  },
+  "N2937": {
+   "attached_to": [
+    {
+     "id": "C1779",
+     "type": "citation"
+    }
+   ],
+   "change": 1797796812,
+   "flags": [],
+   "handle": "1059d26750d24d9bd0ffa0899a77",
+   "html": "<p>2026-12-20 (karel): Harvest job H075 (staged 2026-12-20c). Emil A. Schlundt I0525, private clipping attached source-only to I0525 and I0513. Clipping 212545420 does not appear in the 20 Dec 2026 site bundle. Cited on Emil. Other couples on the 1905 license list were adults in 1905, so deceased under the 110-year rule. Emil d. 1948; Martha I0513 d. 1940.</p>",
+   "id": "N2937",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-20 (karel): Harvest job H075 (staged 2026-12-20c). Emil A. Schlundt I0525, private clipping attached source-only to I0525 and I0513. Clipping 212545420 does not appear in the 20 Dec 2026 site bundle. Cited on Emil. Other couples on the 1905 license list were adults in 1905, so deceased under the 110-year rule. Emil d. 1948; Martha I0513 d. 1940.",
+   "type": "Research"
   }
  },
  "people": {
@@ -186300,10 +187756,12 @@
     "type": "Birth",
     "year": 1921
    },
-   "change": 1797710402,
+   "change": 1797796803,
    "citations": [
     "C1641",
-    "C1747"
+    "C1747",
+    "C1768",
+    "C1769"
    ],
    "death": {
     "date": {
@@ -199828,8 +201286,15 @@
     "type": "Birth",
     "year": 1879
    },
-   "change": 1793043731,
-   "citations": [],
+   "change": 1797796811,
+   "citations": [
+    "C1772",
+    "C1773",
+    "C1774",
+    "C1775",
+    "C1776",
+    "C1777"
+   ],
    "death": {
     "date": {
      "day": 12,
@@ -199891,7 +201356,9 @@
    "families": [
     "F0098"
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "gender": "M",
    "handle": "104ebd54bc48760f8aa8783156f9",
    "id": "I0199",
@@ -199917,13 +201384,17 @@
     "F0080"
    ],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "urls": [],
    "xref": {
@@ -202252,9 +203723,10 @@
     "type": "Birth",
     "year": 1923
    },
-   "change": 1795618901,
+   "change": 1797796804,
    "citations": [
-    "C1491"
+    "C1491",
+    "C1770"
    ],
    "death": {
     "date": {
@@ -202959,9 +204431,10 @@
     "type": "Birth",
     "year": 1918
    },
-   "change": 1797710406,
+   "change": 1797796805,
    "citations": [
-    "C1752"
+    "C1752",
+    "C1771"
    ],
    "death": {
     "date": {
@@ -203161,8 +204634,10 @@
     "type": "Birth",
     "year": 1887
    },
-   "change": 1793043732,
-   "citations": [],
+   "change": 1797796811,
+   "citations": [
+    "C1778"
+   ],
    "death": {
     "date": {
      "day": 1,
@@ -203244,7 +204719,9 @@
    "families": [
     "F0114"
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "gender": "M",
    "handle": "104ebd54c024232ec06319014124",
    "id": "I0242",
@@ -203274,13 +204751,17 @@
     "F0080"
    ],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "urls": [],
    "xref": {
@@ -220597,12 +222078,13 @@
     "type": "Birth",
     "year": 1882
    },
-   "change": 1797624008,
+   "change": 1797796812,
    "citations": [
     "C1523",
     "C1527",
     "C1725",
-    "C1726"
+    "C1726",
+    "C1779"
    ],
    "death": {
     "date": {
@@ -241742,7 +243224,8 @@
    "author": "",
    "citations": [
     "C1564",
-    "C1697"
+    "C1697",
+    "C1769"
    ],
    "flags": [
     "agent-proposed"
@@ -243656,6 +245139,209 @@
     "agent-proposed"
    ],
    "title": "Chicago Tribune (Chicago, Illinois)"
+  },
+  "S0368": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1768"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d265d97b1983368e79085d08",
+   "id": "S0368",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0001"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "1930 United States Federal Census"
+  },
+  "S0369": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1770"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d2661332523e8391003a873f",
+   "id": "S0369",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Herald Times Reporter (Manitowoc, Wisconsin)"
+  },
+  "S0370": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1771"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d266351c4061bc7a92d4cc64",
+   "id": "S0370",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Herald-Times-Reporter (Manitowoc, Wisconsin)"
+  },
+  "S0371": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1772",
+    "C1773",
+    "C1774",
+    "C1775",
+    "C1776",
+    "C1777"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d26656577768febca6f7f508",
+   "id": "S0371",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "The Edwardsville Intelligencer (Edwardsville, Illinois)"
+  },
+  "S0372": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1778"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d2672f05611160377b3405b",
+   "id": "S0372",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "The Pantagraph (Bloomington, Illinois)"
+  },
+  "S0373": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1779"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1059d2674a537e3e94e1a8bf6b4f",
+   "id": "S0373",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "The Manitowoc Pilot (Manitowoc, Wisconsin)"
   }
  }
 }
