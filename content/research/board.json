@@ -2,62 +2,20 @@
   "_readme": "The research board shown at /research/. See README.md in this folder for the rules. One entry per question or piece of work; keep ids stable; no living person's details.",
   "items": [
     {
-      "id": "R01",
-      "status": "done",
-      "line": "all",
-      "title": "October ancestors: database reconciliation",
-      "summary": "Eight ancestors from the October research, with their supporting citations and four family links, reached the research database on 7 November 2026 and appear in the 9 November export. They are Jiří Taubr and his wife Josefa; Josef Ocásek and Kateřina Balková; Hynek and Františka, the parents of František Vlček; and Herman and Anna, the parents of Irene Benz. Josefa’s maiden name was disputed then and left blank; an 1810 baptism later read in the Radnice registers names her Josefa Kebrlová, and the change is waiting to be applied.",
-      "detail": "The 9 November 2026 export contains all eight, each with the same Ancestry profile number as the October filing and its citation, and the four families link them to children already in the tree: Tomáš Taubr, Lidmila Ocásková, František Vlček and Irene Benz. Jiří, Josefa, Josef and Kateřina have their own pages on the site. The other four have no dates recorded yet, so the site shows them by name only, as it does for living people; adding their record dates is database work, not new research. Josefa’s maiden name (Kosmanda, from their son Tomáš’s 1841 marriage, against Kebrlová in the 1810 baptism of her daughter Anna, Radnice RO08, snímek 0510-n) is taken up on the card for Jiří’s parents and Josefa’s maiden name.",
-      "owner": "researcher",
-      "people": [
-        "I0387",
-        "I0388",
-        "I0389",
-        "I0390"
-      ],
-      "since": "2026-11-06",
-      "done": "2026-11-09"
-    },
-    {
-      "id": "R19",
-      "status": "open",
-      "line": "morris",
-      "title": "Earlier Morris and Ward generations",
-      "summary": "Jessica’s grandparents John Thomas Morris (1930–2021) and Lois Elizabeth Morris (1931–2022) have their own pages on this site, from their obituaries. John Thomas’s mother is very probably Annetta (Everett) Morris (1909–1998), last of Clearwater, Florida, the daughter of Thomas Gordon Everett and Ella Mae Hulit, who married in Trenton in 1904. Annetta and her parents now have their own pages on this site. That she was his mother, and that her husband was John Edgar Morris, are still leads, not proven, and Lois’s maiden name and parents are still missing.",
-      "detail": "John Thomas Morris (13 May 1930 – 30 April 2021) and Lois Elizabeth (6 January 1931 – 10 August 2022) are cited to their obituary pages (John’s from the Cremation Society of Georgia). John Thomas’s mother is very probably Annetta (Everett) Morris (17 May 1909 – 25 June 1998, last of Clearwater, Florida), daughter of Thomas Gordon Everett (14 March 1876, Hightstown, New Jersey – 12 January 1930, Philadelphia) and Ella Mae Hulit (24 October 1884, Lawrence Township, New Jersey – 27 October 1967), who married in Trenton on 3 December 1904. Thomas’s death notice (The Times, Trenton, 14 January 1930, page 22) reads “EVERETT—In Philadelphia, Pa., on the 12th inst., Thomas G., son of James H. and Anna May Everett and husband of Ella May Hulit, in the 54th year of his age”, and the funeral report two days later (16 January 1930, page 4) says he “died last Sunday from injuries received in an automobile accident” and was buried in Greenwood Cemetery, Trenton. Ella’s obituary (The Times, Trenton, 29 October 1967, page 38) says Mrs. Ella M. Everett, 82, widow of the late Thomas G. Everett, died on the Friday in the Delaware Valley Hospital, Bristol, Pennsylvania, and names among her daughters “Mrs. Annette Morris of Orlando, Fla.” The 1910 census of West Windsor Township, Mercer County, New Jersey lists Thomas G., Ella M., and their children Orville, Lester and Annetta. Her sister Beulah’s 1992 obituary names “a sister, Annetta Morris of Clearwater, Fla.”, and her brother Orville’s 1953 obituary names “Mrs. John Morris of Orlando, Florida”. A New Jersey marriage index lists Annetta Everett marrying in Mercer County on 3 August 1928. Annetta and her parents now have their own pages on this site, with Annetta shown as Thomas and Ella’s daughter; she is not yet linked as John Thomas’s mother. Still a lead, not proven: that Annetta is John Thomas’s mother (no birth record naming her yet), and that her husband was John Edgar Morris (named in a family guestbook post and matching a 1950 census couple in Hamilton Township). Still missing: John Edgar Morris’s own parents and records. Leads for Lois’s family, not yet proven: a handwritten family note and 1950 census and New Jersey marriage-index entries for a Marosovitz family of Hamilton Township, Mercer County, New Jersey; nothing yet names Lois’s parents. Index entries that give dates only, without a readable obituary, are not treated as an unread full account waiting to be fetched. Further documentary corroboration is still needed. Searches of funeral-home, school and newspaper sites on 9 November 2026 found nothing new, and a North Carolina digital newspaper archive was still unreachable.",
-      "ask": "Does anyone have a birth, baptism or marriage record, or an obituary, for John Thomas Morris (1930–2021) that names his parents? We would also welcome an obituary, funeral card or family Bible page that names the parents or birthplace of Lois Elizabeth (1931–2022), or of the parents of Jessica’s mother.",
-      "owner": "researcher",
-      "people": [
-        "I0501",
-        "I0502",
-        "I0522",
-        "I0520",
-        "I0521"
-      ]
-    },
-    {
-      "id": "R07",
-      "status": "next",
+      "id": "R02",
+      "status": "now",
       "line": "wood",
-      "title": "Mae Chill’s parents and origins",
-      "summary": "Mae’s 1892 Lutheran baptism in Chicago names Albert Chill and Mathilde Luise Ottilie Bieging, and both parents are already in the tree. Census households and their Cook County marriage have been researched as well. Still open are their origins and arrival, their burials, and any death claim the records do not yet support. Mae’s sister Anna A. Chill (18 September 1885 – August 1975), who married Louis Haeger and lived at Elmhurst, has been added from the 1900 census, where she is Albert and Tillie’s daughter, and she now has her own page on this site. Her husband, Louis F. Haeger (1885–1963), is being added from their 1908 church marriage record, the 1910 and 1920 censuses of Chicago and the Social Security death index. Obituaries for four of Mae’s sisters now confirm the sibling group: Anna A. Haeger, nee Chill, of Elmhurst; Bertha Welhaven; Louise McCann (Lizzie Hanna Minna Chill), of Gulfport, Florida; and Elsie I. Johannsen, nee Chill, of Brookfield. The notices also name their brothers William and Clarence Chill and their sisters Minnie Ritter and Emily Giovacchini. No obituary has been found for Albert Chill, or for Mathilde (Ottilie) Bieging Chill, who died on 23 January 1953, or for Minna Chill, who died in 1962, and Emma (Emily) Chill Giovacchini’s own 1925 notice was not found. Death notices have now been found for two of William Chill’s wives, Elizabeth (died 1971) and Marion (died 1999); none has been found for Clarence’s wife, Helen Katherine, who died at Torrance, California, in 1989.",
-      "detail": "Cook County marriage licence 00089930 is dated 26 February 1885. Ottilie’s death on 23 January 1953 is already logged and is not treated as only a lead. A fresh check that every attachment is present was not made for this update. Anna: the 1900 census of Chicago, Ward 10, lists Annie Chill, daughter, born September 1885, in Albert and Tillie’s household at 1042 West 20th Street. Her confirmation at St. Matthew Lutheran Church, Chicago, gives her birth as 18 September 1885 and her father as Albert Chill; her 1908 marriage to Louis Haeger at First St. John Lutheran gives 18 September 1884, so the year is in conflict and 1885 is used. Louis: the marriage register of First St. John Lutheran Church, Chicago, records Louis Haeger and Anna Chill marrying on 20 June 1908, both born in Chicago, and gives his birth as 16 September 1884. The Social Security death index has a Louis Haeger born 16 September 1885 who died in April 1963 in Illinois, which matches his gravestone (1885–1963, Concordia Cemetery, Forest Park), but the index names no wife, so that match still needs a check. The 1910 census of Chicago, Ward 15, lists Louis F. Hager, 24, a stone cutter, married two years, with his wife Anne and a baby son; the 1920 census, Ward 33, lists Louis, 35, with Anna, a son and a daughter; by 1930 they lived in Berwyn. His birth year is therefore 1884, 1885 or about 1886 depending on the record; 1885 is used. Their children are not yet added. The Social Security death index has Anna Haeger, born 18 September 1885, died August 1975, last of Elmhurst, Illinois, and William G. Chill’s 1974 obituary names Mrs. Anna Haeger of Elmhurst among his sisters. Mae’s sister Emma (Chill) Giovacchini and Peter Giovacchini had sons Melvin and Marshall, both listed in the 1920 census of Chicago, Ward 12 (Twenty Fourth Place). Both are now in the research database; until a death record is found for each, the site shows them by name only, as it does for living people, and they are now linked to Peter and Emma. Two younger children, Lester and Angeline, are held back until a death record is found for each. Obituaries now name the sisters and brothers. Anna A. Haeger, nee Chill, of Elmhurst: Chicago Tribune, 21 August 1975, page 38, “sister of Mae Wood, Louise McCann and Elsie Johannsen”. Bertha Welhaven: Chicago Tribune, 30 October 1971, page 14, “sister of Anna Haeger, Mae Wood, Louise McCann, Elsie Johannsen, and William Chill”; interment Acacia Park. Louise McCann (Lizzie Hanna Minna Chill), 99, of Gulfport, Florida, died 22 October 1994, born in Chicago: Tampa Bay Times, 25 October 1994, page 74. Elsie I. Johannsen, nee Chill, 86, of Brookfield: Chicago Tribune, 16 April 1989, page 9, sister of Louise MacCann and the late Anna Hager, Mae Wood, Minnie Ritter, Emily Giovacchini, Bertha Welhaven, William and Clarence Chill. Clarence Chill died of a heart attack at his home in Torrance, California, on New Year’s Day 1964; his wife was the former Helen Raab of Marshfield (Marshfield News-Herald, 2 January 1964, page 9). Emma (Emily) Chill Giovacchini’s own 1925 notice was not found; her husband Peter Giovacchini’s 1969 obituary calls him “husband of the late Emma, nee Chill”. William’s wives: Tampa Bay Times (St. Petersburg), 3 March 1971, page 31: “CHILL, MRS. ELIZABETH, 63, of 333 NE Laramore Ave., Port Charlotte, Sunday (Feb. 28, 1971). Born in Germany. In Port Charlotte seven years from Westmont, Ill.”, survived by her husband William G., two brothers and three sisters; Kays Funeral Home. This agrees with the tree on her death and confirms she was William’s wife. Chicago Tribune, 12 February 1999: “Marion C. Chill, nee Kowne, age 85, of Chicago”, “dear sister of the late Janet Kreiter and the late Catherine Schultz”, with a memorial mass at St. Emily Church, Mount Prospect. The notice spells her maiden name Kowne where the tree has Koune, which is still to check, and gives no date or place of death. Her sisters are not yet in the tree. No obituary was found for Helen Katherine Chill (died 15 January 1989, Torrance) in the 1989 California papers searched.",
-      "ask": "Does anyone have an obituary, church record, family Bible page or old letter that names the parents of Albert Chill or of his wife Mathilde (Ottilie) Bieging, who died on 23 January 1953, or the town in Germany where either of them was born?",
+      "title": "Who was Samuel Wood’s father?",
+      "summary": "The Copeley family record (New Hampshire Family Records, 1994, vol. 2, about pp. 795–796), read on 6 November 2026, lists Samuel born 26 January 1787 as a child of Philip Wood and Eunice Pierce; it is a published transcript of a family Bible, and its page images have not been viewed. Philip's 1845 will also names a son Samuel but gives no residence for him. Samuel (1787–1848) died at Farnham, Quebec. Neither source yet ties the son in the will to the man who died at Farnham.",
+      "detail": "Philip Wood’s will was signed 29 March 1842 and allowed 25 August 1845, Windham volumes 17–18, pages 101–102. It names a son Samuel and gives no residence for him, so it does not by itself prove the Farnham link. A printed family record has no Bible owner or imprint and conflicts on Samuel’s death, 1878 against 1848; it is not treated as an authenticated Bible. Further places to look are Marlboro and Brattleboro deeds, Farnham church and burial entries that name a birthplace, and Samuel’s own statements of origin. The 10 November 2026 export records the will and its 25 August 1845 probate on Philip’s profile, with citations.",
+      "ask": "Does anyone have a record that names Samuel Wood of Farnham, Quebec (1787–1848), as the son of Philip Wood of Brattleboro? Copies of the Wood family’s Mayflower Society proof papers, or a deed, letter or church entry that names Samuel’s parents, would settle it.",
       "owner": "researcher",
       "people": [
-        "I0024",
-        "I0008",
-        "I0009",
-        "I0517",
-        "I0327",
-        "I0171",
-        "I0162",
-        "I0210",
-        "I0211",
-        "I0215",
-        "I0214",
-        "I0216"
-      ]
+        "I0038",
+        "I0124"
+      ],
+      "since": "2026-10-31",
+      "short": "The 6 Nov Copeley family record lists Samuel (b. 1787) as Philip and Eunice's son; nothing yet ties him to Samuel of Farnham."
     },
     {
       "id": "R35",
@@ -96,19 +54,62 @@
       "ask": "Does anyone keep a paper, Bible page, church record or obituary that names the father of Oscar Toepel (died 1963)? His mother was Mary (Weihler) Toepel, but no record we have names his father."
     },
     {
-      "id": "R02",
-      "status": "now",
+      "id": "R07",
+      "status": "next",
       "line": "wood",
-      "title": "Who was Samuel Wood’s father?",
-      "summary": "Samuel Wood (1787–1848) crossed into Lower Canada and died at Farnham, Quebec. A family worksheet makes him the son of Philip Wood and Eunice Pierce, and Philip’s 1845 will does name a son Samuel. The will does not show that this Samuel is the man who died at Farnham. That identity is the missing link.",
-      "detail": "Philip Wood’s will was signed 29 March 1842 and allowed 25 August 1845, Windham volumes 17–18, pages 101–102. It names a son Samuel and gives no residence for him, so it does not by itself prove the Farnham link. A printed family record has no Bible owner or imprint and conflicts on Samuel’s death, 1878 against 1848; it is not treated as an authenticated Bible. Further places to look are Marlboro and Brattleboro deeds, Farnham church and burial entries that name a birthplace, and Samuel’s own statements of origin. The 10 November 2026 export records the will and its 25 August 1845 probate on Philip’s profile, with citations.",
-      "ask": "Copies of the Wood family’s Mayflower proof papers, or dated Brattleboro–Quebec correspondence naming Samuel, would help establish the missing identity link.",
+      "title": "Mae Chill’s parents and origins",
+      "summary": "Mae’s 1892 Lutheran baptism in Chicago names Albert Chill and Mathilde Luise Ottilie Bieging, and both parents are already in the tree. Census households and their Cook County marriage have been researched as well. Still open are their origins and arrival, their burials, and any death claim the records do not yet support. Mae’s sister Anna A. Chill (18 September 1885 – August 1975), who married Louis Haeger and lived at Elmhurst, has been added from the 1900 census, where she is Albert and Tillie’s daughter, and she now has her own page on this site. Her husband, Louis F. Haeger (1885–1963), is being added from their 1908 church marriage record, the 1910 and 1920 censuses of Chicago and the Social Security death index. Obituaries for four of Mae’s sisters now confirm the sibling group: Anna A. Haeger, nee Chill, of Elmhurst; Bertha Welhaven; Louise McCann (Lizzie Hanna Minna Chill), of Gulfport, Florida; and Elsie I. Johannsen, nee Chill, of Brookfield. The notices also name their brothers William and Clarence Chill and their sisters Minnie Ritter and Emily Giovacchini. No obituary has been found for Albert Chill, or for Mathilde (Ottilie) Bieging Chill, who died on 23 January 1953, or for Minna Chill, who died in 1962, and Emma (Emily) Chill Giovacchini’s own 1925 notice was not found. Death notices have now been found for two of William Chill’s wives, Elizabeth (died 1971) and Marion (died 1999); none has been found for Clarence’s wife, Helen Katherine, who died at Torrance, California, in 1989.",
+      "detail": "Cook County marriage licence 00089930 is dated 26 February 1885. Ottilie’s death on 23 January 1953 is already logged and is not treated as only a lead. A fresh check that every attachment is present was not made for this update. Anna: the 1900 census of Chicago, Ward 10, lists Annie Chill, daughter, born September 1885, in Albert and Tillie’s household at 1042 West 20th Street. Her confirmation at St. Matthew Lutheran Church, Chicago, gives her birth as 18 September 1885 and her father as Albert Chill; her 1908 marriage to Louis Haeger at First St. John Lutheran gives 18 September 1884, so the year is in conflict and 1885 is used. Louis: the marriage register of First St. John Lutheran Church, Chicago, records Louis Haeger and Anna Chill marrying on 20 June 1908, both born in Chicago, and gives his birth as 16 September 1884. The Social Security death index has a Louis Haeger born 16 September 1885 who died in April 1963 in Illinois, which matches his gravestone (1885–1963, Concordia Cemetery, Forest Park), but the index names no wife, so that match still needs a check. The 1910 census of Chicago, Ward 15, lists Louis F. Hager, 24, a stone cutter, married two years, with his wife Anne and a baby son; the 1920 census, Ward 33, lists Louis, 35, with Anna, a son and a daughter; by 1930 they lived in Berwyn. His birth year is therefore 1884, 1885 or about 1886 depending on the record; 1885 is used. Their children are not yet added. The Social Security death index has Anna Haeger, born 18 September 1885, died August 1975, last of Elmhurst, Illinois, and William G. Chill’s 1974 obituary names Mrs. Anna Haeger of Elmhurst among his sisters. Mae’s sister Emma (Chill) Giovacchini and Peter Giovacchini had sons Melvin and Marshall, both listed in the 1920 census of Chicago, Ward 12 (Twenty Fourth Place). Both are now in the research database; until a death record is found for each, the site shows them by name only, as it does for living people, and they are now linked to Peter and Emma. Two younger children, Lester and Angeline, are held back until a death record is found for each. Obituaries now name the sisters and brothers. Anna A. Haeger, nee Chill, of Elmhurst: Chicago Tribune, 21 August 1975, page 38, “sister of Mae Wood, Louise McCann and Elsie Johannsen”. Bertha Welhaven: Chicago Tribune, 30 October 1971, page 14, “sister of Anna Haeger, Mae Wood, Louise McCann, Elsie Johannsen, and William Chill”; interment Acacia Park. Louise McCann (Lizzie Hanna Minna Chill), 99, of Gulfport, Florida, died 22 October 1994, born in Chicago: Tampa Bay Times, 25 October 1994, page 74. Elsie I. Johannsen, nee Chill, 86, of Brookfield: Chicago Tribune, 16 April 1989, page 9, sister of Louise MacCann and the late Anna Hager, Mae Wood, Minnie Ritter, Emily Giovacchini, Bertha Welhaven, William and Clarence Chill. Clarence Chill died of a heart attack at his home in Torrance, California, on New Year’s Day 1964; his wife was the former Helen Raab of Marshfield (Marshfield News-Herald, 2 January 1964, page 9). Emma (Emily) Chill Giovacchini’s own 1925 notice was not found; her husband Peter Giovacchini’s 1969 obituary calls him “husband of the late Emma, nee Chill”. William’s wives: Tampa Bay Times (St. Petersburg), 3 March 1971, page 31: “CHILL, MRS. ELIZABETH, 63, of 333 NE Laramore Ave., Port Charlotte, Sunday (Feb. 28, 1971). Born in Germany. In Port Charlotte seven years from Westmont, Ill.”, survived by her husband William G., two brothers and three sisters; Kays Funeral Home. This agrees with the tree on her death and confirms she was William’s wife. Chicago Tribune, 12 February 1999: “Marion C. Chill, nee Kowne, age 85, of Chicago”, “dear sister of the late Janet Kreiter and the late Catherine Schultz”, with a memorial mass at St. Emily Church, Mount Prospect. The notice spells her maiden name Kowne where the tree has Koune, which is still to check, and gives no date or place of death. Her sisters are not yet in the tree. No obituary was found for Helen Katherine Chill (died 15 January 1989, Torrance) in the 1989 California papers searched.",
+      "ask": "Does anyone have an obituary, church record, family Bible page or old letter that names the parents of Albert Chill or of his wife Mathilde (Ottilie) Bieging, who died on 23 January 1953, or the town in Germany where either of them was born?",
       "owner": "researcher",
       "people": [
-        "I0038",
-        "I0124"
+        "I0024",
+        "I0008",
+        "I0009",
+        "I0517",
+        "I0327",
+        "I0171",
+        "I0162",
+        "I0210",
+        "I0211",
+        "I0215",
+        "I0214",
+        "I0216"
+      ]
+    },
+    {
+      "id": "R01",
+      "status": "done",
+      "line": "all",
+      "title": "October ancestors: database reconciliation",
+      "summary": "Eight ancestors from the October research, with their supporting citations and four family links, reached the research database on 7 November 2026 and appear in the 9 November export. They are Jiří Taubr and his wife Josefa; Josef Ocásek and Kateřina Balková; Hynek and Františka, the parents of František Vlček; and Herman and Anna, the parents of Irene Benz. Josefa’s maiden name was disputed then and left blank; an 1810 baptism later read in the Radnice registers names her Josefa Kebrlová, and the change is waiting to be applied.",
+      "detail": "The 9 November 2026 export contains all eight, each with the same Ancestry profile number as the October filing and its citation, and the four families link them to children already in the tree: Tomáš Taubr, Lidmila Ocásková, František Vlček and Irene Benz. Jiří, Josefa, Josef and Kateřina have their own pages on the site. The other four have no dates recorded yet, so the site shows them by name only, as it does for living people; adding their record dates is database work, not new research. Josefa’s maiden name (Kosmanda, from their son Tomáš’s 1841 marriage, against Kebrlová in the 1810 baptism of her daughter Anna, Radnice RO08, snímek 0510-n) is taken up on the card for Jiří’s parents and Josefa’s maiden name.",
+      "owner": "researcher",
+      "people": [
+        "I0387",
+        "I0388",
+        "I0389",
+        "I0390"
       ],
-      "since": "2026-10-31"
+      "since": "2026-11-06",
+      "done": "2026-11-09"
+    },
+    {
+      "id": "R19",
+      "status": "open",
+      "line": "morris",
+      "title": "Earlier Morris and Ward generations",
+      "summary": "Jessica’s grandparents John Thomas Morris (1930–2021) and Lois Elizabeth Morris (1931–2022) have their own pages on this site, from their obituaries. John Thomas’s mother is very probably Annetta (Everett) Morris (1909–1998), last of Clearwater, Florida, the daughter of Thomas Gordon Everett and Ella Mae Hulit, who married in Trenton in 1904. Annetta and her parents now have their own pages on this site. That she was his mother, and that her husband was John Edgar Morris, are still leads, not proven, and Lois’s maiden name and parents are still missing.",
+      "detail": "John Thomas Morris (13 May 1930 – 30 April 2021) and Lois Elizabeth (6 January 1931 – 10 August 2022) are cited to their obituary pages (John’s from the Cremation Society of Georgia). John Thomas’s mother is very probably Annetta (Everett) Morris (17 May 1909 – 25 June 1998, last of Clearwater, Florida), daughter of Thomas Gordon Everett (14 March 1876, Hightstown, New Jersey – 12 January 1930, Philadelphia) and Ella Mae Hulit (24 October 1884, Lawrence Township, New Jersey – 27 October 1967), who married in Trenton on 3 December 1904. Thomas’s death notice (The Times, Trenton, 14 January 1930, page 22) reads “EVERETT—In Philadelphia, Pa., on the 12th inst., Thomas G., son of James H. and Anna May Everett and husband of Ella May Hulit, in the 54th year of his age”, and the funeral report two days later (16 January 1930, page 4) says he “died last Sunday from injuries received in an automobile accident” and was buried in Greenwood Cemetery, Trenton. Ella’s obituary (The Times, Trenton, 29 October 1967, page 38) says Mrs. Ella M. Everett, 82, widow of the late Thomas G. Everett, died on the Friday in the Delaware Valley Hospital, Bristol, Pennsylvania, and names among her daughters “Mrs. Annette Morris of Orlando, Fla.” The 1910 census of West Windsor Township, Mercer County, New Jersey lists Thomas G., Ella M., and their children Orville, Lester and Annetta. Her sister Beulah’s 1992 obituary names “a sister, Annetta Morris of Clearwater, Fla.”, and her brother Orville’s 1953 obituary names “Mrs. John Morris of Orlando, Florida”. A New Jersey marriage index lists Annetta Everett marrying in Mercer County on 3 August 1928. Annetta and her parents now have their own pages on this site, with Annetta shown as Thomas and Ella’s daughter; she is not yet linked as John Thomas’s mother. Still a lead, not proven: that Annetta is John Thomas’s mother (no birth record naming her yet), and that her husband was John Edgar Morris (named in a family guestbook post and matching a 1950 census couple in Hamilton Township). Still missing: John Edgar Morris’s own parents and records. Leads for Lois’s family, not yet proven: a handwritten family note and 1950 census and New Jersey marriage-index entries for a Marosovitz family of Hamilton Township, Mercer County, New Jersey; nothing yet names Lois’s parents. Index entries that give dates only, without a readable obituary, are not treated as an unread full account waiting to be fetched. Further documentary corroboration is still needed. Searches of funeral-home, school and newspaper sites on 9 November 2026 found nothing new, and a North Carolina digital newspaper archive was still unreachable.",
+      "ask": "Does anyone have a birth, baptism or marriage record, or an obituary, for John Thomas Morris (1930–2021) that names his parents? We would also welcome an obituary, funeral card or family Bible page that names the parents or birthplace of Lois Elizabeth (1931–2022), or of the parents of Jessica’s mother.",
+      "owner": "researcher",
+      "people": [
+        "I0501",
+        "I0502",
+        "I0522",
+        "I0520",
+        "I0521"
+      ]
     },
     {
       "id": "R03",
@@ -117,7 +118,8 @@
       "title": "Mayflower Society Lineage Match",
       "summary": "A Lineage Match would show which generations from John Howland and Elizabeth Tilley the Mayflower Society will accept today. A family worksheet reports that approved papers from the 1970s may already cover the earlier generations; that coverage has not been confirmed from the Society’s own file. Nothing recorded here shows that a request has been sent or answered.",
       "owner": "family",
-      "since": "2026-10-31"
+      "since": "2026-10-31",
+      "short": "A Lineage Match request was prepared on 31 Oct but not sent; the Society's own file on earlier approved papers is unconfirmed."
     },
     {
       "id": "R04",
@@ -127,7 +129,8 @@
       "summary": "Differences between records and the facts drawn from them are being reviewed by hand. Some are spelling or an age a year out; others are real conflicts, including the wrong person, and are not mostly small. A triage dated 28 October 2026 sorted the flagged citations into recommendations, and those labels are not a count of corrections already applied.",
       "detail": "That triage counted 159 flagged citations: 85 recommended to clear, 21 to fix, 23 conflicts, and 30 still for a researcher to decide. “Clear” means the recommendation was to accept the citation, not that a fix had been applied. The list further down this page is generated from the database and is not edited here.",
       "owner": "researcher",
-      "since": "2026-10-28"
+      "since": "2026-10-28",
+      "short": "Flagged citations are being reviewed by hand; the 28 Oct triage labels are recommendations, not corrections applied."
     },
     {
       "id": "R05",
@@ -255,8 +258,25 @@
       "line": "wood",
       "title": "Checking the colonial generations against the published volumes",
       "summary": "Many colonial links now have citations in published records or genealogies. The links that are still weak need to be listed apart from the ones those books support. Support in print is not the same as approval by the Mayflower Society.",
-      "detail": "The Mayflower Descendant, the Plymouth Colony Records, Arnold and Rounds support several links. The open bridge is whether Samuel of Farnham is the son named in Philip’s will, which is the separate Samuel Wood question. Mayflower Families volume 23 is a different branch and is not proof for this line. Volume 3 of the White genealogy was not read for this update, so no page from it is cited.",
-      "owner": "researcher"
+      "detail": "The Mayflower Descendant, the Plymouth Colony Records, Arnold and Rounds support several links. The open bridge is whether Samuel of Farnham is the son named in Philip’s will, which is the separate Samuel Wood question. Mayflower Families volume 23 is a different branch and is not proof for this line. Volume 3 of the White genealogy was not read for this update, so no page from it is cited. On 4 September 2026 the colonial links from John Howland and Elizabeth Tilley down to Jabez Wood Jr. and Joanna Short were checked against the published volumes: The Mayflower Descendant, the Plymouth Colony Records, Arnold’s vital records and Rounds. Volume 3 of White’s John Howland of the Mayflower was borrow-only and was not read.",
+      "owner": "researcher",
+      "people": [
+        "I0284",
+        "I0285",
+        "I0283",
+        "I0282",
+        "I0281",
+        "I0080",
+        "I0079",
+        "I0078",
+        "I0077",
+        "I0076",
+        "I0046",
+        "I0047"
+      ],
+      "last_worked": "2026-09-04",
+      "last_worked_by": "woodside",
+      "short": "Several colonial links rest on published records; the weak ones still need listing apart, and White's Howland vol. 3 is unread."
     },
     {
       "id": "R16",
@@ -264,11 +284,15 @@
       "line": "wood",
       "title": "Norman and Mae’s wedding: 1915 or 1916",
       "summary": "The Cook County marriage index gives 16 June 1915 for Norman and Mae. The 1916 date on the family chart is not supported by that index. The original register copy has not been read, and it is the remaining check.",
-      "detail": "Cook County marriage index, serial 0699219, collection 2556. An index entry is not the register itself. Nothing reviewed here shows that the original register copy has been acquired. The 10 November 2026 export already records the marriage as 16 June 1915.",
+      "detail": "Cook County marriage index, serial 0699219, collection 2556. An index entry is not the register itself. Nothing reviewed here shows that the original register copy has been acquired. The 10 November 2026 export already records the marriage as 16 June 1915. On 15 December 2026 a Newspapers.com sweep of wedding and anniversary notices for the couple found Norman's 1950 obituary (Two Rivers Reporter, 11 September 1950), which says he married in Chicago in 1915; the Cook County register copy itself was not searched for or read.",
       "owner": "researcher",
       "people": [
-        "I0023"
-      ]
+        "I0023",
+        "I0024"
+      ],
+      "last_worked": "2026-12-15",
+      "last_worked_by": "karel",
+      "short": "The Cook County index gives 16 June 1915; the original register copy is still unread."
     },
     {
       "id": "R17",
@@ -305,8 +329,11 @@
       "line": "konecny",
       "title": "Historic Czech–American correspondence",
       "summary": "The 2006 correspondence has already been summarized and translated in the papers from the Czech visit. That summary has been used. The original letter was not located in a search of the approved holdings, which does not prove that no copy exists.",
-      "detail": "The visit papers identify a letter of 24 September 2006, postmarked the next day, with a cover note, four pages and a returned photograph. The papers are a summary of that letter, not a verbatim copy. A source inventory says the correspondence was translated and that the location of the originals was still to be noted. No original scan was found in the search already made, so the summary is not treated as the letter itself.",
-      "owner": "family"
+      "detail": "The visit papers identify a letter of 24 September 2006, postmarked the next day, with a cover note, four pages and a returned photograph. The papers are a summary of that letter, not a verbatim copy. A source inventory says the correspondence was translated and that the location of the originals was still to be noted. No original scan was found in the search already made, so the summary is not treated as the letter itself. On 7 November 2026 the approved holdings were searched for the original letter or a verbatim translation; only the summary in the visit papers was found.",
+      "owner": "family",
+      "last_worked": "2026-11-07",
+      "last_worked_by": "karel",
+      "short": "The 2006 letter survives only as a summary in the visit papers; the original was not found in the 7 Nov search."
     },
     {
       "id": "R21",
@@ -315,7 +342,16 @@
       "title": "The Šebák–Miklas wedding",
       "summary": "František Šebák and Marina Miklas of Štítná married after February 1837, because the marriage legitimised their children, but the wedding entry is still unfound. The Štítná marriage book for 1837–1845 and the neighbouring Brumov books have already been walked. A false hit is on record, and the cross-reference is still unresolved.",
       "detail": "Children born in 1834 and 1837 were legitimised by the later marriage. Book 4739, folio 69, is not the entry. The cross-reference at folio 169 remains unresolved. The same book windows should not be read again from scratch, and no identity is locked.",
-      "owner": "researcher"
+      "owner": "researcher",
+      "people": [
+        "I0044",
+        "I0045",
+        "I0140",
+        "I0067",
+        "I0202",
+        "I0203"
+      ],
+      "short": "The wedding after February 1837 is still unfound; the Štítná and neighbouring books checked so far hold no entry."
     },
     {
       "id": "R22",
@@ -494,12 +530,15 @@
       "line": "wood",
       "title": "Norman B. Wood’s Army service record",
       "summary": "Colonel Norman Bentley Wood’s stone at Forest View Cemetery, Two Rivers, already records U.S. Army service in both world wars (6 November 1889 – 10 September 1950). His official Army service file has not been read. That file would confirm ranks, units and dates beyond what the stone shows.",
-      "detail": "The cemetery entry is already cited on the military stories page (2manitowoc.com/89CS.html). Official Military Personnel Files for Army officers of this period are held by NARA in St. Louis.",
+      "detail": "The cemetery entry is already cited on the military stories page (2manitowoc.com/89CS.html). Official Military Personnel Files for Army officers of this period are held by NARA in St. Louis. On 14 December 2026 his 1950 headstone application was read (Colonel, service June 1916 – November 1920 and March 1941 – November 1949); no First or Second World War draft card was found, and Fold3 was not searched because it needs a sign-in. The official service file is still unread.",
       "owner": "Karel",
       "people": [
         "I0023"
       ],
-      "since": "2026-11-09"
+      "since": "2026-11-09",
+      "last_worked": "2026-12-14",
+      "last_worked_by": "karel",
+      "short": "His 1950 headstone application gives service 1916–20 and 1941–49; the official Army service file is still unread."
     },
     {
       "id": "R34",
