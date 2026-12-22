@@ -7,7 +7,7 @@
   <p class="span muted">Every night the research database is read for things that cannot be right or that someone should look at. Nothing here is hidden to make the tree look tidier: a list that shrinks is how the research gets more reliable. Updated {{ updated }}.</p></header>
 
   <div class="kpis">
-    <a href="#checks"><b>{{ health.fix }}</b><span>cannot be right as they stand</span></a>
+    <a href="#checks"{% if health.fix %} class="warn"{% endif %}><b>{{ health.fix }}</b><span>cannot be right as they stand</span></a>
     <a href="#checks"><b>{{ health.look }}</b><span>need a decision</span></a>
     <a href="#flagged"><b>{{ health.flagged }}</b><span>facts the checker flagged, on {{ health.flagged_people }} people</span></a>
     <a href="#coverage"><b>{{ rs.total }}</b><span>facts; {{ rs.ai }} AI-checked, {{ rs.human }} reviewed by a person</span></a>
@@ -42,7 +42,7 @@
     <h2 class="eyebrow">Flagged by the checker</h2>
     {% if flagged %}
     <p class="muted">{{ health.flagged }} facts on {{ flagged|length }} people carry a <span class="stamp needs">needs a look</span> stamp: the automated check found something that does not line up with the record. Some are a spelling or an age a year out; some are the wrong person. Each is cleared by a person. Open the person to see which facts.</p>
-    <ul class="flist">{% for r in flagged %}<li>{{ plink(r.person) }} <span class="muted">— {{ r.facts|length }}: {{ r.facts|join(', ') }}</span></li>{% endfor %}</ul>
+    <ul class="flist">{% for r in flagged %}<li>{{ plink(r.person) }} <span class="muted">— {{ r.n }}: {{ r.facts|join(', ') }}</span></li>{% endfor %}</ul>
     {% else %}<p class="muted">Nothing is flagged at the moment.</p>{% endif %}
   </section>
 
@@ -58,12 +58,12 @@
   <section class="bsec stats" id="activity">
     <h2 class="eyebrow">Activity</h2>
     <table class="activity">
-      <caption>Worked on in the last…</caption>
+      <caption>Changed in the research database in the last… (edited or added)</caption>
       <thead><tr><th scope="col"><span class="vh">What</span></th>{% for c in activity_cols %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
-      <tbody>{% for r in activity %}<tr><th scope="row">{{ r.label }}</th>{% for n in r.counts %}<td>{{ n }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      <tbody>{% for r in activity %}<tr{% if r.new %} class="new"{% endif %}><th scope="row">{{ r.label }}</th>{% for n in r.counts %}<td>{% if n is none %}–{% elif r.new %}+{{ n }}{% else %}{{ n }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
     </table>
-    <p class="activity-note">Records edited or added in the research database, counted at {{ updated }}, {{ updated_time }}. {{ stats.people_full + stats.people_living }} people on the site, {{ stats.people_full }} with their records; {{ stats.citations }} citations from {{ stats.sources }} sources.</p>
-    {% if recent %}<p class="muted">Recently worked on: {% for p in recent %}{{ plink(p, years=False) }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+    <p class="activity-note">Records edited or added in the research database, counted at {{ updated }}, {{ updated_time }}; an edit counts as much as a new record.{% if activity and activity[0].new %} “People added” is different: people who were not on the site when the period began, from the nightly exports{% if added_from %} (the first was on {{ added_from }}){% endif %}.{% endif %} {{ stats.people_full + stats.people_living }} people on the site, {{ stats.people_full }} with their records; {{ stats.citations }} citations from {{ stats.sources }} sources.</p>
+    {% if recent %}<p class="muted">Recently changed in the database: {% for p in recent %}{{ plink(p, years=False) }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
   </section>
 </article>
 {% endblock %}

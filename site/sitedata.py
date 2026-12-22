@@ -24,8 +24,6 @@ from checks import fold, town_of
 NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
 BIRTH_LIKE = ("Birth", "Baptism", "Christening")
 ARRIVALS = {"Arrival": "arrived", "Immigration": "arrived", "Departure": "left", "Emigration": "left"}
-_NOTE_DATE = re.compile(r"^\s*(\d{4}-\d{2}-\d{2})\b")
-_NOTE_WHO = re.compile(r"^\s*(?:\([^()\n]{1,30}\))?\s*[:—–-]?\s*")      # the "(karel):" after a note's date
 
 # The last part of a place name -> the country the numbers page counts it under.
 _US = {"usa", "us", "u.s.", "u.s.a.", "united states", "united states of america", "america"}
@@ -355,35 +353,189 @@ def place_groups(site) -> list:
 # ----------------------------------------------------------------------------- #
 # the research board
 # ----------------------------------------------------------------------------- #
-def enrich_board(site, board: list, flagged: dict) -> None:
-    """Adds to each card: short (the index line), paras (its detail in paragraphs), latest (the newest dated
-    research notes on its people) and flags (facts the checker flagged on them)."""
+# who signs research notes; site/config.json "researchers" replaces this list
+RESEARCHERS = ("karel", "annie", "woodside", "parish", "konecny", "toepel", "chill", "morris", "mayflower", "gsmd")
+_NOTE_HEAD = re.compile(r"^\s*(\d{4}-\d{2}-\d{2})\b[ \t]*(?:\(([^()\n]{1,40})\)[ \t]*(:)?)?")
+# the researcher's own job label at the head of a note ("Harvest job H079 (17 Dec, extra run)."): left out of the
+# short form shown on a card, where a run of notes from one job would otherwise all begin alike
+_JOB_HEAD = re.compile(r"^Harvest jobs?\s+H\d+(?:\s*[/,&+-]\s*H?\d+)*\s*(?:\([^()]*\))?\s*[.:;,]?\s+", re.I)
+# the applier's note on a `rate` proposal, "2026-12-22 (karel): rated record, 3 (high). …": the rating pass goes
+# through hundreds of old citations and would mark every question as worked on while none of them moved
+_RATING = re.compile(r"^rated\s+(?:record|index|compiled|tree|oral|ai-draft)\s*,\s*[0-4]\b", re.I)
+
+
+def research_note(n: dict | None, researchers=RESEARCHERS) -> dict | None:
+    """A note that records research done on a day, or None.
+
+    It is of type Research and begins with a date: "2026-12-13 (karel): Read the …". Where the date is followed by
+    a name tag, "(karel):" or "(karel, woodside):", one of the names must be on the researcher list; a dated
+    research note with no tag counts as well. Never counted: the checker's own notes ("Validator (…): …"), the
+    note the applier leaves when a citation is rated ("… rated record, 3 (high). …"), and a transcript, a citation
+    note or a person note, whatever it begins with."""
+    if not n or not (n.get("type") or "").lower().startswith("research"):
+        return None
+    text = (n.get("text") or "").strip()
+    m = _NOTE_HEAD.match(text)
+    if not m:
+        return None
+    try:
+        dt.date.fromisoformat(m.group(1))
+    except ValueError:
+        return None
+    names = []
+    if m.group(2):
+        on_list = {str(r).lower() for r in researchers}
+        names = list(dict.fromkeys(w for w in re.findall(r"[^\W\d_]+", m.group(2).lower()) if w in on_list))
+        if m.group(3) and not names:
+            return None                               # signed, by someone who is not a researcher here
+    signed = bool(names) or bool(m.group(3))          # "(karel):" is a signature; "(evening)" is part of the note
+    body = re.sub(r"\s*Tier:\s*[\w-]+\s*$", "", text).strip()
+    body = re.sub(r"^\s*[:—–-]?\s*", "", body[m.end() if signed else m.end(1):], count=1)
+    if body.lower().startswith("validator") or _RATING.match(body):
+        return None
+    who = ", ".join(names)
+    body = _JOB_HEAD.sub("", body, count=1) or body
+    return {"date": m.group(1), "who": who, "text": short_text(body, 420), "id": n.get("id")}
+
+
+def research_notes(site, researchers=RESEARCHERS, title=None) -> dict:
+    """{person id: [research notes about them]}: the dated research notes on the person, and those on a citation
+    that cites the person, one of their events, or a family they head. Each row links to where the note is shown;
+    `title` tidies a source's title for the link's text.
+
+    Notes on an event or a family itself are not read: the only ones there are the applier's own record of a
+    merge or a correction, and the research behind a correction is on its citation."""
+    title = title or (lambda t: re.sub(r"</?i>", "", t or "", flags=re.I).strip())
+    out = collections.defaultdict(list)
+    full = {pid for pid, p in site.people.items() if p.get("status") == "full"}
+
+    def rows_on(obj: dict) -> list:
+        return [r for r in (research_note(site.notes.get(nid), researchers) for nid in obj.get("notes") or []) if r]
+
+    def heads(fid) -> set:
+        f = site.families.get(fid) or {}
+        return {x for x in (f.get("father"), f.get("mother")) if x}
+
+    def of_event(e: dict) -> set:
+        who = {x.get("person") for x in e.get("participants") or []
+               if (x.get("role") or "Primary") == "Primary"}                # theirs, not one they witnessed
+        for x in e.get("families") or []:
+            who |= heads(x.get("family"))
+        return who
+
+    def file(who, rows, href, on, label):
+        for pid in sorted(x for x in who if x in full):
+            out[pid].extend({**r, "href": href, "on": on, "label": label} for r in rows)
+
+    for pid in sorted(full):
+        file({pid}, rows_on(site.people[pid]), f"/person/{pid}/#notes", "person", "note on the person")
+    for c in site.citations.values():
+        rows = rows_on(c)
+        if not rows:
+            continue
+        who = set()
+        for o in c.get("cited_by") or []:
+            if o.get("type") == "person":
+                who.add(o.get("id"))
+            elif o.get("type") == "family":
+                who |= heads(o.get("id"))
+            elif o.get("type") == "event":
+                who |= of_event(site.events.get(o.get("id")) or {})
+        src = site.sources.get(c.get("source")) or {}
+        label = title(src.get("title") or "") or "note on a source"
+        if len(label) > 80:
+            label = label[:78].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+        file(who, rows, f"/citation/{c['id']}/", "citation", label)
+    return out
+
+
+def _day(iso: str | None) -> dt.date | None:
+    try:
+        return dt.date.fromisoformat(str(iso)[:10]) if iso else None
+    except ValueError:
+        return None
+
+
+def short_date(day: dt.date, today: dt.date) -> str:
+    return day.strftime("%-d %b") if day.year == today.year else day.strftime("%-d %b %Y")
+
+
+def staleness(worked: str | None, today: dt.date, status: str = "open", done: str | None = None) -> dict:
+    """How long since research was last done on a question, as the label a card shows.
+    Up to a week: "Worked 3d ago". Up to 30 days: "Quiet 19d". Longer: "Stale: 51d". Never: "Not yet worked"."""
+    if status == "done":
+        d = _day(done)
+        return {"cls": "settled", "label": f"Settled {short_date(d, today)}" if d else "Settled", "days": None}
+    day = _day(worked)
+    if not day:
+        return {"cls": "never", "label": "Not yet worked", "days": None}
+    days = max(0, (today - day).days)
+    if days <= 7:
+        return {"cls": "fresh", "label": "Worked today" if days == 0 else f"Worked {days}d ago", "days": days}
+    if days <= 30:
+        return {"cls": "quiet", "label": f"Quiet {days}d", "days": days}
+    return {"cls": "stale", "label": f"Stale: {days}d", "days": days}
+
+
+def enrich_board(site, board: list, flagged: dict, notes: dict | None = None, card_dates: dict | None = None,
+                 today: dt.date | None = None) -> None:
+    """Adds to each card: short (the index line), paras (its detail in paragraphs), latest (the newest research
+    notes about its people), flags (facts the checker flagged on them), and two dates.
+
+    worked: when research was last done. The newest dated research note about the card's people, or the card's
+    own last_worked if that is later. Never the export time, a database timestamp or the file's date.
+    updated: when the card's own entry last changed, from git (card_dates), or its `updated` field if later."""
+    today = today or dt.date.today()
+    notes = research_notes(site) if notes is None else notes
+    card_dates = card_dates or {}
+    latest_ok = (today + dt.timedelta(days=1)).isoformat()      # a day's grace for a researcher east of the server
+    warn, told = getattr(site, "warnings", None), set()
+
+    def too_late(what: str, date: str) -> bool:
+        """A date after tomorrow is a slip of the keyboard; counting it would keep a card "worked today" for good."""
+        if date <= latest_ok:
+            return False
+        if warn is not None and what not in told:
+            told.add(what)
+            warn.append(f"{what} is dated {date}, which has not come yet: not counted as work on any question")
+        return True
+
     for it in board:
         it["short"] = it.get("short") or short_text(it.get("summary") or "")
         it["paras"] = paragraphs(it.get("detail") or "")
-        latest = []
+        rows, ids = [], set()
         for p in it.get("people") or []:
-            for nid in p.get("notes", []):
-                n = site.notes.get(nid)
-                m = _NOTE_DATE.match((n or {}).get("text") or "")
-                if n and m and (n.get("type") or "").lower().startswith("research"):
-                    text = re.sub(r"\s*Tier:\s*[\w-]+\s*$", "", n["text"]).strip()
-                    body = _NOTE_WHO.sub("", text[m.end():], count=1)          # "2026-12-13 (karel): Read the …"
-                    latest.append({"date": m.group(1), "person": p, "text": short_text(body, 420), "id": nid})
-        latest.sort(key=lambda x: x["date"], reverse=True)
+            for n in notes.get(p["id"], []):
+                if n["id"] not in ids and not too_late(f"research note {n['id']}", n["date"]):
+                    ids.add(n["id"])                 # one note can be about several people on the card
+                    rows.append({**n, "person": p})
+        rows.sort(key=lambda x: (x["date"], x["on"] == "person", str(x["id"])), reverse=True)
         seen, uniq = set(), []
-        for n in latest:                 # the same note is often filed on both partners of a couple
+        for n in rows:                               # the same text is often filed on both partners of a couple
             k = n["text"][:160]
             if k not in seen:
                 seen.add(k)
                 uniq.append(n)
         for n in uniq:
-            try:
-                n["date_txt"] = dt.date.fromisoformat(n["date"]).strftime("%-d %b %Y")
-            except ValueError:
-                n["date_txt"] = n["date"]
-        it["latest"] = uniq[:5]
+            n["date_txt"] = _day(n["date"]).strftime("%-d %b %Y")
+        it["latest"], it["latest_more"] = uniq[:6], max(0, len(uniq) - 6)
         it["flags"] = [{"person": p, "facts": flagged[p["id"]]} for p in it.get("people") or [] if flagged.get(p["id"])]
+
+        worked, by = (uniq[0]["date"], uniq[0]["who"]) if uniq else (None, "")
+        own = _day(it.get("last_worked"))
+        if it.get("last_worked") and not own and warn is not None:
+            warn.append(f"board {it.get('id')}: last_worked is not a date (YYYY-MM-DD): {it.get('last_worked')!r}")
+        if own and too_late(f"board {it.get('id')}: last_worked", own.isoformat()):
+            own = None
+        if own and (not worked or own.isoformat() > worked):
+            worked, by = own.isoformat(), str(it.get("last_worked_by") or "").strip().lower()
+        it["worked"], it["worked_by"] = worked, by
+        it["worked_txt"] = _day(worked).strftime("%-d %b %Y") if worked else ""
+        changed = max([d for d in (_day(card_dates.get(str(it.get("id")))), _day(it.get("updated"))) if d], default=None)
+        it["changed"] = changed.isoformat() if changed else None
+        it["changed_txt"] = changed.strftime("%-d %b %Y") if changed else ""
+        it["changed_short"] = short_date(changed, today) if changed else ""
+        it["stale"] = staleness(worked, today, it.get("status") or "open", it.get("done"))
 
 
 def coverage(site, lines: list) -> list:

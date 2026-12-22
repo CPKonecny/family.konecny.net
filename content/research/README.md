@@ -17,6 +17,9 @@ Fields:
 | `owner` | no | `Karel`, `Chris`, `family` … |
 | `people` | no | Gramps IDs of published people to link (`I0145`) |
 | `since`, `done` | no | ISO dates; `done` on finished items (the page keeps the last ten) |
+| `last_worked` | no | ISO date research was last done on this question, for work that left no dated note in the database: an archive visit, a letter sent, a search that found nothing. The page shows whichever is later, this or the newest research note (see “Last worked on” below) |
+| `last_worked_by` | no | who did that work (`karel`, `woodside` …); shown beside the date when `last_worked` is the one used. A researcher’s name, or a first name: a living relative’s full name here gets the card left out, as in any other field |
+| `updated` | no | ISO date the card’s wording last changed. Normally left out: the page reads it from this file’s history, card by card. Set it only to show a later date than that |
 
 Rules:
 
@@ -30,4 +33,14 @@ Rules:
 - Mark items `done` rather than deleting them, and keep the summary describing what was found.
 - The “Flagged by the checker” list and the activity counts are generated from the database; they are not in this file. They are on `/research/health/`, with the nightly consistency checks.
 - Every card has its own page (`/research/R35/`), and the index shows only the id, the title and a line or two. Lead the `summary` with where the question stands now, then what is still missing; keep the record-by-record account in `detail`, which the card's page breaks into paragraphs.
-- A card's page also shows, without anyone editing the card, the newest dated research notes on the people in `people` (notes that begin `2026-12-13 (karel): …`) and the facts flagged on them. So list in `people` everyone the question is about, and put each day's finds in the database notes first: the card then needs changing only when the state of the question changes.
+- A card's page also shows, without anyone editing the card, the newest dated research notes about the people in `people` (notes that begin `2026-12-13 (karel): …`, on the person or on a source cited for them) and the facts flagged on them. So list in `people` everyone the question is about, and put each day's finds in the database notes first: the card then needs changing only when the state of the question changes.
+
+## “Last worked on” and “card updated”
+
+Every card shows two dates, and neither is typed in by hand unless you want it to be.
+
+- **Last worked on** is when research was last done on the question. The site takes the newest research note that begins with a date, `2026-12-13 (karel): …`, and is attached to a person in the card's `people`, or to a citation of that person, of one of their events, or of a family they head. The name in brackets must be on the `researchers` list in `site/config.json`; a dated research note with no name counts as well. Three kinds of note never count: the checker's (`Validator (…): …`); the line the applier writes when a citation is rated (`… (karel): rated record, 3 (high). …`), because the rating pass goes through hundreds of old citations and would mark every question as worked on while none moved; and a transcript or a citation note, whatever it begins with (the note's type must be Research). A date that has not come yet is left out, and the build log says so. If `last_worked` is later than every such note, it is used instead.
+- **Card updated** is when the card's own entry in this file last changed: the date of the last commit that altered that entry, or `updated` if that is later. Editing R35 does not move R02's date, and reformatting the file moves none.
+- Neither date is moved by the nightly export, by a rebuild, or by an edit elsewhere in the database. A person's record being edited is not research; a dated research note is.
+- From the first date the index labels each open card: `Worked 3d ago` up to a week, `Quiet 19d` up to thirty days, `Stale: 51d` after that, and `Not yet worked` when there is no date at all. “Stalest first” on `/research/` sorts by it. Settled cards show `Settled 14 Aug` instead.
+- A card with nothing in `people` can only get a date from `last_worked`, so it reads `Not yet worked` until it has one or the other. When a new teammate starts leaving notes under a new name, add the name to `researchers` (ask Claude; the list is in the code's lane), or the notes will not count.

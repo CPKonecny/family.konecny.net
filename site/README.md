@@ -10,8 +10,9 @@ applier update before it (22) merge in either order; fold it into the README whe
 |---|---|
 | `site/sitedata.py` | the data behind search, On this day, the numbers page, places by town, the research cards, a life in a few sentences |
 | `site/checks.py` | the nightly consistency checks; also a command (`python3 site/checks.py`, `--csv`, `--level`) |
+| `site/gitlog.py` | what changed when, read from git: how many people each period added, and when each research card was last edited (update 24) |
 | `site/test_site.py` | tests for both, and for the privacy rules of the pages they feed (`python3 site/test_site.py`) |
-| `site/static/search.js`, `pages.js`, `pages.css` | search in the browser; the research filters and On this day; the styles for all of it |
+| `site/static/search.js`, `pages.js`, `pages.css` | search in the browser; the research filters, sort and staleness labels, and On this day; the styles for all of it |
 | `site/templates/` | new: `lines`, `records`, `numbers`, `search`, `cs`, `health`, `research_card`, `_brief`; rewritten: `base`, `home`, `research`, `places` |
 
 ## Finding things: the header, search, the hubs
@@ -34,8 +35,27 @@ Every page has the same header: Lines, Tree, Map, Stories, People, Records, Rese
 
 Each card has its own page, `/research/R35/`: the whole summary, the ask, the people, the researcher's detail broken into paragraphs (the words are untouched), and two parts nobody keeps by hand:
 
-- **Newest notes in the research database**: the latest dated research notes on the card's people, straight from the bundle. A card that has not been edited for three weeks still shows what was found last night.
+- **Newest notes in the research database**: the latest dated research notes about the card's people, straight from the bundle: the notes on the people themselves and, since update 24, the notes on the citations of those people, of their events and of the families they head, each linked to where it is shown. A card that has not been edited for three weeks still shows what was found last night.
 - **Flagged by the checker**: the facts on those people that carry a needs-a-look stamp.
+
+### When a question was last worked on (update 24)
+
+“Worked on” means research was done, and nothing else. `research_notes()` in `site/sitedata.py` collects the research notes that begin with a date (`2026-12-13 (karel): …`) and a name on the `researchers` list in `site/config.json`; a dated research note with no name counts; the checker's `Validator (…)` notes and the applier's rating lines (`… rated record, 3 (high). …`) never do, and notes on an event or a family itself (the applier's record of a merge or a correction) are not read. A card's **last worked on** is the newest such note about its people, or the card's own `last_worked` field if that is later. The export time, a rebuild and the database's own “changed” stamps play no part, so the date cannot move unless research was recorded.
+
+**Card updated** is when the card's own entry in `board.json` last changed. `gitlog.card_dates()` walks the file's history and dates each card by the last commit that altered that card, so an edit to one card, or a reformat of the file, does not touch the others. A card's `updated` field can only make it later.
+
+`staleness()` turns the first date into the label on the index: `Worked 3d ago` (a week or less), `Quiet 19d` (up to thirty days), `Stale: 51d` (longer), `Not yet worked` (no date), `Settled 14 Aug` (finished). The build writes the label for the day it ran; `pages.js` works it out again from the date in the page, so a visitor on Friday does not read Tuesday's count. The index can be sorted stalest first, and the filters and the sort are kept in the address (`/research/?line=wood&sort=stale`), so a filtered board can be linked to. Without JavaScript the board stays in its own order with the labels as built.
+
+## The counter on the home page (update 24)
+
+Under the masthead: how many people are on the site, how many were added in the last day, week and month, and how many people's records changed in the same periods. Two different measures, kept apart on purpose:
+
+- **Added** comes from the history of `data/bundle.json`: the people in tonight's export who were not in the export that was current when the period began (`gitlog.added_since()`). It counts new people and nothing else.
+- **Changed** comes from the database's own “last changed” stamp on each record, as the activity table on `/research/health/` always has: an edit counts as much as a new record, which is why that table is now headed “edited or added”.
+
+The same “People added” row leads the activity table, where the last column reads “since 26 Oct” until the database is a year old (its stamps begin on the day it was imported).
+
+`gitlog.py` needs the full history. Where there is none (a folder that is not a checkout, the shallow checkout of the pull-request check, a bundle outside the repository) every function answers “not known”: the “People added” row and the stories' date are left out, and the cards show no “updated” date. The site build (`pages.yml`) fetches the whole history, so the live site has them.
 
 ## Checks on the data
 

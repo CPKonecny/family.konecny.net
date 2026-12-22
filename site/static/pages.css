@@ -243,3 +243,39 @@ article.index.placesidx { max-width: 1000px; }
   a { color: inherit; text-decoration: none; }
   .fact, .rcard, .note, .station { break-inside: avoid; }
 }
+
+/* ---- site update 24: the people counter on the home page, and how long since each question was worked on ---- */
+:root { --warn: #a4371f; }                                    /* stale or never worked; the "cannot be right" tile */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --warn: #f08a6c; } }
+:root[data-theme="dark"] { --warn: #f08a6c; }
+.strip { margin: 18px 0 4px; padding: 14px 16px 12px; border: 1px solid var(--rule); border-radius: 10px; background: var(--card);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 28px; align-items: center; }
+.st-total { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.35; }
+.st-total b { font-family: var(--display); font-weight: 800; font-size: 2rem; letter-spacing: -0.02em; line-height: 1; color: var(--ink); margin-right: 4px; }
+.st-total span { display: block; font-size: 0.86rem; }
+.st-table { border-collapse: collapse; font-family: var(--mono); font-size: 0.86rem; width: 100%; max-width: 460px; }
+.st-table th, .st-table td { padding: 4px 4px; text-align: right; border-bottom: 1px solid var(--rule-soft); }
+.st-table thead th { font-size: 0.64rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.st-table tbody th { text-align: left; font-family: var(--text); font-weight: 400; font-size: 0.9rem; }
+.st-table tbody th small { display: block; font: 0.62rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.st-table tbody tr:last-child th, .st-table tbody tr:last-child td { border-bottom: 0; }
+.st-more { font: 500 0.82rem var(--display); justify-self: start; }
+@media (min-width: 760px) {
+  .strip { grid-template-columns: minmax(0, 1fr) minmax(300px, 460px); }
+  .st-total { grid-row: 1 / span 2; }
+  .st-more { grid-column: 2; }
+}
+.activity tr.new th, .activity tr.new td { font-weight: 600; }
+
+.stale { display: inline-block; font: 500 0.64rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  padding: 1px 6px; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink); }
+.stale.s-quiet, .stale.s-settled { color: var(--muted); border-style: dashed; }
+.stale.s-stale, .stale.s-never { color: var(--warn); border-color: currentColor; }
+.rdates { margin: 6px 0 0; font-size: 0.8rem; color: var(--muted); position: relative; z-index: 1; width: fit-content; }
+.rpage .rdates { font-size: 0.9rem; margin: 6px 0 0; }
+.rpage .rdates b { color: var(--ink); font-weight: 600; }
+.rstale { margin: 6px 0 0; font-size: 0.9rem; color: var(--warn); }
+.rnotelist .rsrc { font: 0.7rem var(--mono); letter-spacing: 0.04em; margin-left: 4px; }
+.kpis a.warn { border-color: var(--warn); border-left-width: 4px; }
+.kpis a.warn b { color: var(--warn); }
+.helplist .stale { margin-left: 4px; }

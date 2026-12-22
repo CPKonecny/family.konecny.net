@@ -5,6 +5,7 @@
   "private_site": "https://familytree.konecny.net",
   "contact_note": "Family members can ask Chris for a login to the research database, which holds the record images and the private papers.",
   "root_person": "I0141",
+  "researchers": ["karel", "annie", "woodside", "parish", "konecny", "toepel", "chill", "morris", "mayflower", "gsmd"],
   "lines": [
     {
       "slug": "konecny",

@@ -40,6 +40,7 @@ ROOT = os.path.abspath(os.path.join(HERE, ".."))
 if HERE not in sys.path:          # checks.py and sitedata.py sit beside this file
     sys.path.insert(0, HERE)
 import checks                     # noqa: E402  the consistency checks shown at /research/health/
+import gitlog                     # noqa: E402  what changed when, from git: people added, each card's last edit
 import sitedata                   # noqa: E402  search, on this day, the numbers page, places by town, the board's cards
 
 TIER_RANK = {"record": 0, "index": 1, "compiled": 2, "tree": 3, "oral": 4, "ai-draft": 5}
@@ -993,6 +994,8 @@ def main(argv=None) -> int:
     ap.add_argument("--config", default=os.path.join(HERE, "config.json"))
     ap.add_argument("--content", default=os.path.join(ROOT, "content"))
     ap.add_argument("--out", default=os.path.join(ROOT, "_site"))
+    ap.add_argument("--today", metavar="YYYY-MM-DD", type=dt.date.fromisoformat,
+                    help="the day the research cards count from (\"Worked 3d ago\"); default: today in the site's time zone")
     args = ap.parse_args(argv)
 
     if os.path.exists(args.bundle):
@@ -1073,9 +1076,6 @@ def main(argv=None) -> int:
     for ln in lines:
         for st in ln["stations"]:
             line_members[st["person"]["id"]].append({"line": ln, "gen": st["gen"]})
-    for ln in lines:
-        write(f"line/{ln['slug']}/index.html", "line.html", line=ln, title=ln["title"],
-              others=[x for x in lines if x["slug"] != ln["slug"]], nav="lines")
     line_sides = []
     for sd in cfg.get("sides") or [{"key": None, "title": "", "subtitle": ""}]:
         ls = [l for l in lines if l.get("side") == sd["key"] or sd["key"] is None]
@@ -1099,7 +1099,9 @@ def main(argv=None) -> int:
         stories["sections"] = kept
     if stories:
         sections = stories.get("sections") or []
-        write("stories/index.html", "stories.html", stories=stories, section=None, title="Family stories", nav="stories")
+        stories_changed = gitlog.last_commit(os.path.join(args.content, "stories"))
+        write("stories/index.html", "stories.html", stories=stories, section=None, title="Family stories", nav="stories",
+              changed=dt.datetime.fromisoformat(stories_changed).astimezone(tz).strftime("%-d %B %Y") if stories_changed else None)
         for i, sec in enumerate(sections):
             write(
                 f"stories/{sec['id']}/index.html", "stories.html", stories=stories, section=sec,
@@ -1237,7 +1239,8 @@ def main(argv=None) -> int:
                 board_changed = None
         line_title = {l["slug"]: l["title"] for l in cfg.get("lines", [])}
         for it in raw_items:
-            text = " ".join(str(it.get(k) or "") for k in ("title", "summary", "detail", "ask")).lower()
+            # every field of the card that a page shows
+            text = " ".join(str(it.get(k) or "") for k in ("title", "summary", "short", "detail", "ask", "owner", "last_worked_by")).lower()
             if any(n in text for n in site.living_names):
                 site.warnings.append(f"board {it.get('id')}: dropped — names a living person")
                 continue
@@ -1270,8 +1273,11 @@ def main(argv=None) -> int:
         for f in site.facts_of(p):
             if f["review"][0] == "needs" or any(r["review"][0] == "needs" for r in f["citations"]):
                 flagged[p["id"]].append(f["label"])
-    flagged_rows = sorted(({"person": site.people[pid], "facts": sorted(set(v))} for pid, v in flagged.items()),
-                          key=lambda r: (-len(r["facts"]), r["person"]["name"]["sort"]))
+    # n counts facts (two flagged residences are two), which is the number /records/ and the board show too;
+    # the list names each kind once and says how many
+    flagged_rows = sorted(({"person": site.people[pid], "n": len(v),
+                            "facts": [k + (f" ×{c}" if c > 1 else "") for k, c in sorted(collections.Counter(v).items())]}
+                           for pid, v in flagged.items()), key=lambda r: (-r["n"], r["person"]["name"]["sort"]))
     facts_all = []
     stats = collections.Counter()
     for p in site.people.values():
@@ -1300,6 +1306,30 @@ def main(argv=None) -> int:
         {"label": "Notes", "counts": touched(site.notes.values())},
     ]
     activity_cols = [w[0] for w in windows]
+    # the database's timestamps begin with the import, so until a year has passed "year" means "since then"
+    stamps = [o["change"] for coll in (site.people, site.events, site.citations, site.notes) for o in coll.values() if o.get("change")]
+    since_start = bool(stamps) and min(stamps) > ref - 365 * 86400
+    if since_start:
+        activity_cols[-1] = "since " + dt.datetime.fromtimestamp(min(stamps), tz).strftime("%-d %b")
+    # people added: ids that were not on the site when the window began, from the history of data/bundle.json.
+    # Not the timestamps above: an edit moves those, so they say "edited or added", never "new".
+    changed_people = activity[0]["counts"]
+    added, added_from = None, None
+    b_top, b_rel = gitlog.repo_of(args.bundle)
+    if b_top:
+        snaps = gitlog.commits(b_top, b_rel)
+        ids_at = lambda rev: gitlog.people_at(b_top, rev, b_rel)          # noqa: E731
+        got = gitlog.added_since(site.people, ref, [d for _l, d in windows], snaps, ids_at)
+        added = [got[d] for _l, d in windows]
+        if since_start and added[-1] is None and snaps:        # the long column: since the first export there is
+            added[-1] = gitlog.added_since_start(site.people, snaps, ids_at)
+            added_from = dt.datetime.fromtimestamp(snaps[-1][0], tz).strftime("%-d %B %Y")
+        if all(n is None for n in added[:3]):
+            added = None
+    if added:
+        activity.insert(0, {"label": "People added", "counts": added, "new": True})
+    strip = {"total": len(site.people), "full": site.meta["counts_people"]["full"], "living": site.meta["counts_people"]["living"],
+             "added": added[:3] if added else None, "changed": changed_people[:3], "cols": [w[0] for w in windows[:3]]}
     sides = []
     for sd in cfg.get("sides") or [{"key": None, "title": "", "subtitle": ""}]:
         ls = [l for l in lines if l.get("side") == sd["key"] or sd["key"] is None]
@@ -1312,7 +1342,23 @@ def main(argv=None) -> int:
         if board_age > 2:
             site.warnings.append(f"research board: the cards last changed {board_age} days ago ({board_changed:%d %b %Y})")
     # the board's cards: a short line each for the index, their newest dated notes, the facts flagged on their people
-    sitedata.enrich_board(site, board, {pid: sorted(set(v)) for pid, v in flagged.items()})
+    researchers = [str(r).lower() for r in cfg.get("researchers") or sitedata.RESEARCHERS]
+    today = args.today or dt.datetime.now(tz).date()
+    sitedata.enrich_board(site, board, {pid: sorted(set(v)) for pid, v in flagged.items()},
+                          notes=sitedata.research_notes(site, researchers, title=clean_title),
+                          card_dates={k: dt.datetime.fromisoformat(v).astimezone(tz).date().isoformat()
+                                      for k, v in gitlog.card_dates(board_path).items()} if os.path.exists(board_path) else {},
+                          today=today)
+    # each line's page says when research on it was last done: the newest date among its cards
+    line_worked = {}
+    for it in board:
+        if it.get("worked") and it["worked"] > line_worked.get(it.get("line"), ""):
+            line_worked[it.get("line")] = it["worked"]
+    for ln in lines:
+        w = line_worked.get(ln["slug"])
+        write(f"line/{ln['slug']}/index.html", "line.html", line=ln, title=ln["title"],
+              others=[x for x in lines if x["slug"] != ln["slug"]], nav="lines",
+              worked=dt.date.fromisoformat(w).strftime("%-d %B %Y") if w else None)
     working = [it for st in ("now", "next", "open", "stuck") for it in by_status.get(st, [])]
     settled = by_status.get("done", [])
     cards = [it for it in working + settled if re.fullmatch(r"[A-Za-z]+[0-9]+", str(it.get("id") or ""))]
@@ -1333,7 +1379,7 @@ def main(argv=None) -> int:
                                  "label": checks.LEVEL_LABEL[level], "rows": rows})
     levels = collections.Counter(r["level"] for r in findings)
     health = {"fix": levels.get("fix", 0), "look": levels.get("look", 0), "tidy": levels.get("tidy", 0),
-              "flagged": sum(len(r["facts"]) for r in flagged_rows), "flagged_people": len(flagged_rows),
+              "flagged": sum(r["n"] for r in flagged_rows), "flagged_people": len(flagged_rows),
               "open": len(working), "asks": len(asks)}
     write("research/index.html", "research.html", board_changed=board_changed.strftime("%-d %B %Y") if board_changed else None,
           board_age=board_age, board=by_status, cards=working, settled=settled[:10], asks=asks, health=health,
@@ -1343,7 +1389,7 @@ def main(argv=None) -> int:
               next=cards[i + 1] if i + 1 < len(cards) else None, title=f"{it['id']} · {it['title']}", nav="research")
     write("research/health/index.html", "health.html", groups=check_groups, health=health, flagged=flagged_rows,
           coverage=sitedata.coverage(site, lines), activity=activity, activity_cols=activity_cols, recent=recent,
-          stats=stats, rs=rs, title="Checks on the data", nav="research")
+          added_from=added_from, stats=stats, rs=rs, title="Checks on the data", nav="research")
     write("questions/index.html", "redirect.html", target="/research/", title="Research")
     # the tree explorer: one page, and the small data file it draws from
     tree = tree_data(site, lines, board)
@@ -1367,7 +1413,7 @@ def main(argv=None) -> int:
     write("index.html", "home.html", sides=sides, lines=lines, stats=stats, rs=rs, recent=recent,
           stories=stories, asks=asks[:3], body=content("home.md"), title=None, nav="home",
           tree_people=len(tree["P"]) if tree["root"] else 0, map_people=on_map, map_places=len(lives["places"]),
-          health=health, crossings=len(nums["crossings"]), has_days=bool(days))
+          health=health, crossings=len(nums["crossings"]), has_days=bool(days), strip=strip)
     write("404.html", "404.html", title="Not found")
 
     # static, data, media, CNAME

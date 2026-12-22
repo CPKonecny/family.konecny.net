@@ -13,6 +13,7 @@
     <p class="eyebrow">Stories</p>
     <h1>Family stories</h1>
     <p class="span">{{ stories.summary|story }}</p>
+    {% if changed %}<p class="muted small">Stories last changed {{ changed }}.</p>{% endif %}
     {% endif %}
   </header>
 

@@ -8,6 +8,8 @@
     <p class="eyebrow"><a href="/research/">Research</a> · <span class="bid">{{ it.id }}</span>{% if it.line_title %} · <a href="/line/{{ it.line }}/">{{ it.line_title }}</a>{% endif %}</p>
     <h1>{{ it.title|typo }}</h1>
     <p class="rmeta"><span class="rstatus s-{{ it.status }}">{{ STATUS.get(it.status, it.status) }}</span>{% if it.status == 'done' and it.done_txt %} · settled {{ it.done_txt }}{% elif it.since_txt %} · open since {{ it.since_txt }}{% endif %}{% if it.owner %} · with {{ it.owner }}{% endif %}</p>
+    <p class="rdates">{% if it.status == 'done' %}{% if it.worked_txt %}Last worked on {{ it.worked_txt }}{% if it.worked_by %} ({{ it.worked_by }}){% endif %}{% endif %}{% elif it.worked_txt %}Last worked on <b>{{ it.worked_txt }}</b>{% if it.worked_by %} ({{ it.worked_by }}){% endif %}{% else %}No research note is on record for this question yet{% endif %}{% if it.changed_txt %}{% if it.worked_txt or it.status != 'done' %} · {% endif %}Card updated {{ it.changed_txt }}{% endif %}</p>
+    {% if it.worked and it.status != 'done' %}<p class="rstale" data-stale-from="{{ it.worked }}"{% if it.stale.cls != 'stale' %} hidden{% endif %}>Nobody has worked on this for <span data-since="{{ it.worked }}">{{ it.stale.days }}</span> days; a fresh look is welcome.</p>{% endif %}
   </header>
 
   <section class="rsum">
@@ -42,10 +44,11 @@
   {% if it.latest %}
   <section class="rnotes">
     <h2>Newest notes in the research database</h2>
-    <p class="muted small">Taken straight from the notes on the people above, newest first, so this part is never older than last night’s export even when the card is.</p>
+    <p class="muted small">Taken straight from the research notes on the people above and on the sources cited for them, newest first, so this part is never older than last night’s export even when the card is.</p>
     <ul class="rnotelist">
-      {% for n in it.latest %}<li><span class="rdate">{{ n.date_txt }}</span> <a class="p" href="/person/{{ n.person.id }}/#notes">{{ n.person|shown }}</a><span class="rtext">{{ n.text|typo }}</span></li>{% endfor %}
+      {% for n in it.latest %}<li><span class="rdate">{{ n.date_txt }}</span> <a class="p" href="/person/{{ n.person.id }}/">{{ n.person|shown }}</a> <a class="rsrc" href="{{ n.href }}">{{ n.label|typo }}</a><span class="rtext">{{ n.text|typo }}</span></li>{% endfor %}
     </ul>
+    {% if it.latest_more %}<p class="muted small">{{ it.latest_more }} earlier note{{ '' if it.latest_more == 1 else 's' }} on these people and their sources {{ 'is' if it.latest_more == 1 else 'are' }} on their own pages.</p>{% endif %}
   </section>
   {% endif %}
 
@@ -62,4 +65,5 @@
     {% if next %}<a class="next" href="/research/{{ next.id }}/"><small>{{ next.id }} →</small>{{ next.title|typo }}</a>{% else %}<span></span>{% endif %}
   </nav>
 </article>
+<script src="{{ asset('pages.js') }}" defer></script>
 {% endblock %}

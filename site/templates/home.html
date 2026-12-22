@@ -15,6 +15,20 @@
   </form>
 </section>
 
+{% if strip and strip.total %}
+<section class="strip" aria-label="The site in numbers">
+  <p class="st-total"><b>{{ strip.total }}</b> people on the site <span>{{ strip.full }} with their records · {{ strip.living }} living, by name only</span></p>
+  <table class="st-table">
+    <thead><tr><th scope="col"><span class="vh">In the last</span></th>{% for c in strip.cols %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% if strip.added %}<tr><th scope="row">People added</th>{% for n in strip.added %}<td>{% if n is none %}–{% else %}+{{ n }}{% endif %}</td>{% endfor %}</tr>{% endif %}
+      <tr><th scope="row">People’s records changed <small>edited or added</small></th>{% for n in strip.changed %}<td>{{ n }}</td>{% endfor %}</tr>
+    </tbody>
+  </table>
+  <a class="st-more" href="/research/health/#activity">Full activity table →</a>
+</section>
+{% endif %}
+
 {% if body %}<section class="prose intro">{{ body|md|safe }}</section>{% endif %}
 
 <section class="doors" aria-label="Start here">
@@ -69,7 +83,7 @@
   <div class="help">
     <h2 class="eyebrow">Can you help?</h2>
     <ul class="helplist">
-      {% for it in asks %}<li class="c-{{ it.color }}"><a href="/research/{{ it.id }}/">{{ it.title|typo }}</a> <span class="muted">— {{ it.ask|typo }}</span></li>{% endfor %}
+      {% for it in asks %}<li class="c-{{ it.color }}"><a href="/research/{{ it.id }}/">{{ it.title|typo }}</a> <span class="muted">— {{ it.ask|typo }}</span> <span class="stale s-{{ it.stale.cls }}"{% if it.worked and it.status != 'done' %} data-worked="{{ it.worked }}"{% endif %}>{{ it.stale.label }}</span></li>{% endfor %}
     </ul>
     <p class="muted small">A photograph, a letter, a name or a date is enough to start. <a href="/research/">All {{ health.open }} open questions →</a></p>
   </div>
@@ -89,7 +103,7 @@
 
 {% if recent %}
 <section class="recent">
-  <h2 class="eyebrow">Recently worked on</h2>
+  <h2 class="eyebrow">Recently changed in the database</h2>
   <ul class="plist cols">
     {% for p in recent %}<li>{{ plink(p) }}</li>{% endfor %}
   </ul>

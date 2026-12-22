@@ -2,12 +2,13 @@
 {% from "_macros.html" import plink %}
 {% set STATUS = {'now': 'Working on now', 'next': 'Up next', 'open': 'Open', 'stuck': 'Stuck', 'done': 'Settled'} %}
 {% macro card(it) -%}
-<article class="rcard c-{{ it.color }}" id="{{ it.id }}" data-line="{{ it.line or 'all' }}" data-status="{{ it.status }}"{% if it.ask %} data-ask="1"{% endif %}>
+<article class="rcard c-{{ it.color }}" id="{{ it.id }}" data-line="{{ it.line or 'all' }}" data-status="{{ it.status }}"{% if it.ask %} data-ask="1"{% endif %} data-worked="{{ it.worked or '' }}">
   <span class="band" aria-hidden="true"></span>
   <p class="bmeta"><span class="bid">{{ it.id }}</span>{% if it.line_short %} · {{ it.line_short }}{% endif %} · <span class="rstatus s-{{ it.status }}">{{ STATUS.get(it.status, it.status) }}</span>{% if it.status == 'done' and it.done_txt %} · {{ it.done_txt }}{% endif %}</p>
   <h3><a href="/research/{{ it.id }}/">{{ it.title|typo }}</a></h3>
   <p class="rshort">{{ it.short|typo }}</p>
   <p class="rfoot">{% if it.ask %}<span class="rask">Can you help?</span>{% endif %}{% for p in it.people[:3] %}{{ plink(p, years=False) }}{% if not loop.last %} · {% endif %}{% endfor %}{% if it.people|length > 3 %} <span class="muted">+{{ it.people|length - 3 }}</span>{% endif %}</p>
+  <p class="rdates"><span class="stale s-{{ it.stale.cls }}"{% if it.worked and it.status != 'done' %} data-worked="{{ it.worked }}"{% endif %}>{{ it.stale.label }}</span>{% if it.changed_short and it.status != 'done' %} · updated {{ it.changed_short }}{% endif %}</p>
 </article>
 {%- endmacro %}
 {% block body %}
@@ -19,7 +20,7 @@
     <a href="#board"><b>{{ health.open }}</b><span>questions open</span></a>
     <a href="#help"><b>{{ health.asks }}</b><span>where the family can help</span></a>
     <a href="/research/health/#flagged"><b>{{ health.flagged }}</b><span>facts the checker flagged</span></a>
-    <a href="/research/health/"><b>{{ health.fix + health.look }}</b><span>things the nightly checks found{% if health.fix %}, {{ health.fix }} that cannot be right{% endif %}</span></a>
+    <a href="/research/health/"><b>{{ health.fix + health.look }}</b><span>findings that cannot be right or need a decision</span></a>
   </div>
 
   {% if asks %}
@@ -45,6 +46,10 @@
         {% for st in ['now', 'next', 'open', 'stuck'] %}{% if board[st] %}<button type="button" data-f-status="{{ st }}" aria-pressed="false">{{ STATUS[st] }} <small>{{ board[st]|length }}</small></button>{% endif %}{% endfor %}
         <button type="button" data-f-ask="1" aria-pressed="false">Asking for help</button>
       </div>
+      <div class="rf-row" role="group" aria-label="Sort">
+        <button type="button" data-f-sort="" aria-pressed="true">Board order</button>
+        <button type="button" data-f-sort="stale" aria-pressed="false">Stalest first</button>
+      </div>
       <p class="muted small" id="rcount" aria-live="polite"></p>
     </div>
     <div class="rgrid" id="rgrid">{% for it in cards %}{{ card(it) }}{% endfor %}</div>
@@ -61,7 +66,7 @@
   <section class="bsec" id="database">
     <h2 class="eyebrow">Behind the cards</h2>
     <p class="muted">The research database is read every night for <a href="/research/health/">dates that cannot be right and other loose ends</a>, and an automated checker compares facts with the records cited for them; what both found is on the <a href="/research/health/">checks page</a>, with how much of each line has a source. {{ stats.people_full + stats.people_living }} people are on the site, {{ stats.people_full }} with their records; {{ rs.total }} facts, {{ rs.ai }} AI-checked and {{ rs.human }} reviewed by a person; {{ stats.citations }} citations from {{ stats.sources }} sources.</p>
-    {% if recent %}<p class="muted">Recently worked on: {% for p in recent %}{{ plink(p, years=False) }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+    {% if recent %}<p class="muted">Recently changed in the database: {% for p in recent %}{{ plink(p, years=False) }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
   </section>
 </article>
 <script src="{{ asset('pages.js') }}" defer></script>
