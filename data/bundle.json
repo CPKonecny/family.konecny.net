@@ -60275,6 +60275,162 @@
    ],
    "tier": "record",
    "url": "https://www.ancestry.com/search/collections/2238/records/198658248"
+  },
+  "C1802": {
+   "ancestry_record_id": "",
+   "change": 1797969602,
+   "cited_by": [
+    {
+     "id": "I0266",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 7,
+    "iso": "1936-05-07",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2428296,
+    "text": "7 May 1936",
+    "year": 1936
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a396519793a58da3476691b23",
+   "id": "C1802",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0543"
+    }
+   ],
+   "notes": [
+    "N3435",
+    "N3436"
+   ],
+   "page": "The Edwardsville Intelligencer (Edwardsville, IL), Thu 7 May 1936, p. 6, 'Couple Married' (Fred Biernath and Miss Blanche Tauber); Newspapers.com page image 1311212966, article download.",
+   "proposal_file": "2026-12-22_150000_biernath-fred_wedding-notice-1936-05-07.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0371",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1311212966/"
+  },
+  "C1803": {
+   "ancestry_record_id": "",
+   "change": 1797969603,
+   "cited_by": [
+    {
+     "id": "I0265",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 7,
+    "iso": "1936-05-07",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2428296,
+    "text": "7 May 1936",
+    "year": 1936
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a39653182597dd0d5d233dde3",
+   "id": "C1803",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0544"
+    }
+   ],
+   "notes": [
+    "N3437",
+    "N3438"
+   ],
+   "page": "The Edwardsville Intelligencer (Edwardsville, IL), Thu 7 May 1936, p. 6, 'Couple Married' (Fred Biernath and Miss Blanche Tauber); Newspapers.com page image 1311212966, article download.",
+   "proposal_file": "2026-12-22_150002_tauber-blanche_wedding-notice-1936-05-07.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0371",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1311212966/"
+  },
+  "C1804": {
+   "ancestry_record_id": "",
+   "change": 1797969604,
+   "cited_by": [
+    {
+     "id": "I0268",
+     "type": "person"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": 21,
+    "iso": "1918-12-21",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2421949,
+    "text": "21 December 1918",
+    "year": 1918
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a3965569e1e089b610eb3a80",
+   "id": "C1804",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O0545"
+    }
+   ],
+   "notes": [
+    "N3439",
+    "N3440"
+   ],
+   "page": "U.S., Naturalization Record Indexes, 1791-1992, M1285 roll 9, George Jacob Bouska, naturalized 21 Dec 1918, Wisconsin; Ancestry dbid 1629 record 3835452.",
+   "proposal_file": "2026-12-22_150004_bouska-george_natz-index-1918.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0379",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "index",
+   "url": "https://www.ancestry.com/search/collections/1629/records/3835452"
   }
  },
  "events": {
@@ -143579,6 +143735,105 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0543": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1802",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-22_150000_biernath-fred_wedding-notice-1936-05-07.jpg"
+   },
+   "checksum": "36d5d14b73d54d2cfba99c0d3363ecd0",
+   "citations": [],
+   "date": null,
+   "desc": "The Edwardsville Intelligencer (Edwardsville, Illinois) — The Edwardsville Intelligencer (Edwardsville, IL), Thu 7 May 1936, p. 6, 'Couple Married' (Fred Biernath and Miss Blanche Tauber); Newspapers.com page image 1311212966, article download.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a396512d6549d3bd2f3ca2e12",
+   "id": "O0543",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0543",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0544": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1803",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-22_150002_tauber-blanche_wedding-notice-1936-05-07.jpg"
+   },
+   "checksum": "36d5d14b73d54d2cfba99c0d3363ecd0",
+   "citations": [],
+   "date": null,
+   "desc": "The Edwardsville Intelligencer (Edwardsville, Illinois) — The Edwardsville Intelligencer (Edwardsville, IL), Thu 7 May 1936, p. 6, 'Couple Married' (Fred Biernath and Miss Blanche Tauber); Newspapers.com page image 1311212966, article download.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a39652a767a6abc375a24da11",
+   "id": "O0544",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0544",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0545": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1804",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-22_150004_bouska-george_natz-index-1918.jpg"
+   },
+   "checksum": "2c4fe099ec6d5442cdb6e39b71c96fb6",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., Naturalization Record Indexes, 1791-1992 (Indexed in World Archives Project) — U.S., Naturalization Record Indexes, 1791-1992, M1285 roll 9, George Jacob Bouska, naturalized 21 Dec 1918, Wisconsin; Ancestry dbid 1629 record 3835452.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a39654c5a2f9815a922ada889",
+   "id": "O0545",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0545",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -143590,21 +143845,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1631,
+   "citations": 1634,
    "events": 1571,
    "families": 226,
-   "media": 525,
-   "notes": 2564,
+   "media": 528,
+   "notes": 2570,
    "people": 531,
    "places": 359,
    "repositories": 79,
-   "sources": 369
+   "sources": 370
   },
   "counts_people": {
    "full": 387,
    "living": 144
   },
-  "generated": "2026-12-22T08:17:07+00:00",
+  "generated": "2026-12-23T08:17:07+00:00",
   "generator": "gramps_export.py 0.5.0",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -143629,7 +143884,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-22",
+  "today": "2026-12-23",
   "tree": "Konecny"
  },
  "notes": {
@@ -197444,6 +197699,120 @@
    ],
    "text": "Validator (claude-sonnet-5-6, 2026-12-22): supports, confidence 4/4, tier record.\nThe image is a legible original draft registration card for William Konecny, born 12 November 1926 in Manitowoc, Wisconsin, which agrees with the name and birth year of the person in the claim. The header mentions men born July to December 1924, but it also covers men reaching age 18 on or after 1 January 1943, so a 1926 birth date fits this form. Checking Anna Konecny against the database's parents for him would further confirm the identification.\nMatches: Name is printed and signed as William Konecny; Date of birth is written as Nov. 12, 1926, which matches the claimed birth year 1926; Age 18 agrees with that birth date and with the cited registration date of 13 November 1944; Place of birth is Manitowoc, Wis., and residence is 1316 Washington St., Manitowoc; Contact person is Mrs. Anna Konecny at the same address; Employer is given as part time at Carl Meyer's gas station, 1421 S. 10th St., Manitowoc, as in the transcription\nLimits: The card cannot show the 1968 death year; Only the front is attached, so the registration date, race and local board details in the citation and transcription could not be checked; The front does not state Anna's relationship to William; 'mother' in the transcription is not visible here; The claim gives no birthplace or parents to compare, so the match to this database person rests on name and birth year",
    "type": "Research"
+  },
+  "N3435": {
+   "attached_to": [
+    {
+     "id": "C1802",
+     "type": "citation"
+    }
+   ],
+   "change": 1797969602,
+   "flags": [],
+   "handle": "105a39650d6f15c2c6259ea17fb9",
+   "html": "<p>Transcription (as written): Couple Married. Mr. and Mrs. Fred Biernath returned from Chicago and are now at home to their friends in the Biernath homestead on North Edwardsville Street, which has been newly rebuilt. The bride was formerly Miss Blanche Tauber of Chicago. The marriage ceremony was quietly arranged in Chicago on Saturday. Mr. Biernath is a son of the late Mr. and Mrs. Wm. Biernath and is located in business in Staunton conducting a plumbing shop. His bride is well known here, having visited in this city frequently.</p>",
+   "id": "N3435",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Couple Married. Mr. and Mrs. Fred Biernath returned from Chicago and are now at home to their friends in the Biernath homestead on North Edwardsville Street, which has been newly rebuilt. The bride was formerly Miss Blanche Tauber of Chicago. The marriage ceremony was quietly arranged in Chicago on Saturday. Mr. Biernath is a son of the late Mr. and Mrs. Wm. Biernath and is located in business in Staunton conducting a plumbing shop. His bride is well known here, having visited in this city frequently.",
+   "type": "Transcript"
+  },
+  "N3436": {
+   "attached_to": [
+    {
+     "id": "C1802",
+     "type": "citation"
+    }
+   ],
+   "change": 1797969602,
+   "flags": [],
+   "handle": "105a39650ff44717bde80462c1e4",
+   "html": "<p>2026-12-22 (karel): Harvest job H070 (staged 2026-12-21c, after the 21 Dec 2026 2:46 PM ET update). Fred J. Biernath I0266, article uploaded to Fred J. Biernath 212806947141 and linked to Blanche L. Tauber 212806947077 on Ancestry galleries, confirmed on reload. Newspapers.com image 1311212966 is not cited in the 22 Dec 2026 site bundle. The clipping names Fred J. Biernath I0266, Blanche Tauber I0265, and the late Mr. and Mrs. Wm. Biernath; both spouses are deceased. Cited on the person. Conflict flagged, not fixed.<br>Conflicts: [&quot;Names Fred&#x27;s parents &#x27;the late Mr. and Mrs. Wm. Biernath&#x27;, whereas his 12 Oct 1978 Edwardsville Intelligencer obituary names them &#x27;Carl and Marie Ham Biernath&#x27;. Flag only, not fixed.&quot;]</p>",
+   "id": "N3436",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-22 (karel): Harvest job H070 (staged 2026-12-21c, after the 21 Dec 2026 2:46 PM ET update). Fred J. Biernath I0266, article uploaded to Fred J. Biernath 212806947141 and linked to Blanche L. Tauber 212806947077 on Ancestry galleries, confirmed on reload. Newspapers.com image 1311212966 is not cited in the 22 Dec 2026 site bundle. The clipping names Fred J. Biernath I0266, Blanche Tauber I0265, and the late Mr. and Mrs. Wm. Biernath; both spouses are deceased. Cited on the person. Conflict flagged, not fixed.\nConflicts: [\"Names Fred's parents 'the late Mr. and Mrs. Wm. Biernath', whereas his 12 Oct 1978 Edwardsville Intelligencer obituary names them 'Carl and Marie Ham Biernath'. Flag only, not fixed.\"]",
+   "type": "Research"
+  },
+  "N3437": {
+   "attached_to": [
+    {
+     "id": "C1803",
+     "type": "citation"
+    }
+   ],
+   "change": 1797969603,
+   "flags": [],
+   "handle": "105a396524444147974b808b75b0",
+   "html": "<p>Transcription (as written): Couple Married. Mr. and Mrs. Fred Biernath returned from Chicago and are now at home to their friends in the Biernath homestead on North Edwardsville Street, which has been newly rebuilt. The bride was formerly Miss Blanche Tauber of Chicago. The marriage ceremony was quietly arranged in Chicago on Saturday. Mr. Biernath is a son of the late Mr. and Mrs. Wm. Biernath and is located in business in Staunton conducting a plumbing shop. His bride is well known here, having visited in this city frequently.</p>",
+   "id": "N3437",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Couple Married. Mr. and Mrs. Fred Biernath returned from Chicago and are now at home to their friends in the Biernath homestead on North Edwardsville Street, which has been newly rebuilt. The bride was formerly Miss Blanche Tauber of Chicago. The marriage ceremony was quietly arranged in Chicago on Saturday. Mr. Biernath is a son of the late Mr. and Mrs. Wm. Biernath and is located in business in Staunton conducting a plumbing shop. His bride is well known here, having visited in this city frequently.",
+   "type": "Transcript"
+  },
+  "N3438": {
+   "attached_to": [
+    {
+     "id": "C1803",
+     "type": "citation"
+    }
+   ],
+   "change": 1797969603,
+   "flags": [],
+   "handle": "105a3965278e3daa3c38e15cfec0",
+   "html": "<p>2026-12-22 (karel): Harvest job H070 (staged 2026-12-21c, after the 21 Dec 2026 2:46 PM ET update). Blanche L. Tauber I0265, article uploaded to Fred J. Biernath 212806947141 and linked to Blanche L. Tauber 212806947077 on Ancestry galleries, confirmed on reload. Newspapers.com image 1311212966 is not cited in the 22 Dec 2026 site bundle. The clipping names Fred J. Biernath I0266, Blanche Tauber I0265, and the late Mr. and Mrs. Wm. Biernath; both spouses are deceased. Cited on the person. Conflict flagged, not fixed.<br>Conflicts: [&quot;Names Fred&#x27;s parents &#x27;the late Mr. and Mrs. Wm. Biernath&#x27;, whereas his 12 Oct 1978 Edwardsville Intelligencer obituary names them &#x27;Carl and Marie Ham Biernath&#x27;. Flag only, not fixed.&quot;]</p>",
+   "id": "N3438",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-22 (karel): Harvest job H070 (staged 2026-12-21c, after the 21 Dec 2026 2:46 PM ET update). Blanche L. Tauber I0265, article uploaded to Fred J. Biernath 212806947141 and linked to Blanche L. Tauber 212806947077 on Ancestry galleries, confirmed on reload. Newspapers.com image 1311212966 is not cited in the 22 Dec 2026 site bundle. The clipping names Fred J. Biernath I0266, Blanche Tauber I0265, and the late Mr. and Mrs. Wm. Biernath; both spouses are deceased. Cited on the person. Conflict flagged, not fixed.\nConflicts: [\"Names Fred's parents 'the late Mr. and Mrs. Wm. Biernath', whereas his 12 Oct 1978 Edwardsville Intelligencer obituary names them 'Carl and Marie Ham Biernath'. Flag only, not fixed.\"]",
+   "type": "Research"
+  },
+  "N3439": {
+   "attached_to": [
+    {
+     "id": "C1804",
+     "type": "citation"
+    }
+   ],
+   "change": 1797969603,
+   "flags": [],
+   "handle": "105a3965460b5efdd7aa31b75a7a",
+   "html": "<p>Transcription (as written): George Jacob Bouska, b. 1875 Austria, naturalized 21 Dec 1918, Wisconsin (M1285 roll 9). Court: Cir., Langlade Co., Antigo. The card image reads &quot;Cir., Langlade Co., Antigo&quot; and &quot;Wisconsin (or co.)&quot;.</p>",
+   "id": "N3439",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): George Jacob Bouska, b. 1875 Austria, naturalized 21 Dec 1918, Wisconsin (M1285 roll 9). Court: Cir., Langlade Co., Antigo. The card image reads \"Cir., Langlade Co., Antigo\" and \"Wisconsin (or co.)\".",
+   "type": "Transcript"
+  },
+  "N3440": {
+   "attached_to": [
+    {
+     "id": "C1804",
+     "type": "citation"
+    }
+   ],
+   "change": 1797969604,
+   "flags": [],
+   "handle": "105a396548db720ec255f61cb390",
+   "html": "<p>2026-12-22 (karel): Harvest job H111 (staged 2026-12-22c). George J. Bouska I0268, already attached on Ancestry tree 208290233. Record 3835452 is not cited in the 22 Dec 2026 site bundle. The index card names only George Jacob Bouska, deceased 14 February 1964. Cited on the person. Index tier, confidence 2. Court-place conflict flagged, not fixed.<br>Conflicts: [&#x27;Index card places the court at Langlade Co., Antigo, Wisconsin, while the existing Gramps citation names N.D. Illinois. Flag only, not fixed.&#x27;, &#x27;SSDI 3693/6017956 gives birth 17 Jul 1875 vs California Death Index 5180/750581 25 Jul 1875. Flag only, not fixed.&#x27;]</p>",
+   "id": "N3440",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-22 (karel): Harvest job H111 (staged 2026-12-22c). George J. Bouska I0268, already attached on Ancestry tree 208290233. Record 3835452 is not cited in the 22 Dec 2026 site bundle. The index card names only George Jacob Bouska, deceased 14 February 1964. Cited on the person. Index tier, confidence 2. Court-place conflict flagged, not fixed.\nConflicts: ['Index card places the court at Langlade Co., Antigo, Wisconsin, while the existing Gramps citation names N.D. Illinois. Flag only, not fixed.', 'SSDI 3693/6017956 gives birth 17 Jul 1875 vs California Death Index 5180/750581 25 Jul 1875. Flag only, not fixed.']",
+   "type": "Research"
   }
  },
  "people": {
@@ -219952,9 +220321,10 @@
     "type": "Birth",
     "year": 1911
    },
-   "change": 1795618905,
+   "change": 1797969603,
    "citations": [
-    "C1495"
+    "C1495",
+    "C1803"
    ],
    "death": {
     "date": {
@@ -220079,9 +220449,10 @@
     "type": "Birth",
     "year": 1905
    },
-   "change": 1797710407,
+   "change": 1797969603,
    "citations": [
-    "C1753"
+    "C1753",
+    "C1802"
    ],
    "death": {
     "date": {
@@ -220255,9 +220626,10 @@
     "type": "Birth",
     "year": 1875
    },
-   "change": 1797624007,
+   "change": 1797969604,
    "citations": [
-    "C1724"
+    "C1724",
+    "C1804"
    ],
    "death": {
     "date": {
@@ -259215,7 +259587,9 @@
     "C1774",
     "C1775",
     "C1776",
-    "C1777"
+    "C1777",
+    "C1802",
+    "C1803"
    ],
    "flags": [
     "agent-proposed"
@@ -259483,6 +259857,39 @@
     "agent-proposed"
    ],
    "title": "Radnice Roman Catholic parish registers (SOA Plzeň, Porta fontium), RO08 baptisms, vol 30067794"
+  },
+  "S0379": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1804"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a396540df4f91e77995c2f6ad",
+   "id": "S0379",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0001"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "U.S., Naturalization Record Indexes, 1791-1992 (Indexed in World Archives Project)"
   }
  }
 }
