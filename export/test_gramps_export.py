@@ -206,7 +206,7 @@ BOARD = {"_readme": "Nils Lindqvist is not published from here", "reviewed": "20
      "detail": "", "owner": "Karel", "people": [], "since": "2026-11-01"}]}
 
 
-def run_export(t, work, overrides=None, content=True):
+def run_export(t, work, overrides=None, content=True, extra=None):
     raw, out, home = (os.path.join(work, x) for x in ("raw", "out", "home"))
     shutil.rmtree(work, ignore_errors=True)
     t.write(raw)
@@ -223,6 +223,11 @@ def run_export(t, work, overrides=None, content=True):
             f.write("About the Lindqvists.\n")
         with open(os.path.join(out, "content", "research", "README.md"), "w", encoding="utf-8") as f:
             f.write("Researchers: Tove Lindqvist is under 18, never name her.\n")     # not published: not scanned
+        for rel, data in (extra or {}).items():                                      # more of content/: {path under it: text or JSON}
+            path = os.path.join(out, "content", rel)
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(data if isinstance(data, str) else json.dumps(data, ensure_ascii=False))
     ov = os.path.join(work, "overrides.json")
     with open(ov, "w", encoding="utf-8") as f:
         json.dump(overrides or {}, f)
@@ -285,6 +290,28 @@ def test_content_that_names_a_child_is_marked_by_place(work):
     assert got == [("content/research/board.json", "R1"), ("content/stories/stories.json", "farm")], got
     assert "README" not in json.dumps(B["meta"]["minor_text"])
     assert "names a child under 18" in err and "stories.json (farm)" in report
+
+
+def test_a_reading_or_a_timeline_card_that_names_a_child_is_marked_too(work):
+    """The archive's readings (content/artifacts/<id>.json) and the timeline's cards (content/timeline/cards.json) are
+    published by the site build like the stories and the board, and are read here the same way: a reading by its
+    file (the build leaves the whole reading out), a card by its id."""
+    t, h = lindqvist()
+    extra = {
+        "artifacts/A-letter.json": {"schema": "artifact-1", "id": "A-letter", "lines": [{"orig": "Greetings to Nils Lindqvist and his sister"}]},
+        "artifacts/A-deed.json": {"schema": "artifact-1", "id": "A-deed", "lines": [{"orig": "Sold to Anton Lindqvist, farmer"}]},   # the grandfather
+        "artifacts/README.md": "Never name Tove Lindqvist in a reading.\n",
+        "artifacts/living-ok.txt": "I0001  # Tove Lindqvist's grandfather\n",
+        "timeline/cards.json": {"items": [{"id": "T1", "year": 1931, "title": "The deed to the lake field"},
+                                          {"id": "T2", "year": 2015, "title": "Lindqvist, Nils is born"}]},
+    }
+    rc, B, _text, report, err, _out = run_export(t, work, extra=extra)
+    assert rc == 0, report[-3000:] + err
+    got = sorted((e["file"], e["id"]) for e in B["meta"]["minor_text"])
+    assert ("content/artifacts/A-letter.json", None) in got, got
+    assert ("content/timeline/cards.json", "T2") in got and ("content/timeline/cards.json", "T1") not in got, got
+    assert not any("A-deed" in f or "README" in f or "living-ok" in f for f, _ in got), "the dead grandfather's name, and files that are not published"
+    assert "artifacts/A-letter.json (the whole file)" in report and "cards.json (T2)" in report
 
 
 def test_a_living_adult_carries_her_married_name_and_nothing_more(work):

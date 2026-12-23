@@ -69,6 +69,30 @@ def country_of(name: str) -> str:
     return ""
 
 
+def country_in(*texts: str) -> str:
+    """The country a line of free text names, for a record that is cited for no located fact: a census citation
+    ('…; Census Place: Two Rivers, Manitowoc, Wisconsin; Roll…') is in the United States, 'Quebec, Canada, Vital and
+    Church Records' in Canada. The first text that names one decides; '' when none does (no guessing from a
+    newspaper's title)."""
+    for text in texts:
+        if not text:
+            continue
+        for tok in re.split(r"[,;:()\[\]/]|\s[-–—]\s", text):
+            key = fold(tok).strip(" .")
+            if key in _US or key in _US_STATES:
+                return "United States"
+            if key in _COUNTRY:
+                return _COUNTRY[key]
+        low = fold(text)
+        if re.search(r"\bunited states\b|\bu\.s\.(?!\w)", low):
+            return "United States"
+        if re.search(r"\b(?:canada|quebec|ontario)\b", low):
+            return "Canada"
+        if _CZECH_HINT.search(text):
+            return "Bohemia and Moravia"
+    return ""
+
+
 def slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", fold(s)).strip("-") or "x"
 
@@ -239,7 +263,7 @@ def brief(site, p: dict) -> str:
 # ----------------------------------------------------------------------------- #
 # search
 # ----------------------------------------------------------------------------- #
-def search_index(site, lines: list, stories: dict | None, board: list, groups: list) -> dict:
+def search_index(site, lines: list, stories: dict | None, board: list, groups: list, docs: list | None = None) -> dict:
     colors = [ln["color"] for ln in lines]
     people = []
     for p in sorted(site.people.values(), key=lambda p: fold(p["name"]["sort"])):
@@ -280,7 +304,11 @@ def search_index(site, lines: list, stories: dict | None, board: list, groups: l
                 pages.append([url, f"{row[0]} — {row[1]}" if len(row) > 1 and row[1] else row[0], "story"])
     for it in board:
         pages.append([f"/research/{it['id']}/", f"{it['id']} · {it['title']}", "research"])
-    return {"colors": colors, "people": people, "places": places, "sources": sources, "pages": pages}
+    # the archive's records: [id, title, year, kind, the first people it names, what there is to see, the town].
+    # Every one is a record of people shown in full; the names are the ones their own pages carry
+    records = [[a["id"], a["title"], a["year"] or "", a["kind_label"],
+                ", ".join(site.shown_name(p) for p in a["people"][:3]), a["flags"], a["town"]] for a in docs or []]
+    return {"colors": colors, "people": people, "places": places, "sources": sources, "pages": pages, "docs": records}
 
 
 # ----------------------------------------------------------------------------- #

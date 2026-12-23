@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% from "_macros.html" import plink, placelink %}
+{% block description %}The family on one timeline: every dated, sourced event from {{ tl.first }} to {{ tl.last }}, with the stories and the world around them.{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ asset('archive.css') }}">{% endblock %}
+{% block body %}
+<article class="prose timeline-page">
+  <header class="phead"><p class="eyebrow">Timeline</p><h1>The family, year by year</h1>
+  <p class="span muted">{{ tl.events }} dated events in the lives of {{ tl.people }} people, from {{ tl.first }} to {{ tl.last }}, with the family’s stories and the world around them. Every event carries its review stamp and the kind of source behind it, as on the person’s own page.</p></header>
+
+  <div class="afilter tfilter" id="tfilter" hidden>
+    <div class="af-top">
+      <div class="af-seg" role="group" aria-label="What to show"><button type="button" data-mode="all" aria-pressed="true">All events</button><button type="button" data-mode="stories" aria-pressed="false">Stories <small>{{ tl.cards }}</small></button></div>
+      <label class="af-sort"><span class="vh">Order</span><select id="tf-sort"><option value="old">Oldest first</option><option value="new">Newest first</option></select></label>
+      <label class="af-check"><input type="checkbox" id="tf-rev"> Only checked facts</label>
+    </div>
+    <details class="af-more" id="tf-more">
+      <summary><span>Narrow it down</span> <small id="tf-on"></small></summary>
+    <div class="rf-row" role="group" aria-label="Line">
+      <button type="button" data-f="line" data-v="" aria-pressed="true">All lines</button>
+      {% for slug, label, color, count in tl.lines %}{% if count %}<button type="button" class="c-{{ color }}" data-f="line" data-v="{{ slug }}" aria-pressed="false">{{ label }} <small>{{ count }}</small></button>{% endif %}{% endfor %}
+    </div>
+    <div class="rf-row" role="group" aria-label="Kind of event">
+      <button type="button" data-f="kind" data-v="" aria-pressed="true">Every kind</button>
+      {% for code, label, count in tl.groups %}<button type="button" data-f="kind" data-v="{{ code }}" aria-pressed="false">{{ label }} <small>{{ count }}</small></button>{% endfor %}
+    </div>
+    </details>
+  </div>
+  <nav class="tjump" aria-label="Jump to a century">
+    {% for c in tl.centuries %}<a href="#c{{ c }}">{{ c }}s</a>{% endfor %}
+    <span class="tcount muted" id="tcount" aria-live="polite"></span>
+  </nav>
+
+  <div class="tline" id="tline">
+    {% set ns = namespace(century=None) %}
+    {% for d in tl.decades %}
+    <section class="tdec" id="d{{ d.decade }}" data-events="{{ d.events }}">
+      {% if d.events and d.century != ns.century %}<span class="tcent" id="c{{ d.century }}"></span>{% set ns.century = d.century %}{% endif %}
+      <h2><span class="ty">{{ d.decade }}s</span>{% if d.events %} <a class="tmap" href="/map/#map-{{ d.map_year }}">on the map</a>{% endif %}</h2>
+      <ol>
+        {% for r in d.rows %}
+        {% if r.t == 'era' %}
+        <li class="tl-era"><span class="tw">{{ r.year }}</span><span class="tx-what">{{ r.label }}</span></li>
+        {% elif r.t == 'card' %}
+        <li class="tl-card c-{{ r.color }}" data-l="{{ r.line }}">
+          <span class="tw">{{ r.year }}</span>
+          <div class="tc"><p class="tc-from">{{ r.from }}{% if r.status %} · {{ r.status }}{% endif %}</p>
+            <h3>{% if r.href %}<a href="{{ r.href }}">{{ r.title|typo }}</a>{% else %}{{ r.title|typo }}{% endif %}</h3>
+            {% if r.text %}<p>{{ r.text|typo }}</p>{% endif %}
+            {% if r.people %}<p class="tc-who">{% for q in r.people %}{{ plink(q, false) }}{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}</div>
+        </li>
+        {% else %}
+        <li class="tl-ev c-{{ r.color }}" data-l="{{ r.line }}" data-k="{{ r.group }}" data-r="{{ r.review[0] }}">
+          <time class="tw"{% if r.date.iso %} datetime="{{ r.date.iso }}"{% endif %}>{{ r.date.text or r.year }}</time>
+          <span class="te"><b>{{ r.label }}</b> — {% for q in r.people %}{{ plink(q, false) }}{% if not loop.last %}{{ ' and ' if loop.revindex == 2 else ', ' }}{% endif %}{% endfor %}{% if r.town %}, <a class="pl" href="/place/{{ r.place.id }}/">{{ r.town }}</a>{% endif %}</span>
+          <span class="tm"><span class="stamp {{ r.review[0] }}">{{ r.review[1] }}</span>{% if r.top %} <a class="tsrc" href="/citation/{{ r.top.citation.id }}/">{{ r.top.tier_label }}</a>{% else %} <span class="tsrc none">no source yet</span>{% endif %}</span>
+        </li>
+        {% endif %}
+        {% endfor %}
+      </ol>
+    </section>
+    {% endfor %}
+  </div>
+  <p class="muted" id="tempty" hidden>Nothing matches. <button type="button" class="linklike" id="tclear">Show everything</button></p>
+
+  <p class="muted small tfoot">The living are not on the timeline: this site shows no dates for them. A family’s event is here only when both partners are shown in full. The same years are on the <a href="/map/">map and the lifelines</a>, and each person’s own page has the evidence for every fact.</p>
+</article>
+<script src="{{ asset('archive.js') }}" defer></script>
+{% endblock %}

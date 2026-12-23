@@ -39,9 +39,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 if HERE not in sys.path:          # checks.py and sitedata.py sit beside this file
     sys.path.insert(0, HERE)
+import artifacts                  # noqa: E402  the family archive: /artifacts/, /artifact/<id>/, the readings in content/artifacts/
 import checks                     # noqa: E402  the consistency checks shown at /research/health/
 import gitlog                     # noqa: E402  what changed when, from git: people added, each card's last edit
 import sitedata                   # noqa: E402  search, on this day, the numbers page, places by town, the board's cards
+import timeline                   # noqa: E402  /timeline/: the dated events and the stories on one scroll
 
 TIER_RANK = {"record": 0, "index": 1, "compiled": 2, "tree": 3, "oral": 4, "ai-draft": 5}
 TIER_LABEL = {"record": "record", "index": "index", "compiled": "compiled", "tree": "tree", "oral": "oral", "ai-draft": "AI draft"}
@@ -924,16 +926,12 @@ def map_town(name: str) -> str:
     return first
 
 
-def lives_data(site: "Site", lines: list) -> dict:
-    """What the map and the lifelines (/map/) draw, written to /data/lives.json: for each person shown in full the
-    years of birth and death and their dated events at a place that has coordinates, as their own page shows
-    them, with the towns those events name and the colour of the line each person belongs to. The living and
-    children under 18 are not in it at all: the site shows no dates or places for them.
-    A person's line is the lineage route they stand on, else their surname's, else that of their nearest
-    relative by blood who has one (a husband or wife takes it from their children)."""
-    cfg = site.cfg
+def person_lines(site: "Site", lines: list) -> dict:
+    """person id -> the slug of the line they belong to: the lineage route they stand on, else their surname's,
+    else that of their nearest relative by blood who has one (a husband or wife takes it from their children).
+    The map, the archive and the timeline colour a person by it."""
     slug_of = {}
-    for line in cfg.get("lines", []):
+    for line in site.cfg.get("lines", []):
         for s in line.get("surnames", []):
             slug_of.setdefault(s.lower(), line["slug"])
     line_of = {}
@@ -958,6 +956,16 @@ def lives_data(site: "Site", lines: list) -> dict:
             if q in site.people and q not in line_of:
                 line_of[q] = line_of[pid]
                 queue.append(q)
+    return line_of
+
+
+def lives_data(site: "Site", lines: list) -> dict:
+    """What the map and the lifelines (/map/) draw, written to /data/lives.json: for each person shown in full the
+    years of birth and death and their dated events at a place that has coordinates, as their own page shows
+    them, with the towns those events name and the colour of the line each person belongs to (person_lines).
+    The living and children under 18 are not in it at all: the site shows no dates or places for them."""
+    cfg = site.cfg
+    line_of = person_lines(site, lines)
     places, people = {}, []
     for pid, p in site.people.items():
         if p["status"] != "full" or p.get("minor"):
@@ -982,6 +990,79 @@ def lives_data(site: "Site", lines: list) -> dict:
         "lines": [{"slug": ln["slug"], "short": LINE_SHORT.get(ln["slug"]) or ln["title"], "color": ln["color"]} for ln in lines],
         "events": cfg.get("world_events", []), "places": places, "people": people,
     }
+
+
+def gloss_html(text: str, glosses: list) -> Markup:
+    """A line of a reading with its old words marked: each term a researcher has explained is underlined and
+    carries the explanation, so "domkář" can be read without leaving the line. The text itself is escaped."""
+    terms = sorted({str(g.get("term") or "").strip(): g for g in glosses or [] if str(g.get("term") or "").strip()}.items(),
+                   key=lambda kv: -len(kv[0]))
+    if not terms:
+        return Markup(html.escape(typo(text or "")))
+    rx = re.compile("|".join(r"(?<!\w)" + re.escape(t) + r"(?!\w)" for t, _g in terms), re.I)
+    by_fold = {fold(t): g for t, g in terms}
+    out, at = [], 0
+    for m in rx.finditer(text or ""):
+        g = by_fold.get(fold(m.group(0)))
+        if not g:
+            continue
+        said = " · ".join(str(g[k]).strip() for k in ("en", "cs") if str(g.get(k) or "").strip())
+        out.append(html.escape(typo(text[at:m.start()])))
+        out.append(f'<abbr class="gl" tabindex="0" title="{html.escape(said, quote=True)}">{html.escape(m.group(0))}</abbr>')
+        at = m.end()
+    out.append(html.escape(typo((text or "")[at:])))
+    return Markup("".join(out))
+
+
+# the kinds of fact a reading names, in Czech, for a reader who chose Czech (the viewer's other labels are in the page)
+FACT_CS = {"Birth": "Narození", "Baptism": "Křest", "Christening": "Křest", "Marriage": "Sňatek", "Death": "Úmrtí", "Burial": "Pohřeb",
+           "Residence": "Bydliště", "Occupation": "Povolání", "Census": "Sčítání lidu", "Immigration": "Přistěhování",
+           "Emigration": "Vystěhování", "Naturalization": "Naturalizace", "Military Service": "Vojenská služba", "Family": "Rodina",
+           "Will": "Závěť", "Probate": "Pozůstalost", "Property": "Majetek", "Confirmation": "Biřmování"}
+
+
+def reading_view(site: "Site", a: dict) -> dict | None:
+    """A reading (content/artifacts/<id>.json) as its page draws it: the outlines as percentages of the image, each
+    with the line or fact it leads to; the lines with their old words marked; the facts with the people they name.
+    The outlines are drawn only on an image the page shows, and not on one that changed since they were made."""
+    sc = a.get("sidecar")
+    if not sc:
+        return None
+    rid = lambda name: sitedata.slug(str(name))                    # noqa: E731
+    boxes = bool(a.get("image")) and not a.get("stale") and bool(sc["regions"])
+    in_lines = {ln.get("r") for ln in sc["lines"] if ln.get("r")}
+    cert_of = {ln.get("r"): ln.get("certainty") for ln in sc["lines"] if ln.get("r") and ln.get("certainty")}
+    two = lambda obj: bool(str(obj.get("en") or "").strip()) and bool(str(obj.get("cs") or "").strip())   # noqa: E731
+    lang = sc["languages"][0] if len(sc["languages"]) == 1 else ""
+    lines, facts, regions, seen_l, seen_f = [], [], [], set(), set()
+    for ln in sc["lines"]:
+        r = ln.get("r")
+        first = bool(r) and r not in seen_l
+        seen_l.add(r)
+        lines.append({"r": rid(r) if r else "", "anchor": f"l-{rid(r)}" if first else "", "orig": (ln.get("orig") or "").strip(),
+                      "orig_html": gloss_html((ln.get("orig") or "").strip(), sc["glosses"]),
+                      "en": (ln.get("en") or "").strip(), "cs": (ln.get("cs") or "").strip(), "lang": ln.get("lang") or lang,
+                      "certainty": ln.get("certainty") or "certain", "both": two(ln)})
+    for ft in sc["facts"]:
+        r = ft.get("r")
+        first = bool(r) and r not in in_lines and r not in seen_f
+        seen_f.add(r)
+        person = site.people.get(ft.get("person")) if ft.get("person") else None
+        facts.append({"r": rid(r) if r else "", "anchor": f"f-{rid(r)}" if first else "", "type": ft.get("type") or "",
+                      "type_cs": FACT_CS.get(ft.get("type") or "", ""), "text": ft.get("text") or "", "cs": (ft.get("cs") or "").strip(),
+                      "person": person if person and person.get("status") == "full" and not person.get("minor") else None})
+    if boxes:
+        said = {ln.get("r"): (ln.get("orig") or ln.get("en") or "") for ln in reversed(sc["lines"]) if ln.get("r")}
+        for r in sc["regions"]:
+            x, y, w, h = r["box"]
+            name = r["r"]
+            if name not in in_lines and name not in seen_f:
+                continue                                           # an outline with nothing to say is not drawn
+            regions.append({"id": rid(name), "target": ("l-" if name in in_lines else "f-") + rid(name),
+                            "style": f"left:{x * 100:.2f}%;top:{y * 100:.2f}%;width:{w * 100:.2f}%;height:{h * 100:.2f}%",
+                            "certainty": r.get("certainty") or cert_of.get(name) or "certain",
+                            "label": (said.get(name) or next((f["text"] for f in sc["facts"] if f.get("r") == name), ""))[:120]})
+    return {"lines": lines, "facts": facts, "regions": regions, "boxes": bool(regions)}
 
 
 # ----------------------------------------------------------------------------- #
@@ -1083,6 +1164,15 @@ def main(argv=None) -> int:
             line_sides.append({**sd, "lines": ls})
     write("lines/index.html", "lines.html", sides=line_sides, title="The family lines", nav="lines")
 
+    # the family archive: one artifact per record, with the readings in content/artifacts/ (site/artifacts.py)
+    plines = person_lines(site, lines)
+    archive = artifacts.collect(site, args.content, args.media, plines, sitedata.country_of, site.warnings.append,
+                                country_text=sitedata.country_in)
+    for a in archive["list"]:
+        for r in a["facts"]:
+            r["label"] = EVENT_LABEL.get(r["event"]["type"], r["event"]["type"])
+    env.globals["LANGS"] = artifacts.LANGS
+
     # stories — hand-maintained pages; the nightly export never writes content/stories/
     stories = load_stories(args.content)
     if stories and site.names_child("stories/stories.json"):
@@ -1139,6 +1229,7 @@ def main(argv=None) -> int:
               notes=[site.notes[n] for n in p.get("notes", []) if n in site.notes],
               media=[site.media[m["ref"]] for m in p.get("media", []) if m["ref"] in site.media],
               name_citations=site.ladder(p.get("name", {}).get("citations", [])),
+              docs=[archive["by_id"][i] for i in archive["of_person"].get(p["id"], [])] if p["status"] == "full" else [],
               evidence=site.ladder(p.get("citations", [])) if p["status"] == "full" else [], nav="people")
 
     # families
@@ -1181,6 +1272,7 @@ def main(argv=None) -> int:
         write(f"citation/{c['id']}/index.html", "citation.html", c=c, src=src, used=used, row=row,
               media=[site.media[m["ref"]] for m in c.get("media", []) if m["ref"] in site.media],
               notes=[site.notes[n] for n in c.get("notes", []) if n in site.notes and not site.notes[n].get("caveat")],
+              artifact=archive["by_id"].get(archive["of_citation"].get(c["id"], "")),
               title=(src["title"] if src else "Citation") + (f" — {c['page']}" if c.get("page") else ""), nav="sources")
 
     # sources
@@ -1222,6 +1314,39 @@ def main(argv=None) -> int:
           towns=sum(len(c["towns"]) for c in groups), title="Places", nav="places")
     src_rows = [{"source": s, "n": len(s.get("citations", []))} for s in sources_sorted]
     write("sources/index.html", "sources.html", rows=src_rows, title="Sources", nav="sources")
+
+    # the archive: the gallery, a page for every record, and the old address of a record that has two ids
+    arts = archive["list"]
+    count = lambda rows: collections.Counter(x for x in rows if x)          # noqa: E731
+    by_kind, by_line = count(a["kind"] for a in arts), count(a["line"] for a in arts)
+    by_cent, by_country = count(a["century"] for a in arts), count(a["country"] for a in arts)
+    by_lang = count(g for a in arts for g in a["languages"])
+    art_n = {"all": len(arts), "read": sum(1 for a in arts if "x" in a["flags"]), "translated": sum(1 for a in arts if "t" in a["flags"]),
+             "images": sum(1 for a in arts if a["image"]), "login": sum(1 for a in arts if a["media"] and not a["image"]),
+             "people": len(archive["of_person"])}
+    art_f = {
+        "lines": [(l["slug"], LINE_SHORT.get(l["slug"]) or l["title"], l["color"], by_line[l["slug"]]) for l in cfg.get("lines", []) if by_line[l["slug"]]],
+        "kinds": [(k, label, by_kind[k]) for k, label in artifacts.KINDS.items() if by_kind[k]],
+        "centuries": sorted(by_cent.items()),
+        "countries": [(sitedata.slug(c), c, n) for c, n in by_country.most_common()],
+        "langs": [(g, artifacts.LANGS.get(g, g), by_lang[g]) for g in list(artifacts.LANGS) + sorted(set(by_lang) - set(artifacts.LANGS)) if by_lang[g]],
+    }
+    if arts:
+        write("artifacts/index.html", "artifacts.html", arts=arts, n=art_n, f=art_f, title="The family archive", nav="artifacts")
+        for a in arts:
+            write(f"artifact/{a['id']}/index.html", "artifact.html", a=a, view=reading_view(site, a), total=len(arts),
+                  title=a["title"] + (f" · {a['year']}" if a["year"] else ""), nav="artifacts")
+        for other, aid in archive["alias"].items():
+            if other not in archive["by_id"]:
+                write(f"artifact/{other}/index.html", "redirect.html", target=f"/artifact/{aid}/", title=archive["by_id"][aid]["title"], noindex=True)
+        files = os.path.join(args.content, "artifacts", "files")
+        if os.path.isdir(files):
+            shutil.copytree(files, os.path.join(out, "artifacts", "files"), dirs_exist_ok=True)
+    # the timeline: every dated event of the people shown in full, the stories that carry a year, the world's events
+    tl = timeline.collect(site, lines, stories, args.content, plines, EVENT_LABEL, LINE_SHORT, site.warnings.append,
+                          names_living=lambda text: artifacts.names_living(text, archive["living"]))
+    if tl["events"]:
+        write("timeline/index.html", "timeline.html", tl=tl, title="Timeline", nav="timeline")
 
     # research board (content/research/board.json) — hand-maintained; living-name check as for the stories
     board_path = os.path.join(args.content, "research", "board.json")
@@ -1409,11 +1534,12 @@ def main(argv=None) -> int:
     write("search/index.html", "search.html", title="Search", nav="search", noindex=True)
     write("cs/index.html", "cs.html", title="Vítejte", nav="cs", stories=stories)
     days = sitedata.days_index(site)
-    search = sitedata.search_index(site, lines, stories, cards, groups)
+    search = sitedata.search_index(site, lines, stories, cards, groups, docs=arts)
     write("index.html", "home.html", sides=sides, lines=lines, stats=stats, rs=rs, recent=recent,
           stories=stories, asks=asks[:3], body=content("home.md"), title=None, nav="home",
           tree_people=len(tree["P"]) if tree["root"] else 0, map_people=on_map, map_places=len(lives["places"]),
-          health=health, crossings=len(nums["crossings"]), has_days=bool(days), strip=strip)
+          health=health, crossings=len(nums["crossings"]), has_days=bool(days), strip=strip,
+          art_n=art_n, tl=tl)
     write("404.html", "404.html", title="Not found")
 
     # static, data, media, CNAME
@@ -1429,10 +1555,13 @@ def main(argv=None) -> int:
         json.dump(search, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(out, "data", "days.json"), "w", encoding="utf-8") as f:
         json.dump(days, f, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(out, "data", "artifacts.json"), "w", encoding="utf-8") as f:
+        json.dump(artifacts.index_rows(arts, lines), f, ensure_ascii=False, separators=(",", ":"))
     # for search engines: the pages worth finding. The living have a name-only page each, marked noindex and left
     # out here; so are the citation pages, which are reached from the facts they support.
     urls = ["/", "/lines/", "/tree/", "/map/", "/stories/", "/numbers/", "/people/", "/places/", "/sources/", "/records/",
             "/research/", "/research/health/", "/about/", "/cs/"]
+    urls += (["/timeline/"] if tl["events"] else []) + (["/artifacts/"] + [f"/artifact/{a['id']}/" for a in arts] if arts else [])
     urls += [f"/line/{ln['slug']}/" for ln in lines]
     urls += [f"/stories/{sec['id']}/" for sec in (stories or {}).get("sections", [])] if stories else []
     urls += [f"/research/{it['id']}/" for it in cards]

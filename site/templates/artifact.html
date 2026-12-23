@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% from "_macros.html" import plink, placelink, ladder, notecard %}
+{% block description %}{{ a.title }}{% if a.year %}, {{ a.year }}{% endif %}: what the record says, who it names and how far it can be trusted.{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ asset('archive.css') }}">{% endblock %}
+{% block body %}
+{% set sc = a.sidecar %}
+<article class="artifact c-{{ a.color }}{% if a.image %} has-img{% endif %}" id="artifact" data-id="{{ a.id }}">
+  <header class="phead">
+    <p class="eyebrow"><a href="/artifacts/" data-cs="Archiv">Artifacts</a> · {{ a.id }} · {{ a.kind_label }}{% if a.languages %} · {% for g in a.languages %}{{ LANGS.get(g, g) }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+    <h1>{{ a.title|typo }}</h1>
+    <p class="span">{% if a.date and a.date.text %}<b>{{ a.date.text }}</b>{% elif a.year %}<b>{{ a.year }}</b>{% else %}<b class="muted">undated</b>{% endif %}{% if a.place %} · {{ placelink(a.place) }}{% endif %}{% if a.people %} · {% for q in a.people[:3] %}{{ plink(q, false) }}{% if not loop.last %}, {% endif %}{% endfor %}{% if a.people|length > 3 %} <a class="muted" href="#people">and {{ a.people|length - 3 }} more</a>{% endif %}{% endif %}</p>
+    <nav class="ar-nav" aria-label="Through the archive">
+      {% if a.prev %}<a class="pv" rel="prev" href="/artifact/{{ a.prev.id }}/" title="{{ a.prev.title }}"><span aria-hidden="true">←</span> <span data-cs="Předchozí">Earlier</span></a>{% else %}<span class="pv off"></span>{% endif %}
+      <span class="pos"><b>{{ a.n }}</b> / {{ total }}</span>
+      {% if a.next %}<a class="nx" rel="next" href="/artifact/{{ a.next.id }}/" title="{{ a.next.title }}"><span data-cs="Další">Later</span> <span aria-hidden="true">→</span></a>{% else %}<span class="nx off"></span>{% endif %}
+      <button type="button" class="ar-copy" id="ar-copy" hidden data-cs="Kopírovat odkaz">Copy link</button>
+    </nav>
+  </header>
+
+  <div class="ar-wrap">
+    <div class="ar-left">
+      {% if a.image %}
+      <div class="ar-stage" id="ar-stage" tabindex="0" aria-label="The record. {% if view and view.regions %}Each outlined part is a line of the reading beside it.{% endif %}">
+        <div class="ar-canvas" id="ar-canvas"{% if a.image.w %} style="aspect-ratio: {{ a.image.w }} / {{ a.image.h }}"{% endif %}>
+          <img src="{{ a.image.src }}" alt="{{ a.title }}"{% if a.image.w %} width="{{ a.image.w }}" height="{{ a.image.h }}"{% endif %}>
+          {% if view %}{% for r in view.regions %}<a class="ar-box cert-{{ r.certainty }}" id="b-{{ r.id }}" href="#{{ r.target }}" data-r="{{ r.id }}" style="{{ r.style }}"><span class="vh">{{ r.label }}</span></a>{% endfor %}{% endif %}
+        </div>
+      </div>
+      <p class="ar-tools"><span class="ar-zoom" id="ar-zoom" hidden><button type="button" data-zoom="out" aria-label="Smaller">−</button><button type="button" data-zoom="fit" data-cs="Celý">Fit</button><button type="button" data-zoom="in" aria-label="Larger">+</button></span>
+        <a href="{{ a.image.src }}" data-cs="Otevřít obrázek">Open the image</a>{% if view and view.regions %} <span class="muted">· <span data-cs="Rámeček vede k řádku čtení.">an outline leads to its line</span></span>{% endif %}</p>
+      {% if a.image.credit %}<p class="ar-credit muted small">{{ a.image.credit|typo }}</p>{% endif %}
+      {% elif a.media %}
+      <div class="ar-none login">
+        <span class="lock" aria-hidden="true"></span>
+        <p><b data-cs="Obrázek je na rodinné straně webu.">The image is on the family side of the site.</b></p>
+        <p class="muted" data-cs="Skeny z Ancestry, FamilySearch a novinových archivů zůstávají za rodinným přihlášením podle jejich podmínek. To, co jsme z nich přečetli, je naše a je zde.">Scans from Ancestry, FamilySearch and newspaper archives stay behind the family login under their terms of use. What we read from them is ours, and is here.</p>
+        <p><a href="{{ a.private_url }}" rel="noopener"><span data-cs="Otevřít s rodinným přihlášením">Open it with the family login</span></a></p>
+      </div>
+      {% else %}
+      <div class="ar-none text">
+        <p><b data-cs="Tento záznam máme jako přepis, bez obrázku.">We hold this record as a transcription, with no image.</b></p>
+        <p class="muted" data-cs="Odkaz na pramen je níže u dokladů.">Where it was read is given with the evidence below.</p>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="ar-read" id="reading">
+      {% if sc and (sc.lines or sc.facts or sc.summary) %}
+      {% if a.stale %}<p class="ar-stale"><b>The image changed after this reading was made.</b> The words below may refer to an earlier image, so the outlines are not drawn until the reading is renewed.</p>{% endif %}
+      {% if 'en' in sc.translated %}<input class="vh" type="radio" name="tr" id="tr-en" checked>{% endif %}
+      {% if 'cs' in sc.translated %}<input class="vh" type="radio" name="tr" id="tr-cs"{% if 'en' not in sc.translated %} checked{% endif %}>{% endif %}
+      {% if sc.translated %}<input class="vh" type="radio" name="tr" id="tr-orig">
+      <div class="ar-tabs" role="group" aria-label="Translation">
+        {% if 'en' in sc.translated %}<label for="tr-en">English</label>{% endif %}{% if 'cs' in sc.translated %}<label for="tr-cs" lang="cs">Česky</label>{% endif %}<label for="tr-orig" data-cs="Jen originál">Original only</label>
+      </div>{% endif %}
+
+      {% if sc.summary %}
+      <div class="ar-sum">
+        {% set both = sc.summary.en and sc.summary.cs %}
+        {% if sc.summary.en %}<p class="{{ 't-en' if both else 't-any' }}">{{ sc.summary.en|typo }}</p>{% endif %}
+        {% if sc.summary.cs %}<p class="{{ 't-cs' if both else 't-any' }}" lang="cs">{{ sc.summary.cs }}</p>{% endif %}
+      </div>
+      {% endif %}
+
+      {% if view.facts %}
+      <h2 data-cs="Co záznam říká">What the record says</h2>
+      <ul class="ar-facts">
+        {% for ft in view.facts %}
+        <li{% if ft.anchor %} id="{{ ft.anchor }}"{% endif %}{% if ft.r %} data-r="{{ ft.r }}"{% endif %}>
+          {% if ft.type %}<b{% if ft.type_cs %} data-cs="{{ ft.type_cs }}"{% endif %}>{{ ft.type }}</b> {% endif %}{% if ft.cs %}<span class="t-en">{{ ft.text|typo }}</span><span class="t-cs" lang="cs">{{ ft.cs }}</span>{% else %}{{ ft.text|typo }}{% endif %}{% if ft.person %} — {{ plink(ft.person, false) }}{% endif %}
+          {% if ft.r and view.boxes %} <a class="ar-see" href="#b-{{ ft.r }}" data-cs="na obrázku">on the image</a>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
+      {% if view.lines %}
+      <h2 data-cs="Přepis, řádek po řádku">The reading, line by line</h2>
+      <ol class="ar-lines">
+        {% for ln in view.lines %}
+        <li class="cert-{{ ln.certainty }}"{% if ln.anchor %} id="{{ ln.anchor }}"{% endif %}{% if ln.r %} data-r="{{ ln.r }}"{% endif %}>
+          {% if ln.orig %}<p class="lo"{% if ln.lang %} lang="{{ ln.lang }}"{% endif %}>{{ ln.orig_html }}</p>{% endif %}
+          {% if ln.en %}<p class="lt {{ 't-en' if ln.both else 't-any' }}">{{ ln.en|typo }}</p>{% endif %}
+          {% if ln.cs %}<p class="lt {{ 't-cs' if ln.both else 't-any' }}" lang="cs">{{ ln.cs }}</p>{% endif %}
+          <p class="lm">{% if ln.certainty != 'certain' %}<span class="cert">{{ {'probable': 'probable reading', 'unclear': 'unclear'}[ln.certainty] }}</span>{% endif %}{% if ln.r and view.boxes %}<a class="ar-see" href="#b-{{ ln.r }}" data-cs="na obrázku">on the image</a>{% endif %}</p>
+        </li>
+        {% endfor %}
+      </ol>
+      <p class="ar-key muted small"><span class="k certain"></span> <span data-cs="jisté">certain</span> <span class="k probable"></span> <span data-cs="pravděpodobné">probable</span> <span class="k unclear"></span> <span data-cs="nejasné">unclear</span> · <span data-cs="[?] nečitelný znak, (?) nejisté čtení">[?] a character that cannot be read, (?) an uncertain reading</span></p>
+      {% endif %}
+
+      {% if sc.glosses %}
+      <h2 data-cs="Stará slova">Old words</h2>
+      <dl class="ar-gloss">
+        {% for g in sc.glosses %}<div><dt>{{ g.term }}</dt><dd>{% if g.en %}<span class="{{ 't-en' if g.cs else 't-any' }}">{{ g.en }}</span>{% endif %}{% if g.cs %}<span class="{{ 't-cs' if g.en else 't-any' }}" lang="cs">{{ g.cs }}</span>{% endif %}</dd></div>{% endfor %}
+      </dl>
+      {% endif %}
+
+      <p class="ar-by">
+        {% for b in sc.by %}<span><span data-cs="Četl(a)">Read by</span> {{ b.who|capitalize }}{% if b.date %}, {{ b.date }}{% endif %}{% if b.did %} <span class="muted">({{ b.did }})</span>{% endif %}.</span> {% endfor %}
+        {% if sc.checked_by %}{% for b in sc.checked_by %}<span class="ok"><span data-cs="Zkontroloval(a)">Checked by</span> {{ b.who|capitalize }}{% if b.date %}, {{ b.date }}{% endif %}.</span> {% endfor %}
+        {% else %}<span class="unchecked" data-cs="Čtení a překlad ještě nezkontroloval druhý čtenář.">No second reader has checked this reading or its translation yet.</span>{% endif %}
+      </p>
+      {% else %}
+        {% if a.notes %}
+        <h2>What was read from it</h2>
+        {% for n in a.notes %}{{ notecard(n) }}{% endfor %}
+        <p class="muted small">This is the transcription as the citation carries it. Nobody has read this record line by line yet: no translation, and no outlines on the image.</p>
+        {% else %}
+        <h2>Not read yet</h2>
+        <p class="muted">Nobody has transcribed this record yet. What it is cited for is listed below.</p>
+        {% endif %}
+      {% endif %}
+    </div>
+  </div>
+
+  <section class="ar-sec" id="evidence">
+    <h2 data-cs="Váha dokladu">Weight of the evidence</h2>
+    {% if a.ladder %}
+    <p class="muted small">{{ a.ladder|length }} citation{{ 's' if a.ladder|length != 1 }} {{ 'are' if a.ladder|length != 1 else 'is' }} drawn from this record. Each has its own tier, confidence and review state; open one for its reasoning.</p>
+    {{ ladder(a.ladder) }}
+    {% else %}<p class="muted" data-cs="Zatím nedokládá žádný zveřejněný údaj.">Not cited for a published fact yet.</p>{% endif %}
+    {% if a.source %}<p class="small">Source: <a href="/source/{{ a.source.id }}/">{{ a.source.title|typo }}</a></p>{% endif %}
+  </section>
+
+  {% if a.people %}
+  <section class="ar-sec" id="people">
+    <h2 data-cs="Lidé v záznamu">People in this record</h2>
+    <ul class="plist cols">{% for q in a.people %}<li>{{ plink(q) }}{% if a.roles and a.roles.get(q.id) %} <span class="rel">{{ a.roles[q.id] }}</span>{% endif %}</li>{% endfor %}</ul>
+  </section>
+  {% endif %}
+
+  {% if a.facts %}
+  <section class="ar-sec" id="supports">
+    <h2 data-cs="Co dokládá">What it is cited for</h2>
+    <ul class="uselist">
+      {% for u in a.facts %}<li><b>{{ u.label }}</b>{% if u.event.date and u.event.date.text %} · {{ u.event.date.text }}{% endif %}{% if u.event.place %} · {{ placelink(site.place(u.event.place), true) }}{% endif %} — {% for q in u.people %}{{ plink(q, false) }}{% if not loop.last %}, {% endif %}{% endfor %}</li>{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  <footer class="pfoot"><p>{% if a.media or a.citations %}Research database: {% for m in a.media %}<a href="{{ cfg.private_site }}/media/{{ m.id }}" rel="noopener">{{ m.id }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if a.media and a.citations %} · {% endif %}{% for cid in a.citations[:6] %}<a href="{{ cfg.private_site }}/citation/{{ cid }}" rel="noopener">{{ cid }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if a.citations|length > 6 %} and {{ a.citations|length - 6 }} more{% endif %} (family login){% if sc %} · {% endif %}{% endif %}{% if sc %}{{ 'Reading' if not (a.media or a.citations) else 'reading' }}: <code>content/artifacts/{{ sc.id }}.json</code>{% endif %}</p></footer>
+</article>
+<script src="{{ asset('archive.js') }}" defer></script>
+{% endblock %}

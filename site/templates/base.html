@@ -26,7 +26,7 @@
 <header class="top">
   <a class="brand" href="/"{% if current == 'home' %} aria-current="page"{% endif %}><span class="wm">Kone<i>č</i>ný → Konecny</span></a>
   <nav class="nav" aria-label="Site">
-    {% for key, href, label in [('lines', '/lines/', 'Lines'), ('tree', '/tree/', 'Tree'), ('map', '/map/', 'Map'), ('stories', '/stories/', 'Stories'), ('people', '/people/', 'People'), ('records', '/records/', 'Records'), ('research', '/research/', 'Research'), ('about', '/about/', 'About')] %}
+    {% for key, href, label in [('lines', '/lines/', 'Lines'), ('tree', '/tree/', 'Tree'), ('map', '/map/', 'Map'), ('timeline', '/timeline/', 'Timeline'), ('artifacts', '/artifacts/', 'Artifacts'), ('stories', '/stories/', 'Stories'), ('people', '/people/', 'People'), ('records', '/records/', 'Records'), ('research', '/research/', 'Research'), ('about', '/about/', 'About')] %}
     <a href="{{ href }}"{% if navkey == key %} aria-current="page"{% endif %}>{{ label }}</a>
     {% endfor %}
   </nav>
@@ -35,7 +35,8 @@
       <a class="gs-open" href="/search/" aria-label="Search the site" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.8 12.8 17.5 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
       <form class="gs-form" action="/search/" method="get" role="search">
         <label class="vh" for="gs-q">Search the site</label>
-        <input id="gs-q" name="q" type="search" placeholder="Search names, places, stories" autocomplete="off" spellcheck="false" aria-controls="gs-results" aria-autocomplete="list">
+        <input id="gs-q" name="q" type="search" placeholder="Search names, places, records" autocomplete="off" spellcheck="false" aria-controls="gs-results" aria-autocomplete="list">
+        <kbd class="gs-kbd" id="gs-kbd" hidden>⌘K</kbd>
         <ul class="gs-results" id="gs-results" hidden></ul>
       </form>
     </div>
@@ -53,6 +54,8 @@
     <div><p class="eyebrow">Explore</p>
       <a href="/tree/">The family tree</a>
       <a href="/map/">Map and lifelines</a>
+      <a href="/timeline/">Timeline</a>
+      <a href="/artifacts/">The family archive</a>
       <a href="/stories/">Family stories</a>
       <a href="/numbers/">By the numbers</a></div>
     <div><p class="eyebrow">The lines</p>

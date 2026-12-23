@@ -1,8 +1,12 @@
 /* family.konecny.net — search
    One small index (/data/search.json, written by the build) holds everyone's name as the site shows it, every town,
-   every source title, and the stories, lines and research questions. It is fetched the first time a search box is
-   used and searched in the browser: nothing typed here is sent anywhere. The living are in it by name only, as on
-   the rest of the site; children under 18 are not in it. */
+   every source title, every record in the archive, and the stories, lines and research questions. It is fetched the
+   first time a search box is used and searched in the browser: nothing typed here is sent anywhere. The living are
+   in it by name only, as on the rest of the site; children under 18 are not in it.
+
+   The box in the header is also the way around the site from the keyboard: ⌘K or Ctrl K opens it from any page (the
+   tree and the map included), "/" as before. A first character narrows it: @ people, # places, ! records,
+   ? stories, lines and research, > places to go. Arrows move, Enter opens, ⌘ or Ctrl with Enter opens a new tab. */
 (function () {
   'use strict';
   var DATA = null, loading = null;
@@ -16,9 +20,39 @@
     d.places.forEach(function (p) { p.k = norm(p[1] + ' ' + p[2]); p.n = norm(p[1]); });
     d.sources.forEach(function (s) { s.k = norm(s[1]); s.n = s.k; });
     d.pages.forEach(function (s) { s.k = norm(s[1]); s.n = s.k; });
+    d.docs = d.docs || [];
+    d.docs.forEach(function (s) { s.k = norm(s[1] + ' ' + s[4] + ' ' + s[2] + ' ' + s[3] + ' ' + (s[6] || '')); s.n = norm(s[1]); });
+    d.go = GO.map(function (g) { var r = [g[0], g[1], g[2], g[3]]; r.k = norm(g[0] + ' ' + (g[4] || '')); r.n = norm(g[0]); return r; });
     DATA = d;
     return d;
   }
+  /* places to go, for ">": [label, what it is, address, or the name of something to do, more words to find it by] */
+  var GO = [
+    ['The family tree', 'tree', '/tree/', '', 'ancestors descendants fan chart long view'],
+    ['How are we related?', 'tree', '/tree/', '', 'relationship cousin kin this is me'],
+    ['Map: where the family was', 'map', '/map/', '', 'places year slider play'],
+    ['Lifelines: every life on one scale', 'map', '/map/#lives-1900', '', 'lifespan'],
+    ['Timeline: the family, year by year', 'timeline', '/timeline/', '', 'events decades chronology'],
+    ['Timeline: the stories only', 'timeline', '/timeline/?show=stories', '', ''],
+    ['The family archive: every record', 'records', '/artifacts/', '', 'artifacts documents gallery images scans'],
+    ['Records from Bohemia and Moravia', 'records', '/artifacts/?where=bohemia-and-moravia', '', 'czech parish register matriky'],
+    ['Records with a transcription', 'records', '/artifacts/?with=x', '', 'transcribed read'],
+    ['Family stories', 'stories', '/stories/', '', 'military ships villages work cousins'],
+    ['Can you help? Open questions', 'research', '/research/#help', '', 'ask brick wall'],
+    ['Checks on the data', 'research', '/research/health/', '', 'flagged findings'],
+    ['By the numbers', 'numbers', '/numbers/', '', 'crossings longest lives statistics'],
+    ['Everyone, A to Z', 'people', '/people/', '', 'index list names'],
+    ['How this site works', 'about', '/about/', '', 'tiers review privacy living'],
+    ['Česky: vítejte', 'česky', '/cs/', '', 'czech cesky'],
+    ['Light theme', 'this device', '', 'light', 'day bright'],
+    ['Dark theme', 'this device', '', 'dark', 'night'],
+    ['Print this page', 'this device', '', 'print', 'paper pdf']
+  ];
+  var DO = {
+    light: function () { var b = document.querySelector('[data-theme-set="light"]'); if (b) b.click(); },
+    dark: function () { var b = document.querySelector('[data-theme-set="dark"]'); if (b) b.click(); },
+    print: function () { window.print(); }
+  };
   function load(src) {
     if (DATA) return Promise.resolve(DATA);
     if (!loading) loading = fetch(src, { credentials: 'omit' }).then(function (r) { return r.json(); }).then(prep);
@@ -45,11 +79,20 @@
     out.sort(function (a, b) { return b[0] - a[0] || a[1] - b[1]; });
     return { total: out.length, rows: out.slice(0, limit).map(function (x) { return list[x[1]]; }) };
   }
+  var SCOPE = { '@': 'people', '#': 'places', '!': 'docs', '?': 'pages', '>': 'go' };
+  /* lim: how many of each to show, in the order people, places, pages, sources, records, places to go.
+     A first character that names one kind (@ # ! ? >) searches that kind alone, and shows more of it. */
   function find(q, lim) {
-    var words = norm(q).split(/[\s,]+/).filter(Boolean);
-    if (!words.length || !DATA) return null;
-    return { people: pick(DATA.people, words, lim[0]), places: pick(DATA.places, words, lim[1]),
-             pages: pick(DATA.pages, words, lim[2]), sources: pick(DATA.sources, words, lim[3]) };
+    var only = SCOPE[q.charAt(0)] || '';
+    var words = norm(only ? q.slice(1) : q).split(/[\s,]+/).filter(Boolean);
+    if (!DATA || (!words.length && only !== 'go')) return null;
+    var keys = ['people', 'places', 'pages', 'sources', 'docs', 'go'], out = { only: only };
+    keys.forEach(function (k, i) {
+      if (only && k !== only) { out[k] = { total: 0, rows: [] }; return; }
+      if (!words.length) { out[k] = { total: DATA[k].length, rows: DATA[k].slice(0, 40) }; return; }     /* ">" alone lists them all */
+      out[k] = pick(DATA[k], words, only ? Math.max(lim[i] || 0, 12) : (lim[i] || 0));
+    });
+    return out;
   }
 
   function personRow(p) {
@@ -59,7 +102,22 @@
   function placeRow(p) { return { href: '/places/#t-' + p[0], label: p[1], meta: (p[2] ? p[2] + ' · ' : '') + p[3] + (p[3] === 1 ? ' event' : ' events') }; }
   function pageRow(p) { return { href: p[0], label: p[1], meta: KIND[p[2]] || '' }; }
   function sourceRow(s) { return { href: '/source/' + s[0] + '/', label: s[1].length > 90 ? s[1].slice(0, 88) + '…' : s[1], meta: s[2] + (s[2] === 1 ? ' citation' : ' citations') }; }
-  var GROUPS = [['people', 'People', personRow], ['places', 'Places', placeRow], ['pages', 'Stories, lines and research', pageRow], ['sources', 'Sources', sourceRow]];
+  function docRow(d) {
+    var seen = d[5].indexOf('t') !== -1 ? 'translated' : d[5].indexOf('x') !== -1 ? 'transcribed' : '';
+    /* many records share a title (thirty draft cards): the year and the first person named tell them apart */
+    return { href: '/artifact/' + d[0] + '/', label: d[1].length > 74 ? d[1].slice(0, 72) + '…' : d[1], two: true,
+             meta: [d[2], d[4] ? d[4].split(', ')[0] : '', d[6], d[3].toLowerCase(), seen].filter(Boolean).join(' · ') };
+  }
+  function goRow(g) { return { href: g[2] || '#', label: g[0], meta: g[1], act: g[3] || '' }; }
+  var GROUPS = [['people', 'People', personRow], ['places', 'Places', placeRow], ['docs', 'Records in the archive', docRow],
+                ['pages', 'Stories, lines and research', pageRow], ['sources', 'Sources', sourceRow], ['go', 'Go to', goRow]];
+  var HINT = '<li class="ghint" role="presentation">Type a name, a town or a few words. Start with <kbd>@</kbd> for people, <kbd>#</kbd> places, <kbd>!</kbd> records, <kbd>?</kbd> stories and research, <kbd>&gt;</kbd> places to go.</li>';
+  function open(a, e) {                          /* a result: something to do here, or a page, in a new tab if asked */
+    var act = a.getAttribute('data-act');
+    if (act && DO[act]) { DO[act](); return true; }
+    if (e && (e.metaKey || e.ctrlKey)) { window.open(a.getAttribute('href'), '_blank', 'noopener'); return true; }
+    return false;
+  }
 
   /* ---- the dropdown under a search box ---- */
   function attach(form, input, list, src) {
@@ -73,10 +131,11 @@
       if (it[i]) it[i].scrollIntoView({ block: 'nearest' });
     }
     function close() { list.hidden = true; list.innerHTML = ''; sel = -1; input.setAttribute('aria-expanded', 'false'); }
+    function hint() { list.innerHTML = HINT; list.hidden = false; sel = -1; input.setAttribute('aria-expanded', 'true'); }
     function draw() {
-      var q = input.value.trim();
-      if (q.length < 2) { close(); return; }
-      var r = find(q, [6, 3, 3, 2]);
+      var q = input.value.trim(), scoped = !!SCOPE[q.charAt(0)];
+      if (q.length < 2 && q !== '>') { if (input._hint && DATA) hint(); else close(); return; }
+      var r = find(q, [6, 3, 3, 2, 4, 2]);
       if (!r) { close(); return; }
       var h = '', any = 0;
       GROUPS.forEach(function (g) {
@@ -86,16 +145,18 @@
         h += '<li class="gh" role="presentation">' + g[1] + (part.total > part.rows.length ? ' · ' + part.total : '') + '</li>';
         part.rows.forEach(function (row) {
           var x = g[2](row);
-          h += '<li role="option" aria-selected="false"><a href="' + esc(x.href) + '"' + (x.style ? ' style="' + x.style + '"' : '') + '><span>' + esc(x.label) + '</span>' + (x.meta ? '<small>' + esc(x.meta) + '</small>' : '') + '</a></li>';
+          h += '<li role="option" aria-selected="false"><a href="' + esc(x.href) + '"' + (x.two ? ' class="two"' : '') + (x.act ? ' data-act="' + esc(x.act) + '"' : '') + (x.style ? ' style="' + x.style + '"' : '') + '><span>' + esc(x.label) + '</span>' + (x.meta ? '<small>' + esc(x.meta) + '</small>' : '') + '</a></li>';
         });
       });
       if (!any) h = '<li class="gnone" role="presentation">Nothing matches “' + esc(q) + '”. The living are listed by name only, and children under 18 are not listed.</li>';
-      else h += '<li class="gall" role="option" aria-selected="false"><a href="/search/?q=' + encodeURIComponent(q) + '"><span>All ' + any + ' results</span><small>Enter</small></a></li>';
+      else if (!scoped) h += '<li class="gall" role="option" aria-selected="false"><a href="/search/?q=' + encodeURIComponent(q) + '"><span>All ' + any + ' results</span><small>Enter</small></a></li>';
       list.innerHTML = h;
       list.hidden = false;
       sel = -1;
       input.setAttribute('aria-expanded', 'true');
+      if (scoped && any) mark(0);
     }
+    input._draw = function () { load(src).then(draw).catch(function () {}); };
     input.setAttribute('role', 'combobox');
     input.setAttribute('aria-expanded', 'false');
     input.addEventListener('focus', function () { load(src).then(function () { if (input.value.trim().length > 1) draw(); }).catch(function () {}); });
@@ -107,10 +168,18 @@
       var it = items();
       if (e.key === 'ArrowDown' && it.length) { e.preventDefault(); mark(sel + 1 >= it.length ? 0 : sel + 1); }
       else if (e.key === 'ArrowUp' && it.length) { e.preventDefault(); mark(sel <= 0 ? it.length - 1 : sel - 1); }
-      else if (e.key === 'Enter' && sel >= 0 && it[sel]) { e.preventDefault(); location.href = it[sel].querySelector('a').getAttribute('href'); }
-      else if (e.key === 'Escape') { if (!list.hidden) { e.preventDefault(); close(); } else input.blur(); }
+      else if (e.key === 'Enter' && sel >= 0 && it[sel]) {
+        e.preventDefault();
+        var a = it[sel].querySelector('a');
+        if (open(a, e)) close(); else location.href = a.getAttribute('href');
+      }
+      else if (e.key === 'Escape') { input._hint = false; if (!list.hidden) { e.preventDefault(); close(); } else input.blur(); }
     });
-    document.addEventListener('click', function (e) { if (!form.contains(e.target)) close(); });
+    list.addEventListener('click', function (e) {          /* something to do here (the theme, print) is not a page to go to */
+      var a = e.target.closest && e.target.closest('a[data-act]');
+      if (a && open(a)) { e.preventDefault(); close(); }
+    });
+    document.addEventListener('click', function (e) { if (!form.contains(e.target)) { input._hint = false; close(); } });
   }
 
   var gs = document.getElementById('gs');
@@ -126,13 +195,25 @@
         if (open) ginput.focus();
       });
     }
-    document.addEventListener('keydown', function (e) {        /* "/" goes to the search box, as on most sites */
+    var toBox = function (withHint) {
+      if (opener && getComputedStyle(opener).display !== 'none' && !gs.classList.contains('open')) opener.click(); else ginput.focus();
+      if (withHint) { ginput._hint = true; ginput.select(); ginput._draw(); }
+    };
+    document.addEventListener('keydown', function (e) {
       var t = e.target, tag = t && t.tagName;
+      /* ⌘K or Ctrl K: the search box, from anywhere, the tree and the map included, and from inside another box */
+      if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey) { e.preventDefault(); toBox(true); return; }
+      /* "/" goes to the search box, as on most sites */
       if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
       if (document.querySelector('.tx')) return;                 /* the tree and the map have their own keys */
       e.preventDefault();
-      if (opener && getComputedStyle(opener).display !== 'none' && !gs.classList.contains('open')) opener.click(); else ginput.focus();
+      toBox(false);
     });
+    var kbd = document.getElementById('gs-kbd');             /* the hint in the box, where there is a keyboard to press it on */
+    if (kbd && window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      kbd.textContent = /Mac|iPhone|iPad/.test(navigator.platform || '') ? '⌘K' : 'Ctrl K';
+      kbd.hidden = false;
+    }
   }
   var home = document.querySelector('form[data-gs]');
   if (home) attach(home, home.querySelector('input[type="search"]'), home.querySelector('.gs-results'), home.getAttribute('data-src'));
@@ -144,7 +225,7 @@
     var show = function () {
       var q = pin.value.trim();
       if (q.length < 2) { out.innerHTML = q ? '<p class="muted">Type at least two letters.</p>' : ''; return; }
-      var r = find(q, [80, 40, 40, 40]);
+      var r = find(q, [80, 40, 40, 40, 80, 10]);
       if (!r) return;
       var h = '', any = 0;
       GROUPS.forEach(function (g) {
@@ -154,7 +235,7 @@
         h += '<section class="sp-group"><h2>' + g[1] + ' · ' + part.total + '</h2><ul class="sp-list">';
         part.rows.forEach(function (row) {
           var x = g[2](row);
-          h += '<li><a href="' + esc(x.href) + '"' + (x.style ? ' style="' + x.style + '"' : '') + '>' + esc(x.label) + '</a>' + (x.meta ? '<small>' + esc(x.meta) + '</small>' : '') + '</li>';
+          h += '<li' + (x.two ? ' class="two"' : '') + '><a href="' + esc(x.href) + '"' + (x.style ? ' style="' + x.style + '"' : '') + '>' + esc(x.label) + '</a>' + (x.meta ? '<small>' + esc(x.meta) + '</small>' : '') + '</li>';
         });
         h += '</ul>' + (part.total > part.rows.length ? '<p class="muted small">The first ' + part.rows.length + ' of ' + part.total + '. Add a word to narrow it.</p>' : '') + '</section>';
       });

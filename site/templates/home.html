@@ -46,6 +46,20 @@
     <span class="ds">Slide through four centuries and see where everyone was: Plymouth, the villages of Bohemia and Moravia, the crossings, Wisconsin.</span>
     <span class="dm">{{ map_people }} people · {{ map_places }} places</span>
   </a>{% endif %}
+  {% if tl and tl.events %}<a class="door c-neutral" href="/timeline/">
+    <span class="band" aria-hidden="true"></span>
+    <span class="dk">Follow the years</span>
+    <span class="dt">The timeline</span>
+    <span class="ds">Every dated event in the family, from {{ tl.first }} to {{ tl.last }}, on one scroll, with the stories and the world around them.</span>
+    <span class="dm">{{ tl.events }} events · {{ tl.cards }} stories</span>
+  </a>{% endif %}
+  {% if art_n and art_n.all %}<a class="door c-neutral" href="/artifacts/">
+    <span class="band" aria-hidden="true"></span>
+    <span class="dk">Open the records</span>
+    <span class="dt">The family archive</span>
+    <span class="ds">Every record the research holds: censuses, parish registers, ship lists, newspapers. What was read from each, who it names, how far it can be trusted.</span>
+    <span class="dm">{{ art_n.all }} records · {{ art_n.read }} transcribed{% if art_n.translated %} · {{ art_n.translated }} translated{% endif %}</span>
+  </a>{% endif %}
   {% if stories %}<a class="door c-neutral" href="/stories/">
     <span class="band" aria-hidden="true"></span>
     <span class="dk">Read</span>

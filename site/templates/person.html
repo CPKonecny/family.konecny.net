@@ -41,6 +41,7 @@
       <a href="#life">Life, with the evidence{% if summary.total %} <small>{{ summary.total }}</small>{% endif %}</a>
       {% if p.attributes %}<a href="#details">Other details</a>{% endif %}
       {% if notes or extras.notes %}<a href="#notes">Notes <small>{{ notes|length + extras.notes|length }}</small></a>{% endif %}
+      {% if docs %}<a href="#records">In the archive <small>{{ docs|length }}</small></a>{% endif %}
       {% if media %}<a href="#images">Images <small>{{ media|length }}</small></a>{% endif %}
       <a href="#record">Research database</a>
     </nav>
@@ -102,6 +103,16 @@
     </div>
     {% endfor %}
     {% for n in notes %}{{ notecard(n) }}{% endfor %}
+  </section>
+  {% endif %}
+
+  {% if docs %}
+  <section class="docs" id="records">
+    <h2>In the archive</h2>
+    <ul class="doclist">
+      {% for a in docs[:8] %}<li><a href="/artifact/{{ a.id }}/">{{ a.title|typo }}</a> <span class="yrs">{{ a.year if a.year else 'undated' }} · {{ a.kind_label|lower }}{% if 't' in a.flags %} · translated{% elif 'x' in a.flags %} · transcribed{% endif %}</span></li>{% endfor %}
+    </ul>
+    <p class="small"><a href="/artifacts/?person={{ p.id }}">{% if docs|length > 8 %}All {{ docs|length }} records that name {{ p.name.call or (p.name.first or p.name.display).split(' ')[0] }}{% else %}Open {{ 'them' if docs|length != 1 else 'it' }} in the archive{% endif %}</a></p>
   </section>
   {% endif %}
 

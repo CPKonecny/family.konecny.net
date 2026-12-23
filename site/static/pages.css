@@ -31,9 +31,17 @@
 .gs-results a:hover, .gs-results li[aria-selected="true"] a { background: var(--rule-soft); }
 .gs-results .gall a { color: var(--link); border-left-color: transparent; font-size: 0.88rem; }
 .gs-results .gnone { padding: 8px; color: var(--muted); font-family: var(--text); }
-@media (max-width: 1040px) {
-  .top { grid-template-columns: 1fr auto; grid-template-areas: "brand tools" "nav nav"; }
-}
+/* the nav has a row of its own at every width since the timeline and the archive joined it (ten entries) */
+.top { grid-template-columns: 1fr auto; grid-template-areas: "brand tools" "nav nav"; }
+.gs-kbd { position: absolute; right: 9px; top: 50%; transform: translateY(-50%); font: 500 0.64rem var(--mono); letter-spacing: 0.04em; color: var(--muted); border: 1px solid var(--rule); border-radius: 4px; padding: 0 5px; pointer-events: none; background: var(--paper); }
+.gs-kbd[hidden], .gs-form input:focus ~ .gs-kbd, .gs-form input:not(:placeholder-shown) ~ .gs-kbd { display: none; }
+@media (min-width: 641px) { .gs-form input { width: 300px; } }
+@media (hover: hover) and (pointer: fine) and (min-width: 641px) { .gs-form input { padding-right: 60px; } }
+.gs-results a.two { display: block; }                    /* a record: its title, and under it the year, who and where */
+.gs-results a.two small { display: block; white-space: normal; margin-top: 1px; }
+.sp-list li.two small { display: block; }
+.gs-results .ghint { padding: 7px 8px 8px; color: var(--muted); font: 0.8rem var(--text); border-top: 1px solid var(--rule-soft); }
+.gs-results .ghint kbd { font: 500 0.72rem var(--mono); border: 1px solid var(--rule); border-radius: 4px; padding: 0 4px; color: var(--ink); background: var(--paper); }
 @media (max-width: 640px) {
   .gs { position: static; }
   .gs-open { display: inline-grid; }
@@ -279,3 +287,9 @@ article.index.placesidx { max-width: 1000px; }
 .kpis a.warn { border-color: var(--warn); border-left-width: 4px; }
 .kpis a.warn b { color: var(--warn); }
 .helplist .stale { margin-left: 4px; }
+
+/* the records that name a person (site/artifacts.py): a short list on their page, the rest in the archive */
+.doclist { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; }
+.doclist li { padding-left: 12px; border-left: 3px solid var(--thread, var(--rule)); font-size: 0.97rem; }
+.toartifact { margin: 14px 0 0; padding: 9px 12px; border: 1px solid var(--rule); border-left: 4px solid var(--ink); border-radius: 6px; background: var(--card); font-size: 0.95rem; }
+.toartifact a { font-family: var(--display); font-weight: 700; color: var(--ink); }

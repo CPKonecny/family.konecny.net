@@ -16,7 +16,7 @@ CNAME        family.konecny.net
 ## Who changes what
 
 - **Claude** owns everything that is code: `site/`, `export/`, `tools/`, `.github/`, `site/config.json`. Changes arrive as commits: a git bundle Chris pulls on the server (`python3 tools/apply_update.py <name>`), or a PR Chris merges.
-- **Karel** owns research content: `content/stories/` and `content/research/board.json`, by pull request to `main`, content files only. A PR that touches anything outside `content/` is sent back; if content needs a template change, the PR description says so and Claude makes it first.
+- **Karel** owns research content: `content/stories/`, `content/research/board.json`, the readings in `content/artifacts/` and the cards in `content/timeline/`, by pull request to `main`, content files only. A PR that touches anything outside `content/` is sent back; if content needs a template change, the PR description says so and Claude makes it first.
 - **The server** owns `data/` and `media/`: written by the nightly export, never by hand.
 - **Chris** merges PRs and approves anything that changes what the site shows about a person.
 - **The research database (Gramps) is changed only through proposal files.** A researcher files a proposal; `tools/apply_proposals.py` (the applier, installed on the server with `tools/install_applier.py`) checks and applies it. The file format is in `tools/PROPOSALS.md`. Changes to records already in the tree, and anything about living, recent or private people, wait in `held/` until Chris approves them from the applier's own description of what they do. Nobody edits Gramps by hand except Chris.
@@ -76,11 +76,40 @@ The long view always grows upward, and it can be turned round on anyone. Looking
 - The outlines are `site/static/atlas.json` (68 KB): Natural Earth 1:50m countries and lakes and the US Census Bureau's state borders, all public domain, clipped and simplified once by `tools/make_atlas.py` (the commands are at its head). The site still makes no third-party requests: there is no map service. Borders and coastlines are today's, and the page says so.
 - `site/static/map.js` draws both views on one canvas; the page shares its frame and styles with the tree explorer (`tree.css`). The projection is an equal-area cone over the North Atlantic, turned so that north is up wherever you look.
 
+## The archive
+
+`/artifacts/` is every record the research holds, one card each; `/artifact/<id>/` is one record: what was read from it, who it names, every citation drawn from it with its tier, confidence and review state, and what it is cited for.
+
+- **One artifact is one record** (`site/artifacts.py`, `collect()`): every media object with the same file (one census page imported for three people), with all the citations that carry it; a citation's transcription where there is no image, together with any other citation that carries the same words; and a document a researcher commits with a reading of its own (`A-…`). A page reference alone joins nothing: the Ancestry import gives every record of a collection the same one. The artifact's id is the lowest media id, or the lowest citation id; the other ids redirect.
+- **What is said about a record is read from the database**, never typed again: the kind (census, parish register, newspaper …) from the source's title, the year from the citation's date, else from a year its page or description gives (one that a fact it is cited for also carries, if there is one; never a span, nor the day it was looked up), the place from the facts it is cited for, else the country its citation names, the line from the people it names.
+- **People.** Only people shown in full are listed with a record. The bundle holds no citation, event or image of a living person in the first place; the filter is a second lock, and the export test's tree checks it.
+- **Images.** An image is shown only if the export published it (`access: "public"`, set by Chris in `export/overrides.json`, `public_media`) or a researcher committed it under `content/artifacts/files/` with its rights said. Everything else is a card that says the image is on the family side, with the link to it there. Scans from Ancestry, FamilySearch and newspaper archives stay behind the login.
+- **Readings** (`content/artifacts/<id>.json`, the rules in `content/artifacts/README.md`): a researcher's line-by-line account of one record. The page draws the outlines on the image as percentages (plain links, so each leads to its line with no script), the lines with their certainty, the translations (English, Česky, or the original alone: three radio buttons and CSS, so it works with no script), the facts and the old words. `?lang=cs` opens a record in Czech, labels included (`data-cs` on each label; `site/static/archive.js`).
+- **The check.** `check_sidecar()` sorts what is wrong with a reading into three: it names someone who is not shown in full, by id or in its words (the whole reading is left out); it is not shaped as the README says (left out); it points at something the bundle no longer has (the pointer is dropped, the words kept). `tools/check_artifacts.py` runs it on every pull request and fails on any of the three; the build runs it every night and never stops for it, so a change in the research database cannot take the site down or put a name up. The nightly export's scan of `content/` for children's names covers this folder as it covers the stories: a reading that names a child is marked by its file and left out.
+- **A reading whose image changed** (its `media_checksum` no longer the bundle's) keeps its words, says so, and draws no outlines until it is renewed.
+- The gallery is plain HTML: every card is on the page in date order. `archive.js` adds the filters (line, kind, century, country, language, what there is to see, a person: `/artifacts/?person=I0145`), the order, the index view and a text filter; the choice is kept in the address. A visitor who opens a record from a filtered gallery gets “earlier” and “later” within that selection (kept in `sessionStorage`, sent nowhere).
+- Data: `/data/artifacts.json` (about 60 KB: id, title, year, kind, line, country, languages, what there is to see, the ids of the people named). The search index carries the records too (`docs`).
+- Styles: `site/static/archive.css`, loaded by the archive and the timeline only.
+
+## The timeline
+
+`/timeline/` is every dated event of a person shown in full, once (a marriage is one row with both partners), oldest first, by decade, with its review stamp and the tier of its best source; the family stories that carry a year (the military entries by their `lead`, the ships by their arrival); the cards in `content/timeline/cards.json` (rules in `content/timeline/README.md`); and the world events from `site/config.json`, ruled across.
+
+- `site/timeline.py`, `collect()`. The same people as the map and the lifelines: the living and children under 18 have no dates on this site, so nothing of theirs is here. A family's event is left out unless both partners are shown in full. A person is listed with an event only as its principal (not as a witness or godparent).
+- The page is plain HTML in date order. `archive.js` adds: all events or the stories only, a line, a kind of event, only facts someone or something has checked, newest first. The choice is kept in the address (`/timeline/?line=wood&kind=x`).
+- Each decade links to its year on the map (`/map/#map-1913`); each event to its people, its place and its best citation.
+
+## Finding things from the keyboard
+
+The search box in the header is also the way around the site: **⌘K** (Ctrl K) opens it from any page, the tree and the map included; `/` as before. A first character narrows it: `@` people, `#` places, `!` records in the archive, `?` stories, lines and research, `>` places to go (and the theme, and print). Arrows move, Enter opens, ⌘ or Ctrl with Enter opens a new tab. The index (`/data/search.json`, about 145 KB) now carries the archive's records, each with its year, the first people it names and its town. With ten entries the nav has a row of its own under the brand at every width.
+
 ## Roadmap
 
 - **v0** (this): lineage routes, person and family pages with evidence ladders, citation and source pages with transcriptions, places, family stories, the research board, about.
 - **Tree explorer** (25 Nov 2026): long view, tree and fan on one engine; stand with anyone; follow a line; evidence colouring. The long view always grows upward, and a double-tap turns it round on anyone: their ancestors, or everyone who came after them.
 - **On the same engine** (26 Nov 2026): how are we related, with the relationship in words and lit in the picture; this is me; brick walls that open their research card.
 - **Map and lifelines** (26 Nov 2026): where the family was year by year, and every dated life on one time scale, sharing one year control.
-- **Next**: the tree's year and the map's year linked both ways; story chapters that fly a line with its story alongside.
+- **The archive, the timeline, ⌘K** (23 Dec 2026, site update 25): every record as an artifact with its page; readings with outlines, translations and facts in `content/artifacts/`; every dated event on one scroll; the search box as the way around.
+- **Next** (the rest of site update 25): the family book (`/book/`, printable, with footnotes); then the explorer: a person drawer with tabs, every path between two people, fan depth and a fan rooted on a family, the map for all years with towns clustered, journeys.
+- **Later**: the tree's year and the map's year linked both ways; story chapters that fly a line with its story alongside.
 - **v2**: name and place evolution, period map overlays.

@@ -39,6 +39,10 @@
   </section>
   {% endif %}
 
+  {% if artifact %}
+  <p class="toartifact"><a href="/artifact/{{ artifact.id }}/">This record in the archive</a> <span class="muted">— {% if 't' in artifact.flags %}read line by line and translated{% elif artifact.sidecar %}read line by line{% else %}what was read from it{% endif %}, everyone it names{% if artifact.citations|length == 2 %}, and the other citation drawn from it{% elif artifact.citations|length > 2 %}, and the other {{ artifact.citations|length - 1 }} citations drawn from it{% endif %}</span></p>
+  {% endif %}
+
   {% if notes %}
   <section class="notes">
     <h2>Transcription and reasoning</h2>

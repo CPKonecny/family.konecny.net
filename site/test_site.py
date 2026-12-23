@@ -16,8 +16,15 @@ Every name here is invented. Covers:
     "On this day" holds only people shown in full, a living relative's page is marked noindex, has no life summary
     and is not in the sitemap, and every research card has its own page.
 
-The first two parts need only the standard library; the last needs jinja2 and markdown (site/requirements.txt)
-and is skipped when they, or the export test's helpers, are missing. The parts that read git history make a small
+  * the archive (site/artifacts.py): what kind of record a citation is and when it dates from, one artifact per
+    record however many images and citations it has, and a reading (content/artifacts/<id>.json) checked before
+    it is shown: nobody but people shown in full by id or by name, boxes inside the image, pointers that exist;
+  * the timeline (site/timeline.py): each event once, the stories that carry a year, no card that names the living;
+  * built from the same invented tree: the archive, a record's page and the timeline hold no living person and no
+    child, a reading that names one is left out whole, and the outlines are drawn only on an image the page shows.
+
+The parts on the checks and the text need only the standard library; the pages need jinja2 and markdown
+(site/requirements.txt) and are skipped when they, or the export test's helpers, are missing. The parts that read git history make a small
 repository of their own in a temporary folder, and are skipped where there is no git.
 """
 import datetime as dt
@@ -37,6 +44,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
+import artifacts     # noqa: E402
 import checks        # noqa: E402
 import gitlog        # noqa: E402
 import sitedata      # noqa: E402
@@ -679,6 +687,565 @@ def test_the_pages_keep_the_privacy_rules(work):
         assert "tove" not in text and "nils" not in text, "no child is named in any of the new parts"
     for pid in living | children:
         assert f"/person/{pid}/" not in index, "the board links only people shown in full"
+
+
+# ---------------------------------------------------------------- the archive: records, and the readings of them
+def _png(path, w, h):
+    """a small plain PNG, so a test needs no image library"""
+    import struct
+    import zlib
+
+    def chunk(tag, data):
+        return struct.pack(">I", len(data)) + tag + data + struct.pack(">I", zlib.crc32(tag + data) & 0xFFFFFFFF)
+    rows = b"".join(b"\x00" + b"\xd8\xcc\xb0" * w for _ in range(h))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+                + chunk(b"IDAT", zlib.compress(rows)) + chunk(b"IEND", b""))
+
+
+def test_a_record_is_dated_and_named_from_its_citation(work):
+    kind = artifacts.record_kind
+    assert kind("1940 United States Federal Census") == "census"
+    assert kind("Lillby parish registers (regional archive)", "LB 4 baptisms") == "parish-register"
+    assert kind("Quebec, Canada, Vital and Church Records (Drouin Collection), 1621-1968") == "parish-register"
+    assert kind("U.S., World War I Draft Registration Cards, 1917-1918") == "military"
+    assert kind("U.S., Find a Grave Index, 1600s-Current") == "gravestone"
+    assert kind("Minnesota, U.S., Death Index, 1908-2017") == "civil"
+    assert kind("The Lillby Herald") == "newspaper"
+    assert kind("New York, U.S., Arriving Passenger and Crew Lists") == "passenger"
+    assert kind("Rhode Island, U.S., Wills and Probate Records") == "probate", "an island is not land"
+    assert kind("", "", "") == "other"
+    assert kind("Something unheard of", "a census page") == "census", "the page decides when the title says nothing"
+    year = artifacts.record_year
+    assert year({"year": 1950}, "anything 1912") == (1950, True), "the citation's own date first"
+    assert year(None, "Year: 1940; Census Place: Lillby; Roll: m-t0627-04495; Page: 1B") == (1940, False)
+    assert year(None, "Lillby 20, deaths 1861–1888, spread 1872–74, row 8, d. 7 Apr 1874") == (1874, False), "a span dates nothing"
+    assert year(None, "memorial 12345, accessed 3 Nov 2026") == (None, False), "nor does the day it was looked up"
+    assert year(None, "born 1889; household of 1940", known={1940}) == (1940, False), "a year a fact also carries is preferred"
+    assert year(None, "", None) == (None, False)
+    assert artifacts.title_year("1940 United States Federal Census") == 1940
+    assert artifacts.title_year("Vital and Church Records, 1621-1968") is None
+    assert artifacts.detect_languages("Pater: Wenceslaus, domkář; baptizatus est") == ["cs", "la"]
+    assert artifacts.detect_languages("Born 29 Jan 1864, baptized 31 Jan 1864.") == [], "an English summary says nothing of the record's language"
+    assert artifacts.descriptive("Lillby parish, marriages 1866, folio 14")
+    assert not artifacts.descriptive("Family Tree_media/M-T0627-04495-00403.jpg") and not artifacts.descriptive("8721404393_491f75acf7_b")
+    assert artifacts.excerpt("Transcription (as written): Married on the first day of June.") == "Married on the first day of June."
+    assert artifacts.excerpt("word " * 80).endswith("…") and len(artifacts.excerpt("word " * 80)) <= 151
+    png = os.path.join(work, "a.png")
+    _png(png, 30, 20)
+    assert artifacts.image_size(png) == (30, 20) and artifacts.image_size(os.path.join(work, "none.png")) is None
+    assert sitedata.country_in("1940 United States Federal Census") == "United States"
+    assert sitedata.country_in("", "Year: 1940; Census Place: Two Rivers, Manitowoc, Wisconsin; Roll: x") == "United States"
+    assert sitedata.country_in("Quebec, Canada, Vital and Church Records") == "Canada"
+    assert sitedata.country_in("The Lillby Herald") == "", "no guessing from a newspaper's name"
+
+
+def _reading_bundle():
+    def person(pid, first, sur, status="full", minor=False):
+        p = {"id": pid, "status": status, "name": {"display": f"{first} {sur}", "first": first, "surname": sur}, "alt_names": []}
+        if minor:
+            p["minor"] = True
+        return p
+    return {
+        "people": {"I0001": person("I0001", "Anton", "Lindqvist"), "I0002": person("I0002", "Erik", "Lindqvist", "living"),
+                   "I0003": person("I0003", "Living", "child", "living", minor=True),
+                   "I0004": person("I0004", "Anton", "Lindqvist", "living"),             # a living namesake of the dead Anton
+                   "I0005": person("I0005", "Maja", "Holm", "living"),
+                   "I0006": person("I0006", "Anna Maja", "Holm")},                        # dead; her name contains the living Maja's
+        "events": {"E0001": {"id": "E0001", "type": "Birth"}}, "citations": {"C0001": {"id": "C0001"}},
+        "places": {"P0001": {"id": "P0001", "name": "Lillby"}}, "media": {"O0001": {"id": "O0001", "checksum": "abc"}},
+    }
+
+
+def _reading(**over):
+    sc = {"schema": "artifact-1", "id": "O0001", "media_checksum": "abc", "languages": ["la"],
+          "people": [{"id": "I0001", "role": "principal"}],
+          "regions": [{"r": "r1", "box": [0.1, 0.2, 0.4, 0.06], "certainty": "certain"}],
+          "lines": [{"r": "r1", "orig": "Antonius, filius legitimus", "en": "Anton, a son born in wedlock", "cs": "Antonín, manželský syn"}],
+          "facts": [{"r": "r1", "type": "Birth", "date": "1900-04-02", "person": "I0001", "event": "E0001", "text": "born 2 April 1900"}],
+          "by": [{"who": "karel", "date": "2026-12-27", "did": "transcribed"}], "checked_by": []}
+    sc.update(over)
+    return sc
+
+
+def test_a_reading_is_checked_before_it_is_shown(work):
+    B = _reading_bundle()
+    pats, namesakes = artifacts.living_patterns(B["people"])
+    assert any("I0004" in n for n in namesakes) and not any(pat.pid == "I0004" for pat in pats), "a namesake of the dead is not searched for"
+
+    def check(aid="O0001", allow=(), **over):
+        sc = _reading(**over)
+        if aid != "O0001":
+            sc["id"] = aid
+        p = artifacts.living_patterns(B["people"], allow)[0]
+        return artifacts.check_sidecar(aid, sc, B, p, ["karel"], None)
+
+    def has(found, key, words):
+        return any(words in line for line in found[key])
+
+    good = check()
+    assert good == {"privacy": [], "shape": [], "refs": [], "notes": []}, good
+    # privacy: nobody but people shown in full, by id or by name
+    assert has(check(people=[{"id": "I0002"}]), "privacy", "I0002 is not shown in full")
+    assert has(check(people=[{"id": "I0003"}]), "privacy", "I0003 is not shown in full"), "a child under 18"
+    assert has(check(facts=[{"text": "godfather", "person": "I0002"}]), "privacy", "facts[0]")
+    named = check(lines=[{"orig": "Survived by his son Erik  Lindqvist of Lillby."}])
+    assert has(named, "privacy", "names a living person: Erik Lindqvist (I0002)"), named
+    assert not check(lines=[{"orig": "Survived by his son Erik."}])["privacy"], "a first name alone is not a living person's name"
+    assert not check(lines=[{"orig": "Anton Lindqvist, farmer."}])["privacy"], "the dead Anton's name is not his living namesake's"
+    assert not check(allow={"I0002"}, lines=[{"orig": "Survived by his son Erik Lindqvist."}])["privacy"], "unless Chris has agreed to it"
+    assert has(check(summary={"en": "Maja Holm kept the letter"}), "privacy", "Maja Holm"), "every field with words is read"
+    assert not check(summary={"en": "Anna Maja Holm, widow, kept the letter"})["privacy"], "the words inside a dead woman's fuller name are hers"
+    assert has(check(summary={"en": "Anna Maja Holm left it to Maja Holm"}), "privacy", "Maja Holm"), "but not when they also stand alone"
+    assert artifacts.names_living("Anna  Maja\nHolm and Erik Lindqvist", pats) == [("I0002", "Erik Lindqvist")]
+    # shape
+    assert has(check(media_checksum=None), "shape", "media_checksum")
+    assert has(check(regions=[{"r": "r1", "box": [0.9, 0.2, 0.2, 0.06]}]), "shape", "inside the image")
+    assert has(check(regions=[{"r": "r1", "box": [120, 300, 400, 60]}]), "shape", "not pixels")
+    assert has(check(regions=[{"r": "r1", "box": [0.1, 0.2, 0.4]}]), "shape", "[x, y, width, height]")
+    assert has(check(regions=[{"r": "r1", "box": [0.1, 0.2, 0.4, 0.06]}, {"r": "r1", "box": [0.1, 0.3, 0.4, 0.06]}]), "shape", "used twice")
+    assert has(check(lines=[{"r": "r9", "orig": "x"}]), "shape", 'no region "r9"')
+    assert has(check(lines=[{"r": "r1"}]), "shape", "has no text")
+    assert has(check(lines=[{"r": "r1", "orig": "x", "certainty": "sure"}]), "shape", "certain, probable or unclear")
+    assert has(check(by=[]), "shape", '"by" is required')
+    assert has(check(kind="scroll"), "shape", '"kind" must be one of')
+    assert has(check(date="2 April 1900"), "shape", "YYYY")
+    assert has(check(colour="sepia"), "shape", '"colour" is not a field')
+    assert has(check(file="files/a.jpg"), "shape", "only for a document of its own")
+    assert has(check(schema="artifact-0"), "shape", "schema")
+    # pointers the bundle does not have
+    assert has(check(facts=[{"text": "x", "event": "E0009"}]), "refs", "E0009")
+    assert has(check(place="P0009"), "refs", "P0009")
+    assert has(check(people=[{"id": "I0099"}]), "refs", "I0099")
+    assert has(check(citations=["C0009"]), "refs", "C0009")
+    assert has(check("O0009"), "refs", "O0009 is not an image")
+    # the image changed since: said, not wrong
+    stale = check(media_checksum="older")
+    assert not stale["shape"] and not stale["privacy"] and any(n.startswith("stale") for n in stale["notes"])
+    # a document of its own: a file, with its rights said and a smaller copy beside it
+    content = os.path.join(work, "content")
+    _png(os.path.join(content, "artifacts", "files", "deed.png"), 40, 30)
+    own = {"media_checksum": None, "title": "The 1931 deed", "file": "files/deed.png", "rights": "Held by the family; published with their leave.",
+           "living_checked": True}
+
+    def doc(**over):
+        sc = _reading(**dict(own, **over))
+        sc["id"] = "A-deed-1931"
+        sc.pop("media_checksum")
+        return artifacts.check_sidecar("A-deed-1931", sc, B, pats, ["karel"], content)
+
+    assert has(doc(), "shape", "smaller copy beside it"), doc()
+    _png(os.path.join(content, "artifacts", "files", "deed-800.png"), 20, 15)
+    assert doc() == {"privacy": [], "shape": [], "refs": [], "notes": []}, doc()
+    assert has(doc(rights=""), "shape", '"rights" is required')
+    assert has(doc(living_checked=False), "shape", "living_checked")
+    assert has(doc(file="../secret.png"), "shape", "under content/artifacts/files/")
+    assert has(doc(file="files/missing.png"), "shape", "is not in content/artifacts/")
+    assert has(doc(file=None, title=""), "shape", '"title" is required')
+    assert has(doc(file=None), "shape", "regions need an image")
+    # the command says the same, and its exit code is what a pull request's check goes by
+    json.dump(dict(B, meta={}), open(os.path.join(work, "bundle.json"), "w", encoding="utf-8"))
+    os.makedirs(os.path.join(content, "artifacts"), exist_ok=True)
+    put = lambda name, sc: json.dump(sc, open(os.path.join(content, "artifacts", name), "w", encoding="utf-8"))      # noqa: E731
+    put("O0001.json", _reading())
+    cmd = [sys.executable, str(HERE / "artifacts.py"), "--bundle", os.path.join(work, "bundle.json"), "--content", content,
+           "--config", os.path.join(work, "no-config.json")]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    assert r.returncode == 0 and "ok (1 readings" in r.stdout, r.stdout + r.stderr
+    put("C0001.json", _reading(id="C0001", people=[{"id": "I0002"}]))
+    put("not an id.json", {})
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    assert r.returncode == 1 and "PRIVACY" in r.stdout and "not an artifact id" in r.stdout, r.stdout + r.stderr
+
+
+def _build():
+    try:
+        import jinja2, markdown  # noqa: F401
+    except ImportError:
+        return None
+    spec = importlib.util.spec_from_file_location("site_build", HERE / "build.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _archive_bundle():
+    """Anton and Ebba (dead, married 1925), their son Erik and his wife Maja (living), a child. A census page held as
+    two images of one file, cited for Anton and for Ebba; the same entry cited again with no image; a parish entry
+    held as a transcription only; a citation with neither; an image filed with Anton under a file's name."""
+    def name(first, sur):
+        return {"display": f"{first} {sur}", "first": first, "surname": sur, "sort": f"{sur}, {first}", "call": "", "nick": "",
+                "prefix": "", "suffix": "", "title": "", "citations": []}
+
+    def date(y, m=None, d=None):
+        months = "January February March April May June July August September October November December".split()
+        text = f"{d} {months[m - 1]} {y}" if d else str(y)
+        return {"year": y, "month": m, "day": d, "modifier": None, "quality": None, "sort": y * 10000 + (m or 0) * 100 + (d or 0),
+                "text": text, "iso": f"{y}-{m:02d}-{d:02d}" if d else str(y)}
+
+    def person(pid, first, sur, status="full", events=(), families=(), parents=(), minor=False, gender="M"):
+        p = {"id": pid, "name": name(first, sur), "status": status, "gender": gender, "alt_names": [], "attributes": [],
+             "events": [{"ref": e, "role": "Primary"} for e in events], "families": list(families), "parents": list(parents),
+             "citations": [], "media": [], "notes": [], "flags": [], "review": "unreviewed", "tags": [], "urls": [], "xref": {}, "change": 1}
+        if minor:
+            p["minor"] = True
+        return p
+
+    def event(eid, kind, d, who=(), fams=(), cites=(), place=None):
+        return {"id": eid, "type": kind, "date": d, "place": place, "description": "", "citations": list(cites), "notes": [], "media": [],
+                "participants": [{"person": p, "role": "Primary"} for p in who], "families": [{"family": f} for f in fams],
+                "attributes": [], "flags": [], "review": "unreviewed", "tags": [], "change": 1}
+
+    def cite(cid, src, page, by, media=(), notes=(), d=None, tier="record"):
+        return {"id": cid, "source": src, "page": page, "date": d, "confidence": 3, "tier": tier, "flags": [], "review": "ai",
+                "media": [{"ref": m} for m in media], "notes": list(notes), "cited_by": [{"type": t, "id": i} for t, i in by], "tags": [], "change": 1}
+
+    def note(nid, text, kind="Transcript"):
+        return {"id": nid, "type": kind, "text": text, "html": f"<p>{text}</p>", "preformatted": False, "flags": [], "review": "unreviewed",
+                "tags": [], "change": 1}
+
+    def medium(mid, desc, checksum, to):
+        return {"id": mid, "access": "login", "desc": desc, "checksum": checksum, "mime": "image/jpeg", "date": None, "attributes": {},
+                "attached_to": [{"type": t, "id": i} for t, i in to], "citations": [], "notes": [], "flags": [], "review": "unreviewed", "tags": [],
+                "private_url": f"https://private.example/media/{mid}"}
+
+    census = "Year: 1930; Census Place: Lillby; Roll: 12; Page: 4A"
+    people = {
+        "I0001": person("I0001", "Anton", "Lindqvist", events=["E0001", "E0002", "E0005"], families=["F0001"]),
+        "I0002": person("I0002", "Ebba", "Berg", events=["E0003", "E0006"], families=["F0001"], gender="F"),
+        "I0003": person("I0003", "Erik", "Lindqvist", "living", families=["F0002"], parents=["F0001"]),
+        "I0004": person("I0004", "Maja", "Holm", "living", families=["F0002"], gender="F"),
+        "I0005": person("I0005", "Living", "child", "living", parents=["F0002"], minor=True),
+    }
+    for pid, b, dth in (("I0001", "E0001", "E0002"), ("I0002", "E0003", None)):
+        people[pid]["birth"] = {"event": b, "type": "Birth", "year": 1900 if pid == "I0001" else 1905, "date": date(1900, 4, 2) if pid == "I0001" else date(1905, 2, 2)}
+        if dth:
+            people[pid]["death"] = {"event": dth, "type": "Death", "year": 1970, "date": date(1970, 1, 9)}
+    return {
+        "people": people,
+        "families": {
+            "F0001": {"id": "F0001", "father": "I0001", "mother": "I0002", "status": "full", "children": [{"ref": "I0003"}],
+                      "events": [{"ref": "E0004", "role": "Family"}], "citations": [], "media": [], "notes": [], "attributes": [],
+                      "marriage": {"date": date(1925, 6, 6), "event": "E0004"}, "flags": [], "review": "unreviewed", "tags": [], "type": "Married", "change": 1},
+            "F0002": {"id": "F0002", "father": "I0003", "mother": "I0004", "status": "living", "children": [{"ref": "I0005"}],
+                      "events": [], "citations": [], "media": [], "notes": [], "attributes": [], "flags": [], "review": "unreviewed", "tags": [],
+                      "type": "Married", "change": 1},
+        },
+        "events": {
+            "E0001": event("E0001", "Birth", date(1900, 4, 2), ["I0001"], cites=["C0004"], place="P0001"),
+            "E0002": event("E0002", "Death", date(1970, 1, 9), ["I0001"]),
+            "E0003": event("E0003", "Birth", date(1905, 2, 2), ["I0002"]),
+            "E0004": event("E0004", "Marriage", date(1925, 6, 6), fams=["F0001"], place="P0001"),
+            "E0005": event("E0005", "Census", date(1930), ["I0001"], cites=["C0001", "C0003"], place="P0001"),
+            "E0006": event("E0006", "Census", date(1930), ["I0002"], cites=["C0002"], place="P0001"),
+        },
+        "places": {"P0001": {"id": "P0001", "name": "Lillby, Dalarna, Sweden", "display": "Lillby, Dalarna, Sweden", "lat": 60.1, "long": 15.2,
+                             "alt_names": [], "citations": [], "enclosed_by": [], "hierarchy": [], "media": [], "notes": [], "flags": [], "tags": [],
+                             "type": "Town", "urls": [], "review": "unreviewed"}},
+        "citations": {
+            "C0001": cite("C0001", "S0001", census, [("event", "E0005")], media=["O0001"], notes=["N0001"]),
+            "C0002": cite("C0002", "S0001", census, [("event", "E0006")], media=["O0002"]),
+            "C0003": cite("C0003", "S0001", "another wording of the same page", [("event", "E0005")], notes=["N0002"]),
+            "C0004": cite("C0004", "S0002", "LB 4, fol. 12, d. 2 Apr 1900", [("event", "E0001")], notes=["N0003"], tier="index"),
+            "C0005": cite("C0005", "S0002", "LB 4, fol. 12, d. 2 Apr 1900", [("person", "I0002")]),
+            "C0006": cite("C0006", "S0002", "LB 9", [("person", "I0003")], notes=["N0004"]),       # an export never sends this: a living person's
+        },
+        "sources": {"S0001": {"id": "S0001", "title": "1930 Census of Dalarna", "citations": ["C0001", "C0002", "C0003"], "repositories": [], "notes": [],
+                              "media": [], "attributes": [], "flags": [], "tags": [], "review": "unreviewed"},
+                    "S0002": {"id": "S0002", "title": "Lillby parish registers", "citations": ["C0004", "C0005", "C0006"], "repositories": [], "notes": [],
+                              "media": [], "attributes": [], "flags": [], "tags": [], "review": "unreviewed"}},
+        "repositories": {},
+        "notes": {"N0001": note("N0001", "Transcription (as written): Lindqvist Anton, head, 30, farmer."),
+                  "N0002": note("N0002", "Transcription (as  written): Lindqvist Anton, head, 30,  farmer."),       # the same words, spaced otherwise
+                  "N0003": note("N0003", "Antonius, filius legitimus, natus 2 Aprilis 1900"),
+                  "N0004": note("N0004", "Ericus, natus 1975")},
+        "media": {"O0001": medium("O0001", "Tree_media/M-0001.jpg", "same-file", [("citation", "C0001")]),
+                  "O0002": medium("O0002", "Tree_media/M-0001 (1).jpg", "same-file", [("citation", "C0002")]),
+                  "O0003": medium("O0003", "8721404393_491f75acf7_b", "portrait", [("person", "I0001")])},
+        "meta": {"generated": "2026-12-01T08:00:00+00:00", "counts_people": {"full": 2, "living": 3}, "living_rule": {"max_age": 110}, "counts": {},
+                 "today": "2026-12-01", "minor_text": []},
+    }
+
+
+def test_one_record_is_one_artifact(work):
+    build = _build()
+    if not build:
+        print("    (skipped: jinja2/markdown not installed)")
+        return
+    cfg = {"lines": [], "researchers": ["karel"], "world_events": []}
+    content = os.path.join(work, "content")
+    os.makedirs(os.path.join(content, "artifacts"))
+
+    def collect(bundle=None):
+        site = build.Site(bundle or _archive_bundle(), cfg)
+        said = []
+        return artifacts.collect(site, content, os.path.join(work, "media"), {}, sitedata.country_of, said.append, sitedata.country_in), said
+
+    res, said = collect()
+    arts = {a["id"]: a for a in res["list"]}
+    assert set(arts) == {"O0001", "O0003", "C0004", "C0006"}, sorted(arts)
+    page = arts["O0001"]
+    assert page["media_ids"] == ["O0001", "O0002"] and res["alias"] == {"O0002": "O0001"}, "two images of one file are one record"
+    assert page["citations"] == ["C0001", "C0002", "C0003"], "and the same words read again, with no image, are that record too"
+    assert [p["id"] for p in page["people"]] == ["I0001", "I0002"] and len(page["notes"]) == 1
+    assert (page["title"], page["kind"], page["year"], page["year_exact"]) == ("1930 Census of Dalarna", "census", 1930, False)
+    assert page["place"]["id"] == "P0001" and page["town"] == "Lillby" and page["excerpt"] == "Lindqvist Anton, head, 30, farmer."
+    assert page["flags"] == "x" and page["image"] is None and page["private_url"].endswith("/media/O0001")
+    assert arts["C0004"]["of"] == "text" and arts["C0004"]["citations"] == ["C0004"], "a page reference alone joins nothing (C0005 has no words)"
+    assert arts["C0004"]["year"] == 1900 and arts["C0004"]["languages"] == ["la"] and arts["C0004"]["kind"] == "parish-register"
+    assert arts["O0003"]["title"] == "Image kept with Anton Lindqvist" and arts["O0003"]["year"] is None, "a file's name is not a title"
+    assert arts["C0006"]["people"] == [], "a living person is never listed, even if a citation of theirs got into the bundle"
+    assert res["of_person"] == {"I0001": ["C0004", "O0001", "O0003"], "I0002": ["O0001"]}, res["of_person"]
+    assert res["of_citation"]["C0003"] == "O0001" and res["of_media"]["O0002"] == "O0001"
+    assert [a["id"] for a in res["list"]] == ["C0004", "O0001", "O0003", "C0006"], "by year, the undated last, by title"
+    assert page["prev"]["id"] == "C0004" and page["next"]["id"] == "O0003" and page["n"] == 2
+    rows = artifacts.index_rows(res["list"], [])
+    assert rows["rows"][1][:3] == ["O0001", "1930 Census of Dalarna", 1930] and rows["rows"][1][8] == "I0001 I0002"
+    assert "I0003" not in json.dumps(rows) and "I0005" not in json.dumps(rows)
+
+    # readings: the one for the second image of the file goes to the record; a second reading of the record is left out;
+    # one that names the living is left out whole; a pointer that is gone is dropped and the reading kept
+    put = lambda name, sc: json.dump(sc, open(os.path.join(content, "artifacts", name + ".json"), "w", encoding="utf-8"))      # noqa: E731
+    put("O0002", _reading(id="O0002", media_checksum="same-file", date="1930-04-01", kind="census", title="The Lindqvists in the 1930 census",
+                          facts=[{"r": "r1", "type": "Census", "person": "I0001", "event": "E0099", "text": "head of household, farmer"}]))
+    put("O0001", _reading(media_checksum="same-file"))
+    put("C0004", _reading(id="C0004", media_checksum=None, regions=[], people=[{"id": "I0001"}, {"id": "I0003"}],
+                          lines=[{"orig": "Antonius"}], facts=[]))
+    put("C0099", _reading(id="C0099", media_checksum=None, regions=[], lines=[{"orig": "x"}], facts=[]))
+    res, said = collect()
+    arts = {a["id"]: a for a in res["list"]}
+    page = arts["O0001"]
+    assert page["sidecar"]["id"] == "O0001" and not page["stale"], "the reading filed under the record's own id is read first"
+    assert any("artifact O0002: reading left out" in w and "already has a reading" in w for w in said), said
+    assert arts["C0004"]["sidecar"] is None and any("artifact C0004: reading left out" in w and "I0003 is not shown in full" in w for w in said)
+    assert any("artifact C0099: reading left out" in w for w in said)
+    os.remove(os.path.join(content, "artifacts", "O0001.json"))
+    res, said = collect()
+    page = {a["id"]: a for a in res["list"]}["O0001"]
+    assert page["sidecar"]["id"] == "O0002" and page["title"] == "The Lindqvists in the 1930 census" and page["year_exact"]
+    assert page["date"]["text"] == "1 April 1930" and "event" not in page["sidecar"]["facts"][0], "the pointer is dropped, the fact kept"
+    assert any("E0099" in w and "the reading kept" in w for w in said), said
+    assert page["flags"] == "xt" and page["sidecar"]["translated"] == ["cs", "en"], "boxes are not counted where no image is shown"
+    view = build.reading_view(build.Site(_archive_bundle(), cfg), page)
+    assert view["regions"] == [] and not view["boxes"] and view["lines"][0]["anchor"] == "l-r1" and view["facts"][0]["person"]["id"] == "I0001"
+    # the image changes in the research database: the words stay, marked; the outlines would not be drawn
+    stale = _archive_bundle()
+    stale["media"]["O0001"]["checksum"] = stale["media"]["O0002"]["checksum"] = "a-new-scan"
+    res, said = collect(stale)
+    assert {a["id"]: a for a in res["list"]}["O0001"]["stale"] is True
+    # the export found a child's name in a reading: it is left out, whatever else it says
+    marked = _archive_bundle()
+    marked["meta"]["minor_text"] = [{"file": "content/artifacts/O0002.json", "id": None}]
+    res, said = collect(marked)
+    assert {a["id"]: a for a in res["list"]}["O0001"]["sidecar"] is None and any("names a child under 18" in w for w in said)
+
+
+def test_the_timeline_holds_each_event_once(work):
+    build = _build()
+    if not build:
+        print("    (skipped: jinja2/markdown not installed)")
+        return
+    import timeline
+    cfg = {"lines": [], "researchers": ["karel"],
+           "world_events": [{"year": 1620, "label": "Far too early"}, {"year": 1914, "label": "The war"}, {"year": 2040, "label": "Not yet"}]}
+    stories = {"sections": [
+        {"id": "military", "heading": "Military", "entries": [{"lead": "1917–18", "title": "Anton, Private", "detail": "Served. Source: the roll.", "status": "Proven"},
+                                                              {"lead": "WWII", "title": "No year in this one", "detail": "x"}]},
+        {"id": "ships", "heading": "Ships", "columns": ["Who", "Ship", "Arrived", "Source"],
+         "rows": [["Anton Lindqvist, age 20", "Kungsholm, from Gothenburg", "New York, 20 Aug 1920", "the list"], ["Someone", "A ship", "no date", ""]]}]}
+    content = os.path.join(work, "content")
+    os.makedirs(os.path.join(content, "timeline"))
+    json.dump({"items": [
+        {"id": "T1", "year": 1931, "title": "The deed to the farm", "text": "Anton bought the lake field.", "people": ["I0001", "I0003"], "href": "/artifact/O0001/"},
+        {"id": "T2", "year": 1999, "title": "A wedding", "text": "Erik Lindqvist married."},                 # a living person, in full
+        {"id": "T3", "title": "No year"},
+        {"id": "T4", "year": 1950, "title": "Marked by the export"},
+        {"id": "T5", "year": 1955, "title": "Elsewhere", "href": "https://example.com/x"}]},
+        open(os.path.join(content, "timeline", "cards.json"), "w", encoding="utf-8"))
+    bundle = _archive_bundle()
+    bundle["meta"]["minor_text"] = [{"file": "content/timeline/cards.json", "id": "T4"}]
+    # a second marriage of Anton's, to someone living, as no export would send it: left out, because a family's
+    # date is said only when both partners are shown in full, whatever the family's own status says
+    bundle["events"]["E0007"] = dict(bundle["events"]["E0004"], id="E0007", date=dict(bundle["events"]["E0004"]["date"], year=1960, iso="1960"),
+                                     families=[{"family": "F0003"}])
+    bundle["families"]["F0003"] = dict(bundle["families"]["F0001"], id="F0003", mother="I0004", children=[], marriage=None,
+                                       events=[{"ref": "E0007", "role": "Family"}])
+    bundle["people"]["I0001"]["families"].append("F0003")
+    bundle["people"]["I0001"]["events"].append({"ref": "E0003", "role": "Witness"})          # Anton stood witness at Ebba's baptism
+    site = build.Site(bundle, cfg)
+    said = []
+    tl = timeline.collect(site, [], stories, content, {}, build.EVENT_LABEL, {}, said.append)
+    events = [r for d in tl["decades"] for r in d["rows"] if r["t"] == "event"]
+    assert [(r["year"], r["label"], [p["id"] for p in r["people"]]) for r in events] == [
+        (1900, "Born", ["I0001"]), (1905, "Born", ["I0002"]), (1925, "Married", ["I0001", "I0002"]), (1930, "Census", ["I0001"]),
+        (1930, "Census", ["I0002"]), (1970, "Died", ["I0001"])], [(r["year"], r["label"], [p["id"] for p in r["people"]]) for r in events]
+    assert tl["events"] == 6 and tl["people"] == 2 and (tl["first"], tl["last"]) == (1900, 1970)
+    assert {r["event"]["id"] for r in events}.isdisjoint({"E0007"}), "the living have no dates here, whatever a family's status says"
+    assert [d["decade"] for d in tl["decades"] if d["events"]] == [1900, 1920, 1930, 1970], "and no decade is opened for them"
+    cards = [r for d in tl["decades"] for r in d["rows"] if r["t"] == "card"]
+    assert [(c["year"], c["title"]) for c in cards] == [(1917, "Anton, Private"), (1920, "Anton Lindqvist, age 20: the crossing to New York"),
+                                                         (1931, "The deed to the farm"), (1955, "Elsewhere")], [(c["year"], c["title"]) for c in cards]
+    assert cards[0]["text"] == "Served." and cards[0]["href"] == "/stories/military/", "a story entry's source line is on its own page"
+    assert [p["id"] for p in cards[2]["people"]] == ["I0001"] and cards[2]["href"] == "/artifact/O0001/" and cards[3]["href"] == ""
+    for card, why in (("T2", "names a living person"), ("T3", "needs a year"), ("T4", "names a child under 18")):
+        assert any(f"timeline card {card}: dropped" in w and why in w for w in said), (card, said)
+    eras = [r["label"] for d in tl["decades"] for r in d["rows"] if r["t"] == "era"]
+    assert eras == ["The war"], "the world's events only where the family's own years are"
+    assert [d["decade"] for d in tl["decades"]] == [1900, 1910, 1920, 1930, 1950, 1970]
+    assert dict((g[0], g[2]) for g in tl["groups"]) == {"b": 2, "m": 1, "d": 1, "r": 2}
+    assert timeline.group_of("Immigration") == "x" and timeline.group_of("Nobility Title") == "z" and timeline.first_year("c. 1770s") == 1770
+
+
+def test_the_archive_and_the_timeline_keep_the_privacy_rules(work):
+    try:
+        import jinja2, markdown  # noqa: F401
+    except ImportError:
+        print("    (skipped: jinja2/markdown not installed)")
+        return
+    try:
+        x = _export_helpers()
+        t, h = x.lindqvist()
+        rc, B, _text, report, err, out = x.run_export(t, work)
+    except (AttributeError, TypeError, ValueError) as e:
+        print(f"    (skipped: the export test's helpers have changed: {e})")
+        return
+    assert rc == 0, report[-2000:] + err
+    anton, ebba, erik = (t.gid(h[k]) for k in ("anton", "ebba", "erik"))
+    children = {t.gid(h[k]) for k in ("tove", "nils", "young_anton")}
+    living = {t.gid(h[k]) for k in ("erik", "maja", "ingrid", "sara", "saga")}
+    # the export's tree has no citations: give Anton's birth a register entry held as an image, and Ebba's a transcription
+    donor = _archive_bundle()
+    birth_a = next(e for e in B["events"].values() if e["type"] == "Birth" and e["participants"][0]["person"] == anton)
+    birth_e = next(e for e in B["events"].values() if e["type"] == "Birth" and e["participants"][0]["person"] == ebba)
+    B["sources"]["S9001"] = dict(donor["sources"]["S0002"], id="S9001", citations=["C9001", "C9002"])
+    B["citations"]["C9001"] = dict(donor["citations"]["C0004"], id="C9001", source="S9001", page="LB 4, fol. 12, 2 Apr 1900", notes=["N9001"],
+                                   media=[{"ref": "O9001"}], cited_by=[{"type": "event", "id": birth_a["id"]}])
+    B["citations"]["C9002"] = dict(donor["citations"]["C0004"], id="C9002", source="S9001", page="LB 5, fol. 3, 2 Feb 1905", notes=["N9002"],
+                                   media=[], cited_by=[{"type": "event", "id": birth_e["id"]}])
+    B["notes"]["N9001"] = dict(donor["notes"]["N0003"], id="N9001")
+    B["notes"]["N9002"] = dict(donor["notes"]["N0003"], id="N9002", text="Ebba, filia legitima, nata 2 Februarii 1905", html="<p>Ebba, filia legitima</p>")
+    B["media"]["O9001"] = dict(donor["media"]["O0001"], id="O9001", desc="Lillby parish registers, LB 4 baptisms 1900, fol. 12 — a file name",
+                               checksum="lb4-12", attached_to=[{"type": "citation", "id": "C9001"}], access="public",
+                               file="media/O9001.png", thumb="media/O9001.png")
+    B["media"]["O9001"].pop("private_url")
+    birth_a["citations"], birth_e["citations"] = ["C9001"], ["C9002"]
+    bundle_path = os.path.join(out, "data", "bundle.json")
+    json.dump(B, open(bundle_path, "w", encoding="utf-8"))
+    _png(os.path.join(out, "media", "O9001.png"), 60, 40)
+    content = os.path.join(out, "content")
+    arts_dir = os.path.join(content, "artifacts")
+    os.makedirs(arts_dir, exist_ok=True)
+    put = lambda sc: json.dump(sc, open(os.path.join(arts_dir, sc["id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False)      # noqa: E731
+    put(_reading(id="O9001", media_checksum="lb4-12", people=[{"id": anton, "role": "the child"}], kind="parish-register", date="1900-04-02",
+                 regions=[{"r": "r1", "box": [0.1, 0.2, 0.5, 0.25], "certainty": "probable"}, {"r": "r2", "box": [0.1, 0.5, 0.5, 0.25]},
+                          {"r": "unused", "box": [0.7, 0.7, 0.2, 0.2]}],
+                 lines=[{"r": "r1", "orig": "<i>Antonius</i>, filius legitimus <b>", "en": "Anton, a son born in wedlock", "cs": "Antonín, manželský syn", "certainty": "probable"},
+                        {"r": "r1", "orig": "natus 2 Aprilis", "en": "born 2 April"}],
+                 facts=[{"r": "r2", "type": "Birth", "person": anton, "event": birth_a["id"], "text": "born 2 April 1900", "cs": "narozen 2. dubna 1900"}],
+                 glosses=[{"term": "legitimus", "en": "born in wedlock", "cs": "manželský"}],
+                 summary={"en": "Anton's baptism.", "cs": "Antonínův křest."}))
+    put(_reading(id="C9002", media_checksum=None, regions=[], people=[{"id": ebba}, {"id": erik}],
+                 lines=[{"orig": "Ebba, filia legitima"}], facts=[]))                                        # links a living person: left out whole
+    _png(os.path.join(arts_dir, "files", "deed.png"), 80, 50)
+    _png(os.path.join(arts_dir, "files", "deed-800.png"), 40, 25)
+    deed = _reading(id="A-deed-1931", title="The deed to the lake field", kind="family-papers", date="1931", file="files/deed.png",
+                    rights="Held by the family; published with their leave.", living_checked=True, people=[{"id": anton}],
+                    regions=[{"r": "r1", "box": [0.1, 0.1, 0.8, 0.3]}], lines=[{"r": "r1", "orig": "Sold to A. Lindqvist <u>here</u>"}], facts=[])
+    deed.pop("media_checksum")                       # a document of its own is no image in the research database
+    put(deed)
+    put({"schema": "artifact-1", "id": "A-letter", "title": "A letter home", "lines": [{"orig": "Greetings to Maja Holm and the children."}],
+         "by": [{"who": "karel", "date": "2026-12-27"}]})                                                   # names a living person in its words
+    os.makedirs(os.path.join(content, "timeline"), exist_ok=True)
+    json.dump({"items": [{"id": "T1", "year": 1931, "title": "The deed to the lake field", "text": "Anton bought it.", "people": [anton, erik]},
+                         {"id": "T2", "year": 1999, "title": "A wedding", "text": "Maja Holm married."}]},
+              open(os.path.join(content, "timeline", "cards.json"), "w", encoding="utf-8"))
+    cfg = json.load(open(ROOT / "site" / "config.json", encoding="utf-8"))
+    cfg.update({"lines": [], "root_person": erik})
+    cfg_path = os.path.join(work, "config.json")
+    json.dump(cfg, open(cfg_path, "w", encoding="utf-8"))
+    site = os.path.join(work, "_site")
+    r = subprocess.run([sys.executable, str(ROOT / "site" / "build.py"), "--bundle", bundle_path, "--media", os.path.join(out, "media"),
+                        "--config", cfg_path, "--content", content, "--out", site], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    for sid, why in (("C9002", "is not shown in full"), ("A-letter", "names a living person: Maja Holm")):
+        assert f"artifact {sid}: reading left out" in r.stdout and why in r.stdout, r.stdout
+    assert "timeline card T2: dropped" in r.stdout
+
+    def page(rel):
+        return open(os.path.join(site, rel), encoding="utf-8").read()
+
+    def words(html):
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
+
+    for rel in ("artifacts/index.html", "artifact/O9001/index.html", "artifact/C9002/index.html", "artifact/A-deed-1931/index.html",
+                "timeline/index.html", "data/artifacts.json", "artifacts/files/deed.png"):
+        assert os.path.exists(os.path.join(site, rel)), f"{rel} was not built"
+    assert not os.path.exists(os.path.join(site, "artifact", "A-letter")), "a reading that names the living has no page"
+    index = json.loads(page("data/artifacts.json"))
+    ids = [row[0] for row in index["rows"]]
+    assert set(ids) == {"O9001", "C9002", "A-deed-1931", t.gid(h["farm"])}, ids
+    named = {pid for row in index["rows"] for pid in row[8].split()}
+    assert named == {anton, ebba}, "only people shown in full are listed with a record"
+    docs = json.loads(page("data/search.json"))["docs"]
+    assert {d[0] for d in docs} == set(ids) and all("Erik" not in d[4] and "Maja" not in d[4] for d in docs)
+    new_pages = [page("artifacts/index.html"), page("timeline/index.html"), page("data/artifacts.json")] + \
+        [page(f"artifact/{i}/index.html") for i in ids]
+    for html in new_pages:
+        text = fold(words(html))
+        assert "tove" not in text and "nils" not in text, "no child is named in the archive or on the timeline"
+        for pid in living | children:
+            assert f"/person/{pid}/" not in html, "no living person and no child is linked from the archive or the timeline"
+        assert "maja" not in text and "holm" not in text, "nor named"
+
+    # the record with its image and its reading: the outlines, the lines, the translation, who read it
+    rec = page("artifact/O9001/index.html")
+    boxes = re.findall(r'<a class="ar-box cert-(\w+)" id="b-([\w-]+)" href="#([\w-]+)" data-r="[\w-]+" style="left:([\d.]+)%;top:([\d.]+)%;width:([\d.]+)%;height:([\d.]+)%">', rec)
+    assert boxes == [("probable", "r1", "l-r1", "10.00", "20.00", "50.00", "25.00"), ("certain", "r2", "f-r2", "10.00", "50.00", "50.00", "25.00")], boxes
+    assert rec.count('id="l-r1"') == 1 and 'id="f-r2"' in rec, "an outline leads to one line, or to its fact; one with nothing to say is not drawn"
+    assert '<img src="/media/O9001.png"' in rec and 'width="60" height="40"' in rec and "aspect-ratio: 60 / 40" in rec
+    first_line = rec.split('class="lo"')[1].split("</p>")[0]
+    assert "&lt;i&gt;Antonius&lt;/i&gt;, filius <abbr" in first_line and "&lt;b&gt;" in first_line, "a reading's words are escaped"
+    assert "<i>" not in first_line and "<b>" not in first_line, "before an explained word and after it"
+    assert 'title="born in wedlock · manželský"' in rec
+    assert 'id="tr-en" checked' in rec and 'id="tr-cs"' in rec and 'for="tr-orig"' in rec
+    assert '<p class="lt t-en">Anton, a son born in wedlock</p>' in rec and '<p class="lt t-cs" lang="cs">Antonín, manželský syn</p>' in rec
+    assert '<p class="lt t-any">born 2 April</p>' in rec, "a line translated into one language keeps it whichever is chosen"
+    assert "Read by Karel, 2026-12-27" in words(rec) and "No second reader has checked" in words(rec)
+    assert f'href="/person/{anton}/"' in rec and "the child" in rec and "2 April 1900" in words(rec)
+    assert "probable reading" in words(rec) and 'data-cs="Co záznam říká"' in rec
+    card = page("artifacts/index.html").split('href="/artifact/O9001/"')[1].split("</li>")[0]
+    assert '<img class="ac-img" src="/media/O9001.png"' in card and "translated" in card and ">image<" in card
+    # the reading that was left out: the record keeps its page, with the transcription its citation carries
+    plain = page("artifact/C9002/index.html")
+    assert "Ebba, filia legitima" in plain and "Nobody has read this record line by line yet" in words(plain) and "ar-box" not in plain
+    assert "We hold this record as a transcription" in words(plain) and f"/person/{erik}/" not in plain
+    # a document of its own, and an image filed with a person and held behind the login
+    deed_page = page("artifact/A-deed-1931/index.html")
+    assert '<img src="/artifacts/files/deed.png"' in deed_page and 'width="80" height="50"' in deed_page
+    assert "Held by the family" in deed_page and 'class="ar-box' in deed_page
+    assert "Sold to A. Lindqvist &lt;u&gt;here&lt;/u&gt;" in deed_page and "<u>" not in deed_page, "escaped with no explained words too"
+    assert "The image is on the family side of the site" in words(page(f"artifact/{t.gid(h['farm'])}/index.html"))
+    # the person's and the citation's pages lead to the record
+    assert 'href="/artifact/O9001/"' in page(f"person/{anton}/index.html") and 'id="records"' in page(f"person/{anton}/index.html")
+    assert 'href="/artifact/O9001/"' in page("citation/C9001/index.html")
+    assert 'id="records"' not in page(f"person/{erik}/index.html"), "a living person's page lists no records"
+    # the timeline: the events of people shown in full, the card without its living relative, nothing of the living
+    tl = page("timeline/index.html")
+    assert tl.count('<li class="tl-ev') == len([e for e in B["events"].values() if (e.get("date") or {}).get("year")]), "every dated event, once"
+    assert "The deed to the lake field" in tl and f'href="/person/{anton}/"' in tl and "A wedding" not in tl
+    assert "/timeline/" in page("sitemap.xml") and "/artifact/O9001/" in page("sitemap.xml") and "/artifact/A-letter/" not in page("sitemap.xml")
+    home = page("index.html")
+    assert 'href="/timeline/"' in home and 'href="/artifacts/"' in home
+    # the image changes in the research database: the words stay, with a notice, and the outlines are not drawn
+    B["media"]["O9001"]["checksum"] = "a-new-scan"
+    json.dump(B, open(bundle_path, "w", encoding="utf-8"))
+    site2 = os.path.join(work, "_site2")
+    r = subprocess.run([sys.executable, str(ROOT / "site" / "build.py"), "--bundle", bundle_path, "--media", os.path.join(out, "media"),
+                        "--config", cfg_path, "--content", content, "--out", site2], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    rec2 = open(os.path.join(site2, "artifact", "O9001", "index.html"), encoding="utf-8").read()
+    assert "The image changed after this reading was made" in words(rec2) and 'class="ar-box' not in rec2 and "Antonius" in rec2
 
 
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]

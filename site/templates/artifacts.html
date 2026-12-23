@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block description %}The family archive: every record the research holds, with what was read from it, who it names and how far it can be trusted.{% endblock %}
+{% block styles %}<link rel="stylesheet" href="{{ asset('archive.css') }}">{% endblock %}
+{% block body %}
+<article class="prose archive">
+  <header class="phead"><p class="eyebrow">Artifacts</p><h1>The family archive</h1>
+  <p class="span muted">Every record the research holds, one card each: what was read from it, who it names, and how far it can be trusted. Open a card for the whole record.</p></header>
+
+  <div class="kpis akpis">
+    <a href="/artifacts/"><b>{{ n.all }}</b><span>records</span></a>
+    <a href="/artifacts/?with=x"><b>{{ n.read }}</b><span>transcribed</span></a>
+    {% if n.translated %}<a href="/artifacts/?with=t"><b>{{ n.translated }}</b><span>translated, line by line</span></a>{% endif %}
+    {% if n.images %}<a href="/artifacts/?with=i"><b>{{ n.images }}</b><span>with the image here</span></a>{% endif %}
+    <a href="/people/"><b>{{ n.people }}</b><span>people named</span></a>
+    {% if n.login %}<a href="#images-note"><b>{{ n.login }}</b><span>images on the family side</span></a>{% endif %}
+  </div>
+  <div class="afilter" id="afilter" hidden>
+    <div class="af-top">
+      <label class="vh" for="af-q">Filter the records</label>
+      <input id="af-q" type="search" placeholder="Filter by name, place or words" autocomplete="off" spellcheck="false">
+      <div class="af-seg" role="group" aria-label="View"><button type="button" data-view="grid" aria-pressed="true">Gallery</button><button type="button" data-view="list" aria-pressed="false">Index</button></div>
+      <label class="af-sort"><span class="vh">Order</span><select id="af-sort"><option value="old">Oldest first</option><option value="new">Newest first</option><option value="az">By title</option></select></label>
+    </div>
+    <details class="af-more" id="af-more">
+      <summary><span>Narrow it down</span> <small id="af-on"></small></summary>
+    <div class="rf-row" role="group" aria-label="Line">
+      <button type="button" data-f="line" data-v="" aria-pressed="true">All lines</button>
+      {% for slug, label, color, count in f.lines %}<button type="button" class="c-{{ color }}" data-f="line" data-v="{{ slug }}" aria-pressed="false">{{ label }} <small>{{ count }}</small></button>{% endfor %}
+    </div>
+    <div class="rf-row" role="group" aria-label="Kind of record">
+      <button type="button" data-f="kind" data-v="" aria-pressed="true">Any record</button>
+      {% for code, label, count in f.kinds %}<button type="button" data-f="kind" data-v="{{ code }}" aria-pressed="false">{{ label }} <small>{{ count }}</small></button>{% endfor %}
+    </div>
+    <div class="rf-row" role="group" aria-label="When and where">
+      <button type="button" data-f="when" data-v="" aria-pressed="true">Any time</button>
+      {% for c, count in f.centuries %}<button type="button" data-f="when" data-v="{{ c }}" aria-pressed="false">{{ c }}s <small>{{ count }}</small></button>{% endfor %}
+      <span class="af-gap" aria-hidden="true"></span>
+      <button type="button" data-f="where" data-v="" aria-pressed="true">Anywhere</button>
+      {% for code, label, count in f.countries %}<button type="button" data-f="where" data-v="{{ code }}" aria-pressed="false">{{ label }} <small>{{ count }}</small></button>{% endfor %}
+    </div>
+    <div class="rf-row" role="group" aria-label="What there is to see">
+      <button type="button" data-f="with" data-v="" aria-pressed="true">Everything</button>
+      <button type="button" data-f="with" data-v="x" aria-pressed="false">Transcribed <small>{{ n.read }}</small></button>
+      {% if n.translated %}<button type="button" data-f="with" data-v="t" aria-pressed="false">Translated <small>{{ n.translated }}</small></button>{% endif %}
+      {% if n.images %}<button type="button" data-f="with" data-v="i" aria-pressed="false">Image here <small>{{ n.images }}</small></button>{% endif %}
+      {% if f.langs|length > 1 %}<span class="af-gap" aria-hidden="true"></span>
+      <button type="button" data-f="lang" data-v="" aria-pressed="true">Any language</button>
+      {% for code, label, count in f.langs %}<button type="button" data-f="lang" data-v="{{ code }}" aria-pressed="false">{{ label }} <small>{{ count }}</small></button>{% endfor %}{% endif %}
+    </div>
+    </details>
+  </div>
+  <p class="acount" id="acount" aria-live="polite"><b>{{ n.all }}</b> records, oldest first.</p>
+  <p class="aperson" id="aperson" hidden></p>
+
+  <ol class="agrid" id="agrid">
+    {% for a in arts %}
+    <li class="acard c-{{ a.color }}{% if a.image %} has-img{% endif %}" data-k="{{ a.kind }}" data-l="{{ a.line }}" data-y="{{ a.year or '' }}" data-c="{{ a.country|slug if a.country else '' }}" data-g="{{ a.languages|join(' ') }}" data-f="{{ a.flags }}" data-p="{% for q in a.people %}{{ q.id }}{% if not loop.last %} {% endif %}{% endfor %}">
+      <a class="ac" href="/artifact/{{ a.id }}/">
+        {% if a.image %}<img class="ac-img" src="{{ a.image.thumb }}" alt=""{% if a.image.w %} width="{{ a.image.w }}" height="{{ a.image.h }}"{% endif %} loading="lazy">
+        {% elif a.excerpt %}<span class="ac-ph"><q>{{ a.excerpt|typo }}</q></span>
+        {% else %}<span class="ac-ph none"><span>{{ a.kind_label }}</span></span>{% endif %}
+        <span class="ac-meta"><span class="ay">{{ a.year if a.year else 'undated' }}</span><span class="ak"><span class="sep"> · </span>{{ a.kind_label }}{% if a.town %} · {{ a.town }}{% endif %}</span></span>
+        <span class="ac-title">{{ a.title|typo }}</span>
+        {% if a.people %}<span class="ac-who">{% for q in a.people[:2] %}{{ q|shown }}{% if not loop.last %}, {% endif %}{% endfor %}{% if a.people|length > 2 %} <small>+{{ a.people|length - 2 }}</small>{% endif %}</span>{% endif %}
+        <span class="ac-flags">{% if a.top %}{% set r = a.top.review %}<span class="stamp {{ r[0] }}">{{ r[1] }}</span>{% endif %}{% if 't' in a.flags %}<span class="fl on">translated</span>{% elif 'x' in a.flags %}<span class="fl">transcribed</span>{% endif %}{% if a.image %}<span class="fl on">image</span>{% elif a.media %}<span class="fl lock">image · family login</span>{% endif %}</span>
+      </a>
+    </li>
+    {% endfor %}
+  </ol>
+  <p class="muted" id="aempty" hidden>No record matches. <button type="button" class="linklike" id="aclear">Show them all</button></p>
+
+  <section class="ahow">
+    <h2>How to read the archive</h2>
+    <div class="howgrid">
+      <div><b>One card is one record.</b> A census page that names three of the family is one card with three names on it. A record we hold only as a transcription, with no image, is a card too.</div>
+      <div><b>The stamp is the evidence’s, not ours.</b> Each card carries the review state of its best citation, and each record’s page shows the tier and the confidence of every citation drawn from it, as the rest of the site does.</div>
+      <div><b>Readings are signed.</b> Where a researcher has read a record line by line, the page says who read it and when, how sure each line is, and whether a second reader has checked the translation.</div>
+      <div id="images-note"><b>Why most images are not here.</b> Scans downloaded from Ancestry, FamilySearch and newspaper archives stay behind the family login under their terms of use; each record’s page links to its image there. What we read from them is ours, and is here. An image appears on this site when the family holds it or its archive allows it.</div>
+      <div><b>Nobody living is in it.</b> The archive holds only records of people shown in full on this site. Living relatives and children under 18 have no dates, places or documents here.</div>
+    </div>
+  </section>
+</article>
+<script src="{{ asset('archive.js') }}" defer></script>
+{% endblock %}
