@@ -14,11 +14,32 @@
       {% if p.birth %} · born {% if p.birth.date %}{{ p.birth.date.text }}{% endif %}{% if p.birth.place %} {{ placelink(site.place(p.birth.place)) }}{% endif %}{% endif %}
       {% if p.death %} · died {% if p.death.date %}{{ p.death.date.text }}{% endif %}{% if p.death.place %} {{ placelink(site.place(p.death.place)) }}{% endif %}{% endif %}
     </p>
-    {{ summarybar(summary) }}
     {% else %}
     <p class="living-note">A living member of the family. This site shows only the name and the family links; nothing else is published for living people. Family members with the login can see more in the research database (link at the foot of the page).</p>
     {% endif %}
   </header>
+
+  {# the life in a few sentences and the family come first; lineage, the tree and the page's sections follow them
+     on a narrow screen and stand beside them on a wide one #}
+  <div class="pfirst">
+  {% include "_brief.html" %}
+  <section class="kin" id="family">
+    <h2>Family</h2>
+    <dl class="kinlist">
+      {% for g in parent_groups %}<div><dt>{{ g.label }}</dt><dd>{% for r in g.parents %}{{ plink(r.person) }}{{ rel(r.rel) }}{% if not loop.last %} · {% endif %}{% endfor %} <a class="famlink" href="/family/{{ g.family.id }}/">family page</a></dd></div>{% endfor %}
+      {% if siblings %}<div><dt>Siblings</dt><dd>{% for q in siblings %}{{ plink(q) }}{% if not loop.last %} · {% endif %}{% endfor %}</dd></div>{% endif %}
+      {% for fm in families %}
+      <div><dt>{% if fm.spouse %}Married{% else %}Family{% endif %}</dt>
+        <dd>{% if fm.spouse %}{{ plink(fm.spouse) }}{% endif %}{% if fm.family.status == 'full' and fm.family.marriage and fm.family.marriage.date %} <span class="yrs">m. {{ fm.family.marriage.date.text }}{% if fm.family.marriage.place %}, {{ site.town(fm.family.marriage.place) }}{% endif %}</span>{% endif %}
+          <a class="famlink" href="/family/{{ fm.family.id }}/">family page</a>
+          {% if fm.children %}<div class="kids">Children: {% for c in fm.children %}{{ plink(c.person) }}{{ rel(c.rel) }}{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endif %}
+        </dd></div>
+      {% endfor %}
+      {% if not parent_groups and not siblings and not families %}<div><dd class="muted">No family links recorded.</dd></div>{% endif %}
+    </dl>
+    {% if kids_note %}<p class="muted small">Children under 18 are shown as “Living child”, without their names; they appear by name from their 18th birthday. Each one opens in the research database, for family members who have the login.</p>{% endif %}
+  </section>
+  </div>
 
   <aside class="pside" aria-label="On this page">
     {% if on_lines %}
@@ -49,27 +70,11 @@
   </aside>
 
   <div class="pbody">
-  {% include "_brief.html" %}
-  <section class="kin" id="family">
-    <h2>Family</h2>
-    <dl class="kinlist">
-      {% for g in parent_groups %}<div><dt>{{ g.label }}</dt><dd>{% for r in g.parents %}{{ plink(r.person) }}{{ rel(r.rel) }}{% if not loop.last %} · {% endif %}{% endfor %} <a class="famlink" href="/family/{{ g.family.id }}/">family</a></dd></div>{% endfor %}
-      {% if siblings %}<div><dt>Siblings</dt><dd>{% for q in siblings %}{{ plink(q) }}{% if not loop.last %} · {% endif %}{% endfor %}</dd></div>{% endif %}
-      {% for fm in families %}
-      <div><dt>{% if fm.spouse %}Married{% else %}Family{% endif %}</dt>
-        <dd>{% if fm.spouse %}{{ plink(fm.spouse) }}{% endif %}{% if fm.family.status == 'full' and fm.family.marriage and fm.family.marriage.date %} <span class="yrs">m. {{ fm.family.marriage.date.text }}{% if fm.family.marriage.place %}, {{ site.town(fm.family.marriage.place) }}{% endif %}</span>{% endif %}
-          <a class="famlink" href="/family/{{ fm.family.id }}/">family</a>
-          {% if fm.children %}<div class="kids">Children: {% for c in fm.children %}{{ plink(c.person) }}{{ rel(c.rel) }}{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endif %}
-        </dd></div>
-      {% endfor %}
-      {% if not parent_groups and not siblings and not families %}<div><dd class="muted">No family links recorded.</dd></div>{% endif %}
-    </dl>
-    {% if kids_note %}<p class="muted small">Children under 18 are shown as “Living child”, without their names; they appear by name from their 18th birthday. Each one opens in the research database, for family members who have the login.</p>{% endif %}
-  </section>
 
   {% if full %}
   <section class="timeline" id="life">
     <h2>Life, with the evidence</h2>
+    {{ summarybar(summary) }}
     {% if name_citations %}
     <details class="ev namecit"><summary>Name · {{ name_citations|length }} source{{ 's' if name_citations|length != 1 }}</summary>{{ ladder(name_citations) }}</details>
     {% endif %}

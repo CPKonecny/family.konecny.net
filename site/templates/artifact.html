@@ -6,7 +6,7 @@
 {% set sc = a.sidecar %}
 <article class="artifact c-{{ a.color }}{% if a.image %} has-img{% endif %}" id="artifact" data-id="{{ a.id }}">
   <header class="phead">
-    <p class="eyebrow"><a href="/artifacts/" data-cs="Archiv">Artifacts</a> · {{ a.id }} · {{ a.kind_label }}{% if a.languages %} · {% for g in a.languages %}{{ LANGS.get(g, g) }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
+    <p class="eyebrow"><a href="/artifacts/" data-cs="Archiv">Documents</a> · {{ a.id }} · {{ a.kind_label }}{% if a.languages %} · {% for g in a.languages %}{{ LANGS.get(g, g) }}{% if not loop.last %}, {% endif %}{% endfor %}{% endif %}</p>
     <h1>{{ a.title|typo }}</h1>
     <p class="span">{% if a.date and a.date.text %}<b>{{ a.date.text }}</b>{% elif a.year %}<b>{{ a.year }}</b>{% else %}<b class="muted">undated</b>{% endif %}{% if a.place %} · {{ placelink(a.place) }}{% endif %}{% if a.people %} · {% for q in a.people[:3] %}{{ plink(q, false) }}{% if not loop.last %}, {% endif %}{% endfor %}{% if a.people|length > 3 %} <a class="muted" href="#people">and {{ a.people|length - 3 }} more</a>{% endif %}{% endif %}</p>
     <nav class="ar-nav" aria-label="Through the archive">

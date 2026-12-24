@@ -34,7 +34,7 @@
     ['Lifelines: every life on one scale', 'map', '/map/#lives-1900', '', 'lifespan'],
     ['Timeline: the family, year by year', 'timeline', '/timeline/', '', 'events decades chronology'],
     ['Timeline: the stories only', 'timeline', '/timeline/?show=stories', '', ''],
-    ['The family archive: every record', 'records', '/artifacts/', '', 'artifacts documents gallery images scans'],
+    ['Documents: the family archive, every record', 'records', '/artifacts/', '', 'artifacts gallery images scans'],
     ['Records from Bohemia and Moravia', 'records', '/artifacts/?where=bohemia-and-moravia', '', 'czech parish register matriky'],
     ['Records with a transcription', 'records', '/artifacts/?with=x', '', 'transcribed read'],
     ['Family stories', 'stories', '/stories/', '', 'military ships villages work cousins'],
@@ -42,15 +42,21 @@
     ['Checks on the data', 'research', '/research/health/', '', 'flagged findings'],
     ['By the numbers', 'numbers', '/numbers/', '', 'crossings longest lives statistics'],
     ['Everyone, A to Z', 'people', '/people/', '', 'index list names'],
+    ['Family lines, a generation at a time', 'lines', '/lines/', '', 'lineage lineages'],
+    ['Sources and places', 'records', '/records/', '', 'citations towns villages evidence'],
     ['How this site works', 'about', '/about/', '', 'tiers review privacy living'],
     ['Česky: vítejte', 'česky', '/cs/', '', 'czech cesky'],
     ['Light theme', 'this device', '', 'light', 'day bright'],
     ['Dark theme', 'this device', '', 'dark', 'night'],
+    ['Larger text', 'this device', '', 'larger', 'bigger big font size zoom letters'],
+    ['Standard text', 'this device', '', 'standard', 'smaller normal font size letters'],
     ['Print this page', 'this device', '', 'print', 'paper pdf']
   ];
   var DO = {
     light: function () { var b = document.querySelector('[data-theme-set="light"]'); if (b) b.click(); },
     dark: function () { var b = document.querySelector('[data-theme-set="dark"]'); if (b) b.click(); },
+    larger: function () { var b = document.querySelector('[data-text-set="xl"]'); if (b) b.click(); },
+    standard: function () { var b = document.querySelector('[data-text-set=""]'); if (b) b.click(); },
     print: function () { window.print(); }
   };
   function load(src) {

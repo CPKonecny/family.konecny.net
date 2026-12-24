@@ -9,25 +9,11 @@
   <div class="threads" aria-hidden="true">{% for l in lines %}<i class="c-{{ l.color }}"></i>{% endfor %}</div>
   <form class="find gs-home" action="/search/" method="get" role="search" data-gs data-src="/data/search.json">
     <label class="vh" for="home-q">Search for a person, a place or a story</label>
-    <input id="home-q" name="q" type="search" placeholder="Find a person, a place, a story …" autocomplete="off" spellcheck="false" aria-controls="home-results" aria-autocomplete="list">
+    <input id="home-q" name="q" type="search" placeholder="A name, a place or a story" autocomplete="off" spellcheck="false" aria-controls="home-results" aria-autocomplete="list">
     <button type="submit">Find</button>
     <ul class="gs-results" id="home-results" hidden></ul>
   </form>
 </section>
-
-{% if strip and strip.total %}
-<section class="strip" aria-label="The site in numbers">
-  <p class="st-total"><b>{{ strip.total }}</b> people on the site <span>{{ strip.full }} with their records · {{ strip.living }} living, by name only</span></p>
-  <table class="st-table">
-    <thead><tr><th scope="col"><span class="vh">In the last</span></th>{% for c in strip.cols %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
-    <tbody>
-      {% if strip.added %}<tr><th scope="row">People added</th>{% for n in strip.added %}<td>{% if n is none %}–{% else %}+{{ n }}{% endif %}</td>{% endfor %}</tr>{% endif %}
-      <tr><th scope="row">People’s records changed <small>edited or added</small></th>{% for n in strip.changed %}<td>{{ n }}</td>{% endfor %}</tr>
-    </tbody>
-  </table>
-  <a class="st-more" href="/research/health/#activity">Full activity table →</a>
-</section>
-{% endif %}
 
 {% if body %}<section class="prose intro">{{ body|md|safe }}</section>{% endif %}
 
@@ -36,7 +22,7 @@
     <span class="band" aria-hidden="true"></span>
     <span class="dk">Start here</span>
     <span class="dt">The family tree</span>
-    <span class="ds">Stand with anyone and walk back through their parents and grandparents, as far as the records go. Tap “This is me” and it starts from you.</span>
+    <span class="ds">Find yourself, then walk back through your parents and grandparents, as far as the records go. Tap “This is me” and it starts from you.</span>
     <span class="dm">{{ tree_people }} people · long view · tree · fan</span>
   </a>{% endif %}
   {% if map_people %}<a class="door c-neutral" href="/map/">
@@ -68,6 +54,20 @@
     <span class="dm">{{ stories.sections|length }} chapters, each from a record or a book</span>
   </a>{% endif %}
 </section>
+
+{% if strip and strip.total %}
+<section class="strip" aria-label="The site in numbers">
+  <p class="st-total"><b>{{ strip.total }}</b> people on the site <span>{{ strip.full }} with their records · {{ strip.living }} living, by name only</span></p>
+  <table class="st-table">
+    <thead><tr><th scope="col"><span class="vh">In the last</span></th>{% for c in strip.cols %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% if strip.added %}<tr><th scope="row">People added</th>{% for n in strip.added %}<td>{% if n is none %}–{% else %}+{{ n }}{% endif %}</td>{% endfor %}</tr>{% endif %}
+      <tr><th scope="row">People’s records changed <small>edited or added</small></th>{% for n in strip.changed %}<td>{{ n }}</td>{% endfor %}</tr>
+    </tbody>
+  </table>
+  <a class="st-more" href="/research/health/#activity">Full activity table →</a>
+</section>
+{% endif %}
 
 {% for side in sides %}
 <section class="lines">

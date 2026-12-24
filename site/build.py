@@ -1530,7 +1530,7 @@ def main(argv=None) -> int:
     write("numbers/index.html", "numbers.html", n=nums, stats=stats, rs=rs, title="By the numbers", nav="numbers")
     write("records/index.html", "records.html", stats=stats, rs=rs, cit_rev=cit_rev,
           countries=sum(1 for c in groups if not c["country"].startswith("Not yet")),
-          towns=sum(len(c["towns"]) for c in groups), title="Records", nav="records")
+          towns=sum(len(c["towns"]) for c in groups), title="Sources and places", nav="records")
     write("search/index.html", "search.html", title="Search", nav="search", noindex=True)
     write("cs/index.html", "cs.html", title="Vítejte", nav="cs", stories=stories)
     days = sitedata.days_index(site)

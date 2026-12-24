@@ -6,17 +6,73 @@
     buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-set') === mode)); });
     if (save) { try { if (mode === 'system') localStorage.removeItem('fk-theme'); else localStorage.setItem('fk-theme', mode); } catch (e) {} }
   }
-  var order = ['system', 'light', 'dark'];
-  buttons.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var mode = b.getAttribute('data-theme-set');
-      // on a phone only the current choice is shown, so a tap on it moves to the next one
-      if (b.getAttribute('aria-pressed') === 'true') mode = order[(order.indexOf(mode) + 1) % order.length];
-      apply(mode, true);
-    });
-  });
+  // all three choices are on view on every screen (in the header, or in the Menu on a narrow one): a tap chooses that one
+  buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-theme-set'), true); }); });
   var current = root.getAttribute('data-theme');
   apply(current === 'light' || current === 'dark' ? current : 'system', false);
+
+  // text size: standard, large or largest. The type is all in rem, so the choice is one attribute on <html>; it is
+  // kept on this device only (fk-text), like the theme. The tree and the map redraw their labels when it changes.
+  var sizeButtons = document.querySelectorAll('[data-text-set]'), sizeToggles = document.querySelectorAll('[data-text-toggle]');
+  function textSize(size, save) {
+    if (size !== 'l' && size !== 'xl') size = '';
+    if (size) root.setAttribute('data-text', size); else root.removeAttribute('data-text');
+    sizeButtons.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-text-set') === size)); });
+    sizeToggles.forEach(function (b) { b.setAttribute('aria-pressed', String(!!size)); b.setAttribute('aria-label', size ? 'Standard text' : 'Larger text'); b.title = size ? 'Standard text' : 'Larger text'; });
+    if (save) { try { if (size) localStorage.setItem('fk-text', size); else localStorage.removeItem('fk-text'); } catch (e) {} }
+  }
+  sizeButtons.forEach(function (b) { b.addEventListener('click', function () { textSize(b.getAttribute('data-text-set'), true); }); });
+  sizeToggles.forEach(function (b) { b.addEventListener('click', function () { textSize(root.getAttribute('data-text') ? '' : 'xl', true); }); });
+  textSize(root.getAttribute('data-text'), false);
+
+  // the Menu on a narrow screen is a <details>: it opens and closes by itself. Here: Escape and a tap outside close
+  // it, and it and the search box under the header are not open together.
+  var menu = document.getElementById('menu'), gsBox = document.getElementById('gs');
+  if (menu) {
+    var shut = function () { if (menu.open) menu.open = false; };
+    menu.addEventListener('toggle', function () {
+      if (menu.open && gsBox && gsBox.classList.contains('open')) {      // put the search box away, as its own button would
+        gsBox.classList.remove('open');
+        var o = gsBox.querySelector('.gs-open'); if (o) o.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!menu.open) return;
+      if (e.target.closest && e.target.closest('.gs-open')) shut(); else if (!menu.contains(e.target)) shut();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.open) { shut(); var sum = menu.querySelector('summary'); if (sum) sum.focus(); }
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) shut(); });      // back to a page left with the Menu open: closed again
+  }
+
+  // the tree and the map on a narrow screen: the lesser controls are behind "Options"
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-tx-opts]');
+    if (!b) return;
+    var tx = b.closest('.tx'); if (!tx) return;
+    var on = tx.classList.toggle('tx-opts');
+    b.setAttribute('aria-expanded', String(on));
+    b.textContent = on ? 'Fewer options' : 'Options';
+  });
+
+  // a long page: a way back to the top, once the visitor is well down it
+  if (!document.body.classList.contains('treepage') && document.documentElement.scrollHeight > window.innerHeight * 2.4) {
+    var up = document.createElement('a');
+    up.className = 'totop'; up.href = '#'; up.hidden = true;
+    up.innerHTML = '<span aria-hidden="true">↑</span> Top';
+    up.setAttribute('aria-label', 'Back to the top of the page');
+    document.body.appendChild(up);
+    var waiting = false, place = function () { waiting = false; up.hidden = window.pageYOffset < window.innerHeight * 1.2; };
+    window.addEventListener('scroll', function () { if (!waiting) { waiting = true; (window.requestAnimationFrame || setTimeout)(place); } }, { passive: true });
+    up.addEventListener('click', function (e) {
+      e.preventDefault();
+      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try { window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); } catch (err) { window.scrollTo(0, 0); }
+      var main = document.getElementById('main'); if (main) { main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true }); }
+    });
+    place();
+  }
 
   // people index: filter as you type, diacritic-insensitive; ?q= from the home page's search box pre-fills it
   var filter = document.getElementById('people-filter');
@@ -59,12 +115,6 @@
       if (first) byId[first].setAttribute('aria-current', 'true');
     }, { rootMargin: '-10% 0px -70% 0px' });
     Object.keys(byId).forEach(function (id) { io.observe(document.getElementById(id)); });
-  }
-
-  // the nav is one row that scrolls sideways on a phone: start with the current section in view
-  var here = document.querySelector('.nav a[aria-current="page"]');
-  if (here && here.scrollIntoView && here.parentNode.scrollWidth > here.parentNode.clientWidth) {
-    here.parentNode.scrollLeft = Math.max(0, here.offsetLeft - here.parentNode.offsetLeft - 40);
   }
 
   // a link to a town on the places page (#t-…) opens the town's place records

@@ -381,7 +381,8 @@ function stationAt(z) { var best = null, d = Infinity; S.stations.forEach(functi
 
 /* ---------- camera ---------- */
 function longParams(s0) {            // a long lens held low: the person in focus near the bottom, the horizon near the top
-  var yH = (W < 700 ? 0.2 : 0.17) * H, yT = clamp(H - 86 - 96, 0.45 * H, (W < 700 ? 0.61 : 0.62) * H), r1 = 0.6, th = 0.2, Fp = 1000;
+  // the person in focus stands clear of the controls under the picture, as tall as they are on this screen, with room for their card
+  var yH = (W < 700 ? 0.2 : 0.17) * H, yT = clamp(H - (S.footBase || 86) - 96 * K, 0.45 * H, (W < 700 ? 0.61 : 0.62) * H), r1 = 0.6, th = 0.2, Fp = 1000;
   for (var i = 0; i < 8; i++) { Fp = s0 * (r1 / (1 - r1)) * GEN * KZ * Math.cos(th); th = Math.atan((H / 2 - yH) / Fp); }
   return { theta: th, F: Fp, yT: yT, s: s0 };
 }
@@ -423,13 +424,19 @@ function aim(snap) {                 // point the camera for the current view
 /* ---------- drawing ---------- */
 function readTheme() {
   var cs = getComputedStyle(document.documentElement), g = function (n) { return cs.getPropertyValue(n).trim(); };
-  col = { paper: g('--paper'), ink: g('--ink'), muted: g('--muted'), rule: g('--rule'), soft: g('--rule-soft'), card: g('--card'), sea: g('--sea'), needs: g('--stamp-needs'), neutral: g('--t-neutral') };
+  col = { paper: g('--paper'), ink: g('--ink'), muted: g('--muted'), rule: g('--rule'), soft: g('--rule-soft'), card: g('--card'), sea: g('--sea'), seaInk: g('--sea-ink') || g('--sea'), needs: g('--stamp-needs'), neutral: g('--t-neutral') };
   D.lines.forEach(function (l) { col[l.slug] = g('--t-' + l.slug) || g('--t-' + l.color) || col.neutral; });
   var m = /^#(..)(..)(..)$/.exec(col.paper), rgb = m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [238, 239, 233];
   col.dark = rgb[0] + rgb[1] + rgb[2] < 380; col.paper0 = 'rgba(' + rgb.join(',') + ',0)';
+  K = clamp(parseFloat(cs.fontSize) / 16 || 1, 1, 1.6); cardFonts();
 }
 var DISP = '"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif', MONO = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
 var wCache = {};
+/* The labels in the picture follow the page's text size: K is the root size against 16px (1.06 as the site is set,
+   more with "Larger text" in the header), and every size and line height drawn here is multiplied by it. */
+var K = 1, CF = {};
+function fpx(n) { return Math.round(n * K * 2) / 2; }
+function cardFonts() { CF = { f1: '500 ' + fpx(12.5) + 'px ' + DISP, f2: '800 ' + fpx(16) + 'px ' + DISP, fy: '500 ' + fpx(11) + 'px ' + MONO, fp: '600 condensed ' + fpx(10.5) + 'px ' + DISP }; }
 function tw(font, text) { var k = font + '|' + text; if (!(k in wCache)) { ctx.font = font; wCache[k] = ctx.measureText(text).width; } return wCache[k]; }
 function fitText(font, text, max) {
   if (tw(font, text) <= max) return text;
@@ -481,8 +488,8 @@ function draw() {
       if (!(cent || (half && gap * 5 >= 15) || gap >= 15)) continue;
       ctx.globalAlpha = timeA * (cent ? 0.95 : half ? 0.7 : 0.55); ctx.strokeStyle = cent || half ? col.rule : col.soft;
       ctx.beginPath(); ctx.moveTo(0, Math.round(p.y) + 0.5); ctx.lineTo(W, Math.round(p.y) + 0.5); ctx.stroke();
-      if (Math.abs(p.y - lastLbl) >= 13 && (cent || (half && gap * 5 >= 30) || gap >= 30) && p.y > 14 && p.y < H - 74) {
-        late.push({ t: String(y), f: '500 10px ' + MONO, x: 8, y: p.y - 2, al: 'left', c: col.muted, a: timeA * 0.9 }); lastLbl = p.y;
+      if (Math.abs(p.y - lastLbl) >= 13 * K && (cent || (half && gap * 5 >= 30) || gap >= 30) && p.y > 14 && p.y < H - 74) {
+        late.push({ t: String(y), f: '500 ' + fpx(11) + 'px ' + MONO, x: 8, y: p.y - 2, al: 'left', c: col.muted, a: timeA * 0.9 }); lastLbl = p.y;
       }
     }
     D.events.slice().sort(function (a, b) { return b.year - a.year; }).forEach(function (ev) {
@@ -490,9 +497,9 @@ function draw() {
       p = proj(cam.tx, wz(ev.year)); if (!p || p.y < yH + 12 || p.y > H - 74) return;
       ctx.globalAlpha = timeA * 0.75; ctx.strokeStyle = col.sea; ctx.setLineDash([5, 5]);
       ctx.beginPath(); ctx.moveTo(0, Math.round(p.y) + 0.5); ctx.lineTo(W, Math.round(p.y) + 0.5); ctx.stroke(); ctx.setLineDash([]);
-      if (Math.abs(p.y - lastEv) < 13) return; lastEv = p.y;
-      var f = '600 condensed 10.5px ' + DISP, t = fitText(f, (ev.year + '  ' + ev.label).toUpperCase(), Math.min(W - 70, 420));
-      late.push({ t: t, f: f, x: W - 10, y: p.y - 2, al: 'right', c: col.sea, a: timeA, sp: '0.8px' });
+      if (Math.abs(p.y - lastEv) < 13 * K) return; lastEv = p.y;
+      var f = '600 condensed ' + fpx(11) + 'px ' + DISP, t = fitText(f, (ev.year + '  ' + ev.label).toUpperCase(), Math.min(W - 70, 420));
+      late.push({ t: t, f: f, x: W - 10, y: p.y - 2, al: 'right', c: col.seaInk, a: timeA, sp: '0.8px' });
     });
   }
 
@@ -600,8 +607,9 @@ function draw() {
   if (dotA > 0.3) {
     var tips = {}; D.lines.forEach(function (l) { tips[l.path[l.path.length - 1]] = 1; });
     var order = vis.filter(function (v) { return v.a > 0.2 && v.n.p.st !== 'm' && v.x > 8 && v.x < W - 8 && v.y > -20 && v.y < H + 20; });
-    if (tilt > 0.5) { boxes.push({ x: 0, y: 0, w: Math.min(200, W * 0.5), h: 92 }); boxes.push({ x: W - 262, y: 0, w: 262, h: 52 }); }
-    else boxes.push({ x: W - 262, y: 0, w: 262, h: 52 });
+    var tb = S.toolsBox || { w: 262, h: 52 }, yb = S.yearBox || { w: Math.min(200, W * 0.5), h: 92 };
+    if (tilt > 0.5) boxes.push({ x: 0, y: 0, w: yb.w, h: yb.h });
+    boxes.push({ x: W - tb.w, y: 0, w: tb.w, h: tb.h });
     vis.forEach(function (v) { if (v.r >= 3.2 && v.a > 0.2) boxes.push({ x: v.x - v.r, y: v.y - v.r, w: v.r * 2, h: v.r * 2 }); });
     order.forEach(function (v) {
       var n = v.n, came = !!(S.trail && S.trail[n.id]); v.key = n.id === S.sel || n.kind === 'focus' || !!S.onPath[n.id] || came || !!tips[n.id] || (tilt < 0.5 && Math.abs(n.gen) <= 2);
@@ -613,23 +621,23 @@ function draw() {
       var n = v.n, p = n.p, s = v.s, b;
       if (foot && v.pri < 3000) { boxes.push(foot); foot = null; }      // only the person stood with may run under the controls
       if (s >= 132) {
-        var need = Math.max(tw('800 15.5px ' + DISP, p.f && p.s ? p.s : p.n), tw('500 12px ' + DISP, p.f && p.s ? p.f : '')) + 24;
-        var cw = clamp(Math.max(s - 16, need), 116, Math.min(190, tilt > 0.5 ? HsN - 12 : 190)), ch = (p.st === 'f' ? 78 : 64) + (p.x && S.mode === 'lines' ? 13 : 0);
+        var need = Math.max(tw(CF.f2, p.f && p.s ? p.s : p.n), tw(CF.f1, p.f && p.s ? p.f : '')) + 24;
+        var cw = clamp(Math.max(s - 16, need), 116 * K, Math.min(190 * K, tilt > 0.5 ? HsN - 12 : 190 * K)), ch = ((p.st === 'f' ? 78 : 64) + (p.x && S.mode === 'lines' ? 13 : 0)) * K;
         b = { x: clamp(v.x - cw / 2, 6, W - cw - 6), y: v.y + v.r + 8, w: cw, h: ch };
         if (free(b)) { boxes.push(b); cards.push({ v: v, b: b }); return; }
       }
       if (s < 30 && !v.key) return;
-      var big = s >= 60, fs = big ? clamp(11.5 + (s - 60) / 40, 11.5, 13.5) : clamp(10 + (s - 22) / 30, 10, 11.5), rows = [], yr = p.st === 'f' && (p.bt || p.dt) ? years(p) : '';
-      if (v.key && fs < 11) fs = 11;
-      fs = Math.round(fs * 2) / 2;
+      var big = s >= 60, fs = big ? clamp(12 + (s - 60) / 40, 12, 14) : clamp(10.5 + (s - 22) / 30, 10.5, 12), rows = [], yr = p.st === 'f' && (p.bt || p.dt) ? years(p) : '';
+      if (v.key && fs < 11.5) fs = 11.5;
+      fs = fpx(fs);
       if (big && p.f && p.s) rows.push([p.f.split(' ')[0], '500 ' + (fs - 1.5) + 'px ' + DISP, fs + 0.5, col.muted], [p.s, '700 ' + fs + 'px ' + DISP, fs + 3, p.st === 'f' ? col.ink : col.muted]);
       else rows.push([shortName(p), (big || v.key ? '700 ' : '600 ') + fs + 'px ' + DISP, fs + 3, p.st === 'f' ? col.ink : col.muted]);
-      if (big && yr) rows.push([yr, '500 9.5px ' + MONO, 12, col.muted]);
+      if (big && yr) rows.push([yr, '500 ' + fpx(10.5) + 'px ' + MONO, fpx(13), col.muted]);
       /* A name goes above its point, else below. The people at the front, and the line being walked, matter most:
          theirs may also sit beside the point, lose its years, and at the very front be cut short as a last resort. */
       var near = s >= 45 || v.key, sets = [rows], spots = near ? [0, 1, 2, 3] : [0, 1], al = 'center', bw, bh, i, j;
       if (near && rows.length > 2) sets.push(rows.slice(0, 2));
-      if (big && rows.length > 1) sets.push(sets[sets.length - 1].map(function (r) { return [fitText(r[1], r[0], 58), r[1], r[2], r[3]]; }));
+      if (big && rows.length > 1) sets.push(sets[sets.length - 1].map(function (r) { return [fitText(r[1], r[0], 58 * K), r[1], r[2], r[3]]; }));
       b = null;
       for (i = 0; i < sets.length && !b; i++) {
         bw = 0; bh = 2; sets[i].forEach(function (r) { bw = Math.max(bw, tw(r[1], r[0])); bh += r[2]; }); bw += 8;
@@ -651,7 +659,7 @@ function draw() {
   }
   // years and world events, wherever the names left room
   late.forEach(function (l) {
-    var w = tw(l.f, l.t) + (l.sp ? l.t.length * 0.8 : 0), b = { x: l.al === 'left' ? l.x : l.x - w, y: l.y - 12, w: w, h: 13 };
+    var w = tw(l.f, l.t) + (l.sp ? l.t.length * 0.8 : 0), b = { x: l.al === 'left' ? l.x : l.x - w, y: l.y - 12 * K, w: w, h: 13 * K };
     if (!free(b)) return; boxes.push(b);
     ctx.font = l.f; ctx.textAlign = l.al; ctx.textBaseline = 'bottom'; ctx.globalAlpha = l.a; ctx.fillStyle = l.c; ctx.lineJoin = 'round';
     if ('letterSpacing' in ctx) ctx.letterSpacing = l.sp || '0px';
@@ -669,16 +677,16 @@ function drawCard(v, b, dotA) {
   ctx.fillStyle = c; rr(x, y, 5, b.h, 2.5); ctx.fill();
   ctx.strokeStyle = sel ? col.ink : col.muted; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(clamp(v.x, x + 10, x + b.w - 10), y); ctx.lineTo(v.x, v.y + v.r); ctx.stroke();
   ctx.textAlign = 'left'; ctx.textBaseline = 'top';
-  var given = p.f && p.s ? p.f : '', sur = p.f && p.s ? p.s : p.n, f1 = '500 12px ' + DISP, f2 = '800 15.5px ' + DISP, fy = '500 10.5px ' + MONO, fp = '600 condensed 10px ' + DISP, ty = y + 8;
-  ctx.fillStyle = col.muted; ctx.font = f1; ctx.fillText(fitText(f1, given, mw), x + pad, ty); ty += 15;
-  ctx.fillStyle = col.ink; ctx.font = f2; ctx.fillText(fitText(f2, sur, mw), x + pad, ty); ty += 21;
-  ctx.fillStyle = col.muted; ctx.font = fy; ctx.fillText(fitText(fy, years(p), mw), x + pad, ty); ty += 15;
+  var given = p.f && p.s ? p.f : '', sur = p.f && p.s ? p.s : p.n, f1 = CF.f1, f2 = CF.f2, fy = CF.fy, fp = CF.fp, ty = y + 8 * K;
+  ctx.fillStyle = col.muted; ctx.font = f1; ctx.fillText(fitText(f1, given, mw), x + pad, ty); ty += 15 * K;
+  ctx.fillStyle = col.ink; ctx.font = f2; ctx.fillText(fitText(f2, sur, mw), x + pad, ty); ty += 21 * K;
+  ctx.fillStyle = col.muted; ctx.font = fy; ctx.fillText(fitText(fy, years(p), mw), x + pad, ty); ty += 15 * K;
   if (p.st !== 'f') return void S.hits.push({ id: n.id, x: v.x, y: y + b.h / 2, r: 1, s: v.s, box: b });
   var line = '';
   if (S.mode === 'evidence' && p.st === 'f') { var e = p.ev; line = e[0] ? (e[1] ? e[1] + ' reviewed · ' : '') + e[2] + ' of ' + e[0] + ' AI-checked' + (e[4] ? ' · ' + e[4] + ' flagged' : '') : 'no facts yet'; ctx.fillStyle = n.ev === 'needs' ? col.needs : col.muted; }
-  else { line = [place(p.bp), place(p.dp)].filter(function (s, i, a) { return s && a.indexOf(s) === i; }).join(' → '); ctx.fillStyle = col.sea; }
+  else { line = [place(p.bp), place(p.dp)].filter(function (s, i, a) { return s && a.indexOf(s) === i; }).join(' → '); ctx.fillStyle = col.seaInk; }
   if ('letterSpacing' in ctx) ctx.letterSpacing = '0.7px';
-  ctx.font = fp; ctx.fillText(fitText(fp, line.toUpperCase(), mw), x + pad, ty); ty += 13;
+  ctx.font = fp; ctx.fillText(fitText(fp, line.toUpperCase(), mw), x + pad, ty); ty += 13 * K;
   if (p.x && S.mode === 'lines') ctx.fillText(fitText(fp, ('≈ ' + (p.x.t === 'Departure' || p.x.t === 'Emigration' ? 'left ' : 'arrived ') + (p.x.p ? place(p.x.p) + ' ' : '') + p.x.y).toUpperCase(), mw), x + pad, ty);
   if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
   S.hits.push({ id: n.id, x: v.x, y: y + b.h / 2, r: 1, s: v.s, box: b });
@@ -724,7 +732,7 @@ function drawFan(A, proj) {
     var living = p.st !== 'f', back = lit && !lit[n.id], ink = living || back ? col.ink : (S.mode === 'evidence' && (n.ev === 'un' || n.ev === 'none') ? col.ink : col.paper), name = shortName(p), fs, f, low = Math.abs(a) > TOP ? -1 : 1;
     ctx.globalAlpha = A * (back ? 0.62 : 1); ctx.fillStyle = ink;
     if (arc >= rad * 1.15) {
-      fs = Math.floor(clamp(Math.min(rad / 3.1, arc / 7.5), 0, 15) * 2) / 2; if (fs < 8.5) return;
+      fs = Math.floor(clamp(Math.min(rad / 3.1, arc / 7.5), 0, 15 * K) * 2) / 2; if (fs < 8.5) return;
       f = '700 ' + fs + 'px ' + DISP;
       var parts = p.f && p.s ? [p.f.split(' ')[0], p.s] : [name], three = parts.length === 2 && rad >= fs * 3.3 && !living, two = parts.length === 2 && rad >= fs * 2.4;
       if (three || two) {
@@ -734,7 +742,7 @@ function drawFan(A, proj) {
         if (three) { var fm = '500 ' + Math.max(8, Math.round(fs * 1.4) / 2) + 'px ' + MONO; arcText(years(p), rm - low * fs * 1.05, a, fm); }
       } else arcText(fitText(f, name, arc - 8), rm, a, f);
     } else {
-      fs = Math.floor(clamp(Math.min(arc - 2, rad / 6.2), 0, 12.5) * 2) / 2; if (fs < 8) return;
+      fs = Math.floor(clamp(Math.min(arc - 2, rad / 6.2), 0, 12.5 * K) * 2) / 2; if (fs < 8) return;
       f = '600 ' + fs + 'px ' + DISP; var rot = a - TOP; if (a < 0) rot += Math.PI;
       ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.font = f; ctx.fillText(fitText(f, name, rad - 8), 0, 0); ctx.restore();
     }
@@ -744,7 +752,7 @@ function drawFan(A, proj) {
   ctx.globalAlpha = A; ctx.beginPath(); ctx.arc(cx, cy, Math.max(R - 1, 3), 0, 7); ctx.fillStyle = col.card; ctx.fill();
   ctx.lineWidth = S.sel === root.id ? 3 : 2; ctx.strokeStyle = S.sel === root.id ? col.ink : (col[root.col] || col.neutral); ctx.stroke();
   if (R >= 24) {
-    var fz = Math.round(clamp(R / 3.4, 9, 16)); ctx.fillStyle = col.ink;
+    var fz = Math.round(clamp(R / 3.4, 9, 16 * K)); ctx.fillStyle = col.ink;
     ctx.font = '500 ' + Math.round(fz * 1.64) / 2 + 'px ' + DISP; ctx.fillText(fitText(ctx.font, rp.f && rp.s ? rp.f.split(' ')[0] : '', R * 1.7), cx, cy - fz * 0.55);
     ctx.font = '800 ' + fz + 'px ' + DISP; ctx.fillText(fitText(ctx.font, rp.f && rp.s ? rp.s : rp.n, R * 1.75), cx, cy + fz * 0.5);
   }
@@ -799,13 +807,13 @@ function hud() {
   put('#tx-yr', 'textContent', live ? ys : String(Math.round(ys)));
   var ev = null; D.events.forEach(function (e) { if (!live && Math.abs(e.year - ys) < 4 && e.year <= S.liveFrom) ev = e; });
   var g = n ? Math.abs(n.gen) : 0;
-  put('#tx-yrsub', 'textContent', ev ? ev.year + ' · ' + ev.label : !S.touched ? 'Drag or scroll to travel ' + (S.back ? 'back' : 'on') + ' · tap a person' : live ? (ys === 'Now' ? 'The living: names only, no dates' : 'Name only: no dates on record') : !g ? 'Standing with ' + shortName(P[S.focus]) : g + (g === 1 ? ' generation ' : ' generations ') + (S.back ? 'back' : 'on'));
+  put('#tx-yrsub', 'textContent', ev ? ev.year + ' · ' + ev.label : !S.touched ? 'Drag to go ' + (S.back ? 'back' : 'forward') + ' in time. Tap a person.' : live ? (ys === 'Now' ? 'The living: names only, no dates' : 'Name only: no dates on record') : !g ? 'Standing with ' + shortName(P[S.focus]) : g + (g === 1 ? ' generation ' : ' generations ') + (S.back ? 'back' : 'on'));
   var a = S.back ? S.tMin : S.anc.root.t, b = S.back ? S.anc.root.t : S.tMax;
   if (!S.sliding) put('#tx-slide', 'value', String(Math.round(1000 * clamp((y - a) / Math.max(1, b - a), 0, 1))));
   if (END) put(END, 'textContent', S.back ? S.endBack : S.endOn);
   var here = standing(), cnt = kinCount(here, !S.back), what = S.back ? 'descendant' : 'ancestor';
   var say = cnt ? 'Turn around: the ' + cnt + ' ' + what + (cnt === 1 ? '' : 's') + ' of ' + P[here].n : 'No ' + what + 's on record for ' + P[here].n;
-  put(TURN, 'textContent', cnt ? cnt + ' ' + what + (cnt === 1 ? '' : 's') : 'No ' + what + 's');
+  put(TURN, 'textContent', cnt ? 'Show ' + cnt + ' ' + what + (cnt === 1 ? '' : 's') : 'No ' + what + 's');
   put('#tx-desc', 'disabled', !cnt); put('#tx-desc', 'title', say); put('#tx-desc', 'aria-label', say);
   put('#tx-desc', 'hidden', false);                        // a page kept from the day the button came and went with the person
 }
@@ -853,10 +861,10 @@ function panel() {
     var kr = kinOf(ref, id);
     if (kr.kind !== 'none') h += '<p class="tx-toyou">' + (ref === S.me ? 'To you: ' : 'To ' + esc(firstName(ref)) + ': ') + '<button type="button" class="tx-link" data-kin-show>' + esc(kinSay(kr, ref, id).short) + '</button></p>';
   }
-  h += '</div></div><div class="tx-acts">';
-  if (id !== S.focus) h += '<button type="button" class="tx-btn" data-stand>Stand here</button>';
+  h += '</div></div>' + steps(id) + '<div class="tx-acts">';
+  if (id !== S.focus) h += '<button type="button" class="tx-btn" data-stand>Start from here</button>';
   h += '<a class="tx-btn tx-alt" href="' + url + '"' + EXT + '>Open their page</a>';
-  h += '<button type="button" class="tx-btn tx-alt tx-more-btn" data-more aria-expanded="' + more + '">' + (more ? 'Less' : 'More') + '</button></div><div class="tx-rest">';
+  h += '<button type="button" class="tx-btn tx-alt tx-more-btn" data-more aria-expanded="' + more + '">' + (more ? 'Less' : 'More about them') + '</button></div><div class="tx-rest">';
   if (p.st !== 'f') h += '<p class="tx-note">Shown this way for the living, and for anyone with no dates on record yet.</p>';
   if (p.st === 'f') {
     if (p.x) h += '<p class="tx-note">' + (p.x.t === 'Departure' || p.x.t === 'Emigration' ? 'Left ' : 'Arrived ') + (p.x.p ? esc(place(p.x.p)) + ', ' : '') + p.x.y + '.</p>';
@@ -876,7 +884,7 @@ function panel() {
   if (siblings(id).length) groups.push(['Brothers and sisters', siblings(id)]);
   if (groups.length) {
     h += '<dl class="tx-kin">';
-    groups.forEach(function (g) { h += '<div><dt>' + g[0] + '</dt><dd>' + chipList(g[1]) + '</dd></div>'; });
+    groups.forEach(function (g) { h += '<div' + (g[0] === 'Children' ? ' id="tx-kids"' : '') + '><dt>' + g[0] + '</dt><dd>' + chipList(g[1]) + '</dd></div>'; });
     h += '</dl>';
     if (groups.some(function (g) { return g[1].some(function (i) { return P[i].st === 'm'; }); })) h += '<p class="tx-small">Children under 18 are shown as “Living child”, without their names. Each one opens in the research database, for family members who have the login.</p>';
   }
@@ -886,10 +894,28 @@ function panel() {
     : S.back ? 'The tree grows upward from ' + first + ': father to the left, mother to the right, and the further back someone was born the further up they stand.'
     : 'The tree is turned round on ' + first + ': everyone who came after rises above, the youngest furthest up.') + ' Living relatives are placed by generation, never against a year.</p>';
   h += '<p class="tx-about">Tap someone to walk to them. ' + (S.lens === 'long' ? 'Double-tap anyone to turn the tree round on them, from their ancestors to their descendants and back again. The button below the picture does the same for whoever you are with.'
-    : 'Double-tap, or Stand here, puts them at the centre.') + '</p>';
+    : 'Double-tap, or “Start from here”, puts them at the centre.') + '</p>';
   h += '<p class="tx-about">' + (id === S.me ? 'This is you: the tree opens on you and names everyone’s relationship to you. It is remembered on this device only. <button type="button" class="tx-link" data-notme>This is not me</button>'
     : (S.me ? '' : 'Are you in the tree? Find your own name, then: ') + '<button type="button" class="tx-link" data-me>This is me</button>') + '</p></div>';
   $('#tx-panel').innerHTML = h;
+}
+
+/* One step at a time, with no dragging: to the father, to the mother, to the children. A parent is the one the person
+   was born to, where two families are on record. One grown child is walked to; several open the list of them. */
+function steps(id) {
+  var p = P[id], fam = null, h = '<div class="tx-step" role="group" aria-label="Step to a relative">';
+  p.pf.forEach(function (fid) { var k = F[fid].k.filter(function (k) { return kidId(k) === id; })[0]; if (!fam || (k && !kidRel(k) && fam.rel)) fam = { f: F[fid], rel: k ? kidRel(k) : '' }; });
+  var one = function (pid, slot) {
+    var word = pid && P[pid].g === 'M' ? 'Father' : pid && P[pid].g === 'F' ? 'Mother' : pid ? 'Parent' : slot;
+    return pid && P[pid].st !== 'm' ? '<button type="button" class="tx-btn tx-alt" data-step="' + pid + '" title="' + esc(P[pid].n) + '"><span aria-hidden="true">↑</span> ' + word + '</button>'
+      : '<button type="button" class="tx-btn tx-alt" disabled title="No ' + slot.toLowerCase() + ' on record"><span aria-hidden="true">↑</span> ' + slot + '</button>';
+  };
+  h += one(fam && fam.f.a, 'Father') + one(fam && fam.f.b, 'Mother');
+  var kids = children(id), grown = kids.filter(function (k) { return P[k].st !== 'm'; });
+  if (!kids.length) h += '<button type="button" class="tx-btn tx-alt" disabled title="No children on record"><span aria-hidden="true">↓</span> Children</button>';
+  else if (kids.length === 1 && grown.length === 1) h += '<button type="button" class="tx-btn tx-alt" data-step="' + grown[0] + '" title="' + esc(P[grown[0]].n) + '"><span aria-hidden="true">↓</span> Child</button>';
+  else h += '<button type="button" class="tx-btn tx-alt" data-kids><span aria-hidden="true">↓</span> Children <small>' + kids.length + '</small></button>';
+  return h + '</div>';
 }
 
 /* ---------- controls ---------- */
@@ -980,6 +1006,11 @@ function turn(id) {
   S.sel = here; S.back = back; S.panX = 0; S.line = null;
   setPath(here); aim(false); sync(); panel();
 }
+function step(id) {                  // a step from the buttons beside the name: a walk where they are in the picture, else stand with them
+  if (!P[id] || P[id].st === 'm') return;
+  var n = S.nodes[id], inView = n && (S.lens === 'tree' || (S.lens === 'fan' ? n.kind !== 'desc' : (S.back ? n.kind !== 'desc' : n.kind !== 'anc')));
+  if (inView) select(id); else focusOn(id, S.lens === 'long' ? true : null);
+}
 function select(id) {                // walk to someone in the picture; the route now runs through them
   if (!S.nodes[id] || P[id].st === 'm') return;
   stopFly(); S.sel = id; S.line = null;
@@ -1003,6 +1034,7 @@ function resize() {
   var r = stage.getBoundingClientRect(); if (r.width < 10 || r.height < 10) return;
   dpr = Math.min(window.devicePixelRatio || 1, 2.5); W = r.width; H = r.height;
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  app.classList.toggle('tx-short', H < 290);                 // a very short picture drops the line under the year (tree.css)
   if (!S.focus) return;
   longP = longParams(S.zoomLong || baseScale());
   if (S.lens === 'long') ['theta', 'F', 'yT', 's'].forEach(function (k) { cam[k] = camT[k] = longP[k]; });
@@ -1124,6 +1156,7 @@ function wire() {
   });
   $('#tx-panel').addEventListener('click', function (e) {
     var b = e.target.closest('[data-go]'); if (b) { focusOn(b.getAttribute('data-go')); return; }
+    b = e.target.closest('[data-step]'); if (b) { touched(); step(b.getAttribute('data-step')); return; }
     b = e.target.closest('[data-walk]'); if (b) { var w = b.getAttribute('data-walk'); if (S.nodes[w]) select(w); else focusOn(w); return; }
     if (e.target.closest('[data-kin-show]')) { showKin(refPerson(), standing()); return; }
     if (e.target.closest('[data-kin-other]')) { askKin(true); return; }
@@ -1132,6 +1165,11 @@ function wire() {
     if (e.target.closest('[data-notme]')) { setMe(null); return; }
     if (e.target.closest('[data-stand]')) focusOn(S.sel);
     if (e.target.closest('[data-more]')) { app.classList.toggle('tx-more'); panel(); }
+    if (e.target.closest('[data-kids]')) {                   // several children: the list of them, in the open panel
+      app.classList.add('tx-more'); panel();
+      var kd = $('#tx-kids'); if (kd && kd.scrollIntoView) kd.scrollIntoView({ block: 'start' });
+      var kb = kd && kd.querySelector('button, a'); if (kb) kb.focus({ preventScroll: true });
+    }
   });
   // find a person
   var q = $('#tx-q'), res = $('#tx-results'), index = Object.keys(P).filter(function (id) { return P[id].st !== 'm'; }).map(function (id) { return { id: id, k: fold(P[id].n) }; });
@@ -1152,11 +1190,30 @@ function wire() {
   q.addEventListener('blur', function () { setTimeout(function () { if (S.pick && document.activeElement !== q) unpick(); }, 250); });
   document.addEventListener('pointerdown', function (e) { if (!e.target.closest('.tx-find')) res.hidden = true; });
   // theme and size
-  new MutationObserver(function () { readTheme(); wCache = {}; go(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
+  new MutationObserver(function () {
+    var was = K; readTheme(); wCache = {};
+    if (K !== was && S.focus) { longP = longParams(S.zoomLong || baseScale()); if (S.lens === 'long') camT.yT = longP.yT; }      // larger text: a taller card under the person in focus
+    go();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-text', 'class', 'style'] });
   var mq = matchMedia('(prefers-color-scheme: dark)'), onScheme = function () { readTheme(); go(); };
   if (mq.addEventListener) mq.addEventListener('change', onScheme); else if (mq.addListener) mq.addListener(onScheme);
   new ResizeObserver(resize).observe(stage);
-  new ResizeObserver(function () { S.footH = $('.tx-foot').offsetHeight; go(); }).observe($('.tx-foot'));
+  new ResizeObserver(function () {
+    S.footH = $('.tx-foot').offsetHeight;
+    // the picture is placed against the controls as they stand; "Options" on a phone lies over it for a moment and does not move it
+    if (!app.classList.contains('tx-opts') && S.footH !== S.footBase) {
+      S.footBase = S.footH;
+      if (S.focus) { longP = longParams(S.zoomLong || baseScale()); if (S.lens === 'long') camT.yT = longP.yT; }
+    }
+    go();
+  }).observe($('.tx-foot'));
+  var room = function () {                                   // what the year readout and the buttons cover, so that no name is drawn under them
+    var y = $('#tx-year'), t = $('.tx-tools');
+    S.yearBox = y && y.offsetWidth ? { w: y.offsetLeft + y.offsetWidth + 8, h: y.offsetTop + y.offsetHeight + 6 } : null;
+    S.toolsBox = t && t.offsetWidth ? { w: t.offsetWidth + 20, h: t.offsetTop + t.offsetHeight + 8 } : null;
+    go();
+  };
+  new ResizeObserver(room).observe($('#tx-year')); new ResizeObserver(room).observe($('.tx-tools'));
   window.addEventListener('hashchange', route);
 }
 function route() {                  // #long-I0141 opens a view on a person, #ahead-I0141 the long view turned round on them; #long-I0141-wood also follows that line

@@ -46,7 +46,7 @@ function along(a, b, t) {            // a point on the great circle from place a
 }
 function fitBox(b, snap) {           // look at a region: its middle in the middle of the room the controls leave, north up
   var c = prj((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), t = { x: c[0], y: c[1], k: 1 }, x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, i, p;
-  var top = 76, bot = (S.footH || 86) + 6, side = 14, save = [W, H];
+  var top = 76, bot = (S.footBase || S.footH || 86) + 6, side = 14, save = [W, H];      // the controls as they stand: "Options" on a phone lies over the map for a moment
   for (i = 0; i <= 8; i++) [[lerp(b[0], b[2], i / 8), b[1]], [lerp(b[0], b[2], i / 8), b[3]], [b[0], lerp(b[1], b[3], i / 8)], [b[2], lerp(b[1], b[3], i / 8)]].forEach(function (q) {
     W = 0; H = 0; p = toScreen(prj(q[0], q[1]), t); x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]);
   });
@@ -127,8 +127,13 @@ function readTheme() {
   col = { paper: g('--paper'), ink: g('--ink'), muted: g('--muted'), rule: g('--rule'), soft: g('--rule-soft'), card: g('--card'), sea: g('--sea'), neutral: g('--t-neutral') };
   LINES.forEach(function (l) { col[l.slug] = g('--t-' + l.slug) || g('--t-' + l.color) || col.neutral; });
   col.water = mix(col.paper, col.sea, 0.11); col.land = mix(col.paper, col.card, 0.75); col.coast = mix(col.rule, col.sea, 0.25);
+  K = clamp(parseFloat(cs.fontSize) / 16 || 1, 1, 1.6);
 }
 var wCache = {};
+/* The labels drawn here follow the page's text size: K is the root size against 16px (1.06 as the site is set, more
+   with "Larger text" in the header). */
+var K = 1;
+function fpx(n) { return Math.round(n * K * 2) / 2; }
 function tw(font, text) { var k = font + '|' + text; if (!(k in wCache)) { ctx.font = font; wCache[k] = ctx.measureText(text).width; } return wCache[k]; }
 function colourOf(p) { return col[p.c] || col.neutral; }
 function label(t, x, y, font, fill, al, a) {
@@ -179,22 +184,23 @@ function drawMap() {
   });
   going.forEach(function (t) { var s = toScreen(t[1]); ctx.globalAlpha = 1; ctx.fillStyle = colourOf(t[0]); ctx.beginPath(); ctx.arc(s[0], s[1], 3.4 * zoom, 0, 7); ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = col.paper; ctx.stroke(); });
   // names of the places with the most people, wherever there is room
-  var boxes = [{ x: 0, y: 0, w: Math.min(210, W * 0.55), h: 78 }, { x: W - 232, y: 0, w: 232, h: 52 }, { x: 0, y: H - (S.footH || 86) + 12, w: W, h: 90 }], shownNames = 0;
+  var yb = S.yearBox || { w: Math.min(210, W * 0.55), h: 78 }, tb = S.toolsBox || { w: 232, h: 52 };
+  var boxes = [{ x: 0, y: 0, w: yb.w, h: yb.h }, { x: W - tb.w, y: 0, w: tb.w, h: tb.h }, { x: 0, y: H - (S.footH || 86) + 12, w: W, h: (S.footH || 86) + 4 }], shownNames = 0;
   var free = function (b) { for (var i = 0; i < boxes.length; i++) { var o = boxes[i]; if (b.x < o.x + o.w && b.x + b.w > o.x && b.y < o.y + o.h && b.y + b.h > o.y) return false; } return true; };
   spots.forEach(function (g) { if (g.r) boxes.push({ x: g.x - g.r, y: g.y - g.r, w: g.r * 2, h: g.r * 2 }); });
   spots.slice().sort(function (a, b) { return (b.id === S.place) - (a.id === S.place) || b.n - a.n; }).forEach(function (g) {
     if (!g.r || (shownNames >= (W < 700 ? 9 : 16) && g.id !== S.place)) return;
-    var f = (g.id === S.place ? '700 ' : '600 ') + '11.5px ' + DISP, t = PL[g.id][0], w = tw(f, t) + 6, opts = [{ x: g.x + g.r + 3, y: g.y - 7, al: 'left' }, { x: g.x - g.r - 3 - w, y: g.y - 7, al: 'right' }, { x: g.x - w / 2, y: g.y - g.r - 16, al: 'center' }, { x: g.x - w / 2, y: g.y + g.r + 3, al: 'center' }];
+    var f = (g.id === S.place ? '700 ' : '600 ') + fpx(12) + 'px ' + DISP, t = PL[g.id][0], w = tw(f, t) + 6, opts = [{ x: g.x + g.r + 3, y: g.y - 7 * K, al: 'left' }, { x: g.x - g.r - 3 - w, y: g.y - 7 * K, al: 'right' }, { x: g.x - w / 2, y: g.y - g.r - 2 - 14 * K, al: 'center' }, { x: g.x - w / 2, y: g.y + g.r + 3, al: 'center' }];
     for (var j = 0; j < opts.length; j++) {
-      var b = { x: opts[j].x, y: opts[j].y, w: w, h: 14 }; if (b.x < 2 || b.x + w > W - 2 || !free(b)) continue;
-      boxes.push(b); shownNames++; label(t, opts[j].al === 'left' ? b.x + 3 : opts[j].al === 'right' ? b.x + w - 3 : b.x + w / 2, b.y + 7, f, col.ink, opts[j].al, 1); break;
+      var b = { x: opts[j].x, y: opts[j].y, w: w, h: 14 * K }; if (b.x < 2 || b.x + w > W - 2 || !free(b)) continue;
+      boxes.push(b); shownNames++; label(t, opts[j].al === 'left' ? b.x + 3 : opts[j].al === 'right' ? b.x + w - 3 : b.x + w / 2, b.y + 7 * K, f, col.ink, opts[j].al, 1); break;
     }
   });
   S.now = { n: n, spots: spots, going: going.length };
 }
 function drawLives() {
-  var pad = 10, top = 118, bot = (S.footH || 86) + 4, x = function (t) { return pad + (t - S.t0) / (S.t1 - S.t0) * (W - pad * 2); }, pxy = (W - pad * 2) / (S.t1 - S.t0);
-  var LH = clamp(pxy * 3.2, 8, 17), room = H - top - bot, maxScroll = Math.max(0, S.lanes * LH - room + 8);
+  var pad = 10, top = Math.max(118, (S.yearBox ? S.yearBox.h : 0) + 30 * K, (S.toolsBox ? S.toolsBox.h : 0) + 28 * K), bot = (S.footH || 86) + 4, x = function (t) { return pad + (t - S.t0) / (S.t1 - S.t0) * (W - pad * 2); }, pxy = (W - pad * 2) / (S.t1 - S.t0);
+  var LH = clamp(pxy * 3.2 * K, 8, 17 * K), room = H - top - bot, maxScroll = Math.max(0, S.lanes * LH - room + 8);
   S.scroll = clamp(S.scroll, 0, maxScroll); S.LH = LH; S.pxy = pxy;
   var yOf = function (lane) { return top + lane * LH - S.scroll; };
   ctx.fillStyle = col.paper; ctx.fillRect(0, 0, W, H);
@@ -216,16 +222,16 @@ function drawLives() {
     if (p.d == null) { var g2 = ctx.createLinearGradient(b, 0, b + 12 * pxy, 0); g2.addColorStop(0, c); g2.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g2; ctx.fillRect(b, yy, 12 * pxy, h); ctx.fillStyle = c; }
     ctx.fillRect(a, yy, b - a, h);
     if (sel) { ctx.globalAlpha = 1; ctx.strokeStyle = col.ink; ctx.lineWidth = 2; ctx.strokeRect(a - 2, yy - 2, b - a + 4, h + 4); }
-    if (LH >= 13) { var f = '600 9.5px ' + DISP, nm = p.n; if (tw(f, nm) + 8 <= b - a) named.push([nm, Math.max(a, 2) + 4, yy + h / 2 + 0.5, f]); }
+    if (LH >= 13 * K) { var f = '600 ' + fpx(10) + 'px ' + DISP, nm = p.n; if (tw(f, nm) + 8 <= b - a) named.push([nm, Math.max(a, 2) + 4, yy + h / 2 + 0.5, f]); }
     S.hits.push({ person: p.id, x0: a - (p.b == null ? 12 * pxy : 0), x1: b + (p.d == null ? 12 * pxy : 0), y0: yy - 1.5, y1: yy + h + 1.5 });
   });
   ctx.globalAlpha = 1; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   named.forEach(function (n) { if (n[1] > W) return; ctx.font = n[3]; ctx.fillStyle = col.paper; ctx.fillText(n[0], n[1], n[2]); });
   // the line names, and the head of the scale
-  S.heads.forEach(function (hd) { var yy = yOf(hd.lane) + LH * 0.6; if (yy < top || yy > H - bot) return; label((hd.name + '  ' + hd.n).toUpperCase(), pad, yy, '600 condensed 10.5px ' + DISP, col[hd.slug] || col.muted, 'left', 1); });
+  S.heads.forEach(function (hd) { var yy = yOf(hd.lane) + LH * 0.6; if (yy < top || yy > H - bot) return; label((hd.name + '  ' + hd.n).toUpperCase(), pad, yy, '600 condensed ' + fpx(11.5) + 'px ' + DISP, col[hd.slug] || col.muted, 'left', 1); });
   ctx.globalAlpha = 1; ctx.fillStyle = col.paper; ctx.fillRect(0, 0, W, top - 8);
   var lastX = -99;
-  for (t = Math.ceil(S.t0 / step) * step; t <= S.t1; t += step) { xx = x(t); if (xx < 26 || xx > W - 14 || xx - lastX < 30) continue; lastX = xx; ctx.globalAlpha = 0.9; ctx.font = '500 10px ' + MONO; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = col.muted; ctx.fillText(String(t), xx, top - 12); }
+  for (t = Math.ceil(S.t0 / step) * step; t <= S.t1; t += step) { xx = x(t); if (xx < 26 || xx > W - 14 || xx - lastX < 34 * K) continue; lastX = xx; ctx.globalAlpha = 0.9; ctx.font = '500 ' + fpx(11) + 'px ' + MONO; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = col.muted; ctx.fillText(String(t), xx, top - 12); }
   // the year you are looking at
   xx = Math.round(x(y)) + 0.5; ctx.globalAlpha = 1; ctx.strokeStyle = col.ink; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(xx, top - 8); ctx.lineTo(xx, H - bot); ctx.stroke();
   ctx.fillStyle = col.ink; ctx.beginPath(); ctx.moveTo(xx - 5, top - 14); ctx.lineTo(xx + 5, top - 14); ctx.lineTo(xx, top - 7); ctx.closePath(); ctx.fill();
@@ -383,11 +389,18 @@ function wire() {
     if (e.target.closest('[data-clear]')) { S.place = null; S.person = null; lastKey = ''; go(); return; }
     if (e.target.closest('[data-onmap]')) { var q = BYID[S.person], w = where(q, S.year) || where(q, q.stops[0][0]); S.lens = 'map'; if (!where(q, S.year)) S.year = q.stops[0][0]; S.place = w && w.at ? w.at : q.stops[0][1]; S.person = null; region('all'); sync(); }
   });
-  new MutationObserver(function () { readTheme(); wCache = {}; go(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'class', 'style'] });
+  new MutationObserver(function () { readTheme(); wCache = {}; go(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-text', 'class', 'style'] });
   var mq = matchMedia('(prefers-color-scheme: dark)'), onScheme = function () { readTheme(); go(); };
   if (mq.addEventListener) mq.addEventListener('change', onScheme); else if (mq.addListener) mq.addListener(onScheme);
   new ResizeObserver(resize).observe(stage);
-  new ResizeObserver(function () { S.footH = $('.tx-foot').offsetHeight; go(); }).observe($('.tx-foot'));
+  new ResizeObserver(function () { S.footH = $('.tx-foot').offsetHeight; if (!app.classList.contains('tx-opts')) S.footBase = S.footH; go(); }).observe($('.tx-foot'));
+  var room = function () {                                   // what the year readout and the buttons cover, so that nothing is drawn under them
+    var y = $('.tx-year'), t = $('.tx-tools');
+    S.yearBox = y && y.offsetWidth ? { w: y.offsetLeft + y.offsetWidth + 8, h: y.offsetTop + y.offsetHeight + 6 } : null;
+    S.toolsBox = t && t.offsetWidth ? { w: t.offsetWidth + 20, h: t.offsetTop + t.offsetHeight + 8 } : null;
+    go();
+  };
+  new ResizeObserver(room).observe($('.tx-year')); new ResizeObserver(room).observe($('.tx-tools'));
   window.addEventListener('hashchange', function () { if (route()) sync(); });
 }
 function route() {                   // #map-1913 and #lives-1913: the view and the year

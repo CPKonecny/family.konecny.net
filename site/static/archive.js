@@ -21,6 +21,26 @@
     if (!window.history || !history.replaceState) return;
     try { history.replaceState(null, '', location.pathname + (parts.length ? '?' + parts.join('&') : '') + location.hash); } catch (e) {}
   };
+  /* A long list opens on its first screenful, with "Show more" under it. What is beyond is on the page all along
+     (class "paged"), so nothing is fetched, and with no JavaScript the whole list is simply there. */
+  var moreBar = function (after, what, onMore, onAll) {
+    var box = document.createElement('p'), b1 = document.createElement('button'), b2 = document.createElement('button'), note = document.createElement('span');
+    box.className = 'showmore'; box.hidden = true;
+    b1.type = b2.type = 'button'; b2.className = 'alt';
+    b1.addEventListener('click', onMore); b2.addEventListener('click', onAll);
+    box.appendChild(b1); box.appendChild(b2); box.appendChild(note);
+    after.parentNode.insertBefore(box, after.nextSibling);
+    return function (shown, total, step) {             /* shown of total are on view; the next press brings step more */
+      var left = total - shown;
+      box.hidden = left <= 0;
+      if (left <= 0) return;
+      b1.textContent = 'Show ' + Math.min(step, left) + ' more';
+      b2.textContent = 'Show all ' + total;
+      b2.hidden = left <= step;
+      note.textContent = shown + ' of ' + total + ' ' + what + ' shown';
+    };
+  };
+  var narrow = function () { return window.innerWidth <= 620; };
   /* one row of filter pills: the pressed one is the value; a value from the address counts only if a pill has it */
   var pills = function (bar, state, changed) {
     var groups = {};
@@ -51,6 +71,18 @@
     var count = $('#acount'), empty = $('#aempty'), who = $('#aperson'), box = $('#af-q'), sortSel = $('#af-sort');
     var more = $('#af-more'), onLabel = $('#af-on');
     var total = cards.length;
+    var STEP = narrow() ? 12 : 48, limit = STEP, pageKey = 'fk-apage';
+    var paging = moreBar(grid, 'records', function () { limit += STEP; page(true); }, function () { limit = Infinity; page(true); });
+    var page = function (keep) {                       /* of the records that match, in the order shown: the first `limit` */
+      var n = 0;
+      $$('.acard', grid).forEach(function (c) {
+        if (c.hidden) { c.classList.remove('paged'); return; }
+        n++;
+        c.classList.toggle('paged', n > limit);
+      });
+      paging(Math.min(n, limit), n, STEP);
+      if (keep) store('sessionStorage', pageKey, JSON.stringify({ at: location.search, n: limit === Infinity ? -1 : limit }));
+    };
     var show = function () {
       var words = norm(f.q).split(/\s+/).filter(Boolean), n = 0;
       cards.forEach(function (c) {
@@ -74,6 +106,7 @@
         who.hidden = !f.person;
         if (f.person) who.innerHTML = 'Records that name <a href="/person/' + f.person + '/">this person</a>. <button type="button" class="linklike" data-all>Show every record</button>';
       }
+      page(false);
     };
     var sort = function () {
       var key = f.sort === 'az' ? function (a, b) { return a._az < b._az ? -1 : a._az > b._az ? 1 : a._i - b._i; }
@@ -81,6 +114,7 @@
         : function (a, b) { return a._i - b._i; };
       if (f.sort === 'az') cards.forEach(function (c) { if (c._az === undefined) c._az = norm(($('.ac-title', c) || c).textContent); });
       cards.slice().sort(key).forEach(function (c) { grid.appendChild(c); });
+      limit = STEP;
     };
     var remember = function () {
       var parts = [];
@@ -89,7 +123,7 @@
       if (f.sort !== 'old') parts.push('sort=' + f.sort);
       address(parts);
     };
-    var changed = function () { show(); remember(); };
+    var changed = function () { limit = STEP; show(); remember(); store('sessionStorage', pageKey, null); };
     var ap = pills(abar, f, changed);
     var q = query();
     if (q) {
@@ -131,6 +165,10 @@
     view(store('localStorage', 'fk-aview') === 'list' ? 'list' : 'grid');
     ap.press();
     if (f.sort !== 'old') sort();
+    try {                                              /* back from a record: as many as were on view before */
+      var was = JSON.parse(store('sessionStorage', pageKey) || 'null');
+      if (was && was.at === location.search) limit = was.n === -1 ? Infinity : Math.max(STEP, +was.n || STEP);
+    } catch (e) {}
     show();
   }
 
@@ -271,6 +309,34 @@
     var decs = $$('.tdec', tline), t = { line: '', kind: '', mode: 'all', rev: false, sort: 'old' };
     var evs = $$('.tl-ev', tline), tcards = $$('.tl-card', tline), tcount = $('#tcount'), tempty = $('#tempty');
     var revBox = $('#tf-rev'), tsort = $('#tf-sort'), flipped = false, tMore = $('#tf-more'), tOn = $('#tf-on');
+    var TSTEP = narrow() ? 40 : 120, tlimit = TSTEP;     /* rows on view; whole decades, so a decade is never cut in two */
+    var rowsOf = function (sec) { return $$('li.tl-ev, li.tl-card', sec).filter(function (li) { return !li.hidden; }).length; };
+    var tpaging = moreBar(tline, 'events and stories', function () { tlimit += TSTEP; tpage(); }, function () { tlimit = Infinity; tpage(); });
+    var tpage = function () {
+      var seen = 0, all = 0, full = false;
+      decs.forEach(function (sec) {
+        if (sec.hidden) { sec.classList.remove('paged'); return; }
+        var n = rowsOf(sec);
+        all += n;
+        sec.classList.toggle('paged', full);
+        if (!full) { seen += n; if (seen >= tlimit) full = true; }
+      });
+      tpaging(seen, all, TSTEP);
+    };
+    var reveal = function (el) {                       /* a century or a decade that is not on view yet: bring it, and all before it */
+      var sec = el && el.closest ? el.closest('.tdec') : null;
+      if (!sec || !sec.classList.contains('paged')) return false;
+      var need = 0;
+      for (var i = 0; i < decs.length; i++) { if (!decs[i].hidden) need += rowsOf(decs[i]); if (decs[i] === sec) break; }
+      tlimit = Math.max(tlimit, need);
+      tpage();
+      return true;
+    };
+    var toHash = function (hash, smooth) {
+      if (!/^#[cd]\d{3,4}$/.test(hash || '')) return;
+      var el = document.getElementById(hash.slice(1));
+      if (reveal(el) && el.scrollIntoView) el.scrollIntoView(smooth ? { block: 'start', behavior: 'smooth' } : { block: 'start' });
+    };
     var tshow = function () {
       var n = 0, c = 0;
       evs.forEach(function (li) {
@@ -293,6 +359,7 @@
       if (tOn) tOn.textContent = on ? on + ' on' : '';
       $$('button[data-mode]', tbar).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === t.mode)); });
       tbar.classList.toggle('stories', t.mode === 'stories');
+      tpage();
     };
     var flip = function () {                           /* newest first: the decades and the rows within them, turned round */
       var want = t.sort === 'new';
@@ -314,7 +381,7 @@
       if (t.sort !== 'old') parts.push('sort=new');
       address(parts);
     };
-    var tchanged = function () { tshow(); tremember(); };
+    var tchanged = function () { tlimit = TSTEP; tshow(); tremember(); };
     var tp = pills(tbar, t, tchanged);
     var q3 = query();
     if (q3) {
@@ -338,5 +405,11 @@
     tp.press();
     flip();
     tshow();
+    document.addEventListener('click', function (e) {     /* a jump to a century that is further down than what is on view */
+      var j = e.target.closest && e.target.closest('a[href^="#c"], a[href^="#d"]');
+      if (j) toHash(j.getAttribute('href'), false);
+    });
+    window.addEventListener('hashchange', function () { toHash(location.hash, false); });
+    toHash(location.hash, false);
   }
 })();

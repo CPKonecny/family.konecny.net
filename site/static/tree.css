@@ -12,15 +12,15 @@ body.treepage { padding: 0; overflow: hidden; overscroll-behavior: none; display
 body.treepage .top { max-width: none; margin: 0; width: 100%; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px)); }
 body.treepage main { max-width: none; margin: 0; min-height: 0; min-width: 0; }
 
-.tx { height: 100%; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) 146px; }
+.tx { height: 100%; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }      /* the panel is as tall as the name and the buttons under it */
 .tx.tx-more { grid-template-rows: auto minmax(0, 1fr) 56%; }
 :where(.tx) button, :where(.tx) input { font: inherit; color: inherit; }
 .tx canvas:focus-visible { outline: 2px solid var(--link); outline-offset: -3px; }
 
 /* control row: the three views, and find a person */
-.tx-bar { position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 16px; border-bottom: 1px solid var(--rule); }
+.tx-bar { position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 10px; padding: 7px 16px; border-bottom: 1px solid var(--rule); }
 .tx-seg { display: inline-flex; flex: none; border: 1px solid var(--rule); border-radius: 999px; padding: 2px; background: var(--card); }
-.tx-seg button, .tx-tog { border: 0; background: transparent; color: var(--muted); font: 500 0.68rem var(--mono); letter-spacing: 0.04em; text-transform: uppercase; padding: 5px 9px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.tx-seg button, .tx-tog { border: 0; background: transparent; color: var(--ink); font: 600 0.88rem var(--display); min-height: 40px; padding: 0 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
 .tx-seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
 .tx-tog { flex: none; border: 1px solid var(--rule); background: var(--card); }
 .tx-tog:hover { border-color: var(--ink); }
@@ -30,40 +30,41 @@ body.treepage main { max-width: none; margin: 0; min-height: 0; min-width: 0; }
 .tx-turn:disabled { color: var(--muted); cursor: default; }
 .tx-turn:disabled:hover { border-color: var(--rule); }
 .tx-find { position: relative; flex: 1 1 110px; max-width: 300px; min-width: 0; }
-.tx-find input { width: 100%; padding: 5px 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); font-size: 0.95rem; font-family: var(--text); }
+.tx-find input { width: 100%; min-height: 44px; padding: 5px 12px; border: 1px solid var(--rule); border-radius: 6px; background: var(--card); font-size: 1rem; font-family: var(--text); }
 .tx-find input::placeholder { color: var(--muted); }
 .tx-results { position: absolute; right: 0; top: 100%; width: max(100%, 270px); margin: 4px 0 0; padding: 4px; list-style: none; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; max-height: 290px; overflow: auto; box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); }
 .tx-results[hidden] { display: none; }
-.tx-results button { display: flex; width: 100%; justify-content: space-between; gap: 10px; text-align: left; border: 0; background: none; padding: 6px 8px; border-radius: 5px; cursor: pointer; font-family: var(--display); font-size: 0.95rem; }
+.tx-results button { display: flex; width: 100%; justify-content: space-between; gap: 10px; text-align: left; border: 0; background: none; min-height: 44px; align-items: center; padding: 6px 10px; border-radius: 5px; cursor: pointer; font-family: var(--display); font-size: 1rem; }
 .tx-results button:hover, .tx-results button:focus-visible { background: var(--rule-soft); }
-.tx-results small { font: 400 0.72rem var(--mono); color: var(--muted); white-space: nowrap; align-self: center; }
+.tx-results small { font: 400 0.78rem var(--mono); color: var(--muted); white-space: nowrap; align-self: center; }
 
 /* stage */
 .tx-stage { position: relative; min-height: 0; overflow: hidden; }
 .tx-stage canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
 .tx-stage canvas.tx-drag { cursor: grabbing; }
 .tx-year { position: absolute; left: 16px; top: 8px; pointer-events: none; }
-.tx-year b { display: block; font: 800 clamp(2.5rem, 10vw, 4.4rem)/0.9 var(--display); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
-.tx-year span { display: block; font: 500 0.68rem/1.35 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-top: 5px; max-width: 30ch; }
+.tx-year b { display: block; font: 800 clamp(2.5rem, 10vw, min(4.4rem, 78px))/0.9 var(--display); letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.tx-year span { display: block; font: 400 0.9rem/1.3 var(--text); color: var(--muted); margin-top: 6px; max-width: min(24ch, calc(100vw - 196px)); }      /* a sentence, not a label */
 .tx-tools { position: absolute; right: 12px; top: 10px; display: flex; gap: 6px; }
-.tx-tools button { min-width: 36px; height: 36px; padding: 0 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); cursor: pointer; font: 600 0.85rem var(--display); }
+.tx-tools button { min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--card); cursor: pointer; font: 600 0.9rem var(--display); }
+.tx-optbtn { display: none; }
 .tx-tools button:hover { border-color: var(--ink); }
 .tx-tools button.tx-go { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 .tx-tools button[hidden] { display: none; }
 @media (pointer: coarse) { .tx-tools .tx-zoom { display: none; } }      /* pinch to zoom on a touch screen */
-.tx-foot { position: absolute; left: 0; right: 0; bottom: 0; display: grid; gap: 6px; padding: 18px 16px 9px; pointer-events: none; background: linear-gradient(to top, var(--paper) 62%, transparent); }
+.tx-foot { position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 18px 16px 9px; pointer-events: none; background: linear-gradient(to top, var(--paper) 62%, transparent); }
 .tx-foot > * { pointer-events: auto; }
-.tx-when { display: flex; gap: 10px; align-items: center; font: 500 0.66rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.tx-when { display: flex; gap: 10px; align-items: center; font: 500 0.78rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 .tx-when[hidden] { display: none; }
-.tx-when input { flex: 1 1 auto; min-width: 0; accent-color: var(--ink); margin: 0; }
-.tx-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; align-items: center; }
-.tx-chips::-webkit-scrollbar { display: none; }
-.tx-lbl { font: 500 0.66rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
-.tx-chip { display: inline-flex; flex: none; align-items: center; gap: 6px; border: 1px solid var(--rule); background: var(--card); border-radius: 999px; padding: 4px 11px 4px 8px; font: 600 0.85rem var(--display); cursor: pointer; white-space: nowrap; }
+.tx-when input { flex: 1 1 auto; min-width: 0; height: 44px; accent-color: var(--ink); margin: 0; }
+.tx-when > button, .tx-when > span { flex: none; }      /* the slider is the one that gives way on a narrow screen */
+.tx-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }      /* as many rows as they need: a row that slid sideways cut the last ones off */
+.tx-lbl { font: 500 0.78rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.tx-chip { display: inline-flex; flex: none; align-items: center; gap: 6px; min-height: 40px; border: 1px solid var(--rule); background: var(--card); border-radius: 999px; padding: 0 14px 0 10px; font: 600 0.9rem var(--display); cursor: pointer; white-space: nowrap; }
 .tx-chip i { width: 10px; height: 10px; border-radius: 50%; background: var(--thread); flex: none; }
 .tx-chip:hover, .tx-chip[aria-pressed="true"] { border-color: var(--thread); }
 .tx-chip[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--thread); }
-.tx-key { display: inline-flex; flex: none; align-items: center; gap: 6px; font: 500 0.68rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; margin-right: 6px; }
+.tx-key { display: inline-flex; flex: none; align-items: center; gap: 6px; font: 500 0.78rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; margin-right: 6px; }
 .tx-key i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid var(--ink); flex: none; }
 .tx-key i.human { background: var(--ink); } .tx-key i.needs { border-color: var(--stamp-needs); } .tx-key i.un { border-style: dashed; border-color: var(--muted); } .tx-key i.none { border-color: var(--rule); }
 .tx-key.tx-fill i { border-radius: 2px; border: 0; background: var(--ink); opacity: 0.55; }
@@ -78,31 +79,36 @@ body.treepage main { max-width: none; margin: 0; min-height: 0; min-width: 0; }
 .tx-who h2 { font: 700 1.2rem/1.12 var(--display); letter-spacing: -0.015em; margin: 3px 0 2px; text-wrap: balance; }
 .tx-who h2 a { color: inherit; text-decoration-color: var(--thread, var(--t-neutral)); }
 .tx-who p { margin: 0; }
-.tx-span { font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tx-place { font: 600 0.78rem var(--display); font-stretch: 80%; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sea); margin-left: 6px; }
+.tx-span { font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tx-place { font: 600 0.78rem var(--display); font-stretch: 80%; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sea-ink); margin-left: 6px; }
 .tx-note { color: var(--muted); font-size: 0.9rem; margin: 0; }
 .tx-acts { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0 18px; }
-.tx-btn { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font: 600 0.88rem var(--display); cursor: pointer; text-decoration: none; }
+.tx-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 15px; border-radius: 8px; border: 1px solid var(--ink); background: var(--ink); color: var(--paper); font: 600 0.95rem var(--display); cursor: pointer; text-decoration: none; }
+.tx-btn:disabled { opacity: 0.45; cursor: default; }
+.tx-btn:disabled:hover { border-color: var(--rule); }
+.tx-btn small { font: 400 0.8rem var(--mono); color: var(--muted); }
+/* one step at a time, with no dragging: to the father, the mother, the children */
+.tx-step { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0 18px; }
 .tx-btn.tx-alt { background: transparent; color: var(--ink); border-color: var(--rule); }
 .tx-btn:hover { border-color: var(--t-konecny); }
 .tx-rest { margin: 12px 0 0 18px; display: grid; gap: 4px; }
 .tx-kin { margin: 8px 0 0; display: grid; gap: 8px; }
-.tx-kin dt { font: 500 0.66rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.tx-kin dt { font: 500 0.78rem var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
 .tx-kin dd { margin: 0; display: flex; flex-wrap: wrap; gap: 5px; }
-.tx-kin dd button { border: 1px solid var(--rule); border-bottom: 2px solid var(--thread, var(--t-neutral)); background: var(--paper); border-radius: 5px; padding: 3px 9px; font: 500 0.88rem var(--display); cursor: pointer; }
+.tx-kin dd button { border: 1px solid var(--rule); border-bottom: 2px solid var(--thread, var(--t-neutral)); background: var(--paper); border-radius: 6px; min-height: 40px; padding: 3px 12px; font: 500 0.95rem var(--display); cursor: pointer; }
 .tx-kin dd button:hover { border-color: var(--ink); }
 .tx-kin dd a.tx-minor { color: var(--muted); font-style: italic; font-size: 0.92rem; align-self: center; text-decoration-style: dotted; text-decoration-color: var(--muted); }
-.tx-small, .tx-about { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+.tx-small, .tx-about { margin: 2px 0 0; font-size: 0.9rem; color: var(--muted); }
 .tx-link { border: 0; padding: 0; background: none; color: var(--link); font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .tx-toyou { font-size: 0.9rem; color: var(--muted); }
 /* how two people are related */
-.tx-rel { position: relative; border: 1px solid var(--rule); border-left: 4px solid var(--ink); border-radius: 6px; background: var(--paper); padding: 8px 34px 9px 12px; margin: 0 0 10px; display: grid; gap: 4px; }
-.tx-rel-x { position: absolute; top: 2px; right: 2px; width: 30px; height: 30px; border: 0; background: none; color: var(--muted); font: 400 1.25rem/1 var(--display); cursor: pointer; }
+.tx-rel { position: relative; border: 1px solid var(--rule); border-left: 4px solid var(--ink); border-radius: 6px; background: var(--paper); padding: 8px 44px 9px 12px; margin: 0 0 10px; display: grid; gap: 4px; }
+.tx-rel-x { position: absolute; top: 0; right: 0; width: 44px; height: 44px; border: 0; background: none; color: var(--muted); font: 400 1.25rem/1 var(--display); cursor: pointer; }
 .tx-rel-x:hover { color: var(--ink); }
 .tx-rel p { margin: 0; }
 .tx-rel-say { font: 600 1.02rem/1.25 var(--display); text-wrap: balance; }
 .tx-rel-way { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 4px; }
-.tx-rel-way button { border: 1px solid var(--rule); background: var(--card); border-radius: 5px; padding: 1px 7px; font: 500 0.82rem var(--display); cursor: pointer; }
+.tx-rel-way button { border: 1px solid var(--rule); background: var(--card); border-radius: 6px; min-height: 36px; padding: 1px 10px; font: 500 0.9rem var(--display); cursor: pointer; }
 .tx-rel-way button:hover { border-color: var(--ink); }
 .tx-rel-way button.tx-top { border-color: var(--ink); font-weight: 700; }
 .tx-rel-way i { font-style: normal; color: var(--muted); font-size: 0.8rem; }
@@ -112,20 +118,130 @@ body.treepage main { max-width: none; margin: 0; min-height: 0; min-width: 0; }
 .tx-about { margin-top: 10px; }
 
 /* the map and the lifelines (/map/): the same frame, with these few things of its own */
-.mx-tree { font: 600 0.88rem var(--display); color: var(--ink); white-space: nowrap; }
+.mx-tree { display: inline-flex; align-items: center; min-height: 44px; font: 600 0.95rem var(--display); color: var(--ink); white-space: nowrap; }
 .mx-reg { padding-left: 11px; }
 .mx-who { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 4px 14px; }
 .mx-who a { font: 500 0.92rem var(--display); color: var(--ink); text-decoration-color: var(--thread, var(--t-neutral)); text-decoration-thickness: 2px; text-underline-offset: 3px; }
-.mx-who small, .tx-kin dd button small { font: 400 0.7rem var(--mono); color: var(--muted); }
+.mx-who small, .tx-kin dd button small { font: 400 0.78rem var(--mono); color: var(--muted); }
 .mx-who > * { display: inline; }
 
 @media (min-width: 900px) {
   .tx, .tx.tx-more { grid-template-columns: minmax(0, 1fr) 340px; grid-template-rows: auto minmax(0, 1fr); }
   .tx-bar { grid-column: 1 / -1; }
-  .tx-seg button, .tx-tog { font-size: 0.72rem; letter-spacing: 0.06em; padding: 5px 11px; }
+  .tx-seg button, .tx-tog { padding: 0 14px; }
   .tx-panel { grid-column: 2; grid-row: 2; border-top: 0; border-left: 1px solid var(--rule); padding: 18px 18px 16px; }
-  .tx-who h2 { font-size: 1.6rem; }
   .tx-span { white-space: normal; }
   .tx-more-btn { display: none; }
 }
 
+
+/* ---- site update 25e ---- */
+/* The tree and the map are tools with little room. Their own controls follow "Larger text" as far as 17px or so and
+   stop there, so that the picture is not crowded out; the names in the picture and the text of the panel go all the way. */
+.tx-seg button, .tx-tog, .tx-tools button, .tx-chip { font-size: min(0.9rem, 16.5px); }
+.tx-btn, .tx-kin dd button { font-size: min(0.95rem, 17px); }
+.tx-find input { font-size: min(1rem, 18px); }
+.tx-year span { font-size: min(0.9rem, 16.5px); }
+.tx-who h2 { font-size: min(1.2rem, 23px); }
+.tx-lbl, .tx-when, .tx-key { font-size: min(0.78rem, 14.5px); }
+@media (min-width: 900px) {
+  .tx-who h2 { font-size: min(1.6rem, 30px); }
+  .tx-year span { max-width: 44ch; }      /* one line: there is the width for it here */
+}
+/* a mouse on a wide screen: the buttons around the picture stay a little smaller (34px and more), and the ones under
+   it keep to one row on a laptop, so the picture keeps the height it had */
+@media (min-width: 900px) and (pointer: fine) {
+  .tx-bar { padding-block: 6px; }
+  .tx-seg button { min-height: 36px; }
+  .tx-find input { min-height: 40px; }
+  .tx-tools button { min-height: 40px; min-width: 40px; }
+  .tx-tog, .tx-chip { min-height: 34px; font-size: min(0.86rem, 15px); }
+  .tx-foot .tx-tog { padding: 0 12px; }
+  .tx-chip { padding: 0 12px 0 9px; }
+  .tx-chips { gap: 5px; }
+  .tx-when input { height: 36px; }
+  .tx-foot { gap: 5px; padding-top: 14px; }
+  .tx-lbl { letter-spacing: 0.06em; }
+}
+/* ---- the tree and the map on a touch screen or a narrow one ---- */
+@media (pointer: coarse), (max-width: 899px) {
+  .tx-seg button, .tx-tog, .tx-chip, .tx-kin dd button { min-height: 44px; }
+  .tx-seg button { min-width: 44px; }
+  .tx-kin dd a.tx-minor, .mx-who a { display: inline-flex; align-items: center; min-height: 44px; }
+  .tx-rel-way button { min-height: 44px; }
+  .tx-kin dd { gap: 8px; }
+}
+/* a narrow screen, and a tablet held sideways (a finger, and under 1200px): the picture, the year, one button to play
+   and one for the rest. "Options" (site.js) brings the lesser controls, wrapped onto as many rows as they need, where
+   a row that slid sideways used to cut them off; with them open they are a sheet over the picture, and its top line
+   stays clear for the button that closes them. */
+@media (max-width: 899px), (pointer: coarse) and (max-width: 1199px) {
+  .tx-optbtn { display: inline-block; }
+  .tx:not(.tx-opts) .tx-chips, .tx:not(.tx-opts) #tx-fit, .tx:not(.tx-opts) #mx-fit { display: none; }
+  .tx.tx-opts .tx-foot { max-height: calc(100% - 60px); overflow-y: auto; overscroll-behavior: contain; background: var(--paper); border-top: 1px solid var(--rule); padding-top: 10px; }
+}
+/* a narrow screen: the two buttons share the top line with the year, and the line under the year runs the width of
+   the picture below them: stacked, the buttons and a wrapped line took the top third of a phone's picture. */
+@media (max-width: 899px) {
+  /* the line under the year lies over the far end of the picture on a short screen: a halo of the page keeps it readable */
+  .tx-year span { max-width: calc(100vw - 32px); margin-top: 5px; text-shadow: 0 0 2px var(--paper), 0 0 2px var(--paper), 0 0 4px var(--paper), 0 0 5px var(--paper), 0 0 6px var(--paper); }
+  .tx-short .tx-year span { display: none; }      /* a picture under 290px tall (tree.js): the line would lie across the people */
+  #tx:not(.tx-more) .tx-rest { display: none; }              /* the tree's short panel: who it is, and where to step */
+  .tx-panel { max-height: 62vh; }
+  .mx { grid-template-rows: auto minmax(0, 1fr) minmax(0, min(10.5rem, 30vh)); }      /* the map's panel is a list: it keeps a height and scrolls */
+  .tx-seg button { padding: 0 10px; }
+  /* the header on these two pages has its own side padding, so the Menu button and its list are placed from it */
+  body.treepage .menu > summary { right: max(16px, env(safe-area-inset-right, 0px)); top: 10px; }
+  body.treepage .gs.open .gs-form { left: 0; right: 0; }
+  body.treepage .menu-panel { left: 0; right: 0; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+  .tx-step, .tx-acts { margin-left: 0; }
+}
+/* a phone held sideways: wide and very short. The picture takes the left of the screen from the header down; the view
+   buttons, the search and the person stand in a column on the right. Stacked, as on an upright phone, the picture was
+   left a strip a finger high. */
+@media (min-width: 560px) and (max-width: 899px) and (max-height: 520px) {
+  .tx, .tx.tx-more, .mx { grid-template-columns: minmax(0, 1fr) min(330px, 46%); grid-template-rows: auto minmax(0, 1fr); }
+  .tx-stage { grid-column: 1; grid-row: 1 / 3; }
+  .tx-bar { grid-column: 2; grid-row: 1; border-left: 1px solid var(--rule); padding: 5px 12px; gap: 6px 8px; }
+  .tx-seg button { padding: 0 7px; }
+  .tx-seg button, .tx-tog, .tx-tools button { font-size: min(0.9rem, 15.5px); }
+  .tx-find input { font-size: 16px; padding-inline: 8px; }
+  .tx-panel { grid-column: 2; grid-row: 2; border-top: 0; border-left: 1px solid var(--rule); max-height: none; padding: 8px 12px 10px; }
+  .tx-find { max-width: none; flex-basis: 100px; }
+  .tx-step, .tx-acts { gap: 6px; margin-top: 7px; }
+  .tx-step .tx-btn, .tx-acts .tx-btn { flex: 1 1 auto; justify-content: center; padding: 0 9px; }
+  .tx-foot { padding: 10px 16px 6px; }
+  #tx-end { display: none; }
+  .tx-year b { font-size: min(2.5rem, 46px); }
+  .tx-tools { top: 6px; }
+  .tx-year span { max-width: calc(100vw - min(330px, 46vw) - 32px); }
+  .tx.tx-opts .tx-year { display: none; }
+  .tx-w { display: none; }
+}
+/* a phone held upright. The picture needs every line it can get, so the rows around it are kept to one each: the
+   controls stay at the size they have with standard text (they are 44px tall already), the three steps share a row
+   and so do the two buttons under them. "Start from here" waits in the longer panel: a double tap does the same. */
+@media (max-width: 480px) {
+  .tx-bar { padding-block: 4px; gap: 6px 8px; }
+  .tx-seg button { padding: 0 7px; }
+  .tx-seg button, .tx-tog, .tx-tools button { font-size: min(0.9rem, 15.5px); }
+  .tx-find input { font-size: 16px; padding-inline: 8px; }      /* 16px and no less: an iPhone zooms the page in on a smaller field */
+  .tx-foot { padding: 10px 16px 6px; }
+  .tx-year b { font-size: min(2.5rem, 11.5vw); }      /* the year and the two buttons share a line */
+  .tx-tools { top: 6px; }      /* a little air between the buttons and the line under the year, which runs beneath them */
+  #tx-end { display: none; }      /* the turn button and the slider share the row */
+  .tx-panel { padding: 8px 16px 10px; }
+  .tx-step, .tx-acts { gap: 6px; margin-top: 7px; }
+  .tx-step .tx-btn, .tx-acts .tx-btn { flex: 1 1 auto; justify-content: center; padding: 0 9px; }
+  #tx:not(.tx-more) .tx-acts [data-stand] { display: none; }
+  .tx.tx-opts .tx-year { display: none; }      /* the three buttons need the whole line then */
+  .tx.tx-opts .tx-lbl { flex-basis: 100%; margin-top: 4px; }      /* in the list of options a label heads its own row */
+}
+/* the narrowest phones, and a small phone with its display zoomed: the same rows, a little tighter */
+@media (max-width: 340px) {
+  .tx-w { display: none; }      /* "Long", "Tree", "Fan": the button keeps its full name for a screen reader */
+  .tx-tools button { padding: 0 10px; }
+  .tx-btn { font-size: 15px; padding: 0 6px; }
+  .tx-step .tx-btn, .tx-acts .tx-btn { padding: 0 6px; }
+  .tx-step .tx-btn small { display: none; }
+}

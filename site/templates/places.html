@@ -2,7 +2,7 @@
 {% from "_macros.html" import placelink %}
 {% block body %}
 <article class="index placesidx">
-  <header class="phead"><p class="eyebrow"><a href="/records/">Records</a> · {{ towns }} towns · {{ rows|length }} place records</p><h1>Places</h1>
+  <header class="phead"><p class="eyebrow"><a href="/records/">Sources and places</a> · {{ towns }} towns · {{ rows|length }} place records</p><h1>Places</h1>
   <p class="span muted">Every town a published event happened in, by country, with the number of events there. The database keeps a place record for each way a record spells a town (a house number, a ward, with and without the county); they are gathered under the town here. The same places are on the <a href="/map/">map</a>, year by year.</p></header>
   <nav class="jumps row" aria-label="Countries">{% for c in groups %}<a href="#c-{{ c.anchor }}">{{ c.country }} <small>{{ c.towns|length }}</small></a>{% endfor %}</nav>
   {% for c in groups %}

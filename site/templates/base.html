@@ -17,22 +17,41 @@
 <link rel="stylesheet" href="{{ asset('pages.css') }}">
 {% block styles %}{% endblock %}
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
-<script>try{var t=localStorage.getItem('fk-theme');if(t==='light'||t==='dark'){document.documentElement.setAttribute('data-theme',t)}}catch(e){}</script>
+<script>(function(d){d.className+=' js';try{var t=localStorage.getItem('fk-theme'),z=localStorage.getItem('fk-text');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t)}if(z==='l'||z==='xl'){d.setAttribute('data-text',z)}}catch(e){}})(document.documentElement)</script>
 </head>
 {% set current = nav|default('') %}
 {% set navkey = {'places': 'records', 'sources': 'records'}.get(current, current) %}
 <body class="{% block bodyclass %}{% endblock %}">
 <a class="skip" href="#main">Skip to content</a>
+{# The sections, in the order a visitor is likely to want them: [key, address, name, what is there]. The row on a
+   wide screen and the list behind "Menu" on a narrow one are both written from this. #}
+{% set navitems = [
+  ('tree', '/tree/', 'Family tree', 'Everyone in one picture. Start with yourself and walk back.'),
+  ('people', '/people/', 'People', 'Everyone by name, A to Z.'),
+  ('stories', '/stories/', 'Stories', 'Soldiers, ships, the old villages, trades and famous cousins.'),
+  ('map', '/map/', 'Map', 'Where the family lived, year by year.'),
+  ('timeline', '/timeline/', 'Timeline', 'Births, marriages, crossings and deaths, in order.'),
+  ('artifacts', '/artifacts/', 'Documents', 'The family archive: the old records and what they say.'),
+  ('lines', '/lines/', 'Family lines', 'Each line, one generation at a time, as far back as the records go.'),
+  ('records', '/records/', 'Sources', 'Where each fact comes from, and the places named.'),
+  ('research', '/research/', 'Research', 'The open questions, and how you can help.'),
+  ('about', '/about/', 'About', 'How this site works and how to read it.')] %}
+{% macro textsize() -%}
+<div class="tsize" role="group" aria-label="Text size" data-needs-js><button type="button" data-text-set="" aria-pressed="true" aria-label="Standard text" title="Standard text">A</button><button type="button" data-text-set="l" aria-pressed="false" aria-label="Large text" title="Large text">A</button><button type="button" data-text-set="xl" aria-pressed="false" aria-label="Largest text" title="Largest text">A</button></div>
+{%- endmacro %}
+{% macro themeset() -%}
+<div class="theme" role="group" aria-label="Light or dark" data-needs-js><button type="button" data-theme-set="system" aria-pressed="true" title="Follow the device">Auto</button><button type="button" data-theme-set="light" aria-pressed="false">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button></div>
+{%- endmacro %}
 <header class="top">
   <a class="brand" href="/"{% if current == 'home' %} aria-current="page"{% endif %}><span class="wm">Kone<i>č</i>ný → Konecny</span></a>
   <nav class="nav" aria-label="Site">
-    {% for key, href, label in [('lines', '/lines/', 'Lines'), ('tree', '/tree/', 'Tree'), ('map', '/map/', 'Map'), ('timeline', '/timeline/', 'Timeline'), ('artifacts', '/artifacts/', 'Artifacts'), ('stories', '/stories/', 'Stories'), ('people', '/people/', 'People'), ('records', '/records/', 'Records'), ('research', '/research/', 'Research'), ('about', '/about/', 'About')] %}
+    {% for key, href, label, about in navitems %}
     <a href="{{ href }}"{% if navkey == key %} aria-current="page"{% endif %}>{{ label }}</a>
     {% endfor %}
   </nav>
   <div class="tools">
     <div class="gs" id="gs" data-src="/data/search.json">
-      <a class="gs-open" href="/search/" aria-label="Search the site" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12.8 12.8 17.5 17.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+      <a class="gs-open" href="/search/" aria-label="Search the site" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 20 20" width="20" height="20"><circle cx="8.5" cy="8.5" r="5.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12.8 12.8 17.5 17.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></a>
       <form class="gs-form" action="/search/" method="get" role="search">
         <label class="vh" for="gs-q">Search the site</label>
         <input id="gs-q" name="q" type="search" placeholder="Search names, places, records" autocomplete="off" spellcheck="false" aria-controls="gs-results" aria-autocomplete="list">
@@ -40,10 +59,26 @@
         <ul class="gs-results" id="gs-results" hidden></ul>
       </form>
     </div>
-    <div class="theme" role="group" aria-label="Theme">
-      <button type="button" data-theme-set="system" aria-pressed="true" title="Follow the device">Auto</button><button type="button" data-theme-set="light" aria-pressed="false">Light</button><button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
-    </div>
+    {{ textsize() }}
+    <button type="button" class="tsize-one" data-text-toggle data-needs-js aria-pressed="false" aria-label="Larger text" title="Larger text">A<span aria-hidden="true">+</span></button>
+    {{ themeset() }}
   </div>
+  {# a narrow screen: the same sections as a list, in large type, with a line under each. It opens with no script. #}
+  <details class="menu" id="menu">
+    <summary><span class="m-open">Menu</span><span class="m-close">Close</span></summary>
+    <div class="menu-panel">
+      <nav class="menu-list" aria-label="Site, as a list">
+        {% for key, href, label, about in navitems %}
+        <a href="{{ href }}"{% if navkey == key %} aria-current="page"{% endif %}><b>{{ label }}</b><span>{{ about }}</span></a>
+        {% endfor %}
+      </nav>
+      <div class="menu-set">
+        <div class="menu-row" data-needs-js><span class="menu-lbl">Text size</span>{{ textsize() }}</div>
+        <div class="menu-row" data-needs-js><span class="menu-lbl">Light or dark</span>{{ themeset() }}</div>
+        <a class="menu-cs" href="/cs/" lang="cs" hreflang="cs">Česky <span>Vítejte: krátký průvodce</span></a>
+      </div>
+    </div>
+  </details>
 </header>
 <main id="main" class="{% block mainclass %}{% endblock %}">
 {% block body %}{% endblock %}

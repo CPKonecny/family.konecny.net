@@ -8,7 +8,7 @@
 <div class="tx" id="tx" data-src="/data/tree.json">
   <div class="tx-bar">
     <div class="tx-seg" role="group" aria-label="View">
-      <button type="button" data-lens="long" aria-pressed="true">Long view</button><button type="button" data-lens="tree" aria-pressed="false">Tree</button><button type="button" data-lens="fan" aria-pressed="false">Fan</button>
+      <button type="button" data-lens="long" aria-pressed="true" aria-label="Long view">Long<span class="tx-w"> view</span></button><button type="button" data-lens="tree" aria-pressed="false">Tree</button><button type="button" data-lens="fan" aria-pressed="false">Fan</button>
     </div>
     <div class="tx-find">
       <label class="vh" for="tx-q">Find a person</label>
@@ -24,6 +24,7 @@
       <button type="button" class="tx-zoom" id="tx-zin" aria-label="Zoom in">+</button>
       <button type="button" class="tx-zoom" id="tx-zout" aria-label="Zoom out">−</button>
       <button type="button" id="tx-fit">Reset</button>
+      <button type="button" class="tx-optbtn" data-tx-opts aria-expanded="false" aria-controls="tx-chips">Options</button>
     </div>
     <p class="tx-empty" id="tx-empty" hidden></p>
     <div class="tx-foot">

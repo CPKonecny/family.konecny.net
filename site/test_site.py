@@ -23,6 +23,12 @@ Every name here is invented. Covers:
   * built from the same invented tree: the archive, a record's page and the timeline hold no living person and no
     child, a reading that names one is left out whole, and the outlines are drawn only on an image the page shows.
 
+  * reading and tapping (site update 25e), built from the same invented tree: one list of sections writes the row
+    of names and the Menu, in the same words and order, with the page you are on marked in both; the text size is
+    set before the page is drawn and its buttons, like the light or dark ones, are shown only where scripts run; no
+    stylesheet sets type under 0.78rem (13px); a person's page leads with the story and the family; the home page
+    puts "Start here" above the counter; and with no script the whole archive and timeline are on the page.
+
 The parts on the checks and the text need only the standard library; the pages need jinja2 and markdown
 (site/requirements.txt) and are skipped when they, or the export test's helpers, are missing. The parts that read git history make a small
 repository of their own in a temporary folder, and are skipped where there is no git.
@@ -1246,6 +1252,127 @@ def test_the_archive_and_the_timeline_keep_the_privacy_rules(work):
     assert r.returncode == 0, r.stdout + r.stderr
     rec2 = open(os.path.join(site2, "artifact", "O9001", "index.html"), encoding="utf-8").read()
     assert "The image changed after this reading was made" in words(rec2) and 'class="ar-box' not in rec2 and "Antonius" in rec2
+
+
+# ---------------------------------------------------------------- reading and tapping (site update 25e)
+NAV = ["Family tree", "People", "Stories", "Map", "Timeline", "Documents", "Family lines", "Sources", "Research", "About"]
+
+
+def test_the_pages_are_easy_to_read_and_to_tap(work):
+    try:
+        import jinja2, markdown  # noqa: F401
+    except ImportError:
+        print("    (skipped: jinja2/markdown not installed)")
+        return
+    try:
+        x = _export_helpers()
+        t, h = x.lindqvist()
+        rc, B, _text, report, err, out = x.run_export(t, work)
+    except (AttributeError, TypeError, ValueError) as e:
+        print(f"    (skipped: the export test's helpers have changed: {e})")
+        return
+    assert rc == 0, report[-2000:] + err
+    cfg = json.load(open(ROOT / "site" / "config.json", encoding="utf-8"))
+    cfg.update({"lines": [], "root_person": t.gid(h["erik"])})
+    cfg_path = os.path.join(work, "config.json")
+    json.dump(cfg, open(cfg_path, "w", encoding="utf-8"))
+    site = os.path.join(work, "_site")
+    r = subprocess.run([sys.executable, str(ROOT / "site" / "build.py"), "--bundle", os.path.join(out, "data", "bundle.json"),
+                        "--media", os.path.join(out, "media"), "--config", cfg_path, "--content", os.path.join(out, "content"),
+                        "--out", site], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+    def page(rel):
+        return open(os.path.join(site, rel), encoding="utf-8").read()
+
+    def words(html):
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
+
+    anton, ebba, erik = (t.gid(h[k]) for k in ("anton", "ebba", "erik"))
+
+    # one list of sections, written twice: the row of names on a wide screen, the Menu on a narrow one
+    marks = {"tree/index.html": "Family tree", "people/index.html": "People", "stories/index.html": "Stories", "map/index.html": "Map",
+             "timeline/index.html": "Timeline", "artifacts/index.html": "Documents", "lines/index.html": "Family lines",
+             "records/index.html": "Sources", "sources/index.html": "Sources", "places/index.html": "Sources",
+             "research/index.html": "Research", "about/index.html": "About", "index.html": None, "search/index.html": None,
+             f"person/{anton}/index.html": "People"}
+    seen = 0
+    for rel, here in marks.items():
+        if rel == "map/index.html" and not os.path.exists(os.path.join(site, rel)):
+            continue                                              # the invented tree has no place with a position: no map is drawn
+        html = page(rel)
+        seen += 1
+        head = html[html.index('<header class="top">'):html.index("</header>")]
+        row = head[head.index('<nav class="nav"'):].split("</nav>")[0]
+        assert html.count('<details class="menu" id="menu">') == 1 and "<details class=\"menu\" id=\"menu\" open" not in html, f"{rel}: one Menu, closed"
+        menu = head[head.index('<nav class="menu-list"'):].split("</nav>")[0]
+        assert re.findall(r"<a [^>]*>([^<]+)</a>", row) == NAV, f"{rel}: the row of names: {re.findall(r'<a [^>]*>([^<]+)</a>', row)}"
+        assert re.findall(r"<a [^>]*><b>([^<]+)</b>", menu) == NAV, f"{rel}: the Menu, in the same words and order"
+        assert re.findall(r'<a href="([^"]+)"', row) == re.findall(r'<a href="([^"]+)"', menu), f"{rel}: and to the same pages"
+        assert all(re.search(r"<b>[^<]+</b><span>[^<]{12,}</span>", a) for a in menu.split("<a ")[1:]), f"{rel}: each Menu name says what is there"
+        now_row = re.findall(r'aria-current="page">([^<]+)<', row)
+        now_menu = re.findall(r'aria-current="page"><b>([^<]+)</b>', menu)
+        assert now_row == now_menu == ([here] if here else []), f"{rel}: the page you are on is marked in both: {now_row} {now_menu}"
+        assert "<summary><span class=\"m-open\">Menu</span><span class=\"m-close\">Close</span></summary>" in head, f"{rel}: the button says Menu"
+        # text size and light or dark: three choices each, in the header and again in the Menu, shown only where scripts run
+        assert head.count('data-text-set=""') == 2 and head.count('data-text-set="l"') == 2 and head.count('data-text-set="xl"') == 2, rel
+        assert head.count('data-theme-set="system"') == 2 and head.count('data-theme-set="dark"') == 2, rel
+        for group in re.findall(r'<div class="(?:tsize|theme)"[^>]*>', head) + re.findall(r'<button[^>]*class="tsize-one"[^>]*>', head):
+            assert "data-needs-js" in group and " hidden" not in group, f"{rel}: {group}"
+        assert 'aria-label="Larger text"' in head and 'aria-label="Standard text"' in head and 'aria-label="Largest text"' in head, rel
+        # before the page is drawn: "js" on <html>, then the saved theme and text size
+        script = re.search(r"<script>(\(function\(d\)\{.*?\}\)\(document\.documentElement\))</script>", html.split("</head>")[0], re.S)
+        assert script and "d.className+=' js'" in script.group(1) and "fk-text" in script.group(1) and "data-text" in script.group(1), rel
+        assert script.group(1).index("' js'") < script.group(1).index("try{"), f"{rel}: the class is set even where storage is refused"
+    assert seen >= len(marks) - 1
+    css = {n: open(ROOT / "site" / "static" / n, encoding="utf-8").read() for n in ("site.css", "pages.css", "archive.css", "tree.css")}
+    assert "html:not(.js) [data-needs-js] { display: none !important; }" in css["site.css"]
+    assert re.search(r"html \{ font-size: 106\.25%;", css["site.css"]) and 'html[data-text="l"] { font-size: 118.75%; }' in css["site.css"] \
+        and 'html[data-text="xl"] { font-size: 131.25%; }' in css["site.css"], "17px, 19px and 21px: every size on the site is in rem"
+
+    # no type under 13px: 0.78rem at the standard size, and nothing set in pixels below it
+    for name, text in css.items():
+        text = re.sub(r"/\*.*?\*/", "", text, flags=re.S)
+        sizes = []
+        for decl in re.findall(r"font(?:-size)?\s*:\s*([^;}]+)", text):
+            head_ = decl.split("/")[0]                              # "500 0.8rem/1.3 var(--mono)": the size is before the slash
+            for num, unit in re.findall(r"(?<![\w.#-])(\d*\.?\d+)(rem|px)\b", head_ if "font-size" not in decl else decl):
+                sizes.append((float(num), unit, decl.strip()[:60]))
+        small = [s_ for s_ in sizes if (s_[1] == "rem" and s_[0] < 0.78) or (s_[1] == "px" and s_[0] < 13)]
+        assert sizes and not small, f"{name}: type under 13px: {small[:4]}"
+
+    # a person's page: the name, then the story and the family, then the evidence; the side list comes after them
+    ebba_page = page(f"person/{ebba}/index.html")
+    art = ebba_page[ebba_page.index('<article class="person'):]
+    order = [art.index(k) for k in ("<h1", '<div class="pfirst">', '<p class="brief">', 'id="family"', '<aside class="pside"', 'id="life"')]
+    assert order == sorted(order), f"name, story, family, side list, life with the evidence: {order}"
+    first = art[art.index('<div class="pfirst">'):art.index('<aside class="pside"')]
+    assert "Ebba (Berg) Lindqvist was born on 2 February 1905" in words(first) and "Anton" in words(first), "the story and the family are in the first block"
+    erik_page = page(f"person/{erik}/index.html")
+    assert '<div class="pfirst">' in erik_page and 'class="brief"' not in erik_page, "a living relative: the family links lead, and there is no life story"
+
+    # the home page: the search box, then "Start here", then the counter
+    home = page("index.html")
+    at = [home.index(k) for k in ('<form class="find', '<section class="doors"', '<section class="strip"')]
+    assert at == sorted(at), f"search, Start here, the counter: {at}"
+    assert "Start here" in words(home[at[1]:at[2]]) and 'href="/tree/"' in home[at[1]:at[2]]
+
+    # the tree and the map: one button for the lesser controls on a narrow screen; the steps are written by tree.js
+    for rel in ("tree/index.html", "map/index.html"):
+        html = page(rel) if os.path.exists(os.path.join(site, rel)) else open(ROOT / "site" / "templates" / (rel.split("/")[0] + ".html"), encoding="utf-8").read()
+        assert re.search(r'<button type="button" class="tx-optbtn" data-tx-opts aria-expanded="false" aria-controls="\w+-chips">Options</button>', html), rel
+    tree_js = open(ROOT / "site" / "static" / "tree.js", encoding="utf-8").read()
+    for want in ("data-step", "data-kids", "'Father'", "'Mother'", "Children", "Start from here", "P[pid].st !== 'm'"):
+        assert want in tree_js, f"tree.js: {want}"
+    tree_data = fold(page("data/tree.json"))
+    assert "tove" not in tree_data and "nils" not in tree_data, "the picture's data names no child, so no step button can"
+
+    # long lists: with no script the whole of each is on the page; "Show more" is added by archive.js and hides nothing for good
+    for rel in ("artifacts/index.html", "timeline/index.html"):
+        assert "paged" not in page(rel) and "showmore" not in page(rel), f"{rel}: nothing is held back in the page itself"
+    archive_js = open(ROOT / "site" / "static" / "archive.js", encoding="utf-8").read()
+    assert "classList.toggle('paged'" in archive_js and ".paged { display: none !important; }" in css["pages.css"]
+    assert "@media print { .menu, .tsize, .tsize-one, .totop, .showmore { display: none !important; } }" in css["pages.css"]
 
 
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
