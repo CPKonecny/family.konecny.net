@@ -38011,7 +38011,7 @@
   },
   "C1225": {
    "ancestry_record_id": "",
-   "change": 1797912573,
+   "change": 1798066804,
    "cited_by": [
     {
      "id": "E1548",
@@ -38022,6 +38022,7 @@
    "date": null,
    "evidence": "direct",
    "flags": [
+    "agent-proposed",
     "needs-human"
    ],
    "handle": "104f5ea07d1f1ef5fd2f7277b47f",
@@ -38035,12 +38036,16 @@
    "notes": [
     "N1662",
     "N1663",
-    "N3056"
+    "N3056",
+    "N3474",
+    "N3475",
+    "N3476"
    ],
    "page": "Book 4039, snímek 37 right, Tom IV fol. 71 (Josef Konečný, d. 25 Feb 1900)",
    "proposal_file": "2026-10-29_1640_konecny-josefmethodej_birth-1898.json",
    "provenance": [
     "agent-karel",
+    "agent-proposed",
     "agent-validator"
    ],
    "review": "unreviewed",
@@ -38049,14 +38054,15 @@
    "tags": [
     "agent-karel",
     "needs-human",
-    "agent-validator"
+    "agent-validator",
+    "agent-proposed"
    ],
    "tier": "record",
    "url": "https://actapublica.eu/"
   },
   "C1226": {
    "ancestry_record_id": "",
-   "change": 1797912584,
+   "change": 1798066805,
    "cited_by": [
     {
      "id": "E1549",
@@ -38067,6 +38073,7 @@
    "date": null,
    "evidence": "direct",
    "flags": [
+    "agent-proposed",
     "needs-human"
    ],
    "handle": "104f5ea0c9854fa35cf05dd8c3db",
@@ -38080,12 +38087,16 @@
    "notes": [
     "N1664",
     "N1665",
-    "N3057"
+    "N3057",
+    "N3477",
+    "N3478",
+    "N3479"
    ],
    "page": "Book 4039, snímek 37 right, Tom IV fol. 71 (Josef Konečný, d. 25 Feb 1900)",
    "proposal_file": "2026-10-29_1641_konecny-josefmethodej_death-1900.json",
    "provenance": [
     "agent-karel",
+    "agent-proposed",
     "agent-validator"
    ],
    "review": "unreviewed",
@@ -38094,7 +38105,8 @@
    "tags": [
     "agent-karel",
     "needs-human",
-    "agent-validator"
+    "agent-validator",
+    "agent-proposed"
    ],
    "tier": "record",
    "url": "https://actapublica.eu/"
@@ -39435,7 +39447,8 @@
    ],
    "notes": [
     "N1813",
-    "N1814"
+    "N1814",
+    "N3075"
    ],
    "page": "1 Apr 1950; Manitowoc ED 36-48B, sheet 1, lines 5–7",
    "proposal_file": "2026-11-07_102205_01_joseph-lodl_add-person.json",
@@ -39486,6 +39499,49 @@
    ],
    "page": "1 Apr 1950; Manitowoc ED 36-48B, sheet 1, lines 5–7",
    "proposal_file": "2026-11-07_102205_02_howard-lodl_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-validator"
+   ],
+   "review": "ai",
+   "source": "S0203",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "ai-validated",
+    "agent-validator"
+   ],
+   "tier": "record",
+   "url": "https://nara-1950-census.s3.us-east-2.amazonaws.com/1950census/43290879-Wisconsin/43290879-Wisconsin-230426/43290879-Wisconsin-230426-0008.jpg"
+  },
+  "C1268": {
+   "ancestry_record_id": "",
+   "change": 1797912755,
+   "cited_by": [
+    {
+     "id": "F0183",
+     "type": "family"
+    }
+   ],
+   "confidence": 4,
+   "date": null,
+   "evidence": "direct",
+   "flags": [],
+   "handle": "1051225026ea70fe6678bde21909",
+   "id": "C1268",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0212"
+    }
+   ],
+   "notes": [
+    "N1817",
+    "N1818",
+    "N3077"
+   ],
+   "page": "1 Apr 1950; ED 36-48B, sheet 1, lines 5–9",
+   "proposal_file": "2026-11-07_100159_04_wacek_add-family.json",
    "provenance": [
     "agent-karel",
     "agent-validator"
@@ -39923,6 +39979,53 @@
    ],
    "tier": "compiled",
    "url": "https://www.2manitowoc.com/44Komobit.html#konecnylydia"
+  },
+  "C1279": {
+   "ancestry_record_id": "",
+   "change": 1797912840,
+   "cited_by": [
+    {
+     "id": "E1582",
+     "type": "event"
+    },
+    {
+     "id": "I0401",
+     "type": "person"
+    }
+   ],
+   "confidence": 4,
+   "date": null,
+   "evidence": "direct",
+   "flags": [],
+   "handle": "105155cfa5d163451ed2cfa50f14",
+   "id": "C1279",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0214"
+    }
+   ],
+   "notes": [
+    "N1836",
+    "N1837",
+    "N3088"
+   ],
+   "page": "1 Apr 1950; ED 36-48B, sheet 7, lines 5–9",
+   "proposal_file": "2026-11-08_100500_anna-wacek_add-person-refile2.json",
+   "provenance": [
+    "agent-karel",
+    "agent-validator"
+   ],
+   "review": "ai",
+   "source": "S0203",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "ai-validated",
+    "agent-validator"
+   ],
+   "tier": "record",
+   "url": "https://nara-1950-census.s3.us-east-2.amazonaws.com/1950census/43290879-Wisconsin/43290879-Wisconsin-230426/43290879-Wisconsin-230426-0008.jpg"
   },
   "C1280": {
    "ancestry_record_id": "",
@@ -40668,6 +40771,49 @@
    ],
    "page": "1 Apr 1950; ED 36-48B, sheet 7, lines 5–9",
    "proposal_file": "2026-11-11_083000_anton-wacek_birth-census-1950.json",
+   "provenance": [
+    "agent-karel",
+    "agent-validator"
+   ],
+   "review": "ai",
+   "source": "S0203",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "ai-validated",
+    "agent-validator"
+   ],
+   "tier": "record",
+   "url": "https://nara-1950-census.s3.us-east-2.amazonaws.com/1950census/43290879-Wisconsin/43290879-Wisconsin-230426/43290879-Wisconsin-230426-0008.jpg"
+  },
+  "C1297": {
+   "ancestry_record_id": "",
+   "change": 1797912979,
+   "cited_by": [
+    {
+     "id": "E1582",
+     "type": "event"
+    }
+   ],
+   "confidence": 4,
+   "date": null,
+   "evidence": "direct",
+   "flags": [],
+   "handle": "1051ec035499776fd524ae2ebd2a",
+   "id": "C1297",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0217"
+    }
+   ],
+   "notes": [
+    "N1947",
+    "N1948",
+    "N3106"
+   ],
+   "page": "1 Apr 1950; ED 36-48B, sheet 7, lines 5–9",
+   "proposal_file": "2026-11-11_083001_anna-wacek_birth-census-1950.json",
    "provenance": [
     "agent-karel",
     "agent-validator"
@@ -42337,6 +42483,84 @@
    "tier": "compiled",
    "url": "https://www.2manitowoc.com/44Lanobit.html#langenkampcaroline"
   },
+  "C1429": {
+   "ancestry_record_id": "",
+   "change": 1797913259,
+   "cited_by": [
+    {
+     "id": "I0401",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": null,
+   "evidence": "",
+   "flags": [],
+   "handle": "1054378fa4b42fdce4ccb21b6458",
+   "id": "C1429",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N2214",
+    "N2215",
+    "N3141"
+   ],
+   "page": "5 February 1951, p. 2",
+   "proposal_file": "2026-11-16_174506_wacek-anna_name-suchomel.json",
+   "provenance": [
+    "agent-karel",
+    "agent-validator"
+   ],
+   "review": "ai",
+   "source": "S0246",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "ai-validated",
+    "agent-validator"
+   ],
+   "tier": "compiled",
+   "url": "https://www.2manitowoc.com/44Wobit.html#wacekanna"
+  },
+  "C1430": {
+   "ancestry_record_id": "",
+   "change": 1797913267,
+   "cited_by": [
+    {
+     "id": "F0183",
+     "type": "family"
+    }
+   ],
+   "confidence": 3,
+   "date": null,
+   "evidence": "",
+   "flags": [],
+   "handle": "1054378fc4cf6d98defecf1d9b9c",
+   "id": "C1430",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N2216",
+    "N2217",
+    "N3142"
+   ],
+   "page": "5 February 1951, p. 2",
+   "proposal_file": "2026-11-16_174507_wacek-anna_mother-f0183.json",
+   "provenance": [
+    "agent-karel",
+    "agent-validator"
+   ],
+   "review": "ai",
+   "source": "S0246",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "ai-validated",
+    "agent-validator"
+   ],
+   "tier": "compiled",
+   "url": "https://www.2manitowoc.com/44Wobit.html#wacekanna"
+  },
   "C1431": {
    "ancestry_record_id": "",
    "change": 1797913277,
@@ -42449,6 +42673,49 @@
    ],
    "tier": "compiled",
    "url": ""
+  },
+  "C1437": {
+   "ancestry_record_id": "171062935",
+   "change": 1797913292,
+   "cited_by": [
+    {
+     "id": "F0183",
+     "type": "family"
+    }
+   ],
+   "confidence": 4,
+   "date": null,
+   "evidence": "direct",
+   "flags": [],
+   "handle": "10543790e181285b3b6da579b7e9",
+   "id": "C1437",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0243"
+    }
+   ],
+   "notes": [
+    "N2231",
+    "N2232",
+    "N3145"
+   ],
+   "page": "T624 roll 1718, ED 26, sheet 18A (Supervisor's District 7), N. 10th Street, house no. 532, dwelling 349, family 403, lines 37-42 (Anton Wacek household)",
+   "proposal_file": "2026-11-18_094801_wacek-edward_link-f0183.json",
+   "provenance": [
+    "agent-karel",
+    "agent-validator"
+   ],
+   "review": "ai",
+   "source": "S0248",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "ai-validated",
+    "agent-validator"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/7884/records/171062935"
   },
   "C1439": {
    "ancestry_record_id": "",
@@ -46875,7 +47142,7 @@
   },
   "C1545": {
    "ancestry_record_id": "12002577",
-   "change": 1797912294,
+   "change": 1798066807,
    "cited_by": [
     {
      "id": "E1754",
@@ -46895,6 +47162,7 @@
    },
    "evidence": "direct",
    "flags": [
+    "agent-proposed",
     "needs-human"
    ],
    "handle": "105662a288cb32c4a1e8eeb75d49",
@@ -46908,12 +47176,15 @@
    "notes": [
     "N2461",
     "N2462",
-    "N3028"
+    "N3028",
+    "N3487",
+    "N3488"
    ],
    "page": "Institut Généalogique Drouin; Montreal, Quebec, Canada; Drouin Collection; Author: Gabriel Drouin, Comp. Granby, Anglican Church, 1858, image 16 of 19 (d13p_32501823); record 12002577 (indexed 'George Fack Theore Wood')",
    "proposal_file": "2026-12-03_100004_wood-george_baptism-1858.json",
    "provenance": [
     "agent-karel",
+    "agent-proposed",
     "agent-validator"
    ],
    "review": "unreviewed",
@@ -46922,7 +47193,8 @@
    "tags": [
     "agent-karel",
     "needs-human",
-    "agent-validator"
+    "agent-validator",
+    "agent-proposed"
    ],
    "tier": "record",
    "url": "https://www.ancestry.com/search/collections/1091/records/12002577"
@@ -51504,6 +51776,7 @@
     }
    ],
    "notes": [
+    "N2641",
     "N2642",
     "N3295"
    ],
@@ -51555,6 +51828,7 @@
     }
    ],
    "notes": [
+    "N2643",
     "N2644",
     "N3296"
    ],
@@ -51606,6 +51880,7 @@
     }
    ],
    "notes": [
+    "N2645",
     "N2646",
     "N3297"
    ],
@@ -55286,7 +55561,7 @@
   },
   "C1707": {
    "ancestry_record_id": "",
-   "change": 1797912184,
+   "change": 1798066804,
    "cited_by": [
     {
      "id": "I0352",
@@ -55306,6 +55581,7 @@
    },
    "evidence": "direct",
    "flags": [
+    "agent-proposed",
     "needs-human"
    ],
    "handle": "105937e832845de4dcdd85f2a707",
@@ -55319,12 +55595,16 @@
    "notes": [
     "N2792",
     "N2793",
-    "N3017"
+    "N3017",
+    "N3471",
+    "N3472",
+    "N3473"
    ],
    "page": "Registration State: Minnesota; Registration County: Freeborn; Ancestry dbid 6482, record 28615741; image 005253029_04260",
    "proposal_file": "2026-12-17_150020_hansen-ervin_wwi-draft-1918.json",
    "provenance": [
     "agent-karel",
+    "agent-proposed",
     "agent-validator"
    ],
    "review": "unreviewed",
@@ -55333,7 +55613,8 @@
    "tags": [
     "agent-karel",
     "needs-human",
-    "agent-validator"
+    "agent-validator",
+    "agent-proposed"
    ],
    "tier": "record",
    "url": "https://www.ancestry.com/discoveryui-content/view/28615741:6482"
@@ -60431,6 +60712,788 @@
    ],
    "tier": "index",
    "url": "https://www.ancestry.com/search/collections/1629/records/3835452"
+  },
+  "C1805": {
+   "ancestry_record_id": "",
+   "change": 1798056003,
+   "cited_by": [
+    {
+     "id": "I0265",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1940",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2429630,
+    "text": "1940",
+    "year": 1940
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce4ceba42db510606887db",
+   "id": "C1805",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0546"
+    }
+   ],
+   "notes": [
+    "N3441",
+    "N3442",
+    "N3443"
+   ],
+   "page": "1940 United States Federal Census, Staunton, Macoupin, Illinois; Roll m-t0627-00847; Page 7B; ED 59-72; 326 Edwardsville St; Blanche Biernath, wife of Fred; Ancestry dbid 2442 record 142906963.",
+   "proposal_file": "2026-12-23_150000_tauber-blanche_census-1940.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0314",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2442/records/142906963"
+  },
+  "C1806": {
+   "ancestry_record_id": "",
+   "change": 1798056004,
+   "cited_by": [
+    {
+     "id": "I0266",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1940",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2429630,
+    "text": "1940",
+    "year": 1940
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce4ef773a57a24d38a3b876",
+   "id": "C1806",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0547"
+    }
+   ],
+   "notes": [
+    "N3444",
+    "N3445",
+    "N3446"
+   ],
+   "page": "1940 United States Federal Census, Staunton, Macoupin, Illinois; Roll m-t0627-00847; Page 7B; ED 59-72; 326 Edwardsville St; Fred Biernath, head; Ancestry dbid 2442 record 142906962.",
+   "proposal_file": "2026-12-23_150002_biernath-fred_census-1940.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0314",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2442/records/142906962"
+  },
+  "C1807": {
+   "ancestry_record_id": "",
+   "change": 1798056005,
+   "cited_by": [
+    {
+     "id": "I0261",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1930",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2425978,
+    "text": "1930",
+    "year": 1930
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce50fc84e8f0a99b9ed99d2",
+   "id": "C1807",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0548"
+    }
+   ],
+   "notes": [
+    "N3447",
+    "N3448",
+    "N3449"
+   ],
+   "page": "1930 United States Federal Census, Chicago, Cook, Illinois; Page 8B; ED 0814; FHL 2340187; 2822 W. 24th St; Marie Brikner, wife; Ancestry dbid 6224 record 24504306.",
+   "proposal_file": "2026-12-23_150004_tauber-marie_census-1930.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0368",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6224/records/24504306"
+  },
+  "C1808": {
+   "ancestry_record_id": "",
+   "change": 1798056006,
+   "cited_by": [
+    {
+     "id": "I0264",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1930",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2425978,
+    "text": "1930",
+    "year": 1930
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce53299dac33d92e26b0f0",
+   "id": "C1808",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0549"
+    }
+   ],
+   "notes": [
+    "N3450",
+    "N3451",
+    "N3452"
+   ],
+   "page": "1930 United States Federal Census, Chicago, Cook, Illinois; Page 8B; ED 0814; FHL 2340187; 2822 W. 24th St; Oscar Brikner, head; Ancestry dbid 6224 record 24504301.",
+   "proposal_file": "2026-12-23_150006_brickner-oscar_census-1930.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0368",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/6224/records/24504301"
+  },
+  "C1809": {
+   "ancestry_record_id": "",
+   "change": 1798056006,
+   "cited_by": [
+    {
+     "id": "I0261",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1940",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2429630,
+    "text": "1940",
+    "year": 1940
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce5529f2fda251494d7562c",
+   "id": "C1809",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0550"
+    }
+   ],
+   "notes": [
+    "N3453",
+    "N3454",
+    "N3455"
+   ],
+   "page": "1940 United States Federal Census, Worth, Cook, Illinois; Roll m-t0627-00790; Page 3A; ED 16-505; 4833 W 106th Pl; Marie A Brickner, wife; Ancestry dbid 2442 record 139767567.",
+   "proposal_file": "2026-12-23_150008_tauber-marie_census-1940.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0314",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2442/records/139767567"
+  },
+  "C1810": {
+   "ancestry_record_id": "",
+   "change": 1798056007,
+   "cited_by": [
+    {
+     "id": "I0264",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1940",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2429630,
+    "text": "1940",
+    "year": 1940
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce56c2748ab43500a9e8e99",
+   "id": "C1810",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0551"
+    }
+   ],
+   "notes": [
+    "N3456",
+    "N3457",
+    "N3458"
+   ],
+   "page": "1940 United States Federal Census, Worth, Cook, Illinois; Roll m-t0627-00790; Page 3A; ED 16-505; 4833 W 106th Pl; Oscar J Brickner, head; Ancestry dbid 2442 record 139767566.",
+   "proposal_file": "2026-12-23_150010_brickner-oscar_census-1940.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0314",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2442/records/139767566"
+  },
+  "C1811": {
+   "ancestry_record_id": "",
+   "change": 1798056008,
+   "cited_by": [
+    {
+     "id": "I0240",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1950",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2433283,
+    "text": "1950",
+    "year": 1950
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce584ed4b73c6844a10440e",
+   "id": "C1811",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0552"
+    }
+   ],
+   "notes": [
+    "N3459",
+    "N3460",
+    "N3461"
+   ],
+   "page": "1950 United States Federal Census, Manitowoc, Manitowoc, Wisconsin; 1857 Belmore St; Edward G Konecny, head; Ancestry dbid 62308 record 119361995.",
+   "proposal_file": "2026-12-23_150012_konecny-edward_census-1950.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0351",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/62308/records/119361995"
+  },
+  "C1812": {
+   "ancestry_record_id": "",
+   "change": 1798056008,
+   "cited_by": [
+    {
+     "id": "I0302",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1950",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2433283,
+    "text": "1950",
+    "year": 1950
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce59db3452ebd553b08eb19",
+   "id": "C1812",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0553"
+    }
+   ],
+   "notes": [
+    "N3462",
+    "N3463",
+    "N3464"
+   ],
+   "page": "1950 United States Federal Census, Manitowoc, Manitowoc, Wisconsin; 1857 Belmore St; Gertrude I Konecny, wife; Ancestry dbid 62308 record 119361996.",
+   "proposal_file": "2026-12-23_150014_karl-gertrude_census-1950.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0351",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/62308/records/119361996"
+  },
+  "C1813": {
+   "ancestry_record_id": "",
+   "change": 1798056009,
+   "cited_by": [
+    {
+     "id": "I0264",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 16,
+    "iso": "1942-02-16",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2430407,
+    "text": "16 February 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce5bab5164eb0c2a1a5eb60",
+   "id": "C1813",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0554"
+    }
+   ],
+   "notes": [
+    "N3465",
+    "N3466",
+    "N3467"
+   ],
+   "page": "U.S., World War II Draft Cards Young Men, 1940-1947; NARA St. Louis, RG 147, Illinois Box 193 (Ancestry dbid 2238, rec 39986703, front).",
+   "proposal_file": "2026-12-23_150016_brickner-oscar_wwii-draft-1942.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0361",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2238/records/39986703"
+  },
+  "C1814": {
+   "ancestry_record_id": "",
+   "change": 1798056010,
+   "cited_by": [
+    {
+     "id": "E1810",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 16,
+    "iso": "1942-02-16",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2430407,
+    "text": "16 February 1942",
+    "year": 1942
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce5d3de622a949f8ba4d98b",
+   "id": "C1814",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O0555"
+    }
+   ],
+   "notes": [
+    "N3468",
+    "N3469",
+    "N3470"
+   ],
+   "page": "U.S., World War II Draft Cards Young Men, 1940-1947; NARA St. Louis, RG 147, Illinois Box 193 (Ancestry dbid 2238, rec 39986703, front); date of birth June 16, 1904.",
+   "proposal_file": "2026-12-23_150018_brickner-oscar_birth-1904-06-16.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0361",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/search/collections/2238/records/39986703"
+  },
+  "C1815": {
+   "ancestry_record_id": "11777632",
+   "change": 1798066806,
+   "cited_by": [
+    {
+     "id": "E0156",
+     "type": "event"
+    }
+   ],
+   "confidence": 4,
+   "date": null,
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a735527b94d4f7f6ab90027b0",
+   "id": "C1815",
+   "information": "",
+   "media": [
+    {
+     "ref": "O0556"
+    }
+   ],
+   "notes": [
+    "N3480",
+    "N3481",
+    "N3482"
+   ],
+   "page": "Institut Généalogique Drouin; Montreal, Quebec, Canada; Drouin Collection; Author: Gabriel Drouin, Comp. Granby, Anglican Church, 1907 burials, image d13p_32510476; record 11777632 (indexed burial 20 avr 1907)",
+   "proposal_file": "2026-12-23_spackman-I0037_E0156_burial-1907-04-23.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0038",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/imageviewer/collections/1091/images/d13p_32510476"
+  },
+  "C1816": {
+   "ancestry_record_id": "",
+   "change": 1798066807,
+   "cited_by": [
+    {
+     "id": "E1811",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": null,
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a73554f9231185e45bc781617",
+   "id": "C1816",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N3484",
+    "N3485",
+    "N3486"
+   ],
+   "page": "Obituary of Mrs. Anton Wacek (Anna Suchomel), 5 Feb 1951, p. 2 (2manitowoc.com transcription, 44Wobit.html#wacekanna)",
+   "proposal_file": "2026-12-23_suchomel-I0401_death-1951-02-03.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0278",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://www.2manitowoc.com/44Wobit.html"
+  },
+  "C1817": {
+   "ancestry_record_id": "",
+   "change": 1798072202,
+   "cited_by": [
+    {
+     "id": "E1812",
+     "type": "event"
+    },
+    {
+     "id": "I0537",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": null,
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a768ca39d7dc66b711bb29cb7",
+   "id": "C1817",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N3489",
+    "N3490",
+    "N3491"
+   ],
+   "page": "pp. 10-14, Henry Howland of Fenstanton and his children",
+   "proposal_file": "2026-12-23_01_howland-henry_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0380",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://pilgrimjohnhowlandsociety.org/images/downloads/henry_howland_of_fenstanton.pdf"
+  },
+  "C1818": {
+   "ancestry_record_id": "",
+   "change": 1798072203,
+   "cited_by": [
+    {
+     "id": "E1813",
+     "type": "event"
+    },
+    {
+     "id": "I0538",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": null,
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a768cbf54419f48ec748e21cc",
+   "id": "C1818",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N3492",
+    "N3493",
+    "N3494"
+   ],
+   "page": "p. 10, Margaret, wife of Henry Howland",
+   "proposal_file": "2026-12-23_02_howland-margaret_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0380",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://pilgrimjohnhowlandsociety.org/images/downloads/henry_howland_of_fenstanton.pdf"
+  },
+  "C1819": {
+   "ancestry_record_id": "",
+   "change": 1798072204,
+   "cited_by": [
+    {
+     "id": "E1814",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": null,
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a768ceebb46ddcedb6bb615f6",
+   "id": "C1819",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N3495",
+    "N3496",
+    "N3497"
+   ],
+   "page": "p. 10, burial of Henry Howland, 17 May 1635, Fenstanton (Fenstanton parish registers)",
+   "proposal_file": "2026-12-23_03_howland-henry_burial-1635-05-17.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0380",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://pilgrimjohnhowlandsociety.org/images/downloads/henry_howland_of_fenstanton.pdf"
+  },
+  "C1820": {
+   "ancestry_record_id": "",
+   "change": 1798072205,
+   "cited_by": [
+    {
+     "id": "E1815",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": null,
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a768d102a422b7f65e00290af",
+   "id": "C1820",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N3498",
+    "N3499",
+    "N3500"
+   ],
+   "page": "p. 10, burial of Margaret, wife of Henry, 31 July 1629, Fenstanton (Fenstanton parish registers)",
+   "proposal_file": "2026-12-23_04_howland-margaret_burial-1629-07-31.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0380",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://pilgrimjohnhowlandsociety.org/images/downloads/henry_howland_of_fenstanton.pdf"
   }
  },
  "events": {
@@ -65707,29 +66770,33 @@
   },
   "E0156": {
    "attributes": [],
-   "change": 1793220130,
+   "change": 1798066806,
    "citations": [
-    "C0246"
+    "C0246",
+    "C1815"
    ],
    "date": {
-    "day": 20,
-    "iso": "1907-04-20",
+    "day": 23,
+    "iso": "1907-04-23",
     "modifier": null,
     "month": 4,
     "quality": null,
-    "sort": 2417686,
-    "text": "20 April 1907",
+    "sort": 2417689,
+    "text": "23 April 1907",
     "year": 1907
    },
    "description": "",
    "families": [],
    "flags": [
+    "agent-proposed",
     "needs-human"
    ],
    "handle": "104ebd54a65b20203d9193fa6764",
    "id": "E0156",
    "media": [],
-   "notes": [],
+   "notes": [
+    "N3483"
+   ],
    "participants": [
     {
      "person": "I0037",
@@ -65738,6 +66805,8 @@
    ],
    "place": "P0059",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "agent-validator",
     "import-ancestry-2026-10-25"
    ],
@@ -65745,7 +66814,9 @@
    "tags": [
     "import-ancestry-2026-10-25",
     "needs-human",
-    "agent-validator"
+    "agent-validator",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Burial"
   },
@@ -111253,6 +112324,49 @@
    ],
    "type": "Death"
   },
+  "E1582": {
+   "attributes": [],
+   "change": 1797912979,
+   "citations": [
+    "C1279",
+    "C1297"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1871",
+    "modifier": "about",
+    "month": null,
+    "quality": null,
+    "sort": 2404429,
+    "text": "about 1871",
+    "year": 1871
+   },
+   "description": "Approximate birth from age 79 on the 1 April 1950 census. Birth at Kossuth, Wisconsin, in 1871, and death 3 February 1951, are in her 1951 obituary and are not filed here because that source was not attached on Ancestry as of 8 November 2026. Surname is not changed in this filing.",
+   "families": [],
+   "flags": [],
+   "handle": "105155cfaa8a5834e57830d675cf",
+   "id": "E1582",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0401",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0089",
+   "provenance": [
+    "agent-karel",
+    "agent-validator"
+   ],
+   "review": "ai",
+   "tags": [
+    "agent-karel",
+    "agent-validator",
+    "ai-validated"
+   ],
+   "type": "Birth"
+  },
   "E1583": {
    "attributes": [],
    "change": 1797912846,
@@ -117919,6 +119033,264 @@
     "agent-validator"
    ],
    "type": "Burial"
+  },
+  "E1810": {
+   "attributes": [],
+   "change": 1798056010,
+   "citations": [
+    "C1814"
+   ],
+   "date": {
+    "day": 16,
+    "iso": "1904-06-16",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2416648,
+    "text": "16 June 1904",
+    "year": 1904
+   },
+   "description": "Birth date 16 June 1904 as written on WWII draft card; birthplace on the card is Aussig, Czechoslovakia, which is not an existing place name in the site bundle, so place is not set.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce5d9a54c3dce4d1da3dfdf",
+   "id": "E1810",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0264",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Birth"
+  },
+  "E1811": {
+   "attributes": [],
+   "change": 1798066807,
+   "citations": [
+    "C1816"
+   ],
+   "date": {
+    "day": 3,
+    "iso": "1951-02-03",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2433681,
+    "text": "3 February 1951",
+    "year": 1951
+   },
+   "description": "",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a7355557d45cad9925cf1dda8",
+   "id": "E1811",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0401",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0158",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
+  },
+  "E1812": {
+   "attributes": [],
+   "change": 1798072203,
+   "citations": [
+    "C1817"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1565",
+    "modifier": null,
+    "month": null,
+    "quality": "estimated",
+    "sort": 2292665,
+    "text": "estimated 1565",
+    "year": 1565
+   },
+   "description": "Johnson: 'born, say, 1565'.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a768ca8882adbd254e80b6fa2",
+   "id": "E1812",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0537",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Birth"
+  },
+  "E1813": {
+   "attributes": [],
+   "change": 1798072203,
+   "citations": [
+    "C1818"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1567",
+    "modifier": null,
+    "month": null,
+    "quality": "estimated",
+    "sort": 2293395,
+    "text": "estimated 1567",
+    "year": 1567
+   },
+   "description": "Johnson: 'born, say about 1567'.",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a768cc77852414ab9cc6ed55c",
+   "id": "E1813",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0538",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Birth"
+  },
+  "E1814": {
+   "attributes": [],
+   "change": 1798072205,
+   "citations": [
+    "C1819"
+   ],
+   "date": {
+    "day": 17,
+    "iso": "1635-05-17",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2318368,
+    "text": "17 May 1635",
+    "year": 1635
+   },
+   "description": "",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a768cf4e81e5a18d0895a7b5b",
+   "id": "E1814",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0537",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0262",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Burial"
+  },
+  "E1815": {
+   "attributes": [],
+   "change": 1798072205,
+   "citations": [
+    "C1820"
+   ],
+   "date": {
+    "day": 31,
+    "iso": "1629-07-31",
+    "modifier": null,
+    "month": 7,
+    "quality": null,
+    "sort": 2316252,
+    "text": "31 July 1629",
+    "year": 1629
+   },
+   "description": "",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a768d18364ab93a3fb27ac28c",
+   "id": "E1815",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0538",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0262",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Burial"
   }
  },
  "families": {
@@ -124196,6 +125568,8 @@
    "status": "living"
   },
   "F0183": {
+   "attributes": [],
+   "change": 1797913267,
    "children": [
     {
      "ref": "I0238"
@@ -124210,11 +125584,31 @@
      "ref": "I0420"
     }
    ],
+   "citations": [
+    "C1268",
+    "C1430",
+    "C1437"
+   ],
+   "events": [],
    "father": "I0393",
+   "flags": [],
    "handle": "105122502c3263363e934c0a8c01",
    "id": "F0183",
+   "media": [],
    "mother": "I0401",
-   "status": "living"
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-validator"
+   ],
+   "review": "ai",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-validator",
+    "ai-validated"
+   ],
+   "type": "Unknown"
   },
   "F0184": {
    "attributes": [],
@@ -125625,6 +127019,33 @@
    "id": "F0234",
    "media": [],
    "mother": "I0536",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Married"
+  },
+  "F0235": {
+   "attributes": [],
+   "change": 1798072204,
+   "children": [],
+   "citations": [],
+   "events": [],
+   "father": "I0537",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a768cda3d590cd0f89c669f2c",
+   "id": "F0235",
+   "media": [],
+   "mother": "I0538",
    "notes": [],
    "provenance": [
     "agent-karel",
@@ -133044,6 +134465,39 @@
     "agent-karel"
    ]
   },
+  "O0212": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1268",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-11-07_100159_wacek-1950.jpg"
+   },
+   "checksum": "11ac0cce292191e24316b3c14d57e363",
+   "citations": [],
+   "date": null,
+   "desc": "1950 United States Federal Census, Manitowoc, Wisconsin — 1 Apr 1950; ED 36-48B, sheet 1, lines 5–9",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105122501f53447d25248223d211",
+   "id": "O0212",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0212",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-proposed",
+    "agent-karel"
+   ]
+  },
   "O0213": {
    "access": "login",
    "attached_to": [
@@ -133075,6 +134529,39 @@
    "tags": [
     "agent-proposed",
     "agent-karel"
+   ]
+  },
+  "O0214": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1279",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-11-07_100159_wacek-1950.jpg"
+   },
+   "checksum": "11ac0cce292191e24316b3c14d57e363",
+   "citations": [],
+   "date": null,
+   "desc": "1950 United States Federal Census, Manitowoc, Wisconsin — 1 Apr 1950; ED 36-48B, sheet 7, lines 5–9",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105155cf9e4635fb09d89d4b4c83",
+   "id": "O0214",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0214",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
    ]
   },
   "O0215": {
@@ -133133,6 +134620,39 @@
    "mime": "image/jpeg",
    "notes": [],
    "private_url": "https://familytree.konecny.net/media/O0216",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0217": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1297",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-11-11_083000_wacek-census-1950.jpg"
+   },
+   "checksum": "11ac0cce292191e24316b3c14d57e363",
+   "citations": [],
+   "date": null,
+   "desc": "1950 United States Federal Census, Manitowoc, Wisconsin — 1 Apr 1950; ED 36-48B, sheet 7, lines 5–9",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1051ec034c8c5eff879aa82c8fd8",
+   "id": "O0217",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0217",
    "provenance": [
     "agent-karel",
     "agent-proposed"
@@ -133958,6 +135478,39 @@
    "mime": "image/png",
    "notes": [],
    "private_url": "https://familytree.konecny.net/media/O0242",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0243": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1437",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-11-18_094801_wacek-edward_census-1910.jpg"
+   },
+   "checksum": "d45457ec97ce61a9707dbe2d60c38b9f",
+   "citations": [],
+   "date": null,
+   "desc": "1910 United States Census, Population Schedule, Wisconsin, Manitowoc County, Manitowoc City, Ward 4, ED 26, sheet 18A, NARA T624 roll 1718 — T624 roll 1718, ED 26, sheet 18A (Supervisor's District 7), N. 10th Street, house no. 532, dwelling 349, family 403, lines 37-42 (Anton Wacek household)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10543790d53f4ad4ad13a1bd7ac6",
+   "id": "O0243",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0243",
    "provenance": [
     "agent-karel",
     "agent-proposed"
@@ -143834,6 +145387,369 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O0546": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1805",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-23_150000_tauber-blanche_census-1940.jpg"
+   },
+   "checksum": "09f25fc93c4a03bc71b6a4a60ad2a19d",
+   "citations": [],
+   "date": null,
+   "desc": "1940 United States Federal Census — 1940 United States Federal Census, Staunton, Macoupin, Illinois; Roll m-t0627-00847; Page 7B; ED 59-72; 326 Edwardsville St; Blanche Biernath, wife of Fred; Ancestry dbid 2442 record 142906963.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce4c8135dafe52cc4229d0b",
+   "id": "O0546",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0546",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0547": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1806",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-23_150002_biernath-fred_census-1940.jpg"
+   },
+   "checksum": "09f25fc93c4a03bc71b6a4a60ad2a19d",
+   "citations": [],
+   "date": null,
+   "desc": "1940 United States Federal Census — 1940 United States Federal Census, Staunton, Macoupin, Illinois; Roll m-t0627-00847; Page 7B; ED 59-72; 326 Edwardsville St; Fred Biernath, head; Ancestry dbid 2442 record 142906962.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce4e83c575f60c85540c1a0",
+   "id": "O0547",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0547",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0548": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1807",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-23_150004_tauber-marie_census-1930.jpg"
+   },
+   "checksum": "b2b91d5b55c5c1b78aabe99021f4e6dc",
+   "citations": [],
+   "date": null,
+   "desc": "1930 United States Federal Census — 1930 United States Federal Census, Chicago, Cook, Illinois; Page 8B; ED 0814; FHL 2340187; 2822 W. 24th St; Marie Brikner, wife; Ancestry dbid 6224 record 24504306.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce5087610b432299b01c858",
+   "id": "O0548",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0548",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0549": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1808",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-23_150006_brickner-oscar_census-1930.jpg"
+   },
+   "checksum": "b2b91d5b55c5c1b78aabe99021f4e6dc",
+   "citations": [],
+   "date": null,
+   "desc": "1930 United States Federal Census — 1930 United States Federal Census, Chicago, Cook, Illinois; Page 8B; ED 0814; FHL 2340187; 2822 W. 24th St; Oscar Brikner, head; Ancestry dbid 6224 record 24504301.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce52b295076957235ad45cd",
+   "id": "O0549",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0549",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0550": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1809",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-23_150008_tauber-marie_census-1940.jpg"
+   },
+   "checksum": "d209a0714bd34a49d7ce834a642e7441",
+   "citations": [],
+   "date": null,
+   "desc": "1940 United States Federal Census — 1940 United States Federal Census, Worth, Cook, Illinois; Roll m-t0627-00790; Page 3A; ED 16-505; 4833 W 106th Pl; Marie A Brickner, wife; Ancestry dbid 2442 record 139767567.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce54c2b4d06e7befdd76b22",
+   "id": "O0550",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0550",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0551": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1810",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-23_150010_brickner-oscar_census-1940.jpg"
+   },
+   "checksum": "d209a0714bd34a49d7ce834a642e7441",
+   "citations": [],
+   "date": null,
+   "desc": "1940 United States Federal Census — 1940 United States Federal Census, Worth, Cook, Illinois; Roll m-t0627-00790; Page 3A; ED 16-505; 4833 W 106th Pl; Oscar J Brickner, head; Ancestry dbid 2442 record 139767566.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce565ab6711af5d452c66e8",
+   "id": "O0551",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0551",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0552": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1811",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-23_150012_konecny-edward_census-1950.jpg"
+   },
+   "checksum": "caa51c207222d54f565da93e96933840",
+   "citations": [],
+   "date": null,
+   "desc": "1950 United States Federal Census — 1950 United States Federal Census, Manitowoc, Manitowoc, Wisconsin; 1857 Belmore St; Edward G Konecny, head; Ancestry dbid 62308 record 119361995.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce57e1432afeb33b0cecded",
+   "id": "O0552",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0552",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0553": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1812",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-23_150014_karl-gertrude_census-1950.jpg"
+   },
+   "checksum": "caa51c207222d54f565da93e96933840",
+   "citations": [],
+   "date": null,
+   "desc": "1950 United States Federal Census — 1950 United States Federal Census, Manitowoc, Manitowoc, Wisconsin; 1857 Belmore St; Gertrude I Konecny, wife; Ancestry dbid 62308 record 119361996.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce5974d43e0335643df1ba5",
+   "id": "O0553",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0553",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0554": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1813",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-23_150016_brickner-oscar_wwii-draft-1942.jpg"
+   },
+   "checksum": "ab4fb08ffdb7a70f121484db79eb146d",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Cards Young Men, 1940-1947 — U.S., World War II Draft Cards Young Men, 1940-1947; NARA St. Louis, RG 147, Illinois Box 193 (Ancestry dbid 2238, rec 39986703, front).",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce5b2d06104c87a64b3f1ba",
+   "id": "O0554",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0554",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0555": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1814",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-23_150018_brickner-oscar_birth-1904-06-16.jpg"
+   },
+   "checksum": "ab4fb08ffdb7a70f121484db79eb146d",
+   "citations": [],
+   "date": null,
+   "desc": "U.S., World War II Draft Cards Young Men, 1940-1947 — U.S., World War II Draft Cards Young Men, 1940-1947; NARA St. Louis, RG 147, Illinois Box 193 (Ancestry dbid 2238, rec 39986703, front); date of birth June 16, 1904.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a6ce5cd0a76dd1f1ad537608",
+   "id": "O0555",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0555",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O0556": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C1815",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "1907_burial_drouin-1091_11777632_p01.jpg"
+   },
+   "checksum": "0fdf55e1b987f03107ab1bc7ea935c16",
+   "citations": [],
+   "date": null,
+   "desc": "Ancestry.com, Quebec, Canada, Vital and Church Records (Drouin Collection), 1621-1968 (Lehi, UT, USA: Ancestry.com Operations, Inc., 2008). — Institut Généalogique Drouin; Montreal, Quebec, Canada; Drouin Collection; Author: Gabriel Drouin, Comp. Granby, Anglican Church, 1907 burials, image d13p_32510476; record 11777632 (indexed burial 20 avr 1907)",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a73551d856d309f5f8f29517e",
+   "id": "O0556",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O0556",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -143845,21 +145761,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 1634,
-   "events": 1571,
-   "families": 226,
-   "media": 528,
-   "notes": 2570,
-   "people": 531,
+   "citations": 1656,
+   "events": 1578,
+   "families": 227,
+   "media": 543,
+   "notes": 2653,
+   "people": 533,
    "places": 359,
    "repositories": 79,
-   "sources": 370
+   "sources": 373
   },
   "counts_people": {
-   "full": 387,
-   "living": 144
+   "full": 390,
+   "living": 143
   },
-  "generated": "2026-12-23T08:17:07+00:00",
+  "generated": "2026-12-24T08:17:07+00:00",
   "generator": "gramps_export.py 0.5.0",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -143884,7 +145800,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-23",
+  "today": "2026-12-24",
   "tree": "Konecny"
  },
  "notes": {
@@ -171933,6 +173849,44 @@
    "text": "2026-11-07 (karel): New Ancestry profile verified with attached sources. Census-derived birth approximate. Deceased supported by separately cited death proposal; no unsourced death embedded here.",
    "type": "Research"
   },
+  "N1817": {
+   "attached_to": [
+    {
+     "id": "C1268",
+     "type": "citation"
+    }
+   ],
+   "change": 1794065407,
+   "flags": [],
+   "handle": "105122501a03a58e6586f515e9c",
+   "html": "<p>Transcription (as written): Joseph H. Lodl, head; Emma, wife, 56, Wisconsin; Anton Wacek, father-in-law, 83, Bohemia; Anna, mother-in-law, 79, Wisconsin. Ages yield approximate births only.</p>",
+   "id": "N1817",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Joseph H. Lodl, head; Emma, wife, 56, Wisconsin; Anton Wacek, father-in-law, 83, Bohemia; Anna, mother-in-law, 79, Wisconsin. Ages yield approximate births only.",
+   "type": "Transcript"
+  },
+  "N1818": {
+   "attached_to": [
+    {
+     "id": "C1268",
+     "type": "citation"
+    }
+   ],
+   "change": 1794065407,
+   "flags": [],
+   "handle": "105122501c91b062a45fca884a0",
+   "html": "<p>2026-11-07 (karel): Anton and Anna parents of existing Lillian G. Wacek I0238 / 212806949341 and new Emma Wacek 212814441369. Census identifies Anton/Anna as parents-in-law of Emma’s husband; obituary corroborates Lillian and Emma connection. No marriage date asserted. Supporting obituary transcription: Manitowoc Herald Times, 1 Jun 1946, p. 2; https://www.2manitowoc.com/44Komobit.html#konecnylillian ; Lillian obituary names parents Mr. and Mrs. Anton Wacek and sister Mrs. Joseph Lodl. Compiled transcription, not an original newspaper image. Both sources verified attached on Ancestry 7 Nov 2026 by browser executor.</p>",
+   "id": "N1818",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-07 (karel): Anton and Anna parents of existing Lillian G. Wacek I0238 / 212806949341 and new Emma Wacek 212814441369. Census identifies Anton/Anna as parents-in-law of Emma’s husband; obituary corroborates Lillian and Emma connection. No marriage date asserted. Supporting obituary transcription: Manitowoc Herald Times, 1 Jun 1946, p. 2; https://www.2manitowoc.com/44Komobit.html#konecnylillian ; Lillian obituary names parents Mr. and Mrs. Anton Wacek and sister Mrs. Joseph Lodl. Compiled transcription, not an original newspaper image. Both sources verified attached on Ancestry 7 Nov 2026 by browser executor.",
+   "type": "Research"
+  },
   "N1819": {
    "attached_to": [
     {
@@ -172256,6 +174210,44 @@
    "text": "2026-11-08 (karel): New Ancestry profile 212814977451 created 8 Nov 2026 as second wife of Frank (Frantisek) Konecny 212735561761 (I0149), brother of Peter. Link to this Frank is supported by the 1950 census household (filed with the family proposal) listing Frank, wife Lydia and son Louis at 1842 Rankin St. Her mother's maiden name Kolar is a surname coincidence with Peter's mother's later name, not a connection. Frank's 1976 obituary omits her; noted as a conflict for later. Source verified attached on Ancestry (person-level citation with URL and transcription) by browser executor 8 Nov 2026. Obituary is a 2manitowoc.com transcription, so tier compiled, not an original newspaper image.",
    "type": "Research"
   },
+  "N1836": {
+   "attached_to": [
+    {
+     "id": "C1279",
+     "type": "citation"
+    }
+   ],
+   "change": 1794151806,
+   "flags": [],
+   "handle": "105155cf94753a64e175973e5a28",
+   "html": "<p>Transcription (as written): Joseph H. Lodl, head; Emma, wife, 56, Wisconsin; Anton Wacek, father-in-law, 83, Bohemia; Anna, mother-in-law, 79, Wisconsin. Ages yield approximate births only.</p>",
+   "id": "N1836",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Joseph H. Lodl, head; Emma, wife, 56, Wisconsin; Anton Wacek, father-in-law, 83, Bohemia; Anna, mother-in-law, 79, Wisconsin. Ages yield approximate births only.",
+   "type": "Transcript"
+  },
+  "N1837": {
+   "attached_to": [
+    {
+     "id": "C1279",
+     "type": "citation"
+    }
+   ],
+   "change": 1794151806,
+   "flags": [],
+   "handle": "105155cf9a75b65cbe277f48302",
+   "html": "<p>2026-11-08 (karel): New Ancestry addition verified this batch. Deceased: historical birth more than 130 years ago; no death date asserted. Anna maiden surname unknown, deliberately blank. Birth year derived approximately from census age, not exact. Supporting obituary transcription: Manitowoc Herald Times, 1 Jun 1946, p. 2; https://www.2manitowoc.com/44Komobit.html#konecnylillian ; Lillian obituary names parents Mr. and Mrs. Anton Wacek and sister Mrs. Joseph Lodl. Compiled transcription, not an original newspaper image. Both sources verified attached on Ancestry 7 Nov 2026 by browser executor. SECOND REFILE 8 Nov 2026 10:05: original 2026-11-07_100159_02 rejected &#x27;person needs surname or married_surname&#x27;; first refile 2026-11-08_095000 rejected &#x27;tier record requires an image&#x27; because the image field was dropped. This refile restores the census image (already in applied/ as 2026-11-07_100159_wacek-1950.jpg) and corrects the sheet number to 7 (image -0008 reads Sheet 7, not sheet 1). Married surname Wacek is supported by the census household. Maiden surname Suchomel is stated in three obituaries but those are not yet attached on Ancestry, so it is filed only in a separate research note, not as her surname. No relations block: the 7 Nov add_family created Anton Wacek&#x27;s family with children but no mother; filing a spouse link would create a duplicate family, so Anna needs to be set as mother on that family by hand in Gramps.</p>",
+   "id": "N1837",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-08 (karel): New Ancestry addition verified this batch. Deceased: historical birth more than 130 years ago; no death date asserted. Anna maiden surname unknown, deliberately blank. Birth year derived approximately from census age, not exact. Supporting obituary transcription: Manitowoc Herald Times, 1 Jun 1946, p. 2; https://www.2manitowoc.com/44Komobit.html#konecnylillian ; Lillian obituary names parents Mr. and Mrs. Anton Wacek and sister Mrs. Joseph Lodl. Compiled transcription, not an original newspaper image. Both sources verified attached on Ancestry 7 Nov 2026 by browser executor. SECOND REFILE 8 Nov 2026 10:05: original 2026-11-07_100159_02 rejected 'person needs surname or married_surname'; first refile 2026-11-08_095000 rejected 'tier record requires an image' because the image field was dropped. This refile restores the census image (already in applied/ as 2026-11-07_100159_wacek-1950.jpg) and corrects the sheet number to 7 (image -0008 reads Sheet 7, not sheet 1). Married surname Wacek is supported by the census household. Maiden surname Suchomel is stated in three obituaries but those are not yet attached on Ancestry, so it is filed only in a separate research note, not as her surname. No relations block: the 7 Nov add_family created Anton Wacek's family with children but no mother; filing a spouse link would create a duplicate family, so Anna needs to be set as mother on that family by hand in Gramps.",
+   "type": "Research"
+  },
   "N1838": {
    "attached_to": [
     {
@@ -172368,6 +174360,25 @@
    "review": "unreviewed",
    "tags": [],
    "text": "2026-11-08 (karel): Frank Konecny 212735561761 (I0149) and Lydia Prohaska 212814977451. Census lists Lydia as wife of head Frank with Frank's son Louis (I0304), tying her to this Frank; her obituary gives marriage 6 Jun 1947, Manitowoc. No children linked: Louis, Edward and John are stepsons from Frank's marriage to Lillian Wacek. No marriage event filed in this proposal. Census citation attached on Ancestry to Lydia by browser executor 8 Nov 2026. Source verified attached on Ancestry (person-level citation with URL and transcription) by browser executor 8 Nov 2026. Image is the full NARA sheet at the same URL as the attached Ancestry citation.",
+   "type": "Research"
+  },
+  "N1844": {
+   "attached_to": [
+    {
+     "id": "I0401",
+     "type": "person"
+    }
+   ],
+   "change": 1794151811,
+   "flags": [],
+   "handle": "105155d05a9bb3a88fdc4b42b97",
+   "html": "<p>2026-11-08 (karel): Research note, 8 Nov 2026: three Manitowoc obituary transcriptions on 2manitowoc.com give Anna&#x27;s maiden name as Suchomel. Her own (Manitowoc Herald Times, 5 Feb 1951, p. 2) says she was born Anna Suchomel in Kossuth in 1871 and died 3 Feb 1951, age 79. Anton Wacek&#x27;s (MHT 15 Jan 1953, p. 20) says &#x27;In 1889 he married Anna Suchomel&#x27;. Daughter Ella&#x27;s (MHT 14 Jun 1967, p. 22) calls her &#x27;Annie Suchomel Wacek&#x27;. Anton&#x27;s obituary also gives his birth as May 30, 1866, in &#x27;Milnik, Czechoslovakia&#x27; (spelled as printed), more precise than the census &#x27;about 1867&#x27;, and death 15 Jan 1953. These are not yet attached on Ancestry; attach before filing as surname, birth place or death facts. https://www.2manitowoc.com/44Wobit.html#wacekanton</p><p>Tier: ai-draft</p>",
+   "id": "N1844",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-08 (karel): Research note, 8 Nov 2026: three Manitowoc obituary transcriptions on 2manitowoc.com give Anna's maiden name as Suchomel. Her own (Manitowoc Herald Times, 5 Feb 1951, p. 2) says she was born Anna Suchomel in Kossuth in 1871 and died 3 Feb 1951, age 79. Anton Wacek's (MHT 15 Jan 1953, p. 20) says 'In 1889 he married Anna Suchomel'. Daughter Ella's (MHT 14 Jun 1967, p. 22) calls her 'Annie Suchomel Wacek'. Anton's obituary also gives his birth as May 30, 1866, in 'Milnik, Czechoslovakia' (spelled as printed), more precise than the census 'about 1867', and death 15 Jan 1953. These are not yet attached on Ancestry; attach before filing as surname, birth place or death facts. https://www.2manitowoc.com/44Wobit.html#wacekanton\n\nTier: ai-draft",
    "type": "Research"
   },
   "N1845": {
@@ -173071,6 +175082,44 @@
    "review": "unreviewed",
    "tags": [],
    "text": "2026-11-11 (karel): Anton Wacek (I0393 / 212814441290) is in the research database but has no dates, so the site treats him as living. The 1950 census sheet was verified attached on Ancestry on 7 November 2026 and was previously applied as 2026-11-07_100159_wacek-1950.jpg; this filing uses a new unique copy of the same image. Age 83 on 1 April 1950 supports birth about 1867 in Bohemia only, not an exact date and not a death. Death 15 January 1953 at Holy Family Hospital, Manitowoc, is stated in the Manitowoc Herald Times of 15 January 1953, p. 20 (2manitowoc.com transcription, https://www.2manitowoc.com/44Wobit.html#wacekanton), but that compiled obituary and any cemetery index were not recorded as attached on Ancestry through 8 November 2026, and no later attachment was verified, so no death event is filed.",
+   "type": "Research"
+  },
+  "N1947": {
+   "attached_to": [
+    {
+     "id": "C1297",
+     "type": "citation"
+    }
+   ],
+   "change": 1794403803,
+   "flags": [],
+   "handle": "1051ec03468952d7df03624de74e",
+   "html": "<p>Transcription (as written): Joseph H. Lodl, head; Emma, wife, 56, Wisconsin; Anton Wacek, father-in-law, 83, Bohemia; Anna, mother-in-law, 79, Wisconsin. Ages yield approximate births only.</p>",
+   "id": "N1947",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Joseph H. Lodl, head; Emma, wife, 56, Wisconsin; Anton Wacek, father-in-law, 83, Bohemia; Anna, mother-in-law, 79, Wisconsin. Ages yield approximate births only.",
+   "type": "Transcript"
+  },
+  "N1948": {
+   "attached_to": [
+    {
+     "id": "C1297",
+     "type": "citation"
+    }
+   ],
+   "change": 1794403803,
+   "flags": [],
+   "handle": "1051ec0349b938f1ad71fd440e8c",
+   "html": "<p>2026-11-11 (karel): Anna (I0401 / 212814441317) is in the research database with a first name only and no dates, so the site treats her as living. The 1950 census sheet was verified attached on Ancestry on 7 November 2026 and was previously applied as 2026-11-07_100159_wacek-1950.jpg; this filing uses a new unique copy of the same image. Age 79 on 1 April 1950 supports birth about 1871 in Wisconsin only, not an exact place or a death. Her 1951 obituary (Manitowoc Herald Times, 5 February 1951, p. 2, 2manitowoc.com transcription, https://www.2manitowoc.com/44Wobit.html#wacekanna) says she was born Anna Suchomel at Kossuth in 1871 and died 3 February 1951; that compiled source was not recorded as attached on Ancestry through 8 November 2026, and no later attachment was verified, so no death event and no surname change are filed. Rename and family-link operations are held.</p>",
+   "id": "N1948",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-11 (karel): Anna (I0401 / 212814441317) is in the research database with a first name only and no dates, so the site treats her as living. The 1950 census sheet was verified attached on Ancestry on 7 November 2026 and was previously applied as 2026-11-07_100159_wacek-1950.jpg; this filing uses a new unique copy of the same image. Age 79 on 1 April 1950 supports birth about 1871 in Wisconsin only, not an exact place or a death. Her 1951 obituary (Manitowoc Herald Times, 5 February 1951, p. 2, 2manitowoc.com transcription, https://www.2manitowoc.com/44Wobit.html#wacekanna) says she was born Anna Suchomel at Kossuth in 1871 and died 3 February 1951; that compiled source was not recorded as attached on Ancestry through 8 November 2026, and no later attachment was verified, so no death event and no surname change are filed. Rename and family-link operations are held.",
    "type": "Research"
   },
   "N1949": {
@@ -174403,6 +176452,82 @@
    "text": "2026-11-22 (karel): Caroline M. Karl I0407 (Ancestry 212815086130) has no parents in the 16 Nov 2026 export. F0186 is George F. Karl I0397 x Pauline A. Kowalski I0398, children Gertrude I0302 and Charlotte I0399. Her obituary (Herald Times Reporter, 15 Dec 2006, p. A3, transcript re-read 16 Nov 2026): \"Caroline was born to George and Pauline Karl. ... preceded in death by her husband: Daniel J. Langenkamp; her parents: George and Pauline Karl; one sister: Gertrude Konecny\". George F. Karl's obituary (Herald Times Reporter, 16 Apr 1979, p. 3): \"June 26, 1917, he married Pauline Kowalski in Kewaunee. ... Survivors include his wife, Pauline; four daughters and sons-in-law, Caroline and Daniel Langenkamp, Gertrude and Edward Konecny, Elaine and Ruben Hartl and Charlotte and Glenn Ferdon\". Pauline A. Karl's obituary (Manitowoc Herald Times, 13 Aug 1989, p. B10): \"The former Pauline A. Kowalski ... married George F. Karl on June 26, 1917 ... Survivors include four daughters and two sons-in-law, Caroline Langenkamp, Gertrude and Edward Konecny, Elaine Hartl, Charlotte and Glenn Ferdon\". Birth daughter of both. Ancestry 212815086130 was created 9 Nov 2026 as daughter of 212814968024 x 212814977135.",
    "type": "Research"
   },
+  "N2214": {
+   "attached_to": [
+    {
+     "id": "C1429",
+     "type": "citation"
+    }
+   ],
+   "change": 1795389545,
+   "flags": [],
+   "handle": "1054378f9c9f3e4a121c9e54f23a",
+   "html": "<p>Transcription (as written): Funeral services for Mrs. Anton Wacek, 79, ... She was born Anna Suchomel in Kossuth in 1871, and in 1889 was married to Mr. Wacek. ... Survivors are her husband; two daughters, Mrs. Joseph Lodl and Mrs. John Klimen (sic) of Manitowoc; son, Edward of Two Rivers; ... A daughter, Mrs. Frank Konechy, died in 1946.</p>",
+   "id": "N2214",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Funeral services for Mrs. Anton Wacek, 79, ... She was born Anna Suchomel in Kossuth in 1871, and in 1889 was married to Mr. Wacek. ... Survivors are her husband; two daughters, Mrs. Joseph Lodl and Mrs. John Klimen (sic) of Manitowoc; son, Edward of Two Rivers; ... A daughter, Mrs. Frank Konechy, died in 1946.",
+   "type": "Transcript"
+  },
+  "N2215": {
+   "attached_to": [
+    {
+     "id": "C1429",
+     "type": "citation"
+    }
+   ],
+   "change": 1795389545,
+   "flags": [],
+   "handle": "1054378fa0e813dfb04e71028024",
+   "html": "<p>2026-11-22 (karel): I0401 is recorded as &#x27;Anna&#x27; only (Ancestry 212814441317). Her birth surname is Suchomel: her own obituary (transcript re-read 16 Nov 2026) &quot;She was born Anna Suchomel in Kossuth in 1871, and in 1889 was married to Mr. Wacek&quot;; Anton Wacek obituary, Manitowoc Herald Times, 15 Jan 1953, p. 20 (https://www.2manitowoc.com/44Wobit.html#wacekanton): &quot;In 1889 he married Anna Suchomel who died two years ago.&quot;; Ella Kliment obituary, Manitowoc Herald Times, 14 Jun 1967, p. 22 (https://www.2manitowoc.com/44Klemobit.html#klimentella): &quot;Mrs. Kliment, the former Ella Wacek, was born Feb. 6, 1900, at Manitowoc, daughter of the late Anton and Annie Suchomel Wacek.&quot; Birth name as the main name, Wacek as married_surname, per the tree&#x27;s rule. Ella&#x27;s obituary was verified attached on Ancestry 8 Nov 2026 with her add_person; Anna&#x27;s and Anton&#x27;s obituaries were recorded as not yet attached on Ancestry on 8 Nov and that has not been re-checked since.</p>",
+   "id": "N2215",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-22 (karel): I0401 is recorded as 'Anna' only (Ancestry 212814441317). Her birth surname is Suchomel: her own obituary (transcript re-read 16 Nov 2026) \"She was born Anna Suchomel in Kossuth in 1871, and in 1889 was married to Mr. Wacek\"; Anton Wacek obituary, Manitowoc Herald Times, 15 Jan 1953, p. 20 (https://www.2manitowoc.com/44Wobit.html#wacekanton): \"In 1889 he married Anna Suchomel who died two years ago.\"; Ella Kliment obituary, Manitowoc Herald Times, 14 Jun 1967, p. 22 (https://www.2manitowoc.com/44Klemobit.html#klimentella): \"Mrs. Kliment, the former Ella Wacek, was born Feb. 6, 1900, at Manitowoc, daughter of the late Anton and Annie Suchomel Wacek.\" Birth name as the main name, Wacek as married_surname, per the tree's rule. Ella's obituary was verified attached on Ancestry 8 Nov 2026 with her add_person; Anna's and Anton's obituaries were recorded as not yet attached on Ancestry on 8 Nov and that has not been re-checked since.",
+   "type": "Research"
+  },
+  "N2216": {
+   "attached_to": [
+    {
+     "id": "C1430",
+     "type": "citation"
+    }
+   ],
+   "change": 1795389546,
+   "flags": [],
+   "handle": "1054378fbb8a4a80f6c7df41e459",
+   "html": "<p>Transcription (as written): Funeral services for Mrs. Anton Wacek, 79, ... She was born Anna Suchomel in Kossuth in 1871, and in 1889 was married to Mr. Wacek. ... Survivors are her husband; two daughters, Mrs. Joseph Lodl and Mrs. John Klimen (sic) of Manitowoc; son, Edward of Two Rivers; ... A daughter, Mrs. Frank Konechy, died in 1946.</p>",
+   "id": "N2216",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Funeral services for Mrs. Anton Wacek, 79, ... She was born Anna Suchomel in Kossuth in 1871, and in 1889 was married to Mr. Wacek. ... Survivors are her husband; two daughters, Mrs. Joseph Lodl and Mrs. John Klimen (sic) of Manitowoc; son, Edward of Two Rivers; ... A daughter, Mrs. Frank Konechy, died in 1946.",
+   "type": "Transcript"
+  },
+  "N2217": {
+   "attached_to": [
+    {
+     "id": "C1430",
+     "type": "citation"
+    }
+   ],
+   "change": 1795389546,
+   "flags": [],
+   "handle": "1054378fbf59335eecfe3272799",
+   "html": "<p>2026-11-22 (karel): F0183 is Anton Wacek I0393 with no mother; children Lillian G. Wacek I0238 and Emma Wacek I0394, and Ella Wacek I0402 once F0185 is merged (174505). Anna becomes the mother of each, and the sources name her as mother of each: Anna&#x27;s obituary (transcript re-read 16 Nov 2026) &quot;Survivors are her husband; two daughters, Mrs. Joseph Lodl and Mrs. John Klimen (sic) of Manitowoc ... A daughter, Mrs. Frank Konechy, died in 1946.&quot; Mrs. Joseph Lodl is Emma I0394 (F0184 with Joseph H. Lodl I0395; the 1950 census lists Joseph H. Lodl, head; Emma, wife; Anton Wacek, father-in-law; Anna, mother-in-law). Mrs. John Kliment is Ella I0402 (F0189 with John Kliment I0403); Ella Kliment obituary, Manitowoc Herald Times, 14 Jun 1967, p. 22 (https://www.2manitowoc.com/44Klemobit.html#klimentella): &quot;Mrs. Kliment, the former Ella Wacek, was born Feb. 6, 1900, at Manitowoc, daughter of the late Anton and Annie Suchomel Wacek.&quot; Mrs. Frank Konecny who died in 1946 is Lillian I0238 (F0075 with František Konecny I0149; her 1 Jun 1946 obituary names her parents as Mr. and Mrs. Anton Wacek). Anton Wacek obituary, Manitowoc Herald Times, 15 Jan 1953, p. 20 (https://www.2manitowoc.com/44Wobit.html#wacekanton): &quot;In 1889 he married Anna Suchomel who died two years ago.&quot; Birth mother of all three.</p>",
+   "id": "N2217",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-22 (karel): F0183 is Anton Wacek I0393 with no mother; children Lillian G. Wacek I0238 and Emma Wacek I0394, and Ella Wacek I0402 once F0185 is merged (174505). Anna becomes the mother of each, and the sources name her as mother of each: Anna's obituary (transcript re-read 16 Nov 2026) \"Survivors are her husband; two daughters, Mrs. Joseph Lodl and Mrs. John Klimen (sic) of Manitowoc ... A daughter, Mrs. Frank Konechy, died in 1946.\" Mrs. Joseph Lodl is Emma I0394 (F0184 with Joseph H. Lodl I0395; the 1950 census lists Joseph H. Lodl, head; Emma, wife; Anton Wacek, father-in-law; Anna, mother-in-law). Mrs. John Kliment is Ella I0402 (F0189 with John Kliment I0403); Ella Kliment obituary, Manitowoc Herald Times, 14 Jun 1967, p. 22 (https://www.2manitowoc.com/44Klemobit.html#klimentella): \"Mrs. Kliment, the former Ella Wacek, was born Feb. 6, 1900, at Manitowoc, daughter of the late Anton and Annie Suchomel Wacek.\" Mrs. Frank Konecny who died in 1946 is Lillian I0238 (F0075 with František Konecny I0149; her 1 Jun 1946 obituary names her parents as Mr. and Mrs. Anton Wacek). Anton Wacek obituary, Manitowoc Herald Times, 15 Jan 1953, p. 20 (https://www.2manitowoc.com/44Wobit.html#wacekanton): \"In 1889 he married Anna Suchomel who died two years ago.\" Birth mother of all three.",
+   "type": "Research"
+  },
   "N2218": {
    "attached_to": [
     {
@@ -174496,6 +176621,44 @@
    "review": "unreviewed",
    "tags": [],
    "text": "2026-11-22 (karel): I0364 is recorded as 'Joann' (Ancestry 212811346080). Book p.45 In Memoriam: \"JoAnn LaMotte Wood / June 21,1934 - November 16, 2018\"; p.54: \"Norman met JoAnn LaMotte (born June 21,1934 in Benton Harbor, MI) ... they married December 16, 1955\"; p.58: \"JoAnn LaMotte (Wood)\" (transcripts pdf23, pdf28, pdf30 re-read 16 Nov 2026). Birth name LaMotte as the main name, Wood as married_surname.",
+   "type": "Research"
+  },
+  "N2231": {
+   "attached_to": [
+    {
+     "id": "C1437",
+     "type": "citation"
+    }
+   ],
+   "change": 1795389553,
+   "flags": [],
+   "handle": "10543790c822375b384ce07a05cf",
+   "html": "<p>Transcription (as written): Enumerated 3 May 1910, Manitowoc City, Ward 4, Wisconsin, ED 26, sheet 18A. N. 10th Street, house no. 532, dwelling 349, family 403. Line 37: Wacek, Anton, Head, M W, M, 21 years married, Aus. Bohemian. Line 38: —— Annie, Wife, F W, 38, M, 21, mother of 4 children, 4 living, Wisconsin, Aus. Bohemian. Line 39: —— Edward A., Son, M W, 20, S, Wisconsin, Aus. Bohemian, Wisconsin; occupation Laborer, Factory. Line 40: —— Emma W., Daughter, F W, 17, S, Wisconsin. Line 41: —— Lily G., Daughter, F W, 15, S, Wisconsin. Line 42: —— Ella A., Daughter, F W, 10, S, Wisconsin.</p>",
+   "id": "N2231",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Enumerated 3 May 1910, Manitowoc City, Ward 4, Wisconsin, ED 26, sheet 18A. N. 10th Street, house no. 532, dwelling 349, family 403. Line 37: Wacek, Anton, Head, M W, M, 21 years married, Aus. Bohemian. Line 38: —— Annie, Wife, F W, 38, M, 21, mother of 4 children, 4 living, Wisconsin, Aus. Bohemian. Line 39: —— Edward A., Son, M W, 20, S, Wisconsin, Aus. Bohemian, Wisconsin; occupation Laborer, Factory. Line 40: —— Emma W., Daughter, F W, 17, S, Wisconsin. Line 41: —— Lily G., Daughter, F W, 15, S, Wisconsin. Line 42: —— Ella A., Daughter, F W, 10, S, Wisconsin.",
+   "type": "Transcript"
+  },
+  "N2232": {
+   "attached_to": [
+    {
+     "id": "C1437",
+     "type": "citation"
+    }
+   ],
+   "change": 1795389553,
+   "flags": [],
+   "handle": "10543790cd2a357551e2fa194279",
+   "html": "<p>2026-11-22 (karel): F0183 in the 17 Nov 2026 export (18 Nov export, generated 3:16 AM ET, commit 4e7de3e, unchanged) is Anton Wacek I0393 (Ancestry 212814441290) with no mother, children Lillian G. Wacek I0238, Emma Wacek I0394 and Ella Wacek I0402. Edward A. Wacek (Ancestry 212817191191, add_person 094800 in this batch) is their brother: the 1900 census page (image re-read 18 Nov 2026, ED 74 sheet 12B, North 10th Street house no. 532, family 260) line 73 reads &quot;Edward, Son, W M, Jan 1890, 10, S, Wisconsin&quot;, under line 71 &quot;Wacek, Anton, Head&quot; and line 72 &quot;Anna, Wife&quot;, with Emma, Lillie and Ella. The 1910 census page (image re-read 18 Nov 2026, ED 26 sheet 18A, same house, N. 10th Street no. 532, family 403) line 39 reads &quot;Edward A., Son, M W, 20, S&quot;, under line 37 &quot;Wacek, Anton, Head&quot; and line 38 &quot;Annie, Wife&quot;, with Emma W., Lily G. and Ella A. Both schedules give the relationship as Son. rel Birth. Never add_family: the couple&#x27;s family already exists. 174507 (set Anna I0401 as mother of F0183) is still in held\\; this file does not fill the mother.<br>Conflicts: [&#x27;F0183 has no mother in the current export; 174507 is still held. This proposal only adds Edward as a Birth child.&#x27;]</p>",
+   "id": "N2232",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-11-22 (karel): F0183 in the 17 Nov 2026 export (18 Nov export, generated 3:16 AM ET, commit 4e7de3e, unchanged) is Anton Wacek I0393 (Ancestry 212814441290) with no mother, children Lillian G. Wacek I0238, Emma Wacek I0394 and Ella Wacek I0402. Edward A. Wacek (Ancestry 212817191191, add_person 094800 in this batch) is their brother: the 1900 census page (image re-read 18 Nov 2026, ED 74 sheet 12B, North 10th Street house no. 532, family 260) line 73 reads \"Edward, Son, W M, Jan 1890, 10, S, Wisconsin\", under line 71 \"Wacek, Anton, Head\" and line 72 \"Anna, Wife\", with Emma, Lillie and Ella. The 1910 census page (image re-read 18 Nov 2026, ED 26 sheet 18A, same house, N. 10th Street no. 532, family 403) line 39 reads \"Edward A., Son, M W, 20, S\", under line 37 \"Wacek, Anton, Head\" and line 38 \"Annie, Wife\", with Emma W., Lily G. and Ella A. Both schedules give the relationship as Son. rel Birth. Never add_family: the couple's family already exists. 174507 (set Anna I0401 as mother of F0183) is still in held\\; this file does not fill the mother.\nConflicts: ['F0183 has no mother in the current export; 174507 is still held. This proposal only adds Edward as a Birth child.']",
    "type": "Research"
   },
   "N2235": {
@@ -181433,6 +183596,25 @@
    "text": "2026-12-13 (karel): Harvest job H049. Gramps has no burial for I0253 (10 Dec 2026 export). Clippings in I0253's Ancestry Gallery, 12 Dec 2026. Place written as the existing Gramps place 'Resurrection Catholic Cemetery, Justice, Cook, Illinois, USA' (P0222) so no duplicate place is created; the notice says only 'Resurrection'.\nConflicts: [\"Notice says only 'Interment Resurrection'; place set to the existing Gramps place 'Resurrection Catholic Cemetery, Justice, Cook, Illinois, USA' (P0222).\"]",
    "type": "Research"
   },
+  "N2641": {
+   "attached_to": [
+    {
+     "id": "C1633",
+     "type": "citation"
+    }
+   ],
+   "change": 1797192020,
+   "flags": [],
+   "handle": "105869eb60f623b2cfca515a6c4",
+   "html": "<p>Transcription (as written): &quot;Edward Wacek Is Dead at 70. TWO RIVERS — Edward A. Wacek, 70, ... died unexpectedly of a heart attack at his home shortly before 7:30 o&#x27;clock Monday morning. ... Mr. Wacek was born at Manitowoc Jan. 2, 1890, a son of the late Anton and Anna Suchomel Wacek. ... Surviving are his wife, the former Carrie Mertens, whom he married at Two Rivers Feb. 14, 1911; a daughter, Mrs. Michael Konieczka of Two Rivers; and two sisters, Mrs. John Kliment and Mrs. Joseph Lodl of Manitowoc. Another sister preceded him in death. ... graveside in Pioneers&#x27; Rest Cemetery&quot;</p>",
+   "id": "N2641",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Edward Wacek Is Dead at 70. TWO RIVERS — Edward A. Wacek, 70, ... died unexpectedly of a heart attack at his home shortly before 7:30 o'clock Monday morning. ... Mr. Wacek was born at Manitowoc Jan. 2, 1890, a son of the late Anton and Anna Suchomel Wacek. ... Surviving are his wife, the former Carrie Mertens, whom he married at Two Rivers Feb. 14, 1911; a daughter, Mrs. Michael Konieczka of Two Rivers; and two sisters, Mrs. John Kliment and Mrs. Joseph Lodl of Manitowoc. Another sister preceded him in death. ... graveside in Pioneers' Rest Cemetery\"",
+   "type": "Transcript"
+  },
   "N2642": {
    "attached_to": [
     {
@@ -181452,6 +183634,25 @@
    "text": "2026-12-13 (karel): Harvest job H050 (13 Dec 2026 AM). \"died unexpectedly of a heart attack at his home shortly before 7:30 o'clock Monday morning\" in the Mon 17 Oct 1960 issue = 17 Oct 1960, agreeing with Death 17 October 1960, Two Rivers (E1620). Clipping uploaded to I0420's Ancestry Gallery, 13 Dec 2026 (Save to Ancestry failed). Image is the full page because the clipping omits the headline and first paragraphs.\nConflicts: [\"Birth: Gramps E1619 is 'January 1890', Wisconsin; obit 'born at Manitowoc Jan. 2, 1890'. More precise, not conflicting; not filed as an event (an add_event could make a second birth). For Chris.\", \"Sisters named only as 'Mrs. John Kliment' and 'Mrs. Joseph Lodl'; Gramps sisters I0402 Ella (x I0403 John Kliment) and I0394 Emma (x I0395 Joseph H. Lodl); I0238 Lillian d. 1946 fits 'another sister preceded him in death'. Noted only.\", \"Daughter 'Mrs. Michael Konieczka' = I0511 Lorraine (F0224). Noted only.\"]",
    "type": "Research"
   },
+  "N2643": {
+   "attached_to": [
+    {
+     "id": "C1634",
+     "type": "citation"
+    }
+   ],
+   "change": 1797192020,
+   "flags": [],
+   "handle": "105869eb7cfb53a9c706a2e054a5",
+   "html": "<p>Transcription (as written): &quot;Edward Wacek Is Dead at 70. TWO RIVERS — Edward A. Wacek, 70, ... died unexpectedly of a heart attack at his home shortly before 7:30 o&#x27;clock Monday morning. ... Mr. Wacek was born at Manitowoc Jan. 2, 1890, a son of the late Anton and Anna Suchomel Wacek. ... Surviving are his wife, the former Carrie Mertens, whom he married at Two Rivers Feb. 14, 1911; a daughter, Mrs. Michael Konieczka of Two Rivers; and two sisters, Mrs. John Kliment and Mrs. Joseph Lodl of Manitowoc. Another sister preceded him in death. ... graveside in Pioneers&#x27; Rest Cemetery&quot;</p>",
+   "id": "N2643",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Edward Wacek Is Dead at 70. TWO RIVERS — Edward A. Wacek, 70, ... died unexpectedly of a heart attack at his home shortly before 7:30 o'clock Monday morning. ... Mr. Wacek was born at Manitowoc Jan. 2, 1890, a son of the late Anton and Anna Suchomel Wacek. ... Surviving are his wife, the former Carrie Mertens, whom he married at Two Rivers Feb. 14, 1911; a daughter, Mrs. Michael Konieczka of Two Rivers; and two sisters, Mrs. John Kliment and Mrs. Joseph Lodl of Manitowoc. Another sister preceded him in death. ... graveside in Pioneers' Rest Cemetery\"",
+   "type": "Transcript"
+  },
   "N2644": {
    "attached_to": [
     {
@@ -181470,6 +183671,25 @@
    "tags": [],
    "text": "2026-12-13 (karel): Harvest job H050. Gramps has no burial for I0420 (10 Dec 2026 export). Clipping in I0420's Ancestry Gallery, 13 Dec 2026.",
    "type": "Research"
+  },
+  "N2645": {
+   "attached_to": [
+    {
+     "id": "C1635",
+     "type": "citation"
+    }
+   ],
+   "change": 1797192021,
+   "flags": [],
+   "handle": "105869eba99432d65edcc355e00e",
+   "html": "<p>Transcription (as written): &quot;Edward Wacek Is Dead at 70. TWO RIVERS — Edward A. Wacek, 70, ... died unexpectedly of a heart attack at his home shortly before 7:30 o&#x27;clock Monday morning. ... Mr. Wacek was born at Manitowoc Jan. 2, 1890, a son of the late Anton and Anna Suchomel Wacek. ... Surviving are his wife, the former Carrie Mertens, whom he married at Two Rivers Feb. 14, 1911; a daughter, Mrs. Michael Konieczka of Two Rivers; and two sisters, Mrs. John Kliment and Mrs. Joseph Lodl of Manitowoc. Another sister preceded him in death. ... graveside in Pioneers&#x27; Rest Cemetery&quot;</p>",
+   "id": "N2645",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Edward Wacek Is Dead at 70. TWO RIVERS — Edward A. Wacek, 70, ... died unexpectedly of a heart attack at his home shortly before 7:30 o'clock Monday morning. ... Mr. Wacek was born at Manitowoc Jan. 2, 1890, a son of the late Anton and Anna Suchomel Wacek. ... Surviving are his wife, the former Carrie Mertens, whom he married at Two Rivers Feb. 14, 1911; a daughter, Mrs. Michael Konieczka of Two Rivers; and two sisters, Mrs. John Kliment and Mrs. Joseph Lodl of Manitowoc. Another sister preceded him in death. ... graveside in Pioneers' Rest Cemetery\"",
+   "type": "Transcript"
   },
   "N2646": {
    "attached_to": [
@@ -189811,6 +192031,29 @@
    "text": "Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 3/4, tier record.\nThe original 1950 schedule clearly shows Emma, 56, born in Wisconsin, as wife of Joseph H. Lodl, with Anton Wacek and Anna listed as his father-in-law and mother-in-law. This makes the identification as Emma (née Wacek) well founded, assuming no earlier marriage that would give her a different maiden name, and nothing here suggests one. Her age agrees with a birth about 1894, though late 1893 or early 1894 is what the census age strictly implies.\nMatches: Line 6 reads Emma, wife of head Joseph H. Lodl (line 5), female, white, age 56, married, born in Wisconsin; Age 56 at the April 1950 census implies birth about 1893–1894, which fits 'about 1894'; Birthplace Wisconsin matches the claim; Line 8 lists Anton Wacek, 83, born in Bohemia, as father-in-law of the head, and line 9 lists Anna, 79, born in Wisconsin, as mother-in-law, which supports Emma having been born a Wacek\nLimits: The census gives an age, not a birth date, so the birth year is derived; Emma appears under the Lodl household; the maiden name Wacek is inferred from her parents' relationship to the head and is not written for her; The record says nothing about the 1980 death year; The census does not show who supplied the information; The image crop does not show the sheet header, so the census date, place, ED and sheet number rest on the citation; The obituary mentioned in the research note is not part of this image and was not checked",
    "type": "Research"
   },
+  "N3075": {
+   "attached_to": [
+    {
+     "id": "C1266",
+     "type": "citation"
+    }
+   ],
+   "change": 1797912737,
+   "flags": [],
+   "handle": "105a178022117db63ec714000f42",
+   "html": "<p>Validator (claude-sonnet-5-6, 2026-12-22): supports, confidence 4/4, tier record.<br>Line 5 of the schedule image clearly shows Lodl, Joseph H., head, white male, 54, married, born Wisconsin. This supports a birth about 1896 in Wisconsin. Lines 6-7 list Emma and Howard, and lines 8-9 list Anton and Anna Wacek as father-in-law and mother-in-law.<br>Matches: Line 5 reads &#x27;Lodl Joseph H.&#x27;, head of household, matching the name Joseph H. Lodl; Age 54 at the 1950 census implies birth about 1895-1896, consistent with &#x27;about 1896&#x27;; Birthplace is recorded as Wisconsin; Household shows Emma (wife, 56) and Howard (son, 25), matching the transcription<br>Limits: A census gives an age, not a birth date; age 54 in April 1950 allows 1895 or 1896; The informant for the age and birthplace is not identified in the image; The image crop does not show the header, so the place of enumeration (Manitowoc), ED, sheet number and census date rest on the citation; The record does not show the death year 1966 given in the person&#x27;s life dates</p>",
+   "id": "N3075",
+   "preformatted": false,
+   "provenance": [
+    "agent-validator"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-validator"
+   ],
+   "text": "Validator (claude-sonnet-5-6, 2026-12-22): supports, confidence 4/4, tier record.\nLine 5 of the schedule image clearly shows Lodl, Joseph H., head, white male, 54, married, born Wisconsin. This supports a birth about 1896 in Wisconsin. Lines 6-7 list Emma and Howard, and lines 8-9 list Anton and Anna Wacek as father-in-law and mother-in-law.\nMatches: Line 5 reads 'Lodl Joseph H.', head of household, matching the name Joseph H. Lodl; Age 54 at the 1950 census implies birth about 1895-1896, consistent with 'about 1896'; Birthplace is recorded as Wisconsin; Household shows Emma (wife, 56) and Howard (son, 25), matching the transcription\nLimits: A census gives an age, not a birth date; age 54 in April 1950 allows 1895 or 1896; The informant for the age and birthplace is not identified in the image; The image crop does not show the header, so the place of enumeration (Manitowoc), ED, sheet number and census date rest on the citation; The record does not show the death year 1966 given in the person's life dates",
+   "type": "Research"
+  },
   "N3076": {
    "attached_to": [
     {
@@ -189832,6 +192075,29 @@
     "agent-validator"
    ],
    "text": "Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 3/4, tier record.\nThe image shows Howard, son, male, 25, never married, born in Wisconsin, on line 7 below Joseph H. Lodl (54) and Emma (56). This agrees with a birth about 1925 in Wisconsin, though an age of 25 on an April 1950 census also allows 1924. The identification rests on given name, surname, age and birthplace. The transcription should be corrected to 'Howard Lodl', with the middle initial cited from another source.\nMatches: Line 7 reads 'Howard', son, in the household of Joseph H. Lodl (head, line 5), with the surname carried down from the head; Age 25 at the 1950 census implies birth about April 1924 to April 1925, compatible with 'about 1925'; Birthplace is given as Wisconsin ('U.S. Wis'); Lines 5–7 match the citation detail\nLimits: The census gives an age, not a birth date; No middle initial is written for Howard. The 'E.' is not supported by this image, although the transcription marked 'as written' includes it; The record does not show the 2002 death year; The enumeration district, sheet number, place and census date are not visible in the cropped image",
+   "type": "Research"
+  },
+  "N3077": {
+   "attached_to": [
+    {
+     "id": "C1268",
+     "type": "citation"
+    }
+   ],
+   "change": 1797912755,
+   "flags": [],
+   "handle": "105a1782e3e653e97be5bd3e441f",
+   "html": "<p>Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 3/4, tier record.<br>Lines 8 and 9 of the 1950 census image show Anton Wacek, 83, born Bohemia, and Anna, 79, born Wisconsin, as father-in-law and mother-in-law of Joseph H. Lodl. Both ages fit the claimed birth years, and the household supports them as a couple with a probable daughter, Emma. The record does not give Anna&#x27;s maiden name or any link to Lillian.<br>Matches: Line 8 reads Wacek, Anton, father-in-law, male, 83, married, born Bohemia; the age implies birth about 1866-1867, matching 1866; Line 9 reads Anna, mother-in-law, female, 79, married, born Wisconsin; the age implies birth about 1870-1871, matching 1871; Anton and Anna are listed consecutively, both married, in the same household, consistent with being a couple; Head Joseph H. Lodl has wife Emma, 56, born Wisconsin, consistent with Emma being a daughter of Anton and/or Anna<br>Limits: Anna&#x27;s maiden name Suchomel does not appear; The census gives ages, not birth dates, and says nothing about death dates; Emma&#x27;s parentage is inferred from the in-law relationship to the head; the census does not show whether both Anton and Anna are her biological parents; Lillian is not in this household, so this record does not show that she was their child; No marriage date or place for Anton and Anna is visible; The obituary mentioned in the research note is a separate compiled transcription and was not assessed as part of this image; The image is a crop, so the date, place, enumeration district and sheet number in the citation cannot be checked from it</p>",
+   "id": "N3077",
+   "preformatted": false,
+   "provenance": [
+    "agent-validator"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-validator"
+   ],
+   "text": "Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 3/4, tier record.\nLines 8 and 9 of the 1950 census image show Anton Wacek, 83, born Bohemia, and Anna, 79, born Wisconsin, as father-in-law and mother-in-law of Joseph H. Lodl. Both ages fit the claimed birth years, and the household supports them as a couple with a probable daughter, Emma. The record does not give Anna's maiden name or any link to Lillian.\nMatches: Line 8 reads Wacek, Anton, father-in-law, male, 83, married, born Bohemia; the age implies birth about 1866-1867, matching 1866; Line 9 reads Anna, mother-in-law, female, 79, married, born Wisconsin; the age implies birth about 1870-1871, matching 1871; Anton and Anna are listed consecutively, both married, in the same household, consistent with being a couple; Head Joseph H. Lodl has wife Emma, 56, born Wisconsin, consistent with Emma being a daughter of Anton and/or Anna\nLimits: Anna's maiden name Suchomel does not appear; The census gives ages, not birth dates, and says nothing about death dates; Emma's parentage is inferred from the in-law relationship to the head; the census does not show whether both Anton and Anna are her biological parents; Lillian is not in this household, so this record does not show that she was their child; No marriage date or place for Anton and Anna is visible; The obituary mentioned in the research note is a separate compiled transcription and was not assessed as part of this image; The image is a crop, so the date, place, enumeration district and sheet number in the citation cannot be checked from it",
    "type": "Research"
   },
   "N3078": {
@@ -190062,6 +192328,29 @@
     "agent-validator"
    ],
    "text": "Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 3/4, tier compiled.\nThe transcribed obituary names Lydia Prohaska, wife of Frank Konecny, and explicitly gives her birth as 23 May 1895 at Milwaukee, with a death date of 6 July 1959 at age 64. It is clearly about the person in the claim. The quoted text does not say where she died, so check the full entry or the original Herald Times page, or a Wisconsin death record, to confirm Manitowoc.\nMatches: Name: 'Mrs. Konecny, nee Lydia Prohaska' matches Lydia Prohaska; Birth: transcription states May 23, 1895, at Milwaukee, matching the claimed date and city; Death: bracketed entry gives 07-06-1959, which in US month-day order is 6 July 1959 and fits the 7 Jul 1959 publication date; Age 64 at death agrees with a birth on 23 May 1895; Wife of Frank Konecny, married 6 June 1947 at Manitowoc\nLimits: No image of the newspaper page; this is a website transcription of the obituary; The quoted text does not state the place of death, so Manitowoc as death place is not shown (the marriage there and the Manitowoc newspaper are only circumstantial); The death date appears in a bracketed summary that may be the transcriber's addition rather than the obituary's wording; The transcription is abridged with an ellipsis, so the omitted text cannot be checked; Obituary information on birth is secondary; The 1950 census household mentioned in the research note is not part of this evidence",
+   "type": "Research"
+  },
+  "N3088": {
+   "attached_to": [
+    {
+     "id": "C1279",
+     "type": "citation"
+    }
+   ],
+   "change": 1797912840,
+   "flags": [],
+   "handle": "105a178fd8504541e49d7f674b7b",
+   "html": "<p>Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 3/4, tier record.<br>Lines 8 and 9 show Anton Wacek, 83, born in Bohemia, and Anna, 79, born in Wisconsin, as father-in-law and mother-in-law of the head, Joseph H. Lodl. This agrees with an Anna born in Wisconsin about 1871. The record does not name her as Suchomel, so it supports the birth estimate for Anton Wacek&#x27;s wife but cannot by itself establish her maiden identity.<br>Matches: Line 9 reads &#x27;Anna&#x27;, mother-in-law, female, age 79, born in Wisconsin; Anna is listed directly below Anton Wacek (line 8, age 83, born in Bohemia, father-in-law) in the household of Joseph H. Lodl; Age 79 in 1950 agrees with a birth about 1871, within one year; Birthplace Wisconsin matches the claimed place<br>Limits: The census does not show the maiden name Suchomel; Anna&#x27;s surname is implied as Wacek from the line above; Identifying this Anna as Anna Suchomel depends on other evidence, such as the obituaries mentioned in the notes, which were not supplied for checking; A census age gives only an approximate birth year: 79 on 1 April 1950 implies birth between April 1870 and April 1871, so 1870 is somewhat more likely than 1871; Only the state of birth is given, not Kossuth or another locality; The image is a crop, so the census year, place, enumeration district, sheet number and date cannot be checked from it; The informant for this household is not identified in the crop</p>",
+   "id": "N3088",
+   "preformatted": false,
+   "provenance": [
+    "agent-validator"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-validator"
+   ],
+   "text": "Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 3/4, tier record.\nLines 8 and 9 show Anton Wacek, 83, born in Bohemia, and Anna, 79, born in Wisconsin, as father-in-law and mother-in-law of the head, Joseph H. Lodl. This agrees with an Anna born in Wisconsin about 1871. The record does not name her as Suchomel, so it supports the birth estimate for Anton Wacek's wife but cannot by itself establish her maiden identity.\nMatches: Line 9 reads 'Anna', mother-in-law, female, age 79, born in Wisconsin; Anna is listed directly below Anton Wacek (line 8, age 83, born in Bohemia, father-in-law) in the household of Joseph H. Lodl; Age 79 in 1950 agrees with a birth about 1871, within one year; Birthplace Wisconsin matches the claimed place\nLimits: The census does not show the maiden name Suchomel; Anna's surname is implied as Wacek from the line above; Identifying this Anna as Anna Suchomel depends on other evidence, such as the obituaries mentioned in the notes, which were not supplied for checking; A census age gives only an approximate birth year: 79 on 1 April 1950 implies birth between April 1870 and April 1871, so 1870 is somewhat more likely than 1871; Only the state of birth is given, not Kossuth or another locality; The image is a crop, so the census year, place, enumeration district, sheet number and date cannot be checked from it; The informant for this household is not identified in the crop",
    "type": "Research"
   },
   "N3089": {
@@ -190453,6 +192742,29 @@
     "agent-validator"
    ],
    "text": "Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 3/4, tier record.\nThe 1950 census image clearly shows Anton Wacek on line 8, age 83, born in Bohemia, living as father-in-law of Joseph H. Lodl. This agrees with the claimed birthplace and is compatible with a 30 May 1866 birth, but the day and month cannot come from this record. Either attach the obituary for the exact date or enter the date here as approximate (about 1866–1867).\nMatches: Line 8 reads 'Wacek, Anton', father-in-law, white male, age 83, married, born in Bohemia; Bohemia matches the claimed birthplace; Age 83 on 1 April 1950 implies birth between about 2 April 1866 and 1 April 1867, and 30 May 1866 falls in that range; Line 9 lists Anna, mother-in-law, 79, born in Wisconsin, in the Joseph H. Lodl household, matching the transcription\nLimits: The census gives an age, not a birth date, so it does not state 30 May or fix the year as 1866; The claim's date field holds 30 May 1866, but its note says that exact date comes from a 1953 obituary and is not filed here; this citation alone supports only about 1866–1867; The research note's 'about 1867' is narrower than the age allows, since 1866 is equally or more likely; The informant is not identified in the image, so birth details may be secondhand despite the 'primary' information label; The cropped image does not show the sheet heading, so the census date, place, ED and sheet number rest on the citation",
+   "type": "Research"
+  },
+  "N3106": {
+   "attached_to": [
+    {
+     "id": "C1297",
+     "type": "citation"
+    }
+   ],
+   "change": 1797912978,
+   "flags": [],
+   "handle": "105a17a4fc78f3447472553bbf5",
+   "html": "<p>Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 3/4, tier record.<br>Line 9 of the image clearly shows Anna, mother-in-law, aged 79, born Wisconsin, following Anton Wacek, 83, in the household of Joseph H. Lodl. This agrees with a birth of about 1871 in Wisconsin, though the age alone also allows 1870. The record says nothing about her maiden name or exact birthplace.<br>Matches: Line 9 reads Anna, mother-in-law, female, white, age 79, married, born in Wisconsin; Age 79 at the 1950 census fits a birth of about 1871; Birthplace Wisconsin matches the claim; She is listed directly under Wacek, Anton (father-in-law, 83, born Bohemia), which fits an Anna Wacek in the Joseph H. Lodl household<br>Limits: The census gives an age, not a birth date: 79 on 1 April 1950 implies a birth between April 1870 and March 1871, so 1870 is as possible as 1871, or slightly more so; Birthplace is given only as Wisconsin, with no town or county; The maiden name Suchomel does not appear, so this record does not link this Anna to a Suchomel birth; Her surname is not written on line 9; Wacek is inferred from the entry above; The image is a cropped strip that does not show the census year, place, enumeration district or sheet number, so those rest on the citation</p>",
+   "id": "N3106",
+   "preformatted": false,
+   "provenance": [
+    "agent-validator"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-validator"
+   ],
+   "text": "Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 3/4, tier record.\nLine 9 of the image clearly shows Anna, mother-in-law, aged 79, born Wisconsin, following Anton Wacek, 83, in the household of Joseph H. Lodl. This agrees with a birth of about 1871 in Wisconsin, though the age alone also allows 1870. The record says nothing about her maiden name or exact birthplace.\nMatches: Line 9 reads Anna, mother-in-law, female, white, age 79, married, born in Wisconsin; Age 79 at the 1950 census fits a birth of about 1871; Birthplace Wisconsin matches the claim; She is listed directly under Wacek, Anton (father-in-law, 83, born Bohemia), which fits an Anna Wacek in the Joseph H. Lodl household\nLimits: The census gives an age, not a birth date: 79 on 1 April 1950 implies a birth between April 1870 and March 1871, so 1870 is as possible as 1871, or slightly more so; Birthplace is given only as Wisconsin, with no town or county; The maiden name Suchomel does not appear, so this record does not link this Anna to a Suchomel birth; Her surname is not written on line 9; Wacek is inferred from the entry above; The image is a cropped strip that does not show the census year, place, enumeration district or sheet number, so those rest on the citation",
    "type": "Research"
   },
   "N3107": {
@@ -191145,6 +193457,52 @@
    "text": "Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 2/4, tier compiled.\nThe excerpt states that Caroline M. Langenkamp was a child of George and Pauline Karl and a sister of Gertrude Konecny, which fits this family. It does not by itself establish Pauline's maiden name or the couple's dates. The obituaries of George (16 April 1979, p. 3) and Pauline (13 August 1989, p. B10), as quoted in the research note, corroborate the link and should be cited for those details.\nMatches: The obituary transcription states that Caroline was born to George and Pauline Karl; It names George and Pauline Karl as her parents, who predeceased her; It names a sister, Gertrude Konecny, who matches the child Gertrude listed for this family in the research note; The research note quotes the 1979 obituary of George F. Karl and the 1989 obituary of Pauline A. Karl, both naming Caroline Langenkamp and Gertrude Konecny among their daughters\nLimits: No image; only an excerpted transcription with ellipses, from an online obituary transcript; This obituary does not give Pauline's maiden name (Kowalski) or the middle initials F. and A.; It gives no birth or death years for George or Pauline and no marriage date; The Kowalski identification and the 1917 marriage come from other obituaries quoted in the research note, not from this citation; The excerpt does not show Caroline's birth date or place",
    "type": "Research"
   },
+  "N3141": {
+   "attached_to": [
+    {
+     "id": "C1429",
+     "type": "citation"
+    }
+   ],
+   "change": 1797913259,
+   "flags": [],
+   "handle": "105a17cfc56f1aafa1a749feb23d",
+   "html": "<p>Validator (claude-sonnet-5-6, 2026-12-22): supports, confidence 3/4, tier compiled.<br>The transcript explicitly names Anna Suchomel, born in Kossuth in 1871, as Mrs. Anton Wacek, so it is about the person in the claim. It can be checked against the Manitowoc Herald Times of 5 February 1951, p. 2. The spellings &#x27;Klimen&#x27; and &#x27;Konechy&#x27; for her daughters&#x27; married names look like errors for Kliment and Konechny or Konecny, and do not affect Anna&#x27;s identity.<br>Matches: The obituary transcript says &#x27;She was born Anna Suchomel in Kossuth in 1871&#x27;, matching the name and birth year; Age 79 in February 1951 agrees with a birth in 1871 or early 1872; It identifies her as Mrs. Anton Wacek, married in 1889, which ties the birth name Suchomel to the Wacek family<br>Limits: No image of the newspaper page; the text is a transcription on the 2manitowoc website; The transcript is abridged with ellipses, and the excerpt gives no exact birth or death date; Obituary details of birth are secondhand, supplied by an informant who is not named in the excerpt; The Anton Wacek and Ella Kliment obituaries quoted in the research note are separate sources and were not assessed as evidence for this citation</p>",
+   "id": "N3141",
+   "preformatted": false,
+   "provenance": [
+    "agent-validator"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-validator"
+   ],
+   "text": "Validator (claude-sonnet-5-6, 2026-12-22): supports, confidence 3/4, tier compiled.\nThe transcript explicitly names Anna Suchomel, born in Kossuth in 1871, as Mrs. Anton Wacek, so it is about the person in the claim. It can be checked against the Manitowoc Herald Times of 5 February 1951, p. 2. The spellings 'Klimen' and 'Konechy' for her daughters' married names look like errors for Kliment and Konechny or Konecny, and do not affect Anna's identity.\nMatches: The obituary transcript says 'She was born Anna Suchomel in Kossuth in 1871', matching the name and birth year; Age 79 in February 1951 agrees with a birth in 1871 or early 1872; It identifies her as Mrs. Anton Wacek, married in 1889, which ties the birth name Suchomel to the Wacek family\nLimits: No image of the newspaper page; the text is a transcription on the 2manitowoc website; The transcript is abridged with ellipses, and the excerpt gives no exact birth or death date; Obituary details of birth are secondhand, supplied by an informant who is not named in the excerpt; The Anton Wacek and Ella Kliment obituaries quoted in the research note are separate sources and were not assessed as evidence for this citation",
+   "type": "Research"
+  },
+  "N3142": {
+   "attached_to": [
+    {
+     "id": "C1430",
+     "type": "citation"
+    }
+   ],
+   "change": 1797913267,
+   "flags": [],
+   "handle": "105a17d10422e8c39775fa9a86e",
+   "html": "<p>Validator (claude-sonnet-5-6, 2026-12-22): supports, confidence 3/4, tier compiled.<br>The transcription states that Mrs. Anton Wacek was born Anna Suchomel in Kossuth in 1871, married Mr. Wacek in 1889 and was survived by her husband, which directly supports the couple. Anton&#x27;s birth year is not addressed. Confidence is held at 3 because the newspaper page itself was not seen.<br>Matches: The obituary is for Mrs. Anton Wacek, born Anna Suchomel; Born in Kossuth in 1871, matching the claimed birth year; age 79 in February 1951 fits; Married Mr. Wacek in 1889, and her husband is listed as a survivor; The research note quotes Anton Wacek&#x27;s 1953 obituary, saying he married Anna Suchomel in 1889 and that she died two years earlier<br>Limits: No image of the newspaper page; judged from a web transcription with omissions; Anton&#x27;s birth year of 1866 is not stated in the quoted text; The exact death date is not in the quoted text, although the funeral notice indicates Anna died shortly before 5 February 1951, which could fill the open death year; Daughters appear under married names, so their identification relies on other sources summarized in the research note; The obituary also names a son, Edward of Two Rivers, whom the research note does not discuss; check whether he is linked to this family; Anton&#x27;s 1953 and Ella Kliment&#x27;s 1967 obituaries are known here only through the research note</p>",
+   "id": "N3142",
+   "preformatted": false,
+   "provenance": [
+    "agent-validator"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-validator"
+   ],
+   "text": "Validator (claude-sonnet-5-6, 2026-12-22): supports, confidence 3/4, tier compiled.\nThe transcription states that Mrs. Anton Wacek was born Anna Suchomel in Kossuth in 1871, married Mr. Wacek in 1889 and was survived by her husband, which directly supports the couple. Anton's birth year is not addressed. Confidence is held at 3 because the newspaper page itself was not seen.\nMatches: The obituary is for Mrs. Anton Wacek, born Anna Suchomel; Born in Kossuth in 1871, matching the claimed birth year; age 79 in February 1951 fits; Married Mr. Wacek in 1889, and her husband is listed as a survivor; The research note quotes Anton Wacek's 1953 obituary, saying he married Anna Suchomel in 1889 and that she died two years earlier\nLimits: No image of the newspaper page; judged from a web transcription with omissions; Anton's birth year of 1866 is not stated in the quoted text; The exact death date is not in the quoted text, although the funeral notice indicates Anna died shortly before 5 February 1951, which could fill the open death year; Daughters appear under married names, so their identification relies on other sources summarized in the research note; The obituary also names a son, Edward of Two Rivers, whom the research note does not discuss; check whether he is linked to this family; Anton's 1953 and Ella Kliment's 1967 obituaries are known here only through the research note",
+   "type": "Research"
+  },
   "N3143": {
    "attached_to": [
     {
@@ -191189,6 +193547,29 @@
     "agent-validator"
    ],
    "text": "Validator (claude-sonnet-5-6, 2026-12-22): supports, confidence 3/4, tier compiled.\nThe transcribed text of p.45 gives JoAnn LaMotte Wood with the dates 21 June 1934 to 16 November 2018, and p.54 repeats the birth date under the name JoAnn LaMotte. This identifies the passage as being about the claimed person. To check it, compare PDF pages 23 and 28 with the transcription.\nMatches: p.45 names 'JoAnn LaMotte Wood' with dates June 21, 1934 - November 16, 2018, matching the claimed name and life years; p.54 names 'JoAnn LaMotte', born June 21, 1934 in Benton Harbor, MI, agreeing with p.45 on the birth date; p.54 says Norman met and married her on December 16, 1955, which accounts for the Wood surname on p.45\nLimits: No page image, so the transcription could not be checked against the book; Compiled family reunion publication from 2019, not an original birth or death record; The p.54 transcription is abridged with an ellipsis; p.58, mentioned in the research note, is outside the cited pages and its text is given only as a name",
+   "type": "Research"
+  },
+  "N3145": {
+   "attached_to": [
+    {
+     "id": "C1437",
+     "type": "citation"
+    }
+   ],
+   "change": 1797913292,
+   "flags": [],
+   "handle": "105a17d4d4b438016ee12175c931",
+   "html": "<p>Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 3/4, tier record.<br>Lines 37-42 of the image show Anton Wacek as head, with wife Annie and four children at 532 N. 10th Street, dwelling 349, family 403. This supports the couple as a family, with ages and place that fit, but nothing on the page shows that Annie was born a Suchomel.<br>Matches: Line 37: Wacek, Anton, Head; line 38: Annie, Wife, so the record shows Anton and Anna/Annie as a married couple; 21 years married is recorded for both, implying a marriage about 1888-1889; Annie&#x27;s age of 38 implies birth about 1871-1872, matching Anna&#x27;s 1871; Anton&#x27;s age appears to read 43, which fits birth in 1866; Anton born in Austria (Bohemian), immigrated 1876; Annie born in Wisconsin with a Bohemian-born father; Children Edward A., Emma W., Lily G. and Ella A. are listed, and the 4 entries agree with Annie&#x27;s 4 children born, 4 living; Residence is 532 N. 10th Street, Manitowoc City, Ward 4, enumerated 3 May 1910<br>Limits: Anna&#x27;s maiden name Suchomel does not appear in the census; The census gives ages, not birth dates; The last digit of Anton&#x27;s age is hard to read on this scan (43 is the reading that fits; it could be mistaken for 48); Children&#x27;s relationship is stated to the head of household; Annie&#x27;s motherhood of these four is inferred from her child count, not stated by name; Death dates are unknown in the claim and not addressed by this record</p>",
+   "id": "N3145",
+   "preformatted": false,
+   "provenance": [
+    "agent-validator"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-validator"
+   ],
+   "text": "Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 3/4, tier record.\nLines 37-42 of the image show Anton Wacek as head, with wife Annie and four children at 532 N. 10th Street, dwelling 349, family 403. This supports the couple as a family, with ages and place that fit, but nothing on the page shows that Annie was born a Suchomel.\nMatches: Line 37: Wacek, Anton, Head; line 38: Annie, Wife, so the record shows Anton and Anna/Annie as a married couple; 21 years married is recorded for both, implying a marriage about 1888-1889; Annie's age of 38 implies birth about 1871-1872, matching Anna's 1871; Anton's age appears to read 43, which fits birth in 1866; Anton born in Austria (Bohemian), immigrated 1876; Annie born in Wisconsin with a Bohemian-born father; Children Edward A., Emma W., Lily G. and Ella A. are listed, and the 4 entries agree with Annie's 4 children born, 4 living; Residence is 532 N. 10th Street, Manitowoc City, Ward 4, enumerated 3 May 1910\nLimits: Anna's maiden name Suchomel does not appear in the census; The census gives ages, not birth dates; The last digit of Anton's age is hard to read on this scan (43 is the reading that fits; it could be mistaken for 48); Children's relationship is stated to the head of household; Annie's motherhood of these four is inferred from her child count, not stated by name; Death dates are unknown in the claim and not addressed by this record",
    "type": "Research"
   },
   "N3146": {
@@ -197812,6 +200193,1166 @@
    "review": "unreviewed",
    "tags": [],
    "text": "2026-12-22 (karel): Harvest job H111 (staged 2026-12-22c). George J. Bouska I0268, already attached on Ancestry tree 208290233. Record 3835452 is not cited in the 22 Dec 2026 site bundle. The index card names only George Jacob Bouska, deceased 14 February 1964. Cited on the person. Index tier, confidence 2. Court-place conflict flagged, not fixed.\nConflicts: ['Index card places the court at Langlade Co., Antigo, Wisconsin, while the existing Gramps citation names N.D. Illinois. Flag only, not fixed.', 'SSDI 3693/6017956 gives birth 17 Jul 1875 vs California Death Index 5180/750581 25 Jul 1875. Flag only, not fixed.']",
+   "type": "Research"
+  },
+  "N3441": {
+   "attached_to": [
+    {
+     "id": "C1805",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056003,
+   "flags": [],
+   "handle": "105a6ce4bf485fc0a99099b35ccb",
+   "html": "<p>Transcription (as written): 326 Edwardsville St, Staunton: Fred Biernath, head, plumber; Blanche, wife, age 28, residence in 1935 Chicago.</p>",
+   "id": "N3441",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 326 Edwardsville St, Staunton: Fred Biernath, head, plumber; Blanche, wife, age 28, residence in 1935 Chicago.",
+   "type": "Transcript"
+  },
+  "N3442": {
+   "attached_to": [
+    {
+     "id": "C1805",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056003,
+   "flags": [],
+   "handle": "105a6ce4c236f85dc7fbbf5fab4",
+   "html": "<p>2026-12-23 (karel): Harvest job H116 (staged 2026-12-23b, after the 22 Dec 2026 2:46 PM ET update). Blanche L. Tauber I0265, attached source-only on Ancestry 212806947077. Record 142906963 is not cited in the 23 Dec 2026 site bundle. Household on the image: Fred Biernath and Blanche, both deceased (I0266, I0265). Cited on the person.<br>Conflicts: [&#x27;Census age 28 implies birth about 1912 versus tree 10 July 1911. Flag only, not fixed.&#x27;]</p>",
+   "id": "N3442",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): Harvest job H116 (staged 2026-12-23b, after the 22 Dec 2026 2:46 PM ET update). Blanche L. Tauber I0265, attached source-only on Ancestry 212806947077. Record 142906963 is not cited in the 23 Dec 2026 site bundle. Household on the image: Fred Biernath and Blanche, both deceased (I0266, I0265). Cited on the person.\nConflicts: ['Census age 28 implies birth about 1912 versus tree 10 July 1911. Flag only, not fixed.']",
+   "type": "Research"
+  },
+  "N3443": {
+   "attached_to": [
+    {
+     "id": "C1805",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798056003,
+   "flags": [],
+   "handle": "105a6ce4c51056bcb5554c417393",
+   "html": "<p>Caveat (karel, 2026-12-23): Census age 28 implies birth about 1912 versus tree 10 July 1911. Flag only, not fixed.</p>",
+   "id": "N3443",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): Census age 28 implies birth about 1912 versus tree 10 July 1911. Flag only, not fixed.",
+   "type": "Research"
+  },
+  "N3444": {
+   "attached_to": [
+    {
+     "id": "C1806",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056003,
+   "flags": [],
+   "handle": "105a6ce4db723aad443349222f3a",
+   "html": "<p>Transcription (as written): 326 Edwardsville St, Staunton: Fred Biernath, head, plumber; Blanche, wife.</p>",
+   "id": "N3444",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 326 Edwardsville St, Staunton: Fred Biernath, head, plumber; Blanche, wife.",
+   "type": "Transcript"
+  },
+  "N3445": {
+   "attached_to": [
+    {
+     "id": "C1806",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056003,
+   "flags": [],
+   "handle": "105a6ce4df1e709c2410b47fc953",
+   "html": "<p>2026-12-23 (karel): Harvest job H116 (staged 2026-12-23b). Fred J. Biernath I0266, attached source-only on Ancestry 212806947141. Fred&#x27;s person-record on this sheet is 142906962; Blanche&#x27;s is 142906963. Not cited in the 23 Dec 2026 site bundle. Household: Fred and Blanche, both deceased. Cited on the person.<br>Conflicts: [&#x27;Census ages imply birth about 1906 versus tree 10 July 1905. Flag only, not fixed.&#x27;]</p>",
+   "id": "N3445",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): Harvest job H116 (staged 2026-12-23b). Fred J. Biernath I0266, attached source-only on Ancestry 212806947141. Fred's person-record on this sheet is 142906962; Blanche's is 142906963. Not cited in the 23 Dec 2026 site bundle. Household: Fred and Blanche, both deceased. Cited on the person.\nConflicts: ['Census ages imply birth about 1906 versus tree 10 July 1905. Flag only, not fixed.']",
+   "type": "Research"
+  },
+  "N3446": {
+   "attached_to": [
+    {
+     "id": "C1806",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798056004,
+   "flags": [],
+   "handle": "105a6ce4e2825b977e8051383d7c",
+   "html": "<p>Caveat (karel, 2026-12-23): Census ages imply birth about 1906 versus tree 10 July 1905. Flag only, not fixed.</p>",
+   "id": "N3446",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): Census ages imply birth about 1906 versus tree 10 July 1905. Flag only, not fixed.",
+   "type": "Research"
+  },
+  "N3447": {
+   "attached_to": [
+    {
+     "id": "C1807",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056004,
+   "flags": [],
+   "handle": "105a6ce4fc042f9886df773c51a1",
+   "html": "<p>Transcription (as written): 2822 W. 24th St, Chicago: Oscar Brikner 25, head; Marie Brikner 25, wife.</p>",
+   "id": "N3447",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 2822 W. 24th St, Chicago: Oscar Brikner 25, head; Marie Brikner 25, wife.",
+   "type": "Transcript"
+  },
+  "N3448": {
+   "attached_to": [
+    {
+     "id": "C1807",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056004,
+   "flags": [],
+   "handle": "105a6ce4ffd22b802fc242cc42de",
+   "html": "<p>2026-12-23 (karel): Harvest job H116 (staged 2026-12-23b). Marie Tauber I0261, attached on Ancestry 212806946877. Record 24504306 is not cited in the 23 Dec 2026 site bundle. Household: Oscar and Marie, both deceased. Cited on the person.<br>Conflicts: [&#x27;Surname spelled Brikner versus tree Brickner. Flag only, not fixed.&#x27;]</p>",
+   "id": "N3448",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): Harvest job H116 (staged 2026-12-23b). Marie Tauber I0261, attached on Ancestry 212806946877. Record 24504306 is not cited in the 23 Dec 2026 site bundle. Household: Oscar and Marie, both deceased. Cited on the person.\nConflicts: ['Surname spelled Brikner versus tree Brickner. Flag only, not fixed.']",
+   "type": "Research"
+  },
+  "N3449": {
+   "attached_to": [
+    {
+     "id": "C1807",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798056004,
+   "flags": [],
+   "handle": "105a6ce503707a1f01fb1f5e91cd",
+   "html": "<p>Caveat (karel, 2026-12-23): Surname spelled Brikner versus tree Brickner. Flag only, not fixed.</p>",
+   "id": "N3449",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): Surname spelled Brikner versus tree Brickner. Flag only, not fixed.",
+   "type": "Research"
+  },
+  "N3450": {
+   "attached_to": [
+    {
+     "id": "C1808",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056005,
+   "flags": [],
+   "handle": "105a6ce51ff51fc1a8165c6be80b",
+   "html": "<p>Transcription (as written): 2822 W. 24th St, Chicago: Oscar Brikner 25, head, born Czechoslovakia, factory inspector; Marie Brikner 25, wife.</p>",
+   "id": "N3450",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 2822 W. 24th St, Chicago: Oscar Brikner 25, head, born Czechoslovakia, factory inspector; Marie Brikner 25, wife.",
+   "type": "Transcript"
+  },
+  "N3451": {
+   "attached_to": [
+    {
+     "id": "C1808",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056005,
+   "flags": [],
+   "handle": "105a6ce523a21a3d1e1a4659a7f8",
+   "html": "<p>2026-12-23 (karel): Harvest job H116 (staged 2026-12-23b). Oscar J. Brickner I0264, attached on Ancestry 212806946933. Oscar&#x27;s person-record is 24504301. Not cited in the 23 Dec 2026 site bundle. Household: Oscar and Marie, both deceased. Cited on the person.<br>Conflicts: [&#x27;Surname spelled Brikner versus tree Brickner. Flag only, not fixed.&#x27;]</p>",
+   "id": "N3451",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): Harvest job H116 (staged 2026-12-23b). Oscar J. Brickner I0264, attached on Ancestry 212806946933. Oscar's person-record is 24504301. Not cited in the 23 Dec 2026 site bundle. Household: Oscar and Marie, both deceased. Cited on the person.\nConflicts: ['Surname spelled Brikner versus tree Brickner. Flag only, not fixed.']",
+   "type": "Research"
+  },
+  "N3452": {
+   "attached_to": [
+    {
+     "id": "C1808",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798056005,
+   "flags": [],
+   "handle": "105a6ce5270f6727d7effb6993c1",
+   "html": "<p>Caveat (karel, 2026-12-23): Surname spelled Brikner versus tree Brickner. Flag only, not fixed.</p>",
+   "id": "N3452",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): Surname spelled Brikner versus tree Brickner. Flag only, not fixed.",
+   "type": "Research"
+  },
+  "N3453": {
+   "attached_to": [
+    {
+     "id": "C1809",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056006,
+   "flags": [],
+   "handle": "105a6ce542276badbbea5674a5aa",
+   "html": "<p>Transcription (as written): 4833 W 106th Pl, Worth, Cook, IL: Oscar J, head, age 35; Marie E, wife, age 35, waitress.</p>",
+   "id": "N3453",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 4833 W 106th Pl, Worth, Cook, IL: Oscar J, head, age 35; Marie E, wife, age 35, waitress.",
+   "type": "Transcript"
+  },
+  "N3454": {
+   "attached_to": [
+    {
+     "id": "C1809",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056006,
+   "flags": [],
+   "handle": "105a6ce5457d65995d78b28c4d23",
+   "html": "<p>2026-12-23 (karel): Harvest job H116 (staged 2026-12-23b). Marie Tauber I0261, attached on Ancestry 212806946877. Record 139767567 is not cited in the 23 Dec 2026 site bundle. Household on the image: Oscar J. and Marie E., both deceased. Cited on the person.</p>",
+   "id": "N3454",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): Harvest job H116 (staged 2026-12-23b). Marie Tauber I0261, attached on Ancestry 212806946877. Record 139767567 is not cited in the 23 Dec 2026 site bundle. Household on the image: Oscar J. and Marie E., both deceased. Cited on the person.",
+   "type": "Research"
+  },
+  "N3455": {
+   "attached_to": [
+    {
+     "id": "C1809",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798056006,
+   "flags": [],
+   "handle": "105a6ce5484a227b31957d67d775",
+   "html": "<p>Caveat (karel, 2026-12-23): None beyond the transcription.</p>",
+   "id": "N3455",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): None beyond the transcription.",
+   "type": "Research"
+  },
+  "N3456": {
+   "attached_to": [
+    {
+     "id": "C1810",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056007,
+   "flags": [],
+   "handle": "105a6ce55d183e4727bc3aa5751b",
+   "html": "<p>Transcription (as written): 4833 W 106th Pl, Worth, Cook, IL: Oscar J, head, age 35, naturalized, forge shop foreman; Marie E, wife.</p>",
+   "id": "N3456",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 4833 W 106th Pl, Worth, Cook, IL: Oscar J, head, age 35, naturalized, forge shop foreman; Marie E, wife.",
+   "type": "Transcript"
+  },
+  "N3457": {
+   "attached_to": [
+    {
+     "id": "C1810",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056007,
+   "flags": [],
+   "handle": "105a6ce55fa440568a9c91b38282",
+   "html": "<p>2026-12-23 (karel): Harvest job H116 (staged 2026-12-23b). Oscar J. Brickner I0264, attached on Ancestry 212806946933. Oscar&#x27;s person-record is 139767566. Not cited in the 23 Dec 2026 site bundle. Household: Oscar and Marie, both deceased. Cited on the person.</p>",
+   "id": "N3457",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): Harvest job H116 (staged 2026-12-23b). Oscar J. Brickner I0264, attached on Ancestry 212806946933. Oscar's person-record is 139767566. Not cited in the 23 Dec 2026 site bundle. Household: Oscar and Marie, both deceased. Cited on the person.",
+   "type": "Research"
+  },
+  "N3458": {
+   "attached_to": [
+    {
+     "id": "C1810",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798056007,
+   "flags": [],
+   "handle": "105a6ce5623e1543f4c8a017309b",
+   "html": "<p>Caveat (karel, 2026-12-23): None beyond the transcription.</p>",
+   "id": "N3458",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): None beyond the transcription.",
+   "type": "Research"
+  },
+  "N3459": {
+   "attached_to": [
+    {
+     "id": "C1811",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056007,
+   "flags": [],
+   "handle": "105a6ce575ed5d3455f164c28df6",
+   "html": "<p>Transcription (as written): 1857 Belmore St, Manitowoc: Konecny, Edward G, head, age 31; Gertrude I, wife, age 29; Karl F, son, age 5.</p>",
+   "id": "N3459",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1857 Belmore St, Manitowoc: Konecny, Edward G, head, age 31; Gertrude I, wife, age 29; Karl F, son, age 5.",
+   "type": "Transcript"
+  },
+  "N3460": {
+   "attached_to": [
+    {
+     "id": "C1811",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056007,
+   "flags": [],
+   "handle": "105a6ce5788e7680648efd1d4a79",
+   "html": "<p>2026-12-23 (karel): Harvest job H114 (staged 2026-12-23a). Edward George Konecny I0240, attached on Ancestry 212806949489. Record 119361995 is not cited in the 23 Dec 2026 site bundle. Household on the image: Edward G, Gertrude I, and Karl F, all deceased (I0240, I0302, I0307). Cited on the person.<br>Conflicts: [&quot;Ancestry index lists Edward&#x27;s birthplace as New York versus tree/SSACI Manitowoc, Wisconsin. Flag only, not fixed.&quot;]</p>",
+   "id": "N3460",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): Harvest job H114 (staged 2026-12-23a). Edward George Konecny I0240, attached on Ancestry 212806949489. Record 119361995 is not cited in the 23 Dec 2026 site bundle. Household on the image: Edward G, Gertrude I, and Karl F, all deceased (I0240, I0302, I0307). Cited on the person.\nConflicts: [\"Ancestry index lists Edward's birthplace as New York versus tree/SSACI Manitowoc, Wisconsin. Flag only, not fixed.\"]",
+   "type": "Research"
+  },
+  "N3461": {
+   "attached_to": [
+    {
+     "id": "C1811",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798056007,
+   "flags": [],
+   "handle": "105a6ce57b1c5cd177c004ed6ea3",
+   "html": "<p>Caveat (karel, 2026-12-23): Ancestry index lists Edward&#x27;s birthplace as New York versus tree/SSACI Manitowoc, Wisconsin. Flag only, not fixed.</p>",
+   "id": "N3461",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): Ancestry index lists Edward's birthplace as New York versus tree/SSACI Manitowoc, Wisconsin. Flag only, not fixed.",
+   "type": "Research"
+  },
+  "N3462": {
+   "attached_to": [
+    {
+     "id": "C1812",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056008,
+   "flags": [],
+   "handle": "105a6ce58fb42a0cddfea0658e46",
+   "html": "<p>Transcription (as written): 1857 Belmore St, Manitowoc: Konecny, Edward G, head; Gertrude I, wife, age 29; Karl F, son, age 5.</p>",
+   "id": "N3462",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1857 Belmore St, Manitowoc: Konecny, Edward G, head; Gertrude I, wife, age 29; Karl F, son, age 5.",
+   "type": "Transcript"
+  },
+  "N3463": {
+   "attached_to": [
+    {
+     "id": "C1812",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056008,
+   "flags": [],
+   "handle": "105a6ce591e0628411188932d31f",
+   "html": "<p>2026-12-23 (karel): Harvest job H114 (staged 2026-12-23a). Gertrude Irene Karl I0302, attached on Ancestry 212806949554. Gertrude&#x27;s person-record is 119361996. Not cited in the 23 Dec 2026 site bundle. Household: Edward G, Gertrude I, and Karl F, all deceased. Cited on the person.</p>",
+   "id": "N3463",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): Harvest job H114 (staged 2026-12-23a). Gertrude Irene Karl I0302, attached on Ancestry 212806949554. Gertrude's person-record is 119361996. Not cited in the 23 Dec 2026 site bundle. Household: Edward G, Gertrude I, and Karl F, all deceased. Cited on the person.",
+   "type": "Research"
+  },
+  "N3464": {
+   "attached_to": [
+    {
+     "id": "C1812",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798056008,
+   "flags": [],
+   "handle": "105a6ce5948711348da0b5f8a653",
+   "html": "<p>Caveat (karel, 2026-12-23): None beyond the transcription.</p>",
+   "id": "N3464",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): None beyond the transcription.",
+   "type": "Research"
+  },
+  "N3465": {
+   "attached_to": [
+    {
+     "id": "C1813",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056009,
+   "flags": [],
+   "handle": "105a6ce5a7e15f09775ee00a5743",
+   "html": "<p>Transcription (as written): Oscar Joseph Brikner, residence 4833 W. 106th Pl., Oak Lawn, Cook, Illinois; age 37; date of birth June 16, 1904; place of birth Aussig, Czechoslovakia; next of kin Marie Brikner, same address; employer International Harvester Tractor Works.</p>",
+   "id": "N3465",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Oscar Joseph Brikner, residence 4833 W. 106th Pl., Oak Lawn, Cook, Illinois; age 37; date of birth June 16, 1904; place of birth Aussig, Czechoslovakia; next of kin Marie Brikner, same address; employer International Harvester Tractor Works.",
+   "type": "Transcript"
+  },
+  "N3466": {
+   "attached_to": [
+    {
+     "id": "C1813",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056009,
+   "flags": [],
+   "handle": "105a6ce5abae66accf2750ad2271",
+   "html": "<p>2026-12-23 (karel): Harvest job H116 (staged 2026-12-23b). Oscar J. Brickner I0264, attached source-only on Ancestry 212806946933. Record 39986703 is not cited in the 23 Dec 2026 site bundle. Card names Oscar Joseph Brikner and next of kin Marie Brikner, both deceased. Cited on the person. Back of the same card is staged and is the same record, not a second citation.<br>Conflicts: [&#x27;Surname spelled Brikner versus tree Brickner. Flag only, not fixed.&#x27;, &#x27;Candidate SSDI 3693/6787324 gives birth 16 July 1904; not attached and not used.&#x27;]</p>",
+   "id": "N3466",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): Harvest job H116 (staged 2026-12-23b). Oscar J. Brickner I0264, attached source-only on Ancestry 212806946933. Record 39986703 is not cited in the 23 Dec 2026 site bundle. Card names Oscar Joseph Brikner and next of kin Marie Brikner, both deceased. Cited on the person. Back of the same card is staged and is the same record, not a second citation.\nConflicts: ['Surname spelled Brikner versus tree Brickner. Flag only, not fixed.', 'Candidate SSDI 3693/6787324 gives birth 16 July 1904; not attached and not used.']",
+   "type": "Research"
+  },
+  "N3467": {
+   "attached_to": [
+    {
+     "id": "C1813",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798056009,
+   "flags": [],
+   "handle": "105a6ce5af7d2033a587cab59f7d",
+   "html": "<p>Caveat (karel, 2026-12-23): Surname spelled Brikner versus tree Brickner. Flag only, not fixed.; Candidate SSDI 3693/6787324 gives birth 16 July 1904; not attached and not used.</p>",
+   "id": "N3467",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): Surname spelled Brikner versus tree Brickner. Flag only, not fixed.; Candidate SSDI 3693/6787324 gives birth 16 July 1904; not attached and not used.",
+   "type": "Research"
+  },
+  "N3468": {
+   "attached_to": [
+    {
+     "id": "C1814",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056009,
+   "flags": [],
+   "handle": "105a6ce5c4ed5e058946ff9bdb2e",
+   "html": "<p>Transcription (as written): Date of birth June 16, 1904; place of birth Aussig, Czechoslovakia.</p>",
+   "id": "N3468",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Date of birth June 16, 1904; place of birth Aussig, Czechoslovakia.",
+   "type": "Transcript"
+  },
+  "N3469": {
+   "attached_to": [
+    {
+     "id": "C1814",
+     "type": "citation"
+    }
+   ],
+   "change": 1798056009,
+   "flags": [],
+   "handle": "105a6ce5c76d5b2cf3a776d2264e",
+   "html": "<p>2026-12-23 (karel): Harvest job H116. Oscar J. Brickner I0264 has no birth event in the 23 Dec 2026 site bundle (events: death 1968, research note). The attached WWII draft card gives date of birth June 16, 1904. No existing birth date conflicts. Place Aussig is not copied into the place field because it is not an exact place name in data/bundle.json.<br>Conflicts: [&#x27;Candidate SSDI 3693/6787324 gives birth 16 July 1904; not attached. Flag only.&#x27;]</p>",
+   "id": "N3469",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): Harvest job H116. Oscar J. Brickner I0264 has no birth event in the 23 Dec 2026 site bundle (events: death 1968, research note). The attached WWII draft card gives date of birth June 16, 1904. No existing birth date conflicts. Place Aussig is not copied into the place field because it is not an exact place name in data/bundle.json.\nConflicts: ['Candidate SSDI 3693/6787324 gives birth 16 July 1904; not attached. Flag only.']",
+   "type": "Research"
+  },
+  "N3470": {
+   "attached_to": [
+    {
+     "id": "C1814",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798056009,
+   "flags": [],
+   "handle": "105a6ce5ca151829b753298f5a80",
+   "html": "<p>Caveat (karel, 2026-12-23): Birthplace Aussig, Czechoslovakia is on the card but is not set, because that place name is not in the site bundle.; Candidate SSDI 3693/6787324 gives 16 July 1904 and was not attached.</p>",
+   "id": "N3470",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): Birthplace Aussig, Czechoslovakia is on the card but is not set, because that place name is not in the site bundle.; Candidate SSDI 3693/6787324 gives 16 July 1904 and was not attached.",
+   "type": "Research"
+  },
+  "N3471": {
+   "attached_to": [
+    {
+     "id": "C1707",
+     "type": "citation"
+    }
+   ],
+   "change": 1798066803,
+   "flags": [],
+   "handle": "105a7354cd065fbc51e2a2a36057",
+   "html": "<p>2026-12-23 (karel): rated record, 3 (high). Corrected transcription of the employer lines; the card image is already on the citation (O0448).</p>",
+   "id": "N3471",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): rated record, 3 (high). Corrected transcription of the employer lines; the card image is already on the citation (O0448).",
+   "type": "Research"
+  },
+  "N3472": {
+   "attached_to": [
+    {
+     "id": "C1707",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798066803,
+   "flags": [],
+   "handle": "105a7354cfb45fcaf9c34cc9e4a3",
+   "html": "<p>Caveat (karel, 2026-12-23): The earlier transcription gave the occupation as &quot;Selling Millinery, Albert Lea Minn &amp; Transfer Co&quot;; the card instead gives the employer as &quot;William Wittmers&quot; (ending letter uncertain) and the place of employment as &quot;Albert Lea Bus &amp; Transfer Co&quot;. This card gives the birth date as 3 June 1897, while his 1942 draft card and 1954 obituary give 7 June 1898.</p>",
+   "id": "N3472",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): The earlier transcription gave the occupation as \"Selling Millinery, Albert Lea Minn & Transfer Co\"; the card instead gives the employer as \"William Wittmers\" (ending letter uncertain) and the place of employment as \"Albert Lea Bus & Transfer Co\". This card gives the birth date as 3 June 1897, while his 1942 draft card and 1954 obituary give 7 June 1898.",
+   "type": "Research"
+  },
+  "N3473": {
+   "attached_to": [
+    {
+     "id": "C1707",
+     "type": "citation"
+    }
+   ],
+   "change": 1798066803,
+   "flags": [],
+   "handle": "105a7354d2ad3a6a4ef94216196e",
+   "html": "<p>Transcription (as written): &quot;Ervin William Hansen&quot;, age 21; home address &quot;105 First ave west Albert Lea Minn.&quot;; date of birth &quot;June 3 1897&quot;; birthplace &quot;Albert Lea Minn.&quot;; name of employer &quot;William Wittmers&quot;; place of employment &quot;Albert Lea Bus &amp; Transfer Co&quot;; nearest relative &quot;C C Hansen&quot;, &quot;105 First ave west Albert Lea Minn.&quot;; registrar&#x27;s report &quot;Blue&quot; eyes, &quot;June 5-18&quot; (1918). Image shows front and back.</p>",
+   "id": "N3473",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): \"Ervin William Hansen\", age 21; home address \"105 First ave west Albert Lea Minn.\"; date of birth \"June 3 1897\"; birthplace \"Albert Lea Minn.\"; name of employer \"William Wittmers\"; place of employment \"Albert Lea Bus & Transfer Co\"; nearest relative \"C C Hansen\", \"105 First ave west Albert Lea Minn.\"; registrar's report \"Blue\" eyes, \"June 5-18\" (1918). Image shows front and back.",
+   "type": "Transcript"
+  },
+  "N3474": {
+   "attached_to": [
+    {
+     "id": "C1225",
+     "type": "citation"
+    }
+   ],
+   "change": 1798066804,
+   "flags": [],
+   "handle": "105a7354df4710cc87da98b0796",
+   "html": "<p>2026-12-23 (karel): rated record, 3 (high). Surname spelling caveat and birth-date annotation added to the transcription.</p>",
+   "id": "N3474",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): rated record, 3 (high). Surname spelling caveat and birth-date annotation added to the transcription.",
+   "type": "Research"
+  },
+  "N3475": {
+   "attached_to": [
+    {
+     "id": "C1225",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798066804,
+   "flags": [],
+   "handle": "105a7354e1d64613a9a0a97a6f12",
+   "html": "<p>Caveat (karel, 2026-12-23): The mother&#x27;s father is written &quot;Jiřího Tkadlce&quot; (Tkadlec) on this death entry, not &quot;Kadlece&quot; as the earlier transcription read. The spelling varies across the parish records: Veronika&#x27;s 1892 marriage and the baptisms of her sons in 1893 and 1898 write &quot;Kadlec&quot;, while this 1900 death entry and her daughter Marie&#x27;s 1903 baptism write &quot;Tkadlec&quot;. These are read as spellings of one surname, and Veronika stays Kadlec. The annotation &quot;4/7 898&quot; beside the row, read as the birth date 4 July 1898, was left out of the earlier transcription.</p>",
+   "id": "N3475",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): The mother's father is written \"Jiřího Tkadlce\" (Tkadlec) on this death entry, not \"Kadlece\" as the earlier transcription read. The spelling varies across the parish records: Veronika's 1892 marriage and the baptisms of her sons in 1893 and 1898 write \"Kadlec\", while this 1900 death entry and her daughter Marie's 1903 baptism write \"Tkadlec\". These are read as spellings of one surname, and Veronika stays Kadlec. The annotation \"4/7 898\" beside the row, read as the birth date 4 July 1898, was left out of the earlier transcription.",
+   "type": "Research"
+  },
+  "N3476": {
+   "attached_to": [
+    {
+     "id": "C1225",
+     "type": "citation"
+    }
+   ],
+   "change": 1798066804,
+   "flags": [],
+   "handle": "105a7354e4a8d894a3b5c83a04c",
+   "html": "<p>Transcription (as written): MZA 4039 (Sidonie and Sv. Štěpán deaths 1880–1949), Tom IV fol. 71 (str. 71): death 25 Feb 1900, burial 27 Feb 1900; house-number column annotated &quot;4/7 898&quot;; Josef Konečný, aged 1 y 7 m, bronchitis. &#x27;Josef Konečný, manželský syn Jana Konečného, baliče skla ve sv. Štěpáně a jeho manželky Veroniky, dcery Jiřího Tkadlce, nádeníka ve sv. Štěpáně&#x27;. Priest Jakob Jelínek, farář.</p>",
+   "id": "N3476",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): MZA 4039 (Sidonie and Sv. Štěpán deaths 1880–1949), Tom IV fol. 71 (str. 71): death 25 Feb 1900, burial 27 Feb 1900; house-number column annotated \"4/7 898\"; Josef Konečný, aged 1 y 7 m, bronchitis. 'Josef Konečný, manželský syn Jana Konečného, baliče skla ve sv. Štěpáně a jeho manželky Veroniky, dcery Jiřího Tkadlce, nádeníka ve sv. Štěpáně'. Priest Jakob Jelínek, farář.",
+   "type": "Transcript"
+  },
+  "N3477": {
+   "attached_to": [
+    {
+     "id": "C1226",
+     "type": "citation"
+    }
+   ],
+   "change": 1798066804,
+   "flags": [],
+   "handle": "105a7354f0c13d7c3637636176f",
+   "html": "<p>2026-12-23 (karel): rated record, 3 (high). Surname spelling caveat and birth-date annotation added to the transcription.</p>",
+   "id": "N3477",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): rated record, 3 (high). Surname spelling caveat and birth-date annotation added to the transcription.",
+   "type": "Research"
+  },
+  "N3478": {
+   "attached_to": [
+    {
+     "id": "C1226",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798066804,
+   "flags": [],
+   "handle": "105a7354f5716916ada20bb17f2f",
+   "html": "<p>Caveat (karel, 2026-12-23): The mother&#x27;s father is written &quot;Jiřího Tkadlce&quot; (Tkadlec) on this death entry, not &quot;Kadlece&quot; as the earlier transcription read. The spelling varies across the parish records: Veronika&#x27;s 1892 marriage and the baptisms of her sons in 1893 and 1898 write &quot;Kadlec&quot;, while this 1900 death entry and her daughter Marie&#x27;s 1903 baptism write &quot;Tkadlec&quot;. These are read as spellings of one surname, and Veronika stays Kadlec. The annotation &quot;4/7 898&quot; beside the row, read as the birth date 4 July 1898, was left out of the earlier transcription.</p>",
+   "id": "N3478",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): The mother's father is written \"Jiřího Tkadlce\" (Tkadlec) on this death entry, not \"Kadlece\" as the earlier transcription read. The spelling varies across the parish records: Veronika's 1892 marriage and the baptisms of her sons in 1893 and 1898 write \"Kadlec\", while this 1900 death entry and her daughter Marie's 1903 baptism write \"Tkadlec\". These are read as spellings of one surname, and Veronika stays Kadlec. The annotation \"4/7 898\" beside the row, read as the birth date 4 July 1898, was left out of the earlier transcription.",
+   "type": "Research"
+  },
+  "N3479": {
+   "attached_to": [
+    {
+     "id": "C1226",
+     "type": "citation"
+    }
+   ],
+   "change": 1798066805,
+   "flags": [],
+   "handle": "105a7354f9806c4c0c4728c984fe",
+   "html": "<p>Transcription (as written): MZA 4039 (Sidonie and Sv. Štěpán deaths 1880–1949), Tom IV fol. 71 (str. 71): death 25 Feb 1900, burial 27 Feb 1900; house-number column annotated &quot;4/7 898&quot;; Josef Konečný, aged 1 y 7 m, bronchitis. &#x27;Josef Konečný, manželský syn Jana Konečného, baliče skla ve sv. Štěpáně a jeho manželky Veroniky, dcery Jiřího Tkadlce, nádeníka ve sv. Štěpáně&#x27;. Priest Jakob Jelínek, farář.</p>",
+   "id": "N3479",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): MZA 4039 (Sidonie and Sv. Štěpán deaths 1880–1949), Tom IV fol. 71 (str. 71): death 25 Feb 1900, burial 27 Feb 1900; house-number column annotated \"4/7 898\"; Josef Konečný, aged 1 y 7 m, bronchitis. 'Josef Konečný, manželský syn Jana Konečného, baliče skla ve sv. Štěpáně a jeho manželky Veroniky, dcery Jiřího Tkadlce, nádeníka ve sv. Štěpáně'. Priest Jakob Jelínek, farář.",
+   "type": "Transcript"
+  },
+  "N3480": {
+   "attached_to": [
+    {
+     "id": "C1815",
+     "type": "citation"
+    }
+   ],
+   "change": 1798066805,
+   "flags": [],
+   "handle": "105a73550f279cbb577e30c3664",
+   "html": "<p>Transcription (as written): ... Maria Anne (Spackman) widow of the late Franklin Wood ... died on the twenty first day of April ... one thousand nine hundred and seven ... was buried on the twenty [third, interlined] day of the same month and year in St George&#x27;s Church ground ...</p>",
+   "id": "N3480",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): ... Maria Anne (Spackman) widow of the late Franklin Wood ... died on the twenty first day of April ... one thousand nine hundred and seven ... was buried on the twenty [third, interlined] day of the same month and year in St George's Church ground ...",
+   "type": "Transcript"
+  },
+  "N3481": {
+   "attached_to": [
+    {
+     "id": "C1815",
+     "type": "citation"
+    }
+   ],
+   "change": 1798066805,
+   "flags": [],
+   "handle": "105a735512fe128b39f4f0cbbf8f",
+   "html": "<p>2026-12-23 (karel): The Granby Anglican burial register (Drouin image d13p_32510476, already on citation C0246 as O0032) records that Maria Anne (Spackman), widow of the late Franklin Wood, died on 21 April 1907 and was buried on the twenty-third day of the same month, with &#x27;third&#x27; written above the line. The burial E0156 is dated 20 April 1907, the day before her death; that is the Ancestry index reading (&#x27;burial 20 avr 1907&#x27;), not the register.</p>",
+   "id": "N3481",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): The Granby Anglican burial register (Drouin image d13p_32510476, already on citation C0246 as O0032) records that Maria Anne (Spackman), widow of the late Franklin Wood, died on 21 April 1907 and was buried on the twenty-third day of the same month, with 'third' written above the line. The burial E0156 is dated 20 April 1907, the day before her death; that is the Ancestry index reading ('burial 20 avr 1907'), not the register.",
+   "type": "Research"
+  },
+  "N3482": {
+   "attached_to": [
+    {
+     "id": "C1815",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798066805,
+   "flags": [],
+   "handle": "105a7355175b2fedee6114d5ec4e",
+   "html": "<p>Caveat (karel, 2026-12-23): The Ancestry index gives the burial as 20 April 1907; the register itself reads the twenty-third, with &#x27;third&#x27; written above the line.</p>",
+   "id": "N3482",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): The Ancestry index gives the burial as 20 April 1907; the register itself reads the twenty-third, with 'third' written above the line.",
+   "type": "Research"
+  },
+  "N3483": {
+   "attached_to": [
+    {
+     "id": "E0156",
+     "type": "event"
+    }
+   ],
+   "change": 1798066806,
+   "flags": [],
+   "handle": "105a73552eaa31f07e0b6e0c2e4c",
+   "html": "<p>2026-12-23 (karel): this Burial record was corrected (2026-12-23_spackman-I0037_E0156_burial-1907-04-23.json). Before, it said: date 20 Apr 1907. The Granby Anglican burial register (Drouin image d13p_32510476, already on citation C0246 as O0032) records that Maria Anne (Spackman), widow of the late Franklin Wood, died on 21 April 1907 and was buried on the twenty-third day of the same month, with &#x27;third&#x27; written above the line. The burial E0156 is dated 20 April 1907, the day before her death; that is the Ancestry index reading (&#x27;burial 20 avr 1907&#x27;), not the register.</p>",
+   "id": "N3483",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): this Burial record was corrected (2026-12-23_spackman-I0037_E0156_burial-1907-04-23.json). Before, it said: date 20 Apr 1907. The Granby Anglican burial register (Drouin image d13p_32510476, already on citation C0246 as O0032) records that Maria Anne (Spackman), widow of the late Franklin Wood, died on 21 April 1907 and was buried on the twenty-third day of the same month, with 'third' written above the line. The burial E0156 is dated 20 April 1907, the day before her death; that is the Ancestry index reading ('burial 20 avr 1907'), not the register.",
+   "type": "Research"
+  },
+  "N3484": {
+   "attached_to": [
+    {
+     "id": "C1816",
+     "type": "citation"
+    }
+   ],
+   "change": 1798066806,
+   "flags": [],
+   "handle": "105a735542b53d9f3507e8fbdb5e",
+   "html": "<p>Transcription (as written): Funeral services for Mrs. Anton Wacek, 79, of 1840 Rankin street, Manitowoc, who died Saturday noon ... burial will be in Evergreen cemetery, Manitowoc. She was born Anna Suchomel in Kossuth in 1871, and in 1889 was married to Mr. Wacek. ... Manitowoc Herald Times, February 5, 1951 P. 2 [d. 02-03-1951/age 79 yrs./bur. on Anton Wacek lot]</p>",
+   "id": "N3484",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Funeral services for Mrs. Anton Wacek, 79, of 1840 Rankin street, Manitowoc, who died Saturday noon ... burial will be in Evergreen cemetery, Manitowoc. She was born Anna Suchomel in Kossuth in 1871, and in 1889 was married to Mr. Wacek. ... Manitowoc Herald Times, February 5, 1951 P. 2 [d. 02-03-1951/age 79 yrs./bur. on Anton Wacek lot]",
+   "type": "Transcript"
+  },
+  "N3485": {
+   "attached_to": [
+    {
+     "id": "C1816",
+     "type": "citation"
+    }
+   ],
+   "change": 1798066806,
+   "flags": [],
+   "handle": "105a7355465345603c687611cceb",
+   "html": "<p>2026-12-23 (karel): Anna Suchomel (I0401), wife of Anton Wacek, has no dates, so the site shows her as living although her son Edward was born in 1890. Her obituary, Manitowoc Herald-Times, 5 February 1951, p. 2, as transcribed on 2manitowoc.com, says she died &#x27;Saturday noon&#x27;; 5 February 1951 was a Monday, so that Saturday was 3 February 1951, which the transcription&#x27;s bracketed note &#x27;[d. 02-03-1951/age 79 yrs./bur. on Anton Wacek lot]&#x27; confirms. It names her as born Anna Suchomel in Kossuth in 1871.</p>",
+   "id": "N3485",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): Anna Suchomel (I0401), wife of Anton Wacek, has no dates, so the site shows her as living although her son Edward was born in 1890. Her obituary, Manitowoc Herald-Times, 5 February 1951, p. 2, as transcribed on 2manitowoc.com, says she died 'Saturday noon'; 5 February 1951 was a Monday, so that Saturday was 3 February 1951, which the transcription's bracketed note '[d. 02-03-1951/age 79 yrs./bur. on Anton Wacek lot]' confirms. It names her as born Anna Suchomel in Kossuth in 1871.",
+   "type": "Research"
+  },
+  "N3486": {
+   "attached_to": [
+    {
+     "id": "C1816",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798066807,
+   "flags": [],
+   "handle": "105a73554ada635564943d1f94a0",
+   "html": "<p>Caveat (karel, 2026-12-23): Read from the 2manitowoc.com transcription of the obituary; the newspaper page image has not been seen. The obituary gives no day of death in words, only &#x27;Saturday noon&#x27;.</p>",
+   "id": "N3486",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): Read from the 2manitowoc.com transcription of the obituary; the newspaper page image has not been seen. The obituary gives no day of death in words, only 'Saturday noon'.",
+   "type": "Research"
+  },
+  "N3487": {
+   "attached_to": [
+    {
+     "id": "C1545",
+     "type": "citation"
+    }
+   ],
+   "change": 1798066807,
+   "flags": [],
+   "handle": "105a735563906fde691ab5a37676",
+   "html": "<p>2026-12-23 (karel): rated record, 3 (high). Caveat only; the maiden name is cut off at the page edge.</p>",
+   "id": "N3487",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): rated record, 3 (high). Caveat only; the maiden name is cut off at the page edge.",
+   "type": "Research"
+  },
+  "N3488": {
+   "attached_to": [
+    {
+     "id": "C1545",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798066807,
+   "flags": [],
+   "handle": "105a7355677a637a4826c5c26145",
+   "html": "<p>Caveat (karel, 2026-12-23): The mother&#x27;s maiden name runs into the right edge of the page and reads &quot;Barke…&quot;, with the ending cut off, so this image cannot show whether it is &quot;Barber&quot; or &quot;Barker&quot;. The reading &quot;Barber&quot; is kept, supported by the mother&#x27;s signature &quot;Sarah Eliza Wood&quot; and by the other family records.</p>",
+   "id": "N3488",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): The mother's maiden name runs into the right edge of the page and reads \"Barke…\", with the ending cut off, so this image cannot show whether it is \"Barber\" or \"Barker\". The reading \"Barber\" is kept, supported by the mother's signature \"Sarah Eliza Wood\" and by the other family records.",
+   "type": "Research"
+  },
+  "N3489": {
+   "attached_to": [
+    {
+     "id": "C1817",
+     "type": "citation"
+    }
+   ],
+   "change": 1798072202,
+   "flags": [],
+   "handle": "105a768c9b8f14360abe4d91f5a6",
+   "html": "<p>Transcription (as written): p. 10: &quot;HENRY HOWLAND was born, say, 1565, and was buried 17 May 1635 at Fentstanton [sic], Huntingdonshire, England. He married say about 1590 to MARGARET, assuming he had only one wife. She was born, say about 1567, and was buried 31 July 1629 at Fenstanton.&quot; p. 12: &quot;4. JOHN HOWLAND. The Mayflower passenger. Born say 1598 ...&quot; p. 14: apprenticeship entries for &quot;Simon, son of Henry Howland of Fenstanton&quot; and &quot;Henry, son of Henry Howland of Fenstanton&quot;.</p>",
+   "id": "N3489",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): p. 10: \"HENRY HOWLAND was born, say, 1565, and was buried 17 May 1635 at Fentstanton [sic], Huntingdonshire, England. He married say about 1590 to MARGARET, assuming he had only one wife. She was born, say about 1567, and was buried 31 July 1629 at Fenstanton.\" p. 12: \"4. JOHN HOWLAND. The Mayflower passenger. Born say 1598 ...\" p. 14: apprenticeship entries for \"Simon, son of Henry Howland of Fenstanton\" and \"Henry, son of Henry Howland of Fenstanton\".",
+   "type": "Transcript"
+  },
+  "N3490": {
+   "attached_to": [
+    {
+     "id": "C1817",
+     "type": "citation"
+    }
+   ],
+   "change": 1798072202,
+   "flags": [],
+   "handle": "105a768c9e2453f270f1b917ec1",
+   "html": "<p>2026-12-23 (karel): New person: Henry Howland of Fenstanton, Huntingdonshire, father of Mayflower passenger John Howland (I0284, Ancestry 212799418061). Johnson (Pilgrim John Howland Society, pp. 10-14) identifies Henry of Fenstanton as John&#x27;s father; the London apprenticeship records name &#x27;Simon, son of Henry Howland of Fenstanton&#x27; and &#x27;Henry, son of Henry Howland of Fenstanton&#x27;, and John is listed among Henry and Margaret&#x27;s seven children. Entered with his wife Margaret as spouse, which makes their couple family. His burial is a separate event file.</p>",
+   "id": "N3490",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): New person: Henry Howland of Fenstanton, Huntingdonshire, father of Mayflower passenger John Howland (I0284, Ancestry 212799418061). Johnson (Pilgrim John Howland Society, pp. 10-14) identifies Henry of Fenstanton as John's father; the London apprenticeship records name 'Simon, son of Henry Howland of Fenstanton' and 'Henry, son of Henry Howland of Fenstanton', and John is listed among Henry and Margaret's seven children. Entered with his wife Margaret as spouse, which makes their couple family. His burial is a separate event file.",
+   "type": "Research"
+  },
+  "N3491": {
+   "attached_to": [
+    {
+     "id": "C1817",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798072202,
+   "flags": [],
+   "handle": "105a768ca0e230314e436f6e36ae",
+   "html": "<p>Caveat (karel, 2026-12-23): Birth about 1565 is Johnson&#x27;s estimate (&#x27;say 1565&#x27;); entered as estimated, not exact.; Only his burial date is known (17 May 1635); no death date is entered.; His own parents are not identified; the Horningsea Howlyn family is only a hypothesis and is not added.</p>",
+   "id": "N3491",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): Birth about 1565 is Johnson's estimate ('say 1565'); entered as estimated, not exact.; Only his burial date is known (17 May 1635); no death date is entered.; His own parents are not identified; the Horningsea Howlyn family is only a hypothesis and is not added.",
+   "type": "Research"
+  },
+  "N3492": {
+   "attached_to": [
+    {
+     "id": "C1818",
+     "type": "citation"
+    }
+   ],
+   "change": 1798072203,
+   "flags": [],
+   "handle": "105a768cb71c3965b3b24bad6ffc",
+   "html": "<p>Transcription (as written): p. 10: &quot;HENRY HOWLAND was born, say, 1565, and was buried 17 May 1635 at Fentstanton [sic], Huntingdonshire, England. He married say about 1590 to MARGARET, assuming he had only one wife. She was born, say about 1567, and was buried 31 July 1629 at Fenstanton.&quot; p. 12: &quot;4. JOHN HOWLAND. The Mayflower passenger. Born say 1598 ...&quot; p. 14: apprenticeship entries for &quot;Simon, son of Henry Howland of Fenstanton&quot; and &quot;Henry, son of Henry Howland of Fenstanton&quot;.</p>",
+   "id": "N3492",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): p. 10: \"HENRY HOWLAND was born, say, 1565, and was buried 17 May 1635 at Fentstanton [sic], Huntingdonshire, England. He married say about 1590 to MARGARET, assuming he had only one wife. She was born, say about 1567, and was buried 31 July 1629 at Fenstanton.\" p. 12: \"4. JOHN HOWLAND. The Mayflower passenger. Born say 1598 ...\" p. 14: apprenticeship entries for \"Simon, son of Henry Howland of Fenstanton\" and \"Henry, son of Henry Howland of Fenstanton\".",
+   "type": "Transcript"
+  },
+  "N3493": {
+   "attached_to": [
+    {
+     "id": "C1818",
+     "type": "citation"
+    }
+   ],
+   "change": 1798072203,
+   "flags": [],
+   "handle": "105a768cb93c47ecf9a0b9a45be7",
+   "html": "<p>2026-12-23 (karel): New person: Margaret, wife of Henry Howland of Fenstanton, mother of John Howland (I0284). Johnson (p. 10) gives her as Henry&#x27;s wife, &#x27;assuming he had only one wife&#x27;, buried at Fenstanton 31 July 1629. Her maiden name is unknown, so she is entered with no surname and the married name Howland (as Anna, wife of František Tauber, 2026-12-15_150042).</p>",
+   "id": "N3493",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): New person: Margaret, wife of Henry Howland of Fenstanton, mother of John Howland (I0284). Johnson (p. 10) gives her as Henry's wife, 'assuming he had only one wife', buried at Fenstanton 31 July 1629. Her maiden name is unknown, so she is entered with no surname and the married name Howland (as Anna, wife of František Tauber, 2026-12-15_150042).",
+   "type": "Research"
+  },
+  "N3494": {
+   "attached_to": [
+    {
+     "id": "C1818",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798072203,
+   "flags": [],
+   "handle": "105a768cbc0f462121e2034ad2eb",
+   "html": "<p>Caveat (karel, 2026-12-23): Maiden name unknown; no surname entered.; That she was John&#x27;s mother assumes Henry had only one wife (Johnson&#x27;s wording).; Birth about 1567 is Johnson&#x27;s estimate (&#x27;say about 1567&#x27;); entered as estimated.; Only her burial date is known (31 July 1629); no death date is entered.</p>",
+   "id": "N3494",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): Maiden name unknown; no surname entered.; That she was John's mother assumes Henry had only one wife (Johnson's wording).; Birth about 1567 is Johnson's estimate ('say about 1567'); entered as estimated.; Only her burial date is known (31 July 1629); no death date is entered.",
+   "type": "Research"
+  },
+  "N3495": {
+   "attached_to": [
+    {
+     "id": "C1819",
+     "type": "citation"
+    }
+   ],
+   "change": 1798072204,
+   "flags": [],
+   "handle": "105a768ce41c1d7a24cef19394a9",
+   "html": "<p>Transcription (as written): p. 10: &quot;HENRY HOWLAND was born, say, 1565, and was buried 17 May 1635 at Fentstanton [sic], Huntingdonshire, England. He married say about 1590 to MARGARET, assuming he had only one wife. She was born, say about 1567, and was buried 31 July 1629 at Fenstanton.&quot; p. 12: &quot;4. JOHN HOWLAND. The Mayflower passenger. Born say 1598 ...&quot; p. 14: apprenticeship entries for &quot;Simon, son of Henry Howland of Fenstanton&quot; and &quot;Henry, son of Henry Howland of Fenstanton&quot;.</p>",
+   "id": "N3495",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): p. 10: \"HENRY HOWLAND was born, say, 1565, and was buried 17 May 1635 at Fentstanton [sic], Huntingdonshire, England. He married say about 1590 to MARGARET, assuming he had only one wife. She was born, say about 1567, and was buried 31 July 1629 at Fenstanton.\" p. 12: \"4. JOHN HOWLAND. The Mayflower passenger. Born say 1598 ...\" p. 14: apprenticeship entries for \"Simon, son of Henry Howland of Fenstanton\" and \"Henry, son of Henry Howland of Fenstanton\".",
+   "type": "Transcript"
+  },
+  "N3496": {
+   "attached_to": [
+    {
+     "id": "C1819",
+     "type": "citation"
+    }
+   ],
+   "change": 1798072204,
+   "flags": [],
+   "handle": "105a768ce6fd16c153043a0f10f2",
+   "html": "<p>2026-12-23 (karel): Burial of Henry Howland at Fenstanton, 17 May 1635, from the Fenstanton parish registers as cited by Johnson (p. 10).</p>",
+   "id": "N3496",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): Burial of Henry Howland at Fenstanton, 17 May 1635, from the Fenstanton parish registers as cited by Johnson (p. 10).",
+   "type": "Research"
+  },
+  "N3497": {
+   "attached_to": [
+    {
+     "id": "C1819",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798072204,
+   "flags": [],
+   "handle": "105a768cead42d6834f2cd1f631f",
+   "html": "<p>Caveat (karel, 2026-12-23): Burial date, not a death date.</p>",
+   "id": "N3497",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): Burial date, not a death date.",
+   "type": "Research"
+  },
+  "N3498": {
+   "attached_to": [
+    {
+     "id": "C1820",
+     "type": "citation"
+    }
+   ],
+   "change": 1798072205,
+   "flags": [],
+   "handle": "105a768d03fb23f210f62bb9ce24",
+   "html": "<p>Transcription (as written): p. 10: &quot;HENRY HOWLAND was born, say, 1565, and was buried 17 May 1635 at Fentstanton [sic], Huntingdonshire, England. He married say about 1590 to MARGARET, assuming he had only one wife. She was born, say about 1567, and was buried 31 July 1629 at Fenstanton.&quot; p. 12: &quot;4. JOHN HOWLAND. The Mayflower passenger. Born say 1598 ...&quot; p. 14: apprenticeship entries for &quot;Simon, son of Henry Howland of Fenstanton&quot; and &quot;Henry, son of Henry Howland of Fenstanton&quot;.</p>",
+   "id": "N3498",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): p. 10: \"HENRY HOWLAND was born, say, 1565, and was buried 17 May 1635 at Fentstanton [sic], Huntingdonshire, England. He married say about 1590 to MARGARET, assuming he had only one wife. She was born, say about 1567, and was buried 31 July 1629 at Fenstanton.\" p. 12: \"4. JOHN HOWLAND. The Mayflower passenger. Born say 1598 ...\" p. 14: apprenticeship entries for \"Simon, son of Henry Howland of Fenstanton\" and \"Henry, son of Henry Howland of Fenstanton\".",
+   "type": "Transcript"
+  },
+  "N3499": {
+   "attached_to": [
+    {
+     "id": "C1820",
+     "type": "citation"
+    }
+   ],
+   "change": 1798072205,
+   "flags": [],
+   "handle": "105a768d0743177c310c38cd6f02",
+   "html": "<p>2026-12-23 (karel): Burial of Margaret, wife of Henry Howland, at Fenstanton, 31 July 1629, from the Fenstanton parish registers as cited by Johnson (p. 10).</p>",
+   "id": "N3499",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-23 (karel): Burial of Margaret, wife of Henry Howland, at Fenstanton, 31 July 1629, from the Fenstanton parish registers as cited by Johnson (p. 10).",
+   "type": "Research"
+  },
+  "N3500": {
+   "attached_to": [
+    {
+     "id": "C1820",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798072205,
+   "flags": [],
+   "handle": "105a768d0bd770e938cbf27aeee4",
+   "html": "<p>Caveat (karel, 2026-12-23): Burial date, not a death date.</p>",
+   "id": "N3500",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-23): Burial date, not a death date.",
    "type": "Research"
   }
  },
@@ -218175,10 +221716,11 @@
     "type": "Birth",
     "year": 1918
    },
-   "change": 1797796805,
+   "change": 1798056008,
    "citations": [
     "C1752",
-    "C1771"
+    "C1771",
+    "C1811"
    ],
    "death": {
     "date": {
@@ -219917,9 +223459,11 @@
     "type": "Birth",
     "year": 1904
    },
-   "change": 1795618918,
+   "change": 1798056007,
    "citations": [
-    "C1510"
+    "C1510",
+    "C1807",
+    "C1809"
    ],
    "death": {
     "date": {
@@ -220219,8 +223763,28 @@
   "I0264": {
    "alt_names": [],
    "attributes": [],
-   "change": 1793043702,
-   "citations": [],
+   "birth": {
+    "date": {
+     "day": 16,
+     "iso": "1904-06-16",
+     "modifier": null,
+     "month": 6,
+     "quality": null,
+     "sort": 2416648,
+     "text": "16 June 1904",
+     "year": 1904
+    },
+    "event": "E1810",
+    "place": null,
+    "type": "Birth",
+    "year": 1904
+   },
+   "change": 1798056010,
+   "citations": [
+    "C1808",
+    "C1810",
+    "C1813"
+   ],
    "death": {
     "date": {
      "day": null,
@@ -220249,12 +223813,18 @@
     {
      "ref": "E1113",
      "role": "Primary"
+    },
+    {
+     "ref": "E1810",
+     "role": "Primary"
     }
    ],
    "families": [
     "F0120"
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "gender": "M",
    "handle": "104ebd54c2b122d5a12774e3c52e",
    "id": "I0264",
@@ -220274,13 +223844,17 @@
    "notes": [],
    "parents": [],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "urls": [],
    "xref": {
@@ -220321,10 +223895,11 @@
     "type": "Birth",
     "year": 1911
    },
-   "change": 1797969603,
+   "change": 1798056003,
    "citations": [
     "C1495",
-    "C1803"
+    "C1803",
+    "C1805"
    ],
    "death": {
     "date": {
@@ -220449,10 +224024,11 @@
     "type": "Birth",
     "year": 1905
    },
-   "change": 1797969603,
+   "change": 1798056004,
    "citations": [
     "C1753",
-    "C1802"
+    "C1802",
+    "C1806"
    ],
    "death": {
     "date": {
@@ -223275,9 +226851,10 @@
     "type": "Birth",
     "year": 1920
    },
-   "change": 1795618901,
+   "change": 1798056009,
    "citations": [
-    "C1490"
+    "C1490",
+    "C1812"
    ],
    "death": {
     "date": {
@@ -229618,6 +233195,7 @@
    "alt_names": [
     {
      "call": "",
+     "date": null,
      "display": "Anna Wacek",
      "first": "Anna",
      "nick": "",
@@ -229629,12 +233207,64 @@
      "type": "Married Name"
     }
    ],
+   "attributes": [],
+   "birth": {
+    "date": {
+     "day": null,
+     "iso": "1871",
+     "modifier": "about",
+     "month": null,
+     "quality": null,
+     "sort": 2404429,
+     "text": "about 1871",
+     "year": 1871
+    },
+    "event": "E1582",
+    "place": "P0089",
+    "type": "Birth",
+    "year": 1871
+   },
+   "change": 1798066807,
+   "citations": [
+    "C1279",
+    "C1429"
+   ],
+   "death": {
+    "date": {
+     "day": 3,
+     "iso": "1951-02-03",
+     "modifier": null,
+     "month": 2,
+     "quality": null,
+     "sort": 2433681,
+     "text": "3 February 1951",
+     "year": 1951
+    },
+    "event": "E1811",
+    "place": "P0158",
+    "type": "Death",
+    "year": 1951
+   },
+   "events": [
+    {
+     "ref": "E1582",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1811",
+     "role": "Primary"
+    }
+   ],
    "families": [
     "F0183"
+   ],
+   "flags": [
+    "agent-proposed"
    ],
    "gender": "F",
    "handle": "105155cfb0db109388f75b25aa5",
    "id": "I0401",
+   "media": [],
    "name": {
     "call": "",
     "display": "Anna Suchomel",
@@ -229644,10 +233274,27 @@
     "sort": "Suchomel, Anna",
     "suffix": "",
     "surname": "Suchomel",
-    "title": ""
+    "title": "",
+    "type": "Birth Name"
    },
+   "notes": [
+    "N1844"
+   ],
    "parents": [],
-   "status": "living"
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "ancestry": "212814441317"
+   }
   },
   "I0402": {
    "alt_names": [
@@ -236904,6 +240551,196 @@
    "urls": [],
    "xref": {
     "ancestry": "212822775431"
+   }
+  },
+  "I0537": {
+   "alt_names": [],
+   "attributes": [],
+   "birth": {
+    "date": {
+     "day": null,
+     "iso": "1565",
+     "modifier": null,
+     "month": null,
+     "quality": "estimated",
+     "sort": 2292665,
+     "text": "estimated 1565",
+     "year": 1565
+    },
+    "event": "E1812",
+    "place": null,
+    "type": "Birth",
+    "year": 1565
+   },
+   "change": 1798072205,
+   "citations": [
+    "C1817"
+   ],
+   "death": {
+    "date": {
+     "day": 17,
+     "iso": "1635-05-17",
+     "modifier": null,
+     "month": 5,
+     "quality": null,
+     "sort": 2318368,
+     "text": "17 May 1635",
+     "year": 1635
+    },
+    "event": "E1814",
+    "place": "P0262",
+    "type": "Burial",
+    "year": 1635
+   },
+   "events": [
+    {
+     "ref": "E1812",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1814",
+     "role": "Primary"
+    }
+   ],
+   "families": [
+    "F0235"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "M",
+   "handle": "105a768cb0368ba1ee129e34703",
+   "id": "I0537",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Henry Howland",
+    "first": "Henry",
+    "nick": "",
+    "prefix": "",
+    "sort": "Howland, Henry",
+    "suffix": "",
+    "surname": "Howland",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "ancestry": "212825058493"
+   }
+  },
+  "I0538": {
+   "alt_names": [
+    {
+     "call": "",
+     "date": null,
+     "display": "Margaret Howland",
+     "first": "Margaret",
+     "nick": "",
+     "prefix": "",
+     "sort": "Howland, Margaret",
+     "suffix": "",
+     "surname": "Howland",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
+   "attributes": [],
+   "birth": {
+    "date": {
+     "day": null,
+     "iso": "1567",
+     "modifier": null,
+     "month": null,
+     "quality": "estimated",
+     "sort": 2293395,
+     "text": "estimated 1567",
+     "year": 1567
+    },
+    "event": "E1813",
+    "place": null,
+    "type": "Birth",
+    "year": 1567
+   },
+   "change": 1798072206,
+   "citations": [
+    "C1818"
+   ],
+   "death": {
+    "date": {
+     "day": 31,
+     "iso": "1629-07-31",
+     "modifier": null,
+     "month": 7,
+     "quality": null,
+     "sort": 2316252,
+     "text": "31 July 1629",
+     "year": 1629
+    },
+    "event": "E1815",
+    "place": "P0262",
+    "type": "Burial",
+    "year": 1629
+   },
+   "events": [
+    {
+     "ref": "E1813",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1815",
+     "role": "Primary"
+    }
+   ],
+   "families": [
+    "F0235"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "F",
+   "handle": "105a768cd03d114ab328af085e1f",
+   "id": "I0538",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Margaret",
+    "first": "Margaret",
+    "nick": "",
+    "prefix": "",
+    "sort": "Margaret",
+    "suffix": "",
+    "surname": "",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "ancestry": "212825058660"
    }
   }
  },
@@ -249118,7 +252955,8 @@
     "C0255",
     "C0263",
     "C0268",
-    "C1126"
+    "C1126",
+    "C1815"
    ],
    "flags": [],
    "handle": "104ebd54a3da67b3fd2a12bf530d",
@@ -253960,8 +257798,11 @@
     "C1265",
     "C1266",
     "C1267",
+    "C1268",
     "C1269",
-    "C1296"
+    "C1279",
+    "C1296",
+    "C1297"
    ],
    "flags": [
     "agent-proposed"
@@ -255363,6 +259204,40 @@
    ],
    "title": "Minnesota death index, 1904-2001: Dennis Charles Adair, certificate 2001-MN-527392"
   },
+  "S0246": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1429",
+    "C1430"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "1054378f991b39d52ca5b119f57f",
+   "id": "S0246",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0024"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Anna Wacek obituary, Manitowoc Herald Times, 5 Feb 1951, p. 2"
+  },
   "S0247": {
    "abbrev": "",
    "attributes": {},
@@ -255395,6 +259270,39 @@
     "agent-proposed"
    ],
    "title": "Anton Wacek obituary, Manitowoc Herald Times, 15 Jan 1953, p. 20"
+  },
+  "S0248": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C1437"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "10543790c29d6f22a6eff82deb9f",
+   "id": "S0248",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0031"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "1910 United States Census, Population Schedule, Wisconsin, Manitowoc County, Manitowoc City, Ward 4, ED 26, sheet 18A, NARA T624 roll 1718"
   },
   "S0249": {
    "abbrev": "",
@@ -256345,7 +260253,8 @@
     "C1499",
     "C1633",
     "C1634",
-    "C1635"
+    "C1635",
+    "C1816"
    ],
    "flags": [
     "agent-proposed"
@@ -257558,7 +261467,11 @@
     "C1697",
     "C1769",
     "C1781",
-    "C1785"
+    "C1785",
+    "C1805",
+    "C1806",
+    "C1809",
+    "C1810"
    ],
    "flags": [
     "agent-proposed"
@@ -258866,7 +262779,9 @@
    "author": "",
    "citations": [
     "C1698",
-    "C1782"
+    "C1782",
+    "C1811",
+    "C1812"
    ],
    "flags": [
     "agent-proposed"
@@ -259247,7 +263162,9 @@
     "C1764",
     "C1765",
     "C1766",
-    "C1801"
+    "C1801",
+    "C1813",
+    "C1814"
    ],
    "flags": [
     "agent-proposed"
@@ -259483,7 +263400,9 @@
    "citations": [
     "C1768",
     "C1780",
-    "C1784"
+    "C1784",
+    "C1807",
+    "C1808"
    ],
    "flags": [
     "agent-proposed"
@@ -259890,6 +263809,36 @@
     "agent-proposed"
    ],
    "title": "U.S., Naturalization Record Indexes, 1791-1992 (Indexed in World Archives Project)"
+  },
+  "S0380": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "Caleb H. Johnson",
+   "citations": [
+    "C1817",
+    "C1818",
+    "C1819",
+    "C1820"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105a768c987d119ee0663d3f4403",
+   "id": "S0380",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "Caleb H. Johnson, 'Henry Howland of Fenstanton, Huntingdonshire: Father of Mayflower Passenger John Howland' (Pilgrim John Howland Society, 2015-16)",
+   "repositories": [],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Pilgrim John Howland Society"
   }
  }
 }
