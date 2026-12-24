@@ -1,6 +1,6 @@
 {
   "title": "Family stories",
-  "summary": "Soldiers, sea voyages, Czech villages, the work our people did, and the famous cousins we share ancestors with. Every story here comes from a real record or a published book; anything not yet proven is marked family claim or possible.",
+  "summary": "Soldiers, sea voyages, old villages in Bohemia, Moravia and England, the work our people did, and the famous cousins we share ancestors with. Every story here comes from a real record or a published book; anything not yet proven is marked family claim or possible.",
   "sections": [
     {
       "status": "confirming",
@@ -42,6 +42,12 @@
           "lead": "1942",
           "title": "William Gust Chill, WWII draft card",
           "detail": "Registered 16 Feb 1942; born 1 Nov 1899, Chicago; worked for Advance Polishing Wheels. Source: WWII Draft Cards Young Men (Ancestry 2238, record 40254388).",
+          "status": "Proven"
+        },
+        {
+          "lead": "1918",
+          "title": "Capt. Franklin G. Wood, 132nd Infantry, World War I",
+          "detail": "Born 2 Jan 1895 at Ridgefield, New Jersey, son of George S. and Mary W. (Bentley) Wood. He was the younger brother of Col. Norman Bentley Wood, and so a great-granduncle of the family. He was a captain in Company D, 132nd Infantry, and died in France in October 1918, aged 23. The American Battle Monuments Commission gives his death as 11 Oct 1918, the date in our tree, and his grave at the Meuse-Argonne American Cemetery, Romagne-sous-Montfaucon, plot C, row 7, grave 10. His death notice in the Chicago Tribune of 17 Nov 1918 says he was 'captain One Hundred and Thirty-second infantry, Company D, killed in action near Verdun, Oct. 9, 1918', and that he was 'Buried in Glorieaux cemetery, Verdun, France, American section.' The notice's 9 October is thought to be the day his regiment attacked, and Glorieux a first burial before reburial at Romagne, but that is still being checked against the burial case file. A memorial service was held at Trinity Episcopal church, 26th Street and Michigan Avenue, Chicago, on Sunday 8 Dec 1918. Sources: Chicago Tribune, Sun 17 Nov 1918, p. 13, death notice 'WOOD'; U.S., Headstone and Interment Records for U.S. Military Cemeteries on Foreign Soil (American Battle Monuments Commission cemetery records); American Soldiers of World War I (Soldiers of the Great War, vol. 1). Not to be confused with his nephew Franklin Wood (b. 1921), Col. Norman's son.",
           "status": "Proven"
         },
         {
@@ -98,6 +104,41 @@
         "Howland's fall overboard: during a fierce storm mid-ocean, John Howland fell into the sea. He grabbed a topsail halyard trailing in the water and was hauled back aboard. Governor William Bradford told the story in Of Plymouth Plantation; it is retold at en.wikipedia.org/wiki/John_Howland.",
         "Without that rope there would be no Howland line, and no us on this side. Elizabeth Tilley was a teenager on the same ship and lost both parents that first winter. Read more at en.wikipedia.org/wiki/John_Howland and en.wikipedia.org/wiki/Elizabeth_Tilley.",
         "Anna Tauber's arrival: not found yet. She was born in Mostiště (written 'Moštice' in the Radnice parish register) near Radnice, Bohemia, on 15 Sep 1891 and married Peter in Chicago on 22 Feb 1919, so she arrived before then. Source: SOA Plzeň (Porta fontium), Radnice parish register RO 32, births 1883–1909, p. 96, https://www.portafontium.eu/iipimage/30071489/radnice-ro-32_0901-n."
+      ]
+    },
+    {
+      "status": "confirming",
+      "id": "england",
+      "heading": "English Roots before the Mayflower",
+      "kind": "places",
+      "caption": "The parents and grandparents of the Mayflower passengers and early New England settlers in our Wood line, found in English parish registers and wills. Several of these links rest on scholarly work rather than a single record, so the section is marked as still being confirmed.",
+      "places": [
+        {
+          "id": "fenstanton",
+          "heading": "Fenstanton, Huntingdonshire: the Howlands",
+          "paragraphs": [
+            "John Howland, the Mayflower passenger of 1620, was born at Fenstanton, a village in Huntingdonshire. His parents are taken to be Henry Howland of Fenstanton and Henry's wife Margaret, whose maiden name is not known. Henry was buried at Fenstanton on 17 May 1635 and Margaret on 31 July 1629.",
+            "London apprenticeship records name 'Simon, son of Henry Howland of Fenstanton' and 'Henry, son of Henry Howland of Fenstanton', and John is listed among Henry and Margaret's children. That Margaret was John's mother assumes Henry had only one wife. Henry's own parents are not known; a Howlyn family of Horningsea, Cambridgeshire, is only a hypothesis and is not in our tree. Source: C. H. Johnson, 'Henry Howland of Fenstanton, Huntingdonshire: Father of Mayflower Passenger John Howland,' Pilgrim John Howland Society, pp. 10–14, pilgrimjohnhowlandsociety.org/images/downloads/henry_howland_of_fenstanton.pdf."
+          ]
+        },
+        {
+          "id": "henlow",
+          "heading": "Henlow, Bedfordshire: the Tilleys and the Hursts",
+          "paragraphs": [
+            "John Tilley and his wife Joan (Hurst) Tilley both came from Henlow in Bedfordshire. Their daughter Elizabeth sailed on the Mayflower with them in 1620 and married John Howland. The Henlow register records John's baptism: '1571 Dec. 19 John, s. Robert Tillye'.",
+            "John's father was Robert Tilley of Henlow, a yeoman, who died in 1613; his will speaks of 'Elizabeth nowe my wife'. Robert's parents were William Tilley of Henlow, a juror there from 1547, and Agnes, whose will was proved in 1582.",
+            "Joan was baptized at Henlow on 13 Mar 1567/8, the daughter of William Hurst of Henlow and Rose (Marshe) Hurst, who married at Chipping Barnet, Hertfordshire, on 15 Jun 1560. Rose was the daughter of John Marshe of Chipping Barnet, a yeoman and brewer. Sources: R. L. Ward, 'English Ancestry of Seven Mayflower Passengers: Tilley, Sampson and Cooper,' The American Genealogist 52 (1976): 198; E. C. Zubrinsky, 'A Fresh Look at the Parentage of … Joan (Hurst) … Tilley,' The American Genealogist 85, no. 1 (2011)."
+          ]
+        },
+        {
+          "id": "shalford-london",
+          "heading": "Shalford, Essex, and London: the Footes and the Brookes",
+          "paragraphs": [
+            "Nathaniel Foote, who settled in Connecticut, was baptized at Shalford, Essex, in 1592. His father was Robert Foote of Shalford, a yeoman, whose will of 27 Jan 1608 names 'sons Nathaniel, Francis and Josua' and his wife Joan. Robert had earlier been a citizen and fishmonger of London.",
+            "Joan's parents were Londoners. The will of Elizabeth Brooke of London, widow, dated 18 Jun 1599, names her daughters 'Joune Foote' and 'Margaret Foote' and 'my late husband John Brooke deceased', a leatherseller. Elizabeth's maiden name, Whetman or Whatman, is inferred from her mention of 'William Whetman, my brother's son'. Robert's brother John Foote, a grocer of London, was born at Royston; whether an older John Foote of Royston was Robert's father is not settled. Source: H. F. Waters, 'Genealogical Gleanings in England,' New England Historical and Genealogical Register 51 (January 1897): 134–136.",
+            "Our line runs from Nathaniel's daughter Elizabeth Foote through the Churchills and Churches to Abigail Church, who married Samuel Wood."
+          ]
+        }
       ]
     },
     {
@@ -257,6 +298,16 @@
           "Col. Norman B. Wood",
           "Career U.S. Army officer",
           "Forest View stone, 2manitowoc.com/89CS.html"
+        ],
+        [
+          "C. C. Hansen (Charles Christian Hansen), Albert Lea, Minnesota",
+          "Grocery clerk (1900); merchant, grocery (1910). Worked on his father's farm until 1885, then for a grocery firm in Albert Lea. In 1902 he opened a grocery in partnership with J. C. Lampert; the partnership ended in March 1909 and he became sole owner. Born in Denmark, 10 Sep 1867, by his own account in the 1911 sketch; the 1900 census also gives Sep 1867, Denmark. His 1947 obituary gives 1865, so the birth year is still being checked. Married Mary (Inger Marie) Jensen in 1888. He is the father of Ervin Hansen.",
+          "Curtiss-Wedge, History of Freeborn County, Minnesota (1911), p. 557; 1900 census, Albert Lea Ward 1, ED 41; 1910 census, Albert Lea Ward 1, ED 39"
+        ],
+        [
+          "George Michael Burger, Manitowoc, Wisconsin",
+          "Vice president of Burger Boat Co. (Manitowoc city directory, 1928); secretary at a boat building company (1950 census). His obituary calls him 'former vice president and secretary of Burger Boat Company, retiring in 1962.' Born 5 Nov 1893 at Manitowoc; married Erna Jentsch there on 3 Jul 1919; died 24 Dec 1981 at Manitowoc.",
+          "Manitowoc City Directory 1928; 1950 census, Manitowoc, ED 36-48A, sheet 22, line 29; Herald Times Reporter, 24 Dec 1981, p. 3 (obituary); Wisconsin birth record, 5 Nov 1893"
         ]
       ],
       "after": [
