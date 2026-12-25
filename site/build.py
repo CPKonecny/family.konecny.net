@@ -93,13 +93,9 @@ def _rel_side(word: str, parent: str) -> str:
     return f"adopted by the {parent}" if word == "adopted" else f"{word} of the {parent}"
 
 
-TIER_ALIASES = {"published": "compiled", "hint": "tree", "newspaper": "record", "member-tree": "tree", "ai": "ai-draft"}
-_REC_KEYS = ("census", "passenger", "crew list", "draft registration", "naturalization", "church record", "parish",
-             "register", "acta publica", "porta fontium", "drouin", "directories", "lutheran", "certificate",
-             "herald", "tribune", "intelligencer", "gazette", "reporter", "times", "newspapers.com)", "obituary,")
-_COMPILED_KEYS = ("family histories", "genealogy", "lineage", "mayflower", "marriage records, 1560", "great migration",
-                  "torrey", "abstract", "find a grave")
-_TREE_KEYS = ("family tree", "member tree", "thrulines", "reunion", "wikitree", "geni.com")
+# The tier of a citation that carries none is estimated from its source's title. The rule is in checks.py, so the
+# evidence ladders here and the worklists there (/research/health/) count a citation the same way.
+TIER_ALIASES, estimate_tier = checks.TIER_ALIASES, checks.estimate_tier
 
 
 def clean_title(t: str) -> str:
@@ -109,22 +105,6 @@ def clean_title(t: str) -> str:
     s = re.sub(r"\s*\((Provo|Lehi|Salt Lake City|Orem)[^()]*\)\.?\s*$", "", s)
     s = re.sub(r"^Ancestry\.com(?: and The Church of Jesus Christ of Latter-day Saints)?,\s*", "", s)
     return s.rstrip(" .") or (t or "")
-
-
-def estimate_tier(title: str, has_image: bool):
-    """-> (tier, estimated?) from the source type, used only when the citation carries no Tier attribute"""
-    t = (title or "").lower()
-    if any(k in t for k in _TREE_KEYS):
-        return "tree"
-    if any(k in t for k in _COMPILED_KEYS):
-        return "compiled"
-    if "index" in t:
-        return "index"
-    if any(k in t for k in _REC_KEYS):
-        if "parish" in t or "acta publica" in t or "porta fontium" in t or "drouin" in t:
-            return "record"
-        return "record" if has_image else "index"
-    return None
 
 
 # ----------------------------------------------------------------------------- #
@@ -1364,8 +1344,8 @@ def main(argv=None) -> int:
                 board_changed = None
         line_title = {l["slug"]: l["title"] for l in cfg.get("lines", [])}
         for it in raw_items:
-            # every field of the card that a page shows
-            text = " ".join(str(it.get(k) or "") for k in ("title", "summary", "short", "detail", "ask", "owner", "last_worked_by")).lower()
+            # every field of the card that a page shows, its negative findings and its deciding record included
+            text = sitedata.card_text(it)
             if any(n in text for n in site.living_names):
                 site.warnings.append(f"board {it.get('id')}: dropped — names a living person")
                 continue
@@ -1489,11 +1469,14 @@ def main(argv=None) -> int:
     cards = [it for it in working + settled if re.fullmatch(r"[A-Za-z]+[0-9]+", str(it.get("id") or ""))]
     # the consistency checks (site/checks.py): every night's export is read for dates that cannot be right, people
     # shown as living who are not, towns recorded many ways. `python3 site/checks.py` prints the same list.
-    findings = checks.run_checks(bundle, root=site.resolve(cfg.get("root_person") or ""))
+    root_id = site.resolve(cfg.get("root_person") or "")
+    findings = checks.run_checks(bundle, root=root_id)
     for r in findings:
         r["persons"] = [site.people[i] for i in r["people"] if i in site.people and not site.people[i].get("minor")]
         r["fam"] = site.families.get(r["family"]) if r.get("family") else None
         r["pl"] = site.places.get(r["place"]) if r.get("place") else None
+        # the worklists name the sources they weighed: each links to its page and says what it was counted as
+        r["cits"] = [{"id": c, "kind": checks.KIND_SHORT[k]} for c, k in zip(r["citations"], r["kinds"]) if c in site.citations]
         lead = r["persons"][0]["name"]["display"] if r["persons"] else ""
         r["rest"] = r["text"][len(lead):].lstrip(": ") if lead and r["text"].startswith(lead) else r["text"]
     check_groups = []
@@ -1503,15 +1486,31 @@ def main(argv=None) -> int:
             check_groups.append({"key": key, "title": ctitle, "what": what, "level": level,
                                  "label": checks.LEVEL_LABEL[level], "rows": rows})
     levels = collections.Counter(r["level"] for r in findings)
-    health = {"fix": levels.get("fix", 0), "look": levels.get("look", 0), "tidy": levels.get("tidy", 0),
+    health = {"fix": levels.get("fix", 0), "look": levels.get("look", 0), "work": levels.get("work", 0),
+              "tidy": levels.get("tidy", 0),
               "flagged": sum(r["n"] for r in flagged_rows), "flagged_people": len(flagged_rows),
               "open": len(working), "asks": len(asks)}
+    # the edge of the tree: the direct ancestors with a father or mother still to find, nearest first, and what the
+    # researchers say of each gap (content/research/frontier.json, kept by hand like the board)
+    frontier_raw, frontier_path = None, os.path.join(args.content, "research", "frontier.json")
+    if os.path.exists(frontier_path):
+        try:
+            with open(frontier_path, encoding="utf-8") as f:
+                frontier_raw = json.load(f)
+        except (OSError, ValueError) as e:
+            site.warnings.append(f"frontier: dropped — frontier.json cannot be read ({e})")
+    fr = sitedata.frontier(site, checks.open_slots(bundle, root_id), frontier_raw, board)
+    health["frontier"] = fr if fr["rows"] else None
     write("research/index.html", "research.html", board_changed=board_changed.strftime("%-d %B %Y") if board_changed else None,
           board_age=board_age, board=by_status, cards=working, settled=settled[:10], asks=asks, health=health,
           recent=recent, stats=stats, rs=rs, title="Research", nav="research")
     for i, it in enumerate(cards):
         write(f"research/{it['id']}/index.html", "research_card.html", it=it, prev=cards[i - 1] if i else None,
               next=cards[i + 1] if i + 1 < len(cards) else None, title=f"{it['id']} · {it['title']}", nav="research")
+    if fr["rows"]:
+        root_first = ((site.people.get(root_id) or {}).get("name") or {}).get("first") or ""
+        write("research/frontier/index.html", "frontier.html", fr=fr, root_name=root_first.split(" ")[0],
+              title="Parents still to find", nav="research")
     write("research/health/index.html", "health.html", groups=check_groups, health=health, flagged=flagged_rows,
           coverage=sitedata.coverage(site, lines), activity=activity, activity_cols=activity_cols, recent=recent,
           added_from=added_from, stats=stats, rs=rs, title="Checks on the data", nav="research")
@@ -1564,7 +1563,7 @@ def main(argv=None) -> int:
     urls += (["/timeline/"] if tl["events"] else []) + (["/artifacts/"] + [f"/artifact/{a['id']}/" for a in arts] if arts else [])
     urls += [f"/line/{ln['slug']}/" for ln in lines]
     urls += [f"/stories/{sec['id']}/" for sec in (stories or {}).get("sections", [])] if stories else []
-    urls += [f"/research/{it['id']}/" for it in cards]
+    urls += [f"/research/{it['id']}/" for it in cards] + (["/research/frontier/"] if fr["rows"] else [])
     urls += [f"/person/{p['id']}/" for p in people_sorted if p["status"] == "full"]
     urls += [f"/family/{f['id']}/" for f in site.families.values() if f.get("status") == "full"]
     urls += [f"/place/{pl['id']}/" for pl in places_sorted] + [f"/source/{s['id']}/" for s in sources_sorted]

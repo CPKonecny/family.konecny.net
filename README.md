@@ -7,7 +7,7 @@ export/      gramps_export.py (runs on the server), overrides.json, publish.sh, 
 data/        bundle.json + report.md — written by the export, committed by the server, never by hand
 media/       public media files + thumbnails — same
 site/        build.py, config.json, templates/, static/ (site.css, site.js, tree.css, tree.js, fonts/) — the generator
-content/     about.md, research/board.json, stories/ — hand-written (the export never writes here; see the READMEs there)
+content/     about.md, research/ (board.json, frontier.json), stories/ — hand-written (the export never writes here; see the READMEs there)
 tools/       checks and repairs run by hand or in the build (check_stories.py runs in both workflows; apply_update.py pulls a code update from a git bundle)
 .github/     pages.yml: on every push to main, check the stories, build _site/ and deploy; check.yml: build every pull request
 CNAME        family.konecny.net
@@ -16,7 +16,7 @@ CNAME        family.konecny.net
 ## Who changes what
 
 - **Claude** owns everything that is code: `site/`, `export/`, `tools/`, `.github/`, `site/config.json`. Changes arrive as commits: a git bundle Chris pulls on the server (`python3 tools/apply_update.py <name>`), or a PR Chris merges.
-- **Karel** owns research content: `content/stories/`, `content/research/board.json`, the readings in `content/artifacts/` and the cards in `content/timeline/`, by pull request to `main`, content files only. A PR that touches anything outside `content/` is sent back; if content needs a template change, the PR description says so and Claude makes it first.
+- **Karel** owns research content: `content/stories/`, `content/research/` (`board.json`, and `frontier.json` for the open ends of the tree), the readings in `content/artifacts/` and the cards in `content/timeline/`, by pull request to `main`, content files only. A PR that touches anything outside `content/` is sent back; if content needs a template change, the PR description says so and Claude makes it first.
 - **The server** owns `data/` and `media/`: written by the nightly export, never by hand.
 - **Chris** merges PRs and approves anything that changes what the site shows about a person.
 - **The research database (Gramps) is changed only through proposal files.** A researcher files a proposal; `tools/apply_proposals.py` (the applier, installed on the server with `tools/install_applier.py`) checks and applies it. The file format is in `tools/PROPOSALS.md`. Changes to records already in the tree, and anything about living, recent or private people, wait in `held/` until Chris approves them from the applier's own description of what they do. Nobody edits Gramps by hand except Chris.
@@ -126,6 +126,7 @@ The search box in the header is also the way around the site: **⌘K** (Ctrl K) 
 - **Map and lifelines** (26 Nov 2026): where the family was year by year, and every dated life on one time scale, sharing one year control.
 - **The archive, the timeline, ⌘K** (23 Dec 2026, site update 25): every record as an artifact with its page; readings with outlines, translations and facts in `content/artifacts/`; every dated event on one scroll; the search box as the way around.
 - **Easier to read and to tap** (24 Dec 2026, site update 25e): Menu on narrow screens and plainer names (Documents, Sources, Family lines); 17px type with nothing under 13px, and Larger text; 44px controls; the story first on a person's page and “Start here” first on the home page; Father, Mother and Children buttons on the tree, with the lesser controls behind Options; Show more on the archive and the timeline.
+- **Research mechanics** (24 Dec 2026, site update 25f): three worklists on the checks page (a parent link resting only on a tree or Find a Grave; a direct ancestor with no original record; an index or a memorial cited beside the record); negative findings and the deciding record on a research card; `/research/frontier/`, the parents still to find, nearest generation first. See `site/README.md`.
 - **Next** (the rest of site update 25): the family book (`/book/`, printable, with footnotes); then the explorer: a person drawer with tabs, every path between two people, fan depth and a fan rooted on a family, the map for all years with towns clustered, journeys.
 - **Later**: the tree's year and the map's year linked both ways; story chapters that fly a line with its story alongside.
 - **v2**: name and place evolution, period map overlays.

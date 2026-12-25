@@ -67,9 +67,9 @@
   .menu .m-close, .menu[open] .m-open { display: none; }
   .menu[open] .m-close { display: inline; }
   .menu[open] > summary { background: var(--paper); color: var(--ink); }
-  .menu-panel { position: absolute; z-index: 60; left: -16px; right: -16px; top: 100%; max-height: calc(100vh - 68px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  .menu-panel { position: absolute; z-index: 60; left: -16px; right: -16px; top: 100%; max-height: calc(100vh - 62px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
     background: var(--paper); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); box-shadow: 0 22px 34px rgb(0 0 0 / 0.22); padding: 2px 16px 22px; }
-  @supports (height: 100dvh) { .menu-panel { max-height: calc(100dvh - 68px); } }
+  @supports (height: 100dvh) { .menu-panel { max-height: calc(100dvh - 62px); } }
   .menu-list { display: grid; }
   .menu-list a { display: grid; gap: 2px; align-content: center; min-height: 60px; padding: 10px 6px 10px 14px; text-decoration: none; color: var(--ink); border-bottom: 1px solid var(--rule-soft); border-left: 5px solid transparent; }
   .menu-list a b { font: 700 1.2rem/1.15 var(--display); letter-spacing: -0.015em; }
@@ -211,6 +211,9 @@
 .covl { color: var(--ink); text-decoration-color: var(--thread, var(--t-neutral)); text-decoration-thickness: 2px; font-family: var(--text); overflow-wrap: normal; }
 .cov th[scope="row"] { min-width: 5.6rem; }
 @media (max-width: 640px) { .cov .bar { display: none; } .cov th, .cov td { padding-inline: 3px; } .activity.cov { font-size: 0.78rem; } }
+/* the two tables of numbers on the checks page do not fit every phone at every text size: each scrolls inside itself,
+   so the page never scrolls sideways */
+@media (max-width: 640px) { .activity { display: block; overflow-x: auto; } .activity thead th { letter-spacing: 0.04em; } .cov th[scope="row"] { min-width: 4.6rem; } }
 
 /* ---- the lines hub ----------------------------------------------------------------------------------------- */
 article.linesidx { max-width: 1000px; }
@@ -402,3 +405,42 @@ details.ev summary { min-height: 34px; display: inline-flex; align-items: center
   .pside .jumps a { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 15px; }
 }
 @media print { .menu, .tsize, .tsize-one, .totop, .showmore { display: none !important; } }
+
+/* ---- the worklists on the checks page, a card's searches that found nothing, and the edge of the tree (update 25f) -- */
+.chk.lv-work { border-left-color: var(--t-toepel); }
+@media (max-width: 500px) { .kpis a.wide { grid-column: 1 / -1; } }      /* a fifth tile: the whole row, not half of one */
+.chkc { font: 0.78rem var(--mono); white-space: nowrap; margin-left: 2px; }
+.chkc small { font: inherit; color: var(--muted); }
+.rdecide { margin: 12px 0 0; padding: 10px 14px; border: 1px solid var(--rule); border-left: 6px solid var(--thread, var(--t-neutral)); border-radius: 8px; background: var(--card); font-size: 1rem; }
+.rdecide b { display: block; font: 500 0.78rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.rneglist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+.rneglist li { padding-left: 12px; border-left: 2px solid var(--rule); font-size: 1rem; }
+.rneglist .rdate { font: 0.78rem var(--mono); color: var(--muted); margin-right: 4px; }
+.rneglist .rnyears { color: var(--muted); }
+.rneglist .rnq { display: block; color: var(--muted); }
+.rneglist .rnctl { display: block; font: 500 0.78rem var(--mono); letter-spacing: 0.04em; color: var(--muted); }
+.rneglist .k-ok { border-left-color: var(--t-toepel); }
+.rneglist .k-fail { border-left-color: var(--warn); }
+.rneglist .k-fail .rnctl { color: var(--warn); }
+.rneg > .rneglist + p { margin-top: 10px; }
+.frlist, .prose .frlist { list-style: none; margin: 0 0 10px; padding: 0; column-width: 380px; column-gap: 32px; font-size: 1rem; }
+.frlist li { break-inside: avoid; padding: 5px 0; line-height: 1.5; }
+.frline { display: block; }
+.frwho { color: var(--muted); font-size: 0.9rem; }
+.frst { display: inline-block; font: 500 0.78rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; padding: 1px 6px; border-radius: 999px; border: 1px dashed var(--rule); color: var(--muted); }
+.frst.s-open, .frst.s-stalled, .frst.s-disputed { border-style: solid; color: var(--ink); }
+.frst.s-brick_wall { border-style: solid; border-color: currentColor; color: var(--warn); }
+.frst.s-probable, .frst.s-confirmed { border-style: solid; border-color: var(--ink); color: var(--paper); background: var(--ink); }
+.frcards { color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+.frcards a { font: 0.82rem var(--mono); }
+.frnote { display: block; color: var(--muted); font-size: 0.92rem; }
+.frnote b { font-weight: 600; color: var(--ink); }
+.frlabels { margin: 0 0 8px; display: grid; gap: 6px; }
+.frlabels > div { display: grid; grid-template-columns: minmax(200px, 250px) minmax(0, 1fr); gap: 4px 12px; align-items: baseline; }
+.frlabels dt small { font: 0.78rem var(--mono); color: var(--muted); }
+.frlabels dd { margin: 0; color: var(--muted); font-size: 0.95rem; }
+@media (max-width: 560px) { .frlabels > div { grid-template-columns: 1fr; } }
+@media (pointer: coarse), (max-width: 899px) {
+  .frlist li { padding: 9px 0; }
+  .chkc, .frcards a { display: inline-flex; align-items: center; justify-content: center; gap: 0.45em; min-height: 44px; min-width: 44px; padding: 0 4px; }
+}

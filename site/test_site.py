@@ -65,7 +65,8 @@ class Tree:
     """Just the parts of the bundle the checks read."""
 
     def __init__(self):
-        self.B = {"people": {}, "families": {}, "events": {}, "places": {}, "citations": {}, "meta": {"today": "2026-12-01"}}
+        self.B = {"people": {}, "families": {}, "events": {}, "places": {}, "citations": {}, "sources": {},
+                  "meta": {"today": "2026-12-01"}}
         self.n = 0
 
     def _id(self, letter):
@@ -79,9 +80,17 @@ class Tree:
         sort = dt.date(y, m or 1, d or 1).toordinal() + 1721425
         return {"year": y, "month": m, "day": d, "text": text, "sort": sort, "modifier": modifier, "quality": None}
 
-    def event(self, kind, y=None, m=None, d=None, place=None, cited=False, **kw):
+    def cite(self, title, tier=None, conf=2, image=False, **more):
+        """A citation of a source with this title; no tier is how an imported one comes. -> its id"""
+        sid, cid = self._id("S"), self._id("C")
+        self.B["sources"][sid] = {"id": sid, "title": title}
+        self.B["citations"][cid] = {"id": cid, "source": sid, "confidence": conf, "media": [{"ref": "O0001"}] if image else [],
+                                    **({"tier": tier} if tier else {}), **more}
+        return cid
+
+    def event(self, kind, y=None, m=None, d=None, place=None, cited=False, cites=(), **kw):
         eid = self._id("E")
-        cits = []
+        cits = list(cites)
         if cited:
             cid = self._id("C")
             self.B["citations"][cid] = {"id": cid}
@@ -90,13 +99,13 @@ class Tree:
                                  "place": place, "citations": cits, "description": ""}
         return eid
 
-    def person(self, name, gender="M", status="full", events=(), minor=False, suffix=""):
+    def person(self, name, gender="M", status="full", events=(), minor=False, suffix="", cites=()):
         pid = self._id("I")
         first, _, surname = name.rpartition(" ")
         p = {"id": pid, "name": {"display": " ".join(x for x in (name, suffix) if x), "first": first, "surname": surname,
                                  "suffix": suffix, "sort": name},
              "status": status, "gender": gender, "events": [{"ref": e, "role": "Primary"} for e in events],
-             "parents": [], "families": []}
+             "parents": [], "families": [], "citations": list(cites)}
         if minor:
             p["minor"] = True
         for key, kinds in (("birth", ("Birth", "Baptism")), ("death", ("Death", "Burial"))):
@@ -108,10 +117,10 @@ class Tree:
         self.B["people"][pid] = p
         return pid
 
-    def family(self, father, mother, children=(), marriage=None, status="full"):
+    def family(self, father, mother, children=(), marriage=None, status="full", cites=()):
         fid = self._id("F")
         f = {"id": fid, "father": father or "", "mother": mother or "", "children": [{"ref": c} for c in children],
-             "status": status, "events": [{"ref": marriage}] if marriage else []}
+             "status": status, "events": [{"ref": marriage}] if marriage else [], "citations": list(cites)}
         self.B["families"][fid] = f
         for x in (father, mother):
             if x:
@@ -268,6 +277,168 @@ def test_a_direct_ancestors_birth_with_no_source(_work):
     assert "birth" in found(rows, "nosource")[0]["text"] and "death" not in found(rows, "nosource")[0]["text"]
 
 
+# ---------------------------------------------------------------- the worklists (site update 25f)
+GRAVE, TREE, PARISH, CENSUS = ("Find a Grave memorial 1: Elin Varg", "Ancestry Family Tree", "Lillby parish registers",
+                               "1900 United States Federal Census")
+
+
+def test_what_a_citation_counts_as(_work):
+    kind = checks.kind_of
+    assert kind({"tier": "record"}, "Mill County deeds") == "original"
+    assert kind({"tier": "compiled", "source_type": "original"}, "The Lakeby Courier, 2 May 1901") == "original", \
+        "the researcher marked the source original"
+    assert kind({"tier": "index", "source_type": "derivative"}, "Mill County deeds") == "index"
+    for c in ({"tier": "compiled"}, {"tier": "index"}, {}):
+        assert kind(c, GRAVE) == "grave", f"Find a Grave whatever its tier: {c}"
+    assert kind({}, "Ohio, U.S., Find a Grave® Index, 1600s-Current") == "grave" and kind({}, "BillionGraves") == "grave"
+    assert kind({"tier": "record"}, GRAVE) == "original", "a stone read from its photograph and rated as the record is one"
+    assert kind({"tier": "index"}, "The Lakeby Courier, obituary of Elin Varg, transcribed on Find a Grave memorial 1") == "index", \
+        "an obituary only transcribed there keeps its own tier"
+    assert kind({}, CENSUS) == "index" and kind({"media": [{"ref": "O1"}]}, CENSUS) == "original", \
+        "no tier: a census sheet with its image is the record, without it an index entry, as its page says"
+    assert kind({}, PARISH) == "original" and kind({}, TREE) == "tree" and kind({"tier": "hint"}, "A hint") == "tree"
+    assert kind({"tier": "oral"}, "Aunt Signe") == "oral" and kind({}, "North America, Family Histories, 1500-2000") == "compiled"
+    assert kind({}, "A county history") == "" and kind({"tier": "no such tier"}, "") == "", "not rated, and the title does not say"
+    assert set(checks.KIND_WORD) == set(checks.KIND_SHORT) == {"original", "grave", "", *checks.TIERS} - {"record"}
+    try:
+        import build
+    except ImportError:
+        print("    (the ladder's half skipped: jinja2/markdown not installed)")
+        return
+    assert build.estimate_tier is checks.estimate_tier and build.TIER_ALIASES is checks.TIER_ALIASES, \
+        "the evidence ladders and the worklists estimate a missing tier with one rule"
+    assert tuple(build.TIER_RANK) == checks.TIERS
+
+
+def test_a_parent_link_that_rests_only_on_a_tree_or_a_memorial(_work):
+    t = Tree()
+    dad = t.person("Arvid Varg", events=[t.event("Birth", 1850), t.event("Death", 1920)])
+    mum = t.person("Brita Varg", "F", events=[t.event("Birth", 1855), t.event("Death", 1930)])
+    grave = t.person("Elin Varg", "F", events=[t.event("Birth", 1880, cites=[t.cite(GRAVE, "compiled", 3)]), t.event("Death", 1950)])
+    mixed = t.person("Folke Varg", events=[t.event("Birth", 1882, cites=[t.cite(GRAVE, "compiled")]),
+                                           t.event("Baptism", 1882, cites=[t.cite(PARISH, "record", image=True)])])
+    bare = t.person("Gerda Varg", "F", events=[t.event("Birth", 1884), t.event("Death", 1960)])
+    index = t.person("Hans Varg", events=[t.event("Birth", 1886, cites=[t.cite(TREE), t.cite("Ohio Birth Index", "index")])])
+    late = t.person("Ivar Varg", events=[t.event("Birth", 1888), t.event("Death", 1961, cites=[t.cite(GRAVE)])])
+    own = t.person("Jon Varg", events=[t.event("Birth", 1890)], cites=[t.cite(TREE, "tree", 1)])
+    living = t.person("Kaj Varg", status="living", cites=[t.cite(TREE, "tree", 1)])      # the bundle holds no such citation; the lock holds anyway
+    fam = t.family(dad, mum, [grave, mixed, bare, index, late, own, living])
+    rows = checks.run_checks(t.B)
+    got = found(rows, "tree-parent")
+    assert sorted(r["people"][0] for r in got) == sorted([grave, own]), [r["text"] for r in got]
+    r = found(rows, "tree-parent", grave)[0]
+    assert r["text"] == "Elin Varg: daughter of Arvid Varg and Brita Varg. The link cites only Find a Grave.", r["text"]
+    assert r["people"] == [grave, dad, mum] and r["family"] == fam and r["kinds"] == ["grave"] and r["level"] == "look"
+    assert "The link cites only an online tree." in found(rows, "tree-parent", own)[0]["text"], "a source on the child counts too"
+    assert "add_citation with family" in r["hint"]
+    for who, why in ((mixed, "a record beside the memorial"), (bare, "nothing cited is uncited, not tree-only"),
+                     (index, "an index is not a tree"), (late, "the death's source says nothing of the parents"),
+                     (living, "a living child")):
+        assert not [x for x in got if x["people"][0] == who], why
+    # the family's own sources count, for every child in it; parents shown by name only are never named
+    t2 = Tree()
+    a = t2.person("Lars Dal", events=[t2.event("Birth", 1850), t2.event("Death", 1920)])
+    b = t2.person("Maj Dal", "F", status="living")
+    kid = t2.person("Nora Dal", "F", events=[t2.event("Birth", 1880), t2.event("Death", 1950)])
+    t2.family(a, b, [kid], cites=[t2.cite(TREE, "tree", 1), t2.cite(GRAVE)])
+    orphan = t2.person("Olof Dal", events=[t2.event("Birth", 1881, cites=[t2.cite(TREE)]), t2.event("Death", 1951)])
+    t2.family(None, t2.person("Pia Dal", "F", status="living"), [orphan])
+    got = found(checks.run_checks(t2.B), "tree-parent")
+    assert len(got) == 1 and got[0]["people"] == [kid, a], "the living mother is not in the finding; a child of living parents is not listed"
+    assert got[0]["text"] == "Nora Dal: daughter of Lars Dal. The link cites only an online tree and Find a Grave.", got[0]["text"]
+
+
+def test_on_the_direct_line_with_no_original_record(_work):
+    t = Tree()
+    rec = lambda: t.cite(PARISH, "record", 4, image=True)                           # noqa: E731
+    ggf = t.person("Anders Holt", events=[t.event("Birth", 1820), t.event("Death", 1890)])                           # nothing cited
+    ggm = t.person("Berta Holt", "F", events=[t.event("Birth", 1825, cites=[rec()])])                                # a record
+    gf = t.person("Carl Holt", events=[t.event("Birth", 1850, cites=[t.cite("Ohio Birth Index", "index")]),
+                                       t.event("Death", 1920, cites=[t.cite(GRAVE, "compiled", 3)])])
+    gm = t.person("Dora Holt", "F", events=[t.event("Birth", 1855)])                # her only record is the marriage's
+    uncle = t.person("Emil Holt", events=[t.event("Birth", 1880, cites=[t.cite("A family history", "compiled", 3)])])
+    aunt = t.person("Frida Holt", "F", events=[t.event("Birth", 1882, cites=[t.cite("Ohio Birth Index", "index", 2)])])
+    cousin = t.person("Greta Holt", "F", events=[t.event("Birth", 1884, cites=[t.cite("A family history", "compiled", 4), rec()])])
+    parent = t.person("Hugo Holt", events=[t.event("Birth", 1886, cites=[t.cite(CENSUS)])])        # an imported census, no image
+    mother = t.person("Ida Holt", "F", status="living")
+    root = t.person("Jan Holt", status="living")
+    t.family(ggf, ggm, [gf])
+    t.family(gf, gm, [uncle, aunt, cousin, parent], marriage=t.event("Marriage", 1879, cites=[rec()]))
+    t.family(parent, mother, [root])
+    rows = checks.run_checks(t.B, root=root)
+    got = found(rows, "confirmed-no-original")
+    assert [r["people"][0] for r in got] == [parent, ggf, uncle], \
+        f"the direct line nearest first, then the others: {[r['text'] for r in got]}"
+    text = {r["people"][0]: r["text"] for r in got}
+    assert text[parent] == "Hugo Holt: 1 source, none an original record (1 index). Direct line, 1 generation back.", text[parent]
+    assert text[ggf] == "Anders Holt: nothing is cited. Direct line, 3 generations back.", text[ggf]
+    assert text[uncle] == "Emil Holt: 1 source, none an original record (1 compiled). Not on the direct line; a source is rated high."
+    assert all(r["level"] == "work" for r in got) and found(rows, "confirmed-no-original", parent)[0]["kinds"] == ["index"]
+    for who, why in ((gf, "the record of his marriage is an original source for him"), (gm, "and for her"),
+                     (ggm, "a record of her birth"), (aunt, "not on the line, and nothing rated high"),
+                     (cousin, "rated very high, and a record"), (mother, "a living ancestor"), (root, "the starting person")):
+        assert who not in text, why
+    assert not found(checks.run_checks(t.B), "confirmed-no-original", parent), "with no starting person nobody is on the line"
+    assert found(checks.run_checks(t.B), "confirmed-no-original", uncle), "and a high rating is still enough"
+
+
+def test_an_index_or_a_memorial_beside_the_original(_work):
+    t = Tree()
+    c_rec, c_idx, c_grave, c_book = (t.cite(PARISH, "record", image=True), t.cite("Ohio Death Index", "index"), t.cite(GRAVE),
+                                     t.cite("A family history", "compiled"))
+    a = t.person("Knut Rask", events=[t.event("Birth", 1850, cites=[c_idx, c_rec]),                # the index is listed after the record
+                                      t.event("Death", 1920, 3, 2, cites=[c_rec, c_book]),          # a book beside a record is left alone
+                                      t.event("Burial", 1920, cites=[c_idx, c_grave])])            # no original: not this list's business
+    b = t.person("Lena Rask", "F", events=[t.event("Birth", 1855, cites=[c_rec])], cites=[c_rec, c_grave, c_book])
+    wed = t.event("Marriage", 1879, 6, 1, cites=[t.cite(PARISH, "record"), t.cite(TREE, "tree", 1)])
+    fam = t.family(a, b, [], marriage=wed)
+    alive = t.person("Mona Rask", "F", status="living")
+    t.family(None, alive, [])
+    rows = checks.run_checks(t.B)
+    got = found(rows, "derivative-alongside-original")
+    assert len(got) == 3, [r["text"] for r in got]
+    birth = next(r for r in got if r["events"] and r["people"] == [a])
+    assert birth["text"] == "Knut Rask: birth, 1850, cites a record and also an index." and birth["citations"] == [c_rec, c_idx], birth
+    assert birth["kinds"] == ["original", "index"] and birth["level"] == "work"
+    whole = next(r for r in got if not r["events"])
+    assert whole["people"] == [b] and whole["citations"] == [c_rec, c_grave], "the book is not part of the finding"
+    assert whole["text"] == "Lena Rask: the sources given for the person as a whole include a record and also Find a Grave."
+    wedding = next(r for r in got if r["family"])
+    assert wedding["people"] == [a, b] and wedding["family"] == fam and wedding["events"] == [wed]
+    assert wedding["text"] == "Knut Rask: marriage to Lena Rask, 1 June 1879, cites a record and also an online tree.", wedding["text"]
+    assert "no action that removes a citation" in got[0]["hint"] and "nothing has to be filed" in got[0]["hint"]
+    assert not any(alive in r["people"] for r in rows)
+
+
+def test_the_edge_of_the_tree(_work):
+    t = Tree()
+    dated = lambda name, g="M", **kw: t.person(name, g, events=[t.event("Birth", 1800)], **kw)      # noqa: E731
+    ff, fm, mf = dated("Nils Berg"), dated("Olga Berg", "F"), dated("Per Lind")
+    fff = dated("Rolf Berg")
+    father, mother = dated("Sten Berg"), dated("Tyra Lind", "F")
+    aunt = dated("Ulla Berg", "F")                                # not an ancestor: her missing parents are nobody's gap
+    root = t.person("Vera Berg", "F", status="living")
+    living_gm = t.person("Ylva Lind", "F", status="living")       # an ancestor shown by name only
+    t.family(fff, None, [ff])
+    t.family(ff, fm, [father])
+    t.family(mf, living_gm, [mother])
+    t.family(father, mother, [root])
+    t.family(None, None, [aunt])
+    line = checks.ancestors(t.B, root)
+    assert line[root] == (0, 1) and line[father] == (1, 2) and line[mother] == (1, 3) and line[fm] == (2, 5) and line[fff] == (3, 8)
+    slots = checks.open_slots(t.B, root)
+    assert [(r["person"], r["gen"], r["missing"]) for r in slots] == [
+        (ff, 2, ["mother"]), (fm, 2, ["father", "mother"]), (mf, 2, ["father", "mother"]), (fff, 3, ["father", "mother"])], slots
+    assert living_gm in line and not any(r["person"] in (living_gm, root, aunt) for r in slots), \
+        "a living ancestor is on the line but never listed; nor is anyone off it"
+    assert checks.open_slots(t.B, None) == [] and checks.open_slots(t.B, "I9999") == []
+    # the worklists and the frontier say nothing about people shown by name only, whatever is around them
+    t2 = Tree()
+    a, b = t2.person("Axel Öberg", status="living", cites=[t2.cite(GRAVE)]), t2.person("Bo Öberg", status="living")
+    t2.family(a, None, [b], cites=[t2.cite(TREE, "tree")])
+    assert checks.run_checks(t2.B, root=b) == [] and checks.open_slots(t2.B, b) == []
+
+
 # ---------------------------------------------------------------- the text helpers
 def test_sentences_keep_initials_and_lose_no_words(_work):
     text = ("Oscar's 1963 obituary says he was preceded in death by three sisters, “Mrs. G. A. Lund, Mrs. Lillie Holt and "
@@ -411,6 +582,144 @@ def test_a_note_on_a_source_counts_for_the_people_it_is_about(_work):
     sitedata.enrich_board(site, board, {}, notes=sitedata.research_notes(site, ("karel", "woodside")), today=today)
     assert board[0]["worked"] == "2026-12-12" and board[1]["worked"] is None
     assert any("N9" in w for w in site.warnings) and any("K8" in w for w in site.warnings), site.warnings
+
+
+def test_a_cards_searches_that_found_nothing_and_the_record_that_would_settle_it(_work):
+    site = _research_site()
+    today = dt.date(2026, 12, 22)
+    oskar = site.people["I1"]                          # his newest research note is of 12 December
+    good = {"date": "2026-12-20", "source": "Lillby parish registers, burials", "years": "1880–1899", "query": "Lund", "control_ok": True}
+    board = [
+        {"id": "K1", "status": "open", "people": [oskar], "deciding_record": "  The burial entry that names\n his father. ",
+         "negatives": [{"date": "2026-11-09", "source": "funeral-home, school and newspaper sites", "years": "", "query": "", "control_ok": None},
+                       good,
+                       {"date": "2026-12-01", "source": "The county death index", "years": 1890, "control_ok": False},
+                       {"date": "9 Nov 2026", "source": "a date in words"},
+                       {"date": "2031-01-01", "source": "a day that has not come"},
+                       {"date": "2026-12-02", "source": "  "},
+                       {"date": "2026-12-03", "source": "said yes, not true", "control_ok": "yes"},
+                       {"date": "2026-12-03", "source": "a number, not true", "control_ok": 1},
+                       "a line of text"]},
+        {"id": "K2", "status": "open", "people": [], "negatives": [{"date": "2026-12-21", "source": "The same index"},
+                                                                      {"date": "2026-12-11", "source": "the  same INDEX "}]},
+        {"id": "K3", "status": "open", "people": [], "negatives": {"date": "2026-12-21", "source": "not a list"}, "deciding_record": ["a list"]},
+        {"id": "K4", "status": "open", "people": [oskar], "last_worked": "2026-12-21", "last_worked_by": "annie", "negatives": [good]},
+        {"id": "K5", "status": "open", "people": []}]
+    sitedata.enrich_board(site, board, {}, notes=sitedata.research_notes(site, ("karel", "woodside")), today=today)
+    k = {it["id"]: it for it in board}
+    negs = k["K1"]["negs"]
+    assert [(n["date"], n["control"]) for n in negs] == [("2026-12-20", "ok"), ("2026-12-01", "fail"), ("2026-11-09", "none")], negs
+    assert negs[0] == {"date": "2026-12-20", "date_txt": "20 Dec 2026", "source": "Lillby parish registers, burials",
+                       "years": "1880–1899", "query": "Lund", "control": "ok", "control_label": "Control search passed"}, negs[0]
+    assert negs[1]["years"] == "1890" and negs[2]["years"] == "" and negs[2]["control_label"] == "No control search recorded"
+    dropped = [w for w in site.warnings if w.startswith("board K1: negative ") and " dropped — " in w]
+    assert len(dropped) == 6 and any("9 Nov 2026" in w for w in dropped) and any("has not come yet" in w for w in dropped) \
+        and any("'yes'" in w for w in dropped) and any("control_ok is 1" in w for w in dropped), site.warnings
+    assert k["K1"]["avenues"] == 2, "a search whose control failed says nothing, so it is not one of the avenues tried"
+    assert k["K1"]["deciding"] == "The burial entry that names his father.", "one line"
+    assert (k["K1"]["worked"], k["K1"]["worked_by"]) == ("2026-12-20", ""), "a search that found nothing is research done that day"
+    assert (k["K2"]["worked"], k["K2"]["avenues"]) == ("2026-12-21", 1), "the same source searched twice is one avenue"
+    assert k["K3"]["negs"] == [] and k["K3"]["deciding"] == "" and k["K3"]["worked"] is None
+    assert any(w.startswith("board K3: negatives dropped") for w in site.warnings) \
+        and any(w.startswith("board K3: deciding_record dropped") for w in site.warnings), site.warnings
+    assert (k["K4"]["worked"], k["K4"]["worked_by"]) == ("2026-12-21", "annie"), "last_worked is later than the search"
+    assert k["K5"]["negs"] == [] and k["K5"]["avenues"] == 0 and k["K5"]["deciding"] == ""
+    assert not [w for w in site.warnings if "K5" in w or "K4" in w or "K2" in w]
+    again = list(board)
+    sitedata.enrich_board(site, again, {}, notes=sitedata.research_notes(site, ("karel", "woodside")), today=today)
+    assert again[0]["negs"] == negs, "checking a card twice gives the same list"
+    # the living-name check reads every word the page shows, these included
+    text = sitedata.card_text({"title": "The deed", "deciding_record": "A letter from Maja Holm",
+                               "negatives": [{"source": "Asked Erik Lindqvist", "query": "Sara Lindqvist", "years": "1931"}, "text"]})
+    assert all(w in text for w in ("the deed", "maja holm", "erik lindqvist", "sara lindqvist", "1931"))
+    assert sitedata.card_text({"negatives": "not a list"}).strip() == ""
+
+
+def _gap_site(bundle, living_names=(), child_files=()):
+    return types.SimpleNamespace(warnings=[], people=bundle["people"], living_names=set(living_names),
+                                 names_child=lambda rel, part=None: rel in child_files)
+
+
+def test_what_the_researchers_say_of_each_gap(_work):
+    t = Tree()
+    dated = lambda name, g="M", **kw: t.person(name, g, events=[t.event("Birth", 1800)], **kw)      # noqa: E731
+    ff, fm, mf, fff = dated("Nils Berg"), dated("Olga Berg", "F"), dated("Per Lind"), dated("Rolf Berg")
+    father, mother, aunt = dated("Sten Berg"), dated("Tyra Lind", "F"), dated("Ulla Berg", "F")
+    root = t.person("Vera Berg", "F", status="living")
+    living_gm = t.person("Ylva Lind", "F", status="living")
+    t.family(fff, None, [ff])
+    t.family(ff, fm, [father])
+    t.family(mf, living_gm, [mother])
+    t.family(father, mother, [root])
+    t.family(None, None, [aunt])
+    P = t.B["people"]
+    slots = checks.open_slots(t.B, root)                       # ff (mother), fm, mf (both), then fff (both)
+    card = lambda cid, people=(), status="open", **kw: {"id": cid, "status": status, "title": cid, "people": [P[i] for i in people], **kw}   # noqa: E731
+    board = [card("K1", avenues=2, deciding="The 1801 baptism."), card("K2", avenues=5), card("K3", [ff, fm]),
+             card("K4", [ff], status="done"), card("K5", [fm], avenues=1)]
+    raw = {"_readme": "kept by hand", "items": [
+        {"person": ff, "mother": "probable", "father": "confirmed", "card": "K1", "note": "The 1801 baptism\n names her."},
+        {"person": fm, "father": "brick_wall", "mother": "stalled", "card": "K2"},
+        {"person": mf, "father": "brick_wall", "card": "K9"},
+        {"person": fm, "father": "open"},                                    # listed twice
+        {"person": fff, "father": "certain"},                                # not one of the seven words
+        {"person": fff},                                                     # no status at all
+        {"person": "I9999", "father": "open"},                               # nobody on the site
+        {"father": "open"}, "a line of text",                                # no person
+        {"person": aunt, "father": "open"},                                  # not an ancestor
+        {"person": living_gm, "mother": "open"}]}                            # an ancestor shown by name only
+    site = _gap_site(t.B)
+    fr = sitedata.frontier(site, slots, raw, board)
+    rows = {r["person"]["id"]: r for r in fr["rows"]}
+    assert list(rows) == [ff, fm, mf, fff] and (fr["people"], fr["slots"], fr["judged"], fr["wall"]) == (4, 7, 4, 5), fr["judged"]
+    assert [(g["gen"], g["name"], g["slots"], g["open"]) for g in fr["gens"]] == [(2, "Grandparents", 5, True), (3, "Great-grandparents", 2, True)]
+    assert rows[ff]["status"] == {"mother": "probable"} and rows[ff]["labels"] == {"mother": "Probable"} and rows[ff]["same"]
+    assert [c["id"] for c in rows[ff]["cards"]] == ["K1", "K3"], "the card named first, then the open cards on the person; not a settled one"
+    assert rows[ff]["note"] == "The 1801 baptism names her." and rows[ff]["deciding"] == "The 1801 baptism."
+    assert (rows[ff]["logged"], rows[ff]["short_of_wall"]) == (2, False)
+    assert rows[fm]["status"] == {"father": "brick_wall", "mother": "stalled"} and not rows[fm]["same"]
+    assert (rows[fm]["logged"], rows[fm]["short_of_wall"]) == (5, False) and [c["id"] for c in rows[fm]["cards"]] == ["K2", "K3", "K5"]
+    assert rows[mf]["status"] == {"father": "stalled", "mother": "unassessed"} and rows[mf]["cards"] == [], \
+        "marked a brick wall with nothing logged: shown as stalled until five different searches are"
+    assert (rows[mf]["logged"], rows[mf]["short_of_wall"], rows[mf]["labels"]["father"]) == (0, True, "Stalled")
+    assert rows[fff]["status"] == {"father": "unassessed", "mother": "unassessed"} and rows[fff]["same"] and rows[fff]["logged"] is None
+    assert [(s["key"], s["n"]) for s in fr["by_status"]] == [("unassessed", 3), ("open", 0), ("stalled", 2), ("brick_wall", 1),
+                                                             ("disputed", 0), ("probable", 1), ("confirmed", 0)]
+    w = site.warnings
+    dropped = [x for x in w if " dropped — " in x]
+    assert len(dropped) == 6, w
+    for want in (f"frontier {fm}: dropped — listed twice", f"frontier {fff}: dropped — father is 'certain'",
+                 f"frontier {fff}: dropped — it gives no status", "frontier I9999: dropped — there is no such person",
+                 "frontier entry 8: dropped", "frontier entry 9: dropped"):
+        assert any(x.startswith(want) for x in w), (want, w)
+    for want in (f"frontier {ff}: the father is on record now", f"frontier {mf}: card 'K9' is not on the board",
+                 f"frontier {mf}: marked a brick wall with 0 of 5", f"frontier {aunt}: not used", f"frontier {living_gm}: not used"):
+        assert any(x.startswith(want) for x in w), (want, w)
+    assert not any("brick wall" in x and fm in x for x in w), "five searches are logged on its card"
+    assert not any(n in " ".join(w) for n in ("Ylva", "Lind", "Berg")), "the build log is public: ids, never names"
+    assert not any(r["person"]["id"] in (living_gm, root, aunt) for r in fr["rows"])
+
+    # nothing kept by hand: every gap is there, not yet looked at; the open cards are still linked
+    site = _gap_site(t.B)
+    fr = sitedata.frontier(site, slots, None, board)
+    assert fr["judged"] == 0 and fr["people"] == 4 and site.warnings == [] and [c["id"] for c in fr["rows"][0]["cards"]] == ["K3"]
+    assert all(set(r["status"].values()) == {"unassessed"} and r["note"] == "" and r["deciding"] == "" for r in fr["rows"])
+    # a note that names a living person, a note that is not text, a file that is not a list, a file that names a child
+    site = _gap_site(t.B, living_names={"ylva lind"})
+    fr = sitedata.frontier(site, slots, {"items": [{"person": ff, "mother": "open", "note": "Ask Ylva Lind about her."},
+                                                    {"person": fm, "mother": "open", "note": ["a list"]}]}, [])
+    assert fr["judged"] == 0 and len(site.warnings) == 2 and "names a living person" in site.warnings[0] and "is not text" in site.warnings[1]
+    for bad in ({"items": {"person": ff}}, [{"person": ff, "mother": "open"}], "text"):
+        site = _gap_site(t.B)
+        assert sitedata.frontier(site, slots, bad, [])["judged"] == 0 and site.warnings == ["frontier: dropped — frontier.json holds one list, called items"]
+    site = _gap_site(t.B, child_files={"research/frontier.json"})
+    fr = sitedata.frontier(site, slots, {"items": [{"person": ff, "mother": "open"}]}, [])
+    assert fr["judged"] == 0 and fr["people"] == 4 and site.warnings == ["frontier: dropped — frontier.json names a child under 18 (the export report says where)"]
+    assert sitedata.frontier(_gap_site(t.B), [], None, [])["rows"] == []
+    # the nearest generations open, the far ones folded: never fewer than two open, about thirty people at most
+    many = [{"person": ff, "gen": g, "missing": ["father"]} for g in (3, 4, 5, 6, 7) for _ in range(12)]
+    assert [g["open"] for g in sitedata.frontier(_gap_site(t.B), many, None, [])["gens"]] == [True, True, False, False, False]
+    assert sitedata.generation_name(1) == "Parents" and sitedata.generation_name(4) == "2× great-grandparents"
 
 
 def test_how_long_since_a_question_was_worked_on(_work):
@@ -693,6 +1002,143 @@ def test_the_pages_keep_the_privacy_rules(work):
         assert "tove" not in text and "nils" not in text, "no child is named in any of the new parts"
     for pid in living | children:
         assert f"/person/{pid}/" not in index, "the board links only people shown in full"
+
+
+def test_the_worklists_the_searches_and_the_edge_of_the_tree_on_the_pages(work):
+    """Site update 25f, on the export test's invented tree with a little more in it: a daughter known only from a
+    memorial site, a record and its index on her father's birth, and nothing at all cited for her mother."""
+    try:
+        import jinja2, markdown  # noqa: F401
+    except ImportError:
+        print("    (skipped: jinja2/markdown not installed)")
+        return
+    try:
+        x = _export_helpers()
+        t, h = x.lindqvist()
+        person = lambda handle: next(p for p in t.t["people"] if p["handle"] == handle)      # noqa: E731
+        k_birth = t.event("Birth", 1930, 5, 5)
+        karin = t.person("Karin", "Lindqvist", gender=0, events=[k_birth, t.event("Death", 1990, 6, 6)])
+        fam = next(f for f in t.t["families"] if f["father_handle"] == h["anton"])
+        fam["child_ref_list"].append({"ref": karin, "frel": "Birth", "mrel": "Birth", "private": False, "citation_list": [], "note_list": []})
+        person(karin)["parent_family_list"].append(fam["handle"])
+        a_birth = person(h["anton"])["event_ref_list"][0]["ref"]
+        c_grave = t.citation(t.source("Find a Grave memorial 7: Karin Lindqvist"), "memorial 7", confidence=3, tier="compiled", on=[k_birth])
+        c_rec = t.citation(t.source("Lillby parish registers"), "births 1900, no. 12", confidence=4, tier="record", on=[a_birth])
+        c_idx = t.citation(t.source("Sweden, Indexed Birth Records"), "Anton, 1900", on=[a_birth])
+        anton, ebba, erik, maja = (t.gid(h[k]) for k in ("anton", "ebba", "erik", "maja"))
+        board = {"reviewed": "2026-11-20", "items": [
+            x.BOARD["items"][0],                                             # R1 names a child: the site leaves it out, as before
+            {"id": "R2", "status": "open", "line": "konecny", "title": "Anton's parents", "summary": "Who were they?", "people": [anton],
+             "deciding_record": "The 1900 baptism at Lillby, which names both parents.",
+             "negatives": [{"date": "2026-11-09", "source": "The county death index", "years": "1890–1910", "query": "Lindqvist",
+                            "control_ok": True},
+                           {"date": "9 November", "source": "a date in words"}]},
+            {"id": "R3", "status": "open", "line": "konecny", "title": "The deed", "summary": "Where is it?", "people": [],
+             "negatives": [{"date": "2026-11-10", "source": "Asked Maja Holm"}]}]}             # a living relative, in full
+        frontier = {"items": [{"person": anton, "father": "probable", "mother": "stalled", "card": "R2",
+                               "note": "The 1900 baptism should name them."},
+                              {"person": ebba, "father": "sure"},                              # not one of the seven words
+                              {"person": erik, "father": "open"}]}                             # living: nothing is said of him
+        rc, B, _text, report, err, out = x.run_export(t, work, extra={"research/board.json": board, "research/frontier.json": frontier})
+    except (AttributeError, TypeError, ValueError, StopIteration, KeyError, IndexError) as e:
+        print(f"    (skipped: the export test's helpers have changed: {e!r})")
+        return
+    assert rc == 0, report[-2000:] + err
+    karin, c_grave, c_rec, c_idx = t.gid(karin), t.gid(c_grave), t.gid(c_rec), t.gid(c_idx)
+    cfg = json.load(open(ROOT / "site" / "config.json", encoding="utf-8"))
+    cfg.update({"lines": [], "root_person": erik})
+    cfg_path = os.path.join(work, "config.json")
+    json.dump(cfg, open(cfg_path, "w", encoding="utf-8"))
+    site = os.path.join(work, "_site")
+    r = subprocess.run([sys.executable, str(ROOT / "site" / "build.py"), "--bundle", os.path.join(out, "data", "bundle.json"),
+                        "--media", os.path.join(out, "media"), "--config", cfg_path, "--content", os.path.join(out, "content"),
+                        "--out", site, "--today", "2026-12-01"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+    def page(rel):
+        return open(os.path.join(site, rel), encoding="utf-8").read()
+
+    def words(html):
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
+
+    def group(html, key):
+        return html[html.index(f'id="chk-{key}"'):].split("</details>")[0]
+
+    living = {t.gid(h[k]) for k in ("erik", "maja", "ingrid", "sara", "saga")}
+    children = {t.gid(h[k]) for k in ("tove", "nils", "young_anton")}
+
+    # the three worklists on the checks page
+    health = page("research/health/index.html")
+    link = words(group(health, "tree-parent"))
+    assert "Karin Lindqvist daughter of Anton Lindqvist and Ebba Berg. The link cites only Find a Grave." in link, link
+    assert f'href="/citation/{c_grave}/"' in group(health, "tree-parent") and "needs a decision" in link
+    thin = words(group(health, "confirmed-no-original"))
+    assert "worklist" in thin and "nothing is cited. Direct line, 1 generation back." in thin and "Ebba" in thin, thin
+    assert "Karin Lindqvist 1 source, none an original record (1 Find a Grave). Not on the direct line; a source is rated high." in thin, thin
+    assert thin.index("Ebba") < thin.index("Karin"), "the direct line first"
+    assert f"/person/{anton}/" not in group(health, "confirmed-no-original"), "Anton has the register entry"
+    beside = group(health, "derivative-alongside-original")
+    assert "birth, 2 April 1900, cites a record and also an index." in words(beside), words(beside)
+    assert beside.index(f"/citation/{c_rec}/") < beside.index(f"/citation/{c_idx}/"), "the record, then the index beside it"
+    assert re.search(rf'href="/citation/{c_rec}/">{c_rec} <small>record</small>', beside), beside[:600]
+    for cid in (c_grave, c_rec, c_idx):
+        assert os.path.exists(os.path.join(site, "citation", cid, "index.html")), f"{cid}: every source a worklist names has its page"
+    assert "not counted in the numbers above" in words(health) and 'href="/research/frontier/"' in health
+
+    # a card's searches that found nothing, and the record that would settle it
+    r2 = words(page("research/R2/index.html"))
+    assert "The record that would settle it The 1900 baptism at Lillby, which names both parents." in r2, r2[:500]
+    assert "Searched, and not found" in r2 and "9 Nov 2026 The county death index 1890–1910 Searched for: Lindqvist Control search passed" in r2, r2
+    assert "a date in words" not in r2 and "board R2: negative 2 dropped — its date is not YYYY-MM-DD" in r.stdout, r.stdout
+    assert "Last worked on 9 Nov 2026" in r2, "the search is the newest research on the question"
+    assert "board R3: dropped — names a living person" in r.stdout and not os.path.exists(os.path.join(site, "research", "R3")), \
+        "what a search says was searched is read for living names like the rest of the card"
+    index = page("research/index.html")
+    assert re.search(r'<a class="wide" href="/research/frontier/"><b>4</b><span>parents still to find on the direct line</span></a>', index)
+
+    # the edge of the tree
+    gaps = page("research/frontier/index.html")
+    text = words(gaps)
+    assert "These are the 2 direct ancestors of Erik, the person this site starts from" in text and "4 parents to find" in text, text[:400]
+    rows = gaps[gaps.index('<ul class="frlist">'):].split("</ul>")[0].split("<li>")[1:]
+    assert len(rows) == 2 and f"/person/{anton}/" in rows[0] and f"/person/{ebba}/" in rows[1], "his father's side first"
+    first, second = words(rows[0]), words(rows[1])
+    assert "Father Probable Mother Stalled Research card R2" in first and "The 1900 baptism should name them." in first, first
+    assert "Would settle it: The 1900 baptism at Lillby, which names both parents." in first and 'href="/research/R2/"' in rows[0]
+    assert "1 different search logged as coming up empty." in first, first
+    assert "Father and mother Not yet looked at" in second and "Research card" not in second, second
+    assert f"frontier {ebba}: dropped — father is 'sure'" in r.stdout and f"frontier {erik}: not used" in r.stdout, r.stdout
+    assert "/research/frontier/" in page("sitemap.xml")
+    for html, where in ((gaps, "the edge of the tree"), (health, "the checks"), (page("research/R2/index.html"), "the card")):
+        for pid in living | children:
+            assert f"/person/{pid}/" not in html, f"{where}: nobody shown by name only is linked"
+        low = fold(words(html[html.index("<main"):html.index("</main>")]))
+        assert "tove" not in low and "nils" not in low and "maja" not in low, f"{where}: no child and no living relative is named"
+    assert "Erik" in text and "Lindqvist, the person" not in text, "the starting person is a first name, as everywhere"
+    log = "\n".join(ln for ln in r.stdout.splitlines() if ln.startswith("warning: frontier") or "negative" in ln)
+    assert log and not any(n in log for n in ("Erik", "Ebba", "Lindqvist", "Maja")), f"the build log is public: ids only: {log}"
+
+    # nothing kept by hand: the page is there all the same, with every gap not yet looked at
+    os.remove(os.path.join(out, "content", "research", "frontier.json"))
+    site2 = os.path.join(work, "_site2")
+    r = subprocess.run([sys.executable, str(ROOT / "site" / "build.py"), "--bundle", os.path.join(out, "data", "bundle.json"),
+                        "--media", os.path.join(out, "media"), "--config", cfg_path, "--content", os.path.join(out, "content"),
+                        "--out", site2, "--today", "2026-12-01"], capture_output=True, text=True)
+    assert r.returncode == 0 and "warning: frontier" not in r.stdout, r.stdout + r.stderr
+    rows = open(os.path.join(site2, "research", "frontier", "index.html"), encoding="utf-8").read()
+    rows = rows[rows.index('<ul class="frlist">'):].split("</ul>")[0].split("<li>")[1:]
+    assert "Father and mother Not yet looked at Research card R2" in words(rows[0]), "the open card on him is linked by itself"
+    # no starting person: no direct line, so no page and no tile; the checks page still stands
+    cfg["root_person"] = ""
+    json.dump(cfg, open(cfg_path, "w", encoding="utf-8"))
+    site3 = os.path.join(work, "_site3")
+    r = subprocess.run([sys.executable, str(ROOT / "site" / "build.py"), "--bundle", os.path.join(out, "data", "bundle.json"),
+                        "--media", os.path.join(out, "media"), "--config", cfg_path, "--content", os.path.join(out, "content"),
+                        "--out", site3, "--today", "2026-12-01"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert not os.path.exists(os.path.join(site3, "research", "frontier")) and "/research/frontier/" not in open(
+        os.path.join(site3, "research", "index.html"), encoding="utf-8").read()
+    assert 'id="chk-tree-parent"' in open(os.path.join(site3, "research", "health", "index.html"), encoding="utf-8").read()
 
 
 # ---------------------------------------------------------------- the archive: records, and the readings of them

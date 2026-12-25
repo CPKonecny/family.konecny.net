@@ -505,13 +505,93 @@ def staleness(worked: str | None, today: dt.date, status: str = "open", done: st
     return {"cls": "stale", "label": f"Stale: {days}d", "days": days}
 
 
+# every field of a card that a page shows; the living-name check reads them all
+CARD_TEXT = ("title", "summary", "short", "detail", "ask", "owner", "last_worked_by", "deciding_record")
+NEGATIVE_TEXT = ("source", "years", "query")
+# what a negative finding's control search says about it: (class, label, what that means)
+CONTROL = {True: ("ok", "Control search passed", "a search for a name the index is known to hold found it, so the "
+                  "empty result means something"),
+           False: ("fail", "Control search failed", "a search for a name the index should hold found nothing either, "
+                   "so the empty result says nothing: the index may not cover these years or this place"),
+           None: ("none", "No control search recorded", "nobody noted whether the index covers these years and this place")}
+
+
+def card_text(it: dict) -> str:
+    """Every word of a research card that a page shows, lower-cased, for the living-name check: the fields in
+    CARD_TEXT and what each negative finding says was searched."""
+    parts = [str(it.get(k) or "") for k in CARD_TEXT]
+    negs = it.get("negatives")
+    for n in negs if isinstance(negs, list) else []:
+        if isinstance(n, dict):
+            parts += [str(n.get(k) or "") for k in NEGATIVE_TEXT]
+    return " ".join(parts).lower()
+
+
+def _one_line(v) -> str:
+    return " ".join(str(v).split()) if isinstance(v, (str, int)) and not isinstance(v, bool) else ""
+
+
+def card_negatives(it: dict, latest_ok: str, warn=None) -> list:
+    """The card's negative findings (`negatives`), checked and newest first: searches that were run and found
+    nothing, so that nobody runs them again. Each is {"date", "date_txt", "source", "years", "query", "control"}.
+
+    An entry needs a date (YYYY-MM-DD, not later than tomorrow) and a source; `control_ok` is true, false or null.
+    One that is not shaped so is dropped and the build log says why: a pull request with one fails its check,
+    the nightly build goes on without it."""
+    raw = it.get("negatives")
+    if raw is None:
+        return []
+    cid = it.get("id")
+
+    def drop(what: str, why: str):
+        if warn is not None:
+            warn.append(f"board {cid}: {what} dropped — {why}")
+
+    if not isinstance(raw, list):
+        drop("negatives", "it must be a list of searches, each with a date and a source")
+        return []
+    out = []
+    for i, n in enumerate(raw, 1):
+        if not isinstance(n, dict):
+            drop(f"negative {i}", "it is not an entry with a date and a source")
+            continue
+        date, source = n.get("date"), _one_line(n.get("source"))
+        if not (isinstance(date, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", date) and _day(date)):
+            drop(f"negative {i}", f"its date is not YYYY-MM-DD: {date!r}")
+            continue
+        if date > latest_ok:
+            drop(f"negative {i}", f"it is dated {date}, which has not come yet")
+            continue
+        if not source:
+            drop(f"negative {i}", "it does not say what was searched (source)")
+            continue
+        control = n.get("control_ok")
+        if control not in (True, False, None) or isinstance(control, (int, float)) and not isinstance(control, bool):
+            drop(f"negative {i}", f"control_ok is {control!r}; it is true, false or null")
+            continue
+        out.append({"date": date, "date_txt": _day(date).strftime("%-d %b %Y"), "source": source,
+                    "years": _one_line(n.get("years")), "query": _one_line(n.get("query")), "control": CONTROL[control][0],
+                    "control_label": CONTROL[control][1]})
+    out.sort(key=lambda n: n["date"], reverse=True)
+    return out
+
+
+def avenues(negatives: list) -> int:
+    """How many different searches a card has logged as coming up empty: its negative findings counted by what
+    was searched, leaving out any whose control search failed (an index that does not cover the place says
+    nothing). A gap in the tree is not called a brick wall on fewer than five."""
+    return len({fold(n["source"]) for n in negatives if n["control"] != "fail"})
+
+
 def enrich_board(site, board: list, flagged: dict, notes: dict | None = None, card_dates: dict | None = None,
                  today: dt.date | None = None) -> None:
     """Adds to each card: short (the index line), paras (its detail in paragraphs), latest (the newest research
-    notes about its people), flags (facts the checker flagged on them), and two dates.
+    notes about its people), flags (facts the checker flagged on them), negs and avenues (its searches that found
+    nothing, checked, and how many different ones), deciding (the record that would settle it), and two dates.
 
     worked: when research was last done. The newest dated research note about the card's people, or the card's
-    own last_worked if that is later. Never the export time, a database timestamp or the file's date.
+    own last_worked, or the date of its newest negative finding, whichever is latest. Never the export time, a
+    database timestamp or the file's date.
     updated: when the card's own entry last changed, from git (card_dates), or its `updated` field if later."""
     today = today or dt.date.today()
     notes = research_notes(site) if notes is None else notes
@@ -557,6 +637,16 @@ def enrich_board(site, board: list, flagged: dict, notes: dict | None = None, ca
             own = None
         if own and (not worked or own.isoformat() > worked):
             worked, by = own.isoformat(), str(it.get("last_worked_by") or "").strip().lower()
+        # a search that found nothing is research done on its day
+        it["negs"] = card_negatives(it, latest_ok, warn)
+        it["avenues"] = avenues(it["negs"])
+        if it["negs"] and (not worked or it["negs"][0]["date"] > worked):
+            worked, by = it["negs"][0]["date"], ""
+        deciding = it.get("deciding_record")
+        it["deciding"] = _one_line(deciding) if isinstance(deciding, str) else ""
+        if deciding is not None and not it["deciding"] and warn is not None:
+            warn.append(f"board {it.get('id')}: deciding_record dropped — it is one line of text naming the record that "
+                        f"would settle the question")
         it["worked"], it["worked_by"] = worked, by
         it["worked_txt"] = _day(worked).strftime("%-d %b %Y") if worked else ""
         changed = max([d for d in (_day(card_dates.get(str(it.get("id")))), _day(it.get("updated"))) if d], default=None)
@@ -564,6 +654,129 @@ def enrich_board(site, board: list, flagged: dict, notes: dict | None = None, ca
         it["changed_txt"] = changed.strftime("%-d %b %Y") if changed else ""
         it["changed_short"] = short_date(changed, today) if changed else ""
         it["stale"] = staleness(worked, today, it.get("status") or "open", it.get("done"))
+
+
+# ----------------------------------------------------------------------------- #
+# the edge of the tree: parents still to find on the direct line
+# ----------------------------------------------------------------------------- #
+# What a researcher can say of a gap, in the words of the method these came from. The first four say why nobody
+# is there yet; the last three say that somebody has been found and how sure that is, before they are added.
+FRONTIER = collections.OrderedDict([
+    ("unassessed", ("Not yet looked at", "nobody has judged this gap yet")),
+    ("open", ("Open", "there are leads to follow")),
+    ("stalled", ("Stalled", "no way forward for now")),
+    ("brick_wall", ("Brick wall", "a documented dead end: at least five different searches are logged on the question’s "
+                    "card, and each came up empty. Until five are logged the gap is shown as stalled")),
+    ("disputed", ("Disputed", "a parent has been proposed, and the case is contested")),
+    ("probable", ("Probable", "the records point to a parent, but no original record says so yet")),
+    ("confirmed", ("Confirmed", "an original record names the parent; adding them to the tree is all that is left")),
+])
+WALL_AVENUES = 5
+_GENERATIONS = {1: "Parents", 2: "Grandparents", 3: "Great-grandparents"}
+
+
+def generation_name(g: int) -> str:
+    return _GENERATIONS.get(g) or f"{g - 2}× great-grandparents"
+
+
+def frontier(site, slots: list, raw, board: list) -> dict:
+    """What /research/frontier/ shows: every direct ancestor with a father or mother still to find (`slots`, from
+    checks.open_slots), the nearest generation first, and for each gap what the researchers say of it.
+
+    `raw` is content/research/frontier.json as read, or None: {"items": [{"person": "I0387", "father": "probable",
+    "mother": "probable", "card": "R39", "note": "…"}]}. A gap nobody has listed is `unassessed`. The research
+    cards that are open on the person are linked without anyone listing them.
+
+    An entry that is not shaped so, names nobody on the site, or names a living person in its note is dropped,
+    and the build log says why (a pull request with one fails its check; the nightly build goes on). An entry
+    that no longer applies (the parent has been found, the person is no longer on the direct line) is only
+    reported. Nothing here is ever said about a living person: `slots` holds only people shown in full."""
+    warn = site.warnings.append
+    entries, order = {}, []
+    if raw is not None and site.names_child("research/frontier.json"):
+        warn("frontier: dropped — frontier.json names a child under 18 (the export report says where)")
+        raw = None
+    items = raw.get("items") if isinstance(raw, dict) else None
+    if raw is not None and not isinstance(items, list):
+        warn("frontier: dropped — frontier.json holds one list, called items")
+    for i, e in enumerate(items if isinstance(items, list) else [], 1):
+        pid = e.get("person").strip() if isinstance(e, dict) and isinstance(e.get("person"), str) else ""
+        if not pid:
+            warn(f"frontier entry {i}: dropped — it does not say which person (a Gramps id)")
+            continue
+        given = {k: e[k] for k in ("father", "mother") if k in e}
+        bad = [f"{k} is {v!r}" for k, v in given.items() if not isinstance(v, str) or v not in FRONTIER]
+        if pid in entries:
+            warn(f"frontier {pid}: dropped — listed twice; the first entry is the one used")
+        elif not given:
+            warn(f"frontier {pid}: dropped — it gives no status for the father or the mother")
+        elif bad:
+            warn(f"frontier {pid}: dropped — {' and '.join(bad)}; a status is one of {', '.join(FRONTIER)}")
+        elif pid not in site.people:
+            warn(f"frontier {pid}: dropped — there is no such person on the site")
+        elif e.get("note") is not None and not isinstance(e["note"], str):
+            warn(f"frontier {pid}: dropped — its note is not text")
+        elif any(n in (e.get("note") or "").lower() for n in site.living_names):
+            warn(f"frontier {pid}: dropped — its note names a living person")
+        else:
+            entries[pid] = e
+            order.append(pid)
+
+    by_id = {str(it.get("id")): it for it in board}
+    open_on = collections.defaultdict(list)           # the cards still open that list the person
+    for it in board:
+        if it.get("status") != "done":
+            for p in it.get("people") or []:
+                open_on[p["id"]].append(it)
+    rows, used = [], set()
+    for s in slots:
+        pid = s["person"]
+        e = entries.get(pid) or {}
+        used.add(pid)
+        status = {k: e.get(k, "unassessed") for k in s["missing"]}
+        for k in ("father", "mother"):
+            if k in e and k not in s["missing"]:
+                warn(f"frontier {pid}: the {k} is on record now, so the status given for that gap is no longer used")
+        named = by_id.get(str(e["card"]).strip()) if e.get("card") else None
+        if e.get("card") and not named:
+            warn(f"frontier {pid}: card {str(e['card'])!r} is not on the board, so it is not linked")
+        cards = ([named] if named else []) + [c for c in open_on.get(pid, []) if c is not named]
+        logged = named.get("avenues", 0) if named else 0
+        # a gap is not called a brick wall until five different searches are logged on its card: until then it
+        # is shown as stalled, and the page says how many there are
+        short = "brick_wall" in status.values() and logged < WALL_AVENUES
+        if short:
+            warn(f"frontier {pid}: marked a brick wall with {logged} of {WALL_AVENUES} different searches logged"
+                 + (f" on {named.get('id')}" if named else " (it names no card to log them on)") + "; shown as stalled")
+            status = {k: ("stalled" if v == "brick_wall" else v) for k, v in status.items()}
+        rows.append({"person": site.people[pid], "gen": s["gen"], "missing": s["missing"], "status": status,
+                     "labels": {k: FRONTIER[v][0] for k, v in status.items()},
+                     "same": len(set(status.values())) == 1, "cards": cards,
+                     "note": _one_line(e.get("note") or ""), "deciding": (named or {}).get("deciding") or "",
+                     # how many searches are logged: always said of a gap marked a brick wall, elsewhere when there are some
+                     "logged": logged if short or logged else None, "short_of_wall": short})
+    for pid in order:
+        if pid not in used:
+            warn(f"frontier {pid}: not used — not a direct ancestor shown in full with a parent still to find")
+    gens = []
+    for r in rows:
+        if not gens or gens[-1]["gen"] != r["gen"]:
+            gens.append({"gen": r["gen"], "name": generation_name(r["gen"]), "rows": [], "slots": 0})
+        gens[-1]["rows"].append(r)
+        gens[-1]["slots"] += len(r["missing"])
+    shown, opened = 0, 0                             # the nearest generations open; the rest fold away
+    for g in gens:
+        g["open"] = opened < 2 or shown + len(g["rows"]) <= 30
+        if g["open"]:
+            shown += len(g["rows"])
+            opened += 1
+        else:
+            shown = 10 ** 6                          # once one is folded, so is every one behind it
+    count = collections.Counter(v for r in rows for v in r["status"].values())
+    return {"rows": rows, "gens": gens, "people": len(rows), "slots": sum(len(r["missing"]) for r in rows),
+            "judged": sum(n for k, n in count.items() if k != "unassessed"),
+            "by_status": [{"key": k, "label": FRONTIER[k][0], "what": FRONTIER[k][1], "n": count.get(k, 0)} for k in FRONTIER],
+            "wall": WALL_AVENUES}
 
 
 def coverage(site, lines: list) -> list:

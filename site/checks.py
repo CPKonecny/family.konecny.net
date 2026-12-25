@@ -10,7 +10,13 @@ of a finding (one check, "shown as living", lists people who are certainly dead)
 
     python3 site/checks.py                 # the report as text
     python3 site/checks.py --csv out.csv   # the same as a worklist
+    python3 site/checks.py --frontier      # the edge of the tree: direct ancestors with a parent still to find
     python3 site/checks.py --bundle path/to/bundle.json
+
+Three of the checks are worklists, not errors (site update 25f): a parent link that rests only on an online tree
+or Find a Grave, a direct ancestor with no original record behind them, and an index or a memorial cited beside
+the record it led to. They share one rule for what a citation counts as (kind_of, below), which is the tier the
+person pages show, estimated where none is set.
 
 Nothing here changes anything. Each finding says what a proposal file would have to do (tools/PROPOSALS.md).
 """
@@ -29,7 +35,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
 
 # key -> (title, what it means, level). Levels: "fix" cannot be right as it stands; "look" is probably a
-# conflict between two records and wants a decision; "tidy" is housekeeping that makes the site read better.
+# conflict between two records and wants a decision; "work" is a worklist of where the evidence is thin, with
+# nothing in it known to be wrong; "tidy" is housekeeping that makes the site read better.
 CHECKS = collections.OrderedDict([
     ("order", ("Dates in the wrong order",
                "A death before a birth, a burial before a death, a baptism before a birth, or an event dated "
@@ -67,6 +74,23 @@ CHECKS = collections.OrderedDict([
     ("nosource", ("A direct ancestor's birth or death with no source",
                   "On the line from the starting person back, a birth or death is recorded with nothing "
                   "cited for it.", "look")),
+    ("tree-parent", ("A parent link that rests only on an online tree or Find a Grave",
+                     "Everything cited for who the child's parents are (on the family, on the child, on the child's "
+                     "birth or baptism) is an online family tree or a Find a Grave memorial. Those lead to a record; "
+                     "they are not the record. A link with nothing cited at all is not in this list.", "look")),
+    ("confirmed-no-original", ("On the direct line, or rated high, with no original record",
+                               "A person on the line back from the starting person, or one with a source rated "
+                               "high or very high, for whom no original record is cited anywhere: not for the "
+                               "person, for any of their events, or for their marriages. A source with no tier "
+                               "counts as its page shows it. This is where to look next, the nearest generation "
+                               "first; it does not say that anything is wrong.", "work")),
+    ("derivative-alongside-original", ("An index, Find a Grave or a tree cited beside the original record",
+                                       "A fact, or the sources given for a person as a whole, cites an original "
+                                       "record and also an index entry, a Find a Grave memorial or an online tree. "
+                                       "Often the second is how the record was found and adds nothing; sometimes "
+                                       "it holds what the record does not (a gravestone's dates, a parent's name). "
+                                       "Nothing is taken off automatically: this is a list to read through.",
+                                       "work")),
     ("coords", ("Places the map cannot find",
                 "The place has no coordinates, so events there are missing from the map.", "tidy")),
     ("variants", ("One town recorded many ways",
@@ -74,9 +98,10 @@ CHECKS = collections.OrderedDict([
                   "“United States”). New proposals should reuse the commonest form exactly; the records "
                   "already there can only be merged in the research database itself.", "tidy")),
 ])
-LEVEL_ORDER = {"fix": 0, "look": 1, "tidy": 2}
-LEVEL_LABEL = {"fix": "cannot be right", "look": "needs a decision", "tidy": "housekeeping"}
+LEVEL_ORDER = {"fix": 0, "look": 1, "work": 2, "tidy": 3}
+LEVEL_LABEL = {"fix": "cannot be right", "look": "needs a decision", "work": "worklist", "tidy": "housekeeping"}
 
+BIRTH_LIKE = ("Birth", "Baptism", "Christening")
 POST_DEATH_OK = {"Burial", "Cremation", "Probate", "Will", "Death", "Cause Of Death", "Research Note",
                  "Research note", "Spouse Order Research Note", "AKA", "_AMTID", "_MTTAG", "_ORIG"}
 _SUFFIX_OK = re.compile(r"^(jr|sr|junior|senior|esq|[ivx]{1,4}|\d(st|nd|rd|th))\.?$", re.I)
@@ -133,12 +158,128 @@ def town_of(name: str) -> str:
     return first
 
 
+# ----------------------------------------------------------------------------- #
+# what a citation counts as
+# ----------------------------------------------------------------------------- #
+# The tiers a citation can carry, strongest first, and the words an import or an older proposal used for them.
+TIERS = ("record", "index", "compiled", "tree", "oral", "ai-draft")
+TIER_ALIASES = {"published": "compiled", "hint": "tree", "newspaper": "record", "member-tree": "tree", "ai": "ai-draft"}
+_REC_KEYS = ("census", "passenger", "crew list", "draft registration", "naturalization", "church record", "parish",
+             "register", "acta publica", "porta fontium", "drouin", "directories", "lutheran", "certificate",
+             "herald", "tribune", "intelligencer", "gazette", "reporter", "times", "newspapers.com)", "obituary,")
+_COMPILED_KEYS = ("family histories", "genealogy", "lineage", "mayflower", "marriage records, 1560", "great migration",
+                  "torrey", "abstract", "find a grave")
+_TREE_KEYS = ("family tree", "member tree", "thrulines", "reunion", "wikitree", "geni.com")
+
+
+def estimate_tier(title: str, has_image: bool):
+    """-> the tier a source's title suggests, or None. Used only for a citation that carries no Tier of its own:
+    the person pages show it marked "est.", and the worklists below count the citation the same way."""
+    t = (title or "").lower()
+    if any(k in t for k in _TREE_KEYS):
+        return "tree"
+    if any(k in t for k in _COMPILED_KEYS):
+        return "compiled"
+    if "index" in t:
+        return "index"
+    if any(k in t for k in _REC_KEYS):
+        if "parish" in t or "acta publica" in t or "porta fontium" in t or "drouin" in t:
+            return "record"
+        return "record" if has_image else "index"
+    return None
+
+
+_GRAVE = re.compile(r"find\s*a\s*grave|findagrave|billiongraves", re.I)
+KIND_WORD = {"original": "a record", "index": "an index", "grave": "Find a Grave", "tree": "an online tree",
+             "compiled": "a compiled work", "oral": "family memory", "ai-draft": "an AI draft", "": "a source not yet rated"}
+KIND_SHORT = {"original": "record", "index": "index", "grave": "Find a Grave", "tree": "tree", "compiled": "compiled",
+              "oral": "oral", "ai-draft": "AI draft", "": "not rated"}
+LEADS = ("tree", "grave")                  # they point to a record; they are never the basis of a parent link
+DERIVATIVES = ("index", "grave", "tree")   # finding aids: what the third worklist looks for beside an original
+
+
+def kind_of(c: dict, title: str = "") -> str:
+    """What a citation counts as, for the worklists: "original", "index", "grave", "tree", "compiled", "oral",
+    "ai-draft", or "" when it has no tier and its source's title does not say.
+
+    * original: rated `record` (the record itself, read from its image), or its source marked original by the
+      researcher, whatever the title says;
+    * grave: a Find a Grave memorial or index, by the source's title and whatever its tier. A newspaper obituary
+      that was only transcribed there is not one: it keeps its own tier;
+    * otherwise the citation's tier; with no tier, the estimate from the title (estimate_tier), as on its page."""
+    tier = TIER_ALIASES.get(c.get("tier"), c.get("tier"))
+    rated = tier in TIERS
+    if (rated and tier == "record") or str(c.get("source_type") or "").strip().lower() == "original":
+        return "original"
+    if _GRAVE.search(title or "") and not re.search(r"transcri", title or "", re.I):
+        return "grave"
+    if not rated:
+        tier = estimate_tier(title, bool(c.get("media")))
+    return "original" if tier == "record" else (tier or "")
+
+
+def _conf(c: dict) -> int:
+    """A citation's confidence, 0 to 4; anything else counts as 0."""
+    try:
+        return int(c.get("confidence") or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+def _listed(words: list[str]) -> str:
+    """"a", "a and b", "a, b and c"."""
+    return words[0] if len(words) == 1 else ", ".join(words[:-1]) + " and " + words[-1]
+
+
+def ancestors(bundle: dict, root: str | None) -> dict:
+    """{person id: (generations back, pedigree number)} for the starting person (0, 1) and everyone they descend
+    from, up the family each was born into. The pedigree number is the usual one (the father of n is 2n, the
+    mother 2n + 1), so sorting by it gives the nearest generation first and, within one, the father's side first."""
+    P, F = bundle["people"], bundle["families"]
+    if not root or root not in P:
+        return {}
+    seen, queue = {root: (0, 1)}, [root]
+    while queue:
+        pid = queue.pop(0)
+        g, n = seen[pid]
+        for fid in P[pid].get("parents", [])[:1]:
+            f = F.get(fid) or {}
+            for i, k in enumerate(("father", "mother")):
+                par = f.get(k)
+                if par and par in P and par not in seen:
+                    seen[par] = (g + 1, 2 * n + i)
+                    queue.append(par)
+    return seen
+
+
+def open_slots(bundle: dict, root: str | None) -> list[dict]:
+    """The edge of the tree: every direct ancestor shown in full whose father or mother is not on record, the
+    nearest generation first. -> [{"person": id, "gen": generations back, "missing": ["father", "mother"]}].
+    A living ancestor is never listed: the site says nothing about the living beyond a name."""
+    P, F = bundle["people"], bundle["families"]
+    rows = []
+    for pid, (g, n) in ancestors(bundle, root).items():
+        p = P[pid]
+        if p.get("status") != "full":
+            continue
+        f = F.get((p.get("parents") or [""])[0] or "") or {}
+        missing = [k for k in ("father", "mother") if not (f.get(k) and f[k] in P)]
+        if missing:
+            rows.append({"person": pid, "gen": g, "missing": missing, "n": n})
+    rows.sort(key=lambda r: (r["gen"], r["n"]))
+    for r in rows:
+        del r["n"]
+    return rows
+
+
 class Checker:
     def __init__(self, bundle: dict, root: str | None = None, today_year: int | None = None):
         self.B = bundle
         self.P, self.F, self.E = bundle["people"], bundle["families"], bundle["events"]
         self.PL, self.C = bundle["places"], bundle["citations"]
+        self.S = bundle.get("sources") or {}
         self.root = root
+        self.line = ancestors(bundle, root)          # the direct line: id -> (generations back, pedigree number)
         try:
             self.year = today_year or int(str(bundle.get("meta", {}).get("today", ""))[:4])
         except ValueError:
@@ -174,9 +315,22 @@ class Checker:
             if e and ref.get("role") in (None, "Primary"):
                 yield e
 
-    def add(self, key: str, text: str, people=(), family=None, place=None, hint: str = "", events=()):
+    def add(self, key: str, text: str, people=(), family=None, place=None, hint: str = "", events=(), cited=(), rank=0):
+        """cited: [(citation id, what it counts as)], for the worklists; rank orders a worklist (lowest first)."""
         self.out.append({"check": key, "level": CHECKS[key][2], "text": text, "people": list(people),
-                         "family": family, "place": place, "hint": hint, "events": list(events)})
+                         "family": family, "place": place, "hint": hint, "events": list(events),
+                         "citations": [c for c, _k in cited], "kinds": [k for _c, k in cited], "rank": rank})
+
+    def cited(self, ids) -> list[tuple[str, str]]:
+        """[(citation id, what it counts as)] for the ids the bundle holds, each once, in the order given."""
+        out, seen = [], set()
+        for cid in ids:
+            c = self.C.get(cid)
+            if c is None or cid in seen:
+                continue
+            seen.add(cid)
+            out.append((cid, kind_of(c, (self.S.get(c.get("source") or "") or {}).get("title") or "")))
+        return out
 
     def doubles(self, p: dict, kind: str, evs: list):
         """Several events of one kind on one person: entered twice, once less exactly, or two records that disagree."""
@@ -348,19 +502,7 @@ class Checker:
                               "deceased in export/overrides.json settles it (Chris or Claude)")
 
     def direct_line(self):
-        if not self.root or self.root not in self.P:
-            return
-        seen, queue = {self.root}, [self.root]
-        while queue:
-            p = self.P[queue.pop(0)]
-            for fid in p.get("parents", [])[:1]:
-                f = self.F.get(fid) or {}
-                for k in ("father", "mother"):
-                    par = f.get(k)
-                    if par and par in self.P and par not in seen:
-                        seen.add(par)
-                        queue.append(par)
-        for pid in sorted(seen):
+        for pid in sorted(self.line):
             p = self.P[pid]
             if not self.full(p):
                 continue
@@ -374,6 +516,120 @@ class Checker:
                 self.add("nosource", f"{self.name(p)}: {' and '.join(missing)}.", [pid],
                          hint="add_citation with event_gramps_id. If the Ancestry tree is all there is, cite it at tier "
                               "tree, confidence 1, so the page says so", events=evs)
+
+    # -- the worklists: where the evidence is thin ---------------------------- #
+    def parent_links(self):
+        """tree-parent: a child's link to a father or mother for which only leads are cited (an online tree, a
+        Find a Grave memorial). What is cited for the link: the family's own sources, the child's, and those of
+        the child's birth or baptism. One finding for each child in each family; a link with nothing cited is
+        uncited, not lead-only, and is not listed."""
+        for f in self.F.values():
+            pars = [q for q in (self.P.get(f.get(k) or "") for k in ("father", "mother")) if self.full(q)]
+            if not pars:
+                continue
+            for ch in f.get("children", []):
+                kid = self.P.get(ch["ref"])
+                if not self.full(kid):
+                    continue
+                ids = list(f.get("citations") or []) + list(kid.get("citations") or [])
+                for e in self.own_events(kid):
+                    if e["type"] in BIRTH_LIKE:
+                        ids += e.get("citations") or []
+                cited = self.cited(ids)
+                if not cited or any(k not in LEADS for _c, k in cited):
+                    continue
+                word = {"M": "son", "F": "daughter"}.get(kid.get("gender"), "child")
+                kinds = list(dict.fromkeys(k for _c, k in cited))
+                self.add("tree-parent", f"{self.name(kid)}: {word} of {_listed([self.name(q) for q in pars])}. The link "
+                         f"cites only {_listed([KIND_WORD[k] for k in kinds])}.", [kid["id"]] + [q["id"] for q in pars],
+                         family=f["id"], cited=cited,
+                         hint="add_citation with family, citing a record that names the parents (a baptism, a birth or death "
+                              "certificate, a census that gives the relationship). Until one is found the link is a lead: "
+                              "name the record that would settle it on a research card (deciding_record)")
+
+    def no_original(self):
+        """confirmed-no-original: someone the tree leans on (a direct ancestor of the starting person, or anyone
+        with a source rated high or very high) for whom no original record is cited: not for the person, for an
+        event of theirs, for a family they head or for its events."""
+        order = ("index", "grave", "tree", "compiled", "oral", "ai-draft", "")
+        for p in self.P.values():
+            if not self.full(p):
+                continue
+            ids = list(p.get("citations") or [])
+            for e in self.own_events(p):
+                ids += e.get("citations") or []
+            for fid in p.get("families", []):
+                f = self.F.get(fid) or {}
+                ids += f.get("citations") or []
+                for ref in f.get("events") or []:
+                    ids += (self.E.get(ref["ref"]) or {}).get("citations") or []
+            cited = self.cited(ids)
+            if any(k == "original" for _c, k in cited):
+                continue
+            g = self.line[p["id"]][0] if p["id"] in self.line else None
+            best = max([_conf(self.C[c]) for c, _k in cited], default=0)
+            if g is None and best < 3:
+                continue
+            if cited:
+                n = collections.Counter(k for _c, k in cited)
+                what = (f"{len(cited)} source{'s' if len(cited) != 1 else ''}, none an original record ("
+                        + ", ".join(f"{n[k]} {KIND_SHORT[k]}" for k in order if n[k]) + ")")
+            else:
+                what = "nothing is cited"
+            if g is not None:
+                where = f"Direct line, {g} generation{'s' if g != 1 else ''} back."
+            else:
+                where = f"Not on the direct line; a source is rated {'very high' if best >= 4 else 'high'}."
+            self.add("confirmed-no-original", f"{self.name(p)}: {what}. {where}", [p["id"]], cited=cited,
+                     rank=g if g is not None else 1000,
+                     hint="add_citation (with event_gramps_id for a fact) citing the record itself, read from its image; or "
+                          "rate, where a citation already there is that record and only lacks its tier and its image. "
+                          "Where the original is out of reach, say where it is on a research card")
+
+    def beside_original(self):
+        """derivative-alongside-original: one fact, or the sources given for a person as a whole, cites an
+        original record and also a finding aid (an index entry, a Find a Grave memorial, an online tree). A
+        compiled work beside a record is left alone: a book is cited for what it argues."""
+        hint = ("nothing has to be filed. Where the second source says something the record does not, both stay. Where "
+                "it says nothing more, the citation can come off that fact in the research database itself (Chris): the "
+                "applier has no action that removes a citation")
+
+        def mixed(ids):
+            cited = self.cited(ids)
+            first = [(c, k) for c, k in cited if k == "original"]
+            second = [(c, k) for c, k in cited if k in DERIVATIVES]
+            if not first or not second:
+                return None, ""
+            return first + second, _listed(list(dict.fromkeys(KIND_WORD[k] for _c, k in second)))
+
+        owner = {}                                  # event id -> (the people shown in full it is about, family id)
+        for p in self.P.values():
+            if self.full(p):
+                for e in self.own_events(p):
+                    owner.setdefault(e["id"], ([], None))[0].append(p)
+        for f in self.F.values():
+            who = [q for q in (self.P.get(f.get(k) or "") for k in ("father", "mother")) if self.full(q)]
+            for ref in f.get("events") or []:
+                if who and ref["ref"] in self.E:
+                    owner.setdefault(ref["ref"], (who, f["id"]))
+        for eid, (who, fid) in owner.items():
+            e = self.E[eid]
+            cited, also = mixed(e.get("citations") or [])
+            if not cited:
+                continue
+            what = e["type"].lower()
+            if fid and len(who) > 1:
+                what += f" to {self.name(who[1])}"
+            when = (e.get("date") or {}).get("text")
+            self.add("derivative-alongside-original", f"{self.name(who[0])}: {what}{', ' + when if when else ''}, cites a "
+                     f"record and also {also}.", [q["id"] for q in who], family=fid, events=[eid], cited=cited, hint=hint)
+        for p in self.P.values():
+            if not self.full(p):
+                continue
+            cited, also = mixed(p.get("citations") or [])
+            if cited:
+                self.add("derivative-alongside-original", f"{self.name(p)}: the sources given for the person as a whole "
+                         f"include a record and also {also}.", [p["id"]], cited=cited, hint=hint)
 
     def places(self):
         used = collections.Counter(e.get("place") for e in self.E.values() if e.get("place"))
@@ -404,9 +660,12 @@ class Checker:
         self.families()
         self.presumed_dead()
         self.direct_line()
+        self.parent_links()
+        self.no_original()
+        self.beside_original()
         self.places()
         order = list(CHECKS)
-        self.out.sort(key=lambda r: (LEVEL_ORDER[r["level"]], order.index(r["check"]), fold(r["text"])))
+        self.out.sort(key=lambda r: (LEVEL_ORDER[r["level"]], order.index(r["check"]), r["rank"], fold(r["text"])))
         return self.out
 
 
@@ -420,6 +679,8 @@ def main(argv=None) -> int:
     ap.add_argument("--config", default=os.path.join(HERE, "config.json"))
     ap.add_argument("--csv", help="write the findings to this file as a worklist")
     ap.add_argument("--level", choices=list(LEVEL_ORDER), help="only this level and worse")
+    ap.add_argument("--frontier", action="store_true",
+                    help="list the direct ancestors with a father or mother still to find, nearest generation first")
     args = ap.parse_args(argv)
     with open(args.bundle, encoding="utf-8") as f:
         bundle = json.load(f)
@@ -427,16 +688,31 @@ def main(argv=None) -> int:
     if os.path.exists(args.config):
         with open(args.config, encoding="utf-8") as f:
             root = json.load(f).get("root_person")
+    if args.frontier:
+        slots = open_slots(bundle, root)
+        per = collections.Counter()
+        for r in slots:
+            per[r["gen"]] += len(r["missing"])
+            print(f"gen {r['gen']:>2}  {r['person']}  {bundle['people'][r['person']]['name']['display']}: "
+                  f"{' and '.join(r['missing'])} not on record")
+        print(f"\nfrontier: {sum(per.values())} parents still to find on {len(slots)} direct ancestors"
+              + (" (" + ", ".join(f"generation {g}: {n}" for g, n in sorted(per.items())) + ")" if per else "")
+              + ("" if root else "; no root_person in the config, so nobody is on the direct line"))
+        return 0
     rows = run_checks(bundle, root=root)
     if args.level:
         rows = [r for r in rows if LEVEL_ORDER[r["level"]] <= LEVEL_ORDER[args.level]]
     if args.csv:
         with open(args.csv, "w", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
-            w.writerow(["level", "check", "finding", "people", "family", "place", "events", "what a proposal would do"])
+            # the last two columns were added with the worklists; the first eight are as they always were
+            w.writerow(["level", "check", "finding", "people", "family", "place", "events", "what a proposal would do",
+                        "citations", "key"])
             for r in rows:
                 w.writerow([r["level"], CHECKS[r["check"]][0], r["text"], " ".join(r["people"]), r["family"] or "",
-                            r["place"] or "", " ".join(r["events"]), r["hint"]])
+                            r["place"] or "", " ".join(r["events"]), r["hint"],
+                            " ".join(f"{c}:{KIND_SHORT[k].replace(' ', '-')}" for c, k in zip(r["citations"], r["kinds"])),
+                            r["check"]])
         print(f"checks: {len(rows)} findings written to {args.csv}")
         return 0
     count = collections.Counter(r["check"] for r in rows)
@@ -446,7 +722,7 @@ def main(argv=None) -> int:
         print(f"\n{title} — {count[key]} ({LEVEL_LABEL[level]})\n  {what}")
         for r in rows:
             if r["check"] == key:
-                ids = " ".join(x for x in (*r["people"], r["family"], r["place"], *r["events"]) if x)
+                ids = " ".join(x for x in (*r["people"], r["family"], r["place"], *r["events"], *r["citations"]) if x)
                 print(f"  - {r['text']}  [{ids}]")
     print(f"\nchecks: {len(rows)} findings; " + ", ".join(
         f"{sum(1 for r in rows if r['level'] == lv)} {LEVEL_LABEL[lv]}" for lv in LEVEL_ORDER))

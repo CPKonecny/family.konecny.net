@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% from "_macros.html" import plink %}
+{% block description %}Where each line of ancestors stops: the direct ancestors whose father or mother is not on record yet, the nearest generations first.{% endblock %}
+{% macro gap(r) -%}
+{% if r.same %}<span class="frwho">{{ 'Father and mother' if r.missing|length == 2 else r.missing[0]|capitalize }}</span> <span class="frst s-{{ r.status[r.missing[0]] }}">{{ r.labels[r.missing[0]] }}</span>{% else %}{% for k in r.missing %}<span class="frwho">{{ k|capitalize }}</span> <span class="frst s-{{ r.status[k] }}">{{ r.labels[k] }}</span>{% if not loop.last %} {% endif %}{% endfor %}{% endif %}
+{%- endmacro %}
+{% block body %}
+<article class="prose research frontier">
+  <header class="phead"><p class="eyebrow"><a href="/research/">Research</a> · the edge of the tree</p><h1>Parents still to find</h1>
+  <p class="span muted">Every line of ancestors stops somewhere. These are the {{ fr.people }} direct ancestors{% if root_name %} of {{ root_name }}, the person this site starts from,{% endif %} whose father or mother is not on record yet: {{ fr.slots }} parents to find. The nearest generations come first, because everything behind a near gap is hidden by it; the nearest here is {{ fr.gens[0].gen }} generation{{ '' if fr.gens[0].gen == 1 else 's' }} back. Updated {{ updated }}.</p></header>
+
+  <div class="kpis">
+    <a href="#g{{ fr.gens[0].gen }}"><b>{{ fr.slots }}</b><span>parents to find, on {{ fr.people }} ancestors</span></a>
+    <a href="#labels"><b>{{ fr.judged }}</b><span>of them judged by a researcher so far</span></a>
+  </div>
+
+  <details class="chk frkey" id="labels">
+    <summary><span class="chkt">What the labels mean</span></summary>
+    <dl class="frlabels">
+      {% for s in fr.by_status %}<div><dt><span class="frst s-{{ s.key }}">{{ s.label }}</span>{% if s.n %} <small>{{ s.n }}</small>{% endif %}</dt><dd>{{ s.what[:1]|upper }}{{ s.what[1:] }}.</dd></div>{% endfor %}
+    </dl>
+    <p class="muted small">A label is a researcher’s judgment of one gap, kept by hand beside the research cards. Where a card is open on the person it is linked, and the card says what has been searched.</p>
+  </details>
+
+  {% for g in fr.gens %}
+  <details class="chk frgen" id="g{{ g.gen }}"{% if g.open %} open{% endif %}>
+    <summary><span class="chkn">{{ g.slots }}</span> <span class="chkt">{{ g.name }}</span> <span class="chkl">{{ g.gen }} generation{{ '' if g.gen == 1 else 's' }} back</span></summary>
+    <ul class="frlist">
+      {% for r in g.rows %}
+      <li>{{ plink(r.person) }}
+        <span class="frline">{{ gap(r) }}{% if r.cards %} <span class="frcards">Research card{{ '' if r.cards|length == 1 else 's' }} {% for c in r.cards %}<a href="/research/{{ c.id }}/" title="{{ c.title }}">{{ c.id }}</a>{% if not loop.last %} {% endif %}{% endfor %}</span>{% endif %}</span>
+        {% if r.note %}<span class="frnote">{{ r.note|typo }}</span>{% endif %}
+        {% if r.deciding %}<span class="frnote"><b>Would settle it:</b> {{ r.deciding|typo }}</span>{% endif %}
+        {% if r.short_of_wall %}<span class="frnote">Marked a brick wall by the researcher. It is called one here when five different searches are logged as coming up empty: {{ r.logged }} so far.</span>
+        {% elif r.logged is not none %}<span class="frnote">{{ r.logged }} different search{{ '' if r.logged == 1 else 'es' }} logged as coming up empty.</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </details>
+  {% endfor %}
+
+  <section class="bsec">
+    <p class="muted">A gap here is a parent this site has no record of. It is not a list of mistakes, and a line that ends is not a failure: parish registers begin somewhere. If you know who one of these parents was, or have a paper that names them, <a href="/research/#help">that is the most useful thing a relative can send</a>.</p>
+  </section>
+</article>
+{% endblock %}

@@ -2,7 +2,7 @@
 
 Read `README.md`, “Who changes what”, before changing anything. In short:
 
-- **`content/`** (family stories, the research board, the readings of records in the archive, the timeline's cards) is research content. Research agents change it by pull request to `main`: one pull request at a time, never stacked, and nothing outside `content/`. The rules for each are in `content/stories/README.md`, `content/research/README.md`, `content/artifacts/README.md` and `content/timeline/README.md`.
+- **`content/`** (family stories, the research board and the notes on the tree's open ends, the readings of records in the archive, the timeline's cards) is research content. Research agents change it by pull request to `main`: one pull request at a time, never stacked, and nothing outside `content/`. The rules for each are in `content/stories/README.md`, `content/research/README.md`, `content/artifacts/README.md` and `content/timeline/README.md`.
 - **`site/`, `export/`, `tools/`, `.github/`, `site/config.json`** are code. Code is changed by Claude at Chris’s direction, not by research agents. If content needs a code change, say so in the pull request and stop; it gets made first.
 - **`data/`, `media/`** are written by the nightly export on the server. Never edit them by hand.
 - **The research database (Gramps)** is changed only by proposal files, one JSON file per change; the format and the rules are in `tools/PROPOSALS.md`. If a change cannot be expressed as a proposal, say so and stop: do not ask Chris to make it by hand, and do not ask for a sign-in.

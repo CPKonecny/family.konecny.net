@@ -14,6 +14,9 @@
 
   <section class="rsum">
     {% for para in (it.summary or '')|paras(430) %}<p>{{ para|typo }}</p>{% endfor %}
+    {% if it.deciding and it.status != 'done' %}
+    <p class="rdecide"><b>The record that would settle it</b> {{ it.deciding|typo }}</p>
+    {% endif %}
   </section>
 
   <aside class="rside">
@@ -41,6 +44,17 @@
   </section>
   {% endif %}
 
+  {% if it.negs %}
+  <section class="rneg" id="searched">
+    <h2>Searched, and not found</h2>
+    <p class="muted small">Searches that were run and came up empty, kept here so that nobody runs them again. An empty search only means something where the index covers the place and the years; a control search, for a name the index is known to hold, is how that is shown.</p>
+    <ul class="rneglist">
+      {% for n in it.negs %}<li class="k-{{ n.control }}"><span class="rdate">{{ n.date_txt }}</span> <b>{{ n.source|typo }}</b>{% if n.years %} <span class="rnyears">{{ n.years }}</span>{% endif %}{% if n.query %} <span class="rnq">Searched for: {{ n.query|typo }}</span>{% endif %} <span class="rnctl">{{ n.control_label }}</span></li>{% endfor %}
+    </ul>
+    {% if it.negs|selectattr('control', 'equalto', 'fail')|list %}<p class="muted small">Where the control search failed, the empty result says nothing: the index may not cover those years or that place.</p>{% endif %}
+  </section>
+
+  {% endif %}
   {% if it.latest %}
   <section class="rnotes">
     <h2>Newest notes in the research database</h2>

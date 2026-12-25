@@ -21,6 +21,9 @@
     <a href="#help"><b>{{ health.asks }}</b><span>where the family can help</span></a>
     <a href="/research/health/#flagged"><b>{{ health.flagged }}</b><span>facts the checker flagged</span></a>
     <a href="/research/health/"><b>{{ health.fix + health.look }}</b><span>findings that cannot be right or need a decision</span></a>
+    {% if health.frontier %}
+    <a class="wide" href="/research/frontier/"><b>{{ health.frontier.slots }}</b><span>parents still to find on the direct line</span></a>
+    {% endif %}
   </div>
 
   {% if asks %}

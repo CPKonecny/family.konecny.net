@@ -1,4 +1,4 @@
-# The research board (`board.json`)
+# The research board (`board.json`) and the edge of the tree (`frontier.json`)
 
 What `/research/` shows. One entry per question or piece of work. Karel updates it by pull request as part of the daily routine; Chris edits it directly when he likes. Claude owns the page code.
 
@@ -20,6 +20,8 @@ Fields:
 | `last_worked` | no | ISO date research was last done on this question, for work that left no dated note in the database: an archive visit, a letter sent, a search that found nothing. The page shows whichever is later, this or the newest research note (see “Last worked on” below) |
 | `last_worked_by` | no | who did that work (`karel`, `woodside` …); shown beside the date when `last_worked` is the one used. A researcher’s name, or a first name: a living relative’s full name here gets the card left out, as in any other field |
 | `updated` | no | ISO date the card’s wording last changed. Normally left out: the page reads it from this file’s history, card by card. Set it only to show a later date than that |
+| `deciding_record` | no | one line: the single record that would settle the question, and where it should be. For a contested card. Shown on the card’s page under the summary (not on a settled card), and beside the gap on `/research/frontier/` when `frontier.json` names this card |
+| `negatives` | no | searches that were run and found nothing, so that nobody runs them again: a list, one entry per search (see “Searched, and not found” below) |
 
 Rules:
 
@@ -43,4 +45,62 @@ Every card shows two dates, and neither is typed in by hand unless you want it t
 - **Card updated** is when the card's own entry in this file last changed: the date of the last commit that altered that entry, or `updated` if that is later. Editing R35 does not move R02's date, and reformatting the file moves none.
 - Neither date is moved by the nightly export, by a rebuild, or by an edit elsewhere in the database. A person's record being edited is not research; a dated research note is.
 - From the first date the index labels each open card: `Worked 3d ago` up to a week, `Quiet 19d` up to thirty days, `Stale: 51d` after that, and `Not yet worked` when there is no date at all. “Stalest first” on `/research/` sorts by it. Settled cards show `Settled 14 Aug` instead.
-- A card with nothing in `people` can only get a date from `last_worked`, so it reads `Not yet worked` until it has one or the other. When a new teammate starts leaving notes under a new name, add the name to `researchers` (ask Claude; the list is in the code's lane), or the notes will not count.
+- A card with nothing in `people` can only get a date from `last_worked` or from a negative finding, so it reads `Not yet worked` until it has one. When a new teammate starts leaving notes under a new name, add the name to `researchers` (ask Claude; the list is in the code's lane), or the notes will not count.
+- The date of a card's newest negative finding counts as work too: a search that found nothing is research done that day. No `last_worked` is needed for it.
+
+## Searched, and not found (`negatives`)
+
+```json
+"negatives": [
+  {"date": "2026-11-09", "source": "Vermont, Vital Records, 1720–1908 (FamilySearch index)",
+   "years": "1780–1795", "query": "Samuel Wood; Brattleboro, Marlboro", "control_ok": true}
+]
+```
+
+| field | needed | meaning |
+|---|---|---|
+| `date` | yes | the day the search was run, `YYYY-MM-DD`; not later than tomorrow |
+| `source` | yes | what was searched: the index, register, site or archive, named so that someone else would know it again |
+| `years` | no | the years the search covered |
+| `query` | no | the names, spellings and places searched for |
+| `control_ok` | no | `true` only when a control search succeeded: a name or place the index is known to hold, in those years, was found. `false` when the control found nothing either (the index does not cover them, so the empty result says nothing). `null`, or left out, when no control was recorded |
+
+- A negative is a search that ran and came up empty. A search that was blocked, broken, signed out or behind a paywall is not one: leave it out, and say what stopped it in `detail`.
+- The page lists them newest first under “Searched, and not found”, each with what its control search showed.
+- Each different `source` whose control did not fail counts as one search tried on the question. `/research/frontier/` says that count beside a gap that names the card, and a gap is not called a brick wall on fewer than five.
+- The words are read for living people's names and children's names like the rest of the card.
+- An entry with no date, no source, a date that is not `YYYY-MM-DD` or has not come yet, or a `control_ok` that is not `true`, `false` or `null`, is dropped and the build log says why. So is a `deciding_record` that is not one line of text. A pull request with one fails its check; the nightly build goes on without it.
+
+## The edge of the tree (`frontier.json`)
+
+`/research/frontier/` (“Parents still to find”) lists every direct ancestor of the starting person whose father or mother is not on record, the nearest generation first. The list itself comes from the research database every night and needs nothing from this folder. `frontier.json` holds only what a researcher has judged about a gap:
+
+```json
+{"items": [
+  {"person": "I0387", "father": "probable", "mother": "probable", "card": "R39",
+   "note": "The 1759 baptism names both parents; they are not in the tree yet."}
+]}
+```
+
+| field | needed | meaning |
+|---|---|---|
+| `person` | yes | the Gramps ID of the ancestor whose parent is missing (the child, not the parent) |
+| `father`, `mother` | one of them | the state of that gap: one of the seven words below |
+| `card` | no | the research card where the work on this gap is written up. Its `deciding_record` and its count of searches are shown beside the gap |
+| `note` | no | one line for the family, in plain words |
+
+| word | on the page | when |
+|---|---|---|
+| `unassessed` | Not yet looked at | nobody has judged the gap. This is what every gap shows until it is listed here, so it never needs writing |
+| `open` | Open | there are leads to follow |
+| `stalled` | Stalled | no way forward for now |
+| `brick_wall` | Brick wall | a documented dead end. Not before five different searches are logged as `negatives` on the gap's `card`: until then the page shows the gap as Stalled and says how many are logged |
+| `disputed` | Disputed | a parent has been proposed, and the case is contested |
+| `probable` | Probable | the records point to a parent, but no original record says so yet |
+| `confirmed` | Confirmed | an original record names the parent; adding them to the tree is all that is left |
+
+- One entry per person. The research cards that are open on the person are linked on the page without being listed here; `card` puts one of them first.
+- When the parent is added to the research database the gap leaves the page that night, and the entry is no longer used (the build log says so): take it out at the next edit.
+- An entry is dropped, and a pull request with it fails its check, when it names no person or one who is not on the site, gives a word that is not one of the seven, lists a person twice, or has a `note` that names a living person. The nightly build goes on without the entry.
+- Only people shown in full are ever listed on the page. An entry for a living ancestor is ignored: the site says nothing about the living beyond a name.
+- The same rules as the board for names: no living person's full name, and no child under 18 at all. A child's name anywhere in the file takes all the hand-kept states off the page until it is removed.
