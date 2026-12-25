@@ -1131,6 +1131,15 @@ def test_chris_own_line_waits_for_him(w, b):
     out = b.run("--approve", "all")
     for name in ("a-new-parents", "b-correction", "c-set-on-line", "d-event", "g-parents-for-dad"):
         eq(b.where(name), "applied", out)
+    # 0.5.0: taking an ancestor of his out of a family is said to be what it is
+    mine = b.file("move_child", name="h-move-on-line", child={"ancestry_id": gm_anc}, to={"gramps_id": ofid}, **{"from": w.gid("families", gp_fam)})
+    away_f, _ = w.person("Far", "Away", "M", born=1850, died=1920)
+    away, away_anc = w.person("Further", "Away", "M", born=1880, died=1950)
+    other = b.file("move_child", name="i-move-off-line", child={"ancestry_id": away_anc}, to={"gramps_id": ofid},
+                   **{"from": w.gid("families", w.family(away_f, None, [away]))})
+    out = b.run()
+    has(out, "h-move-on-line.json: takes "); has(out, "Grand Mother, on your direct line, out of a family: your own ancestry changes")
+    has(out, "i-move-off-line.json: takes a child out of a family")
 
 
 def test_caveats_go_on_the_citation_and_a_family_can_be_cited(w, b):
@@ -1370,6 +1379,262 @@ def test_update_family_adoption_and_second_parents(w, b):
     dup = b.file("update_family", family={"gramps_id": w.gid("families", lone)}, set={"mother": {"ancestry_id": am_anc}})
     b.run()
     eq(b.where(dup), "rejected"); has(b.reason(dup), "use merge_family")
+
+
+def test_move_child(w, b):
+    """0.5.0: someone filed under the wrong parents is taken out and put where they belong. It always waits for
+    Chris, says in plain words what it takes away, and an undo puts every link back."""
+    gf, _ = w.person("Bartolomej", "Lukas", "M", born=1898)
+    gm, _ = w.person("Bozena", "Tauber", "F", born=1897, died=1975)
+    marie, _ = w.person("Marie", "Lukasova", "F", born=1922, died=1964)
+    anna, _ = w.person("Anna", "Lukasova", "F", born=1931, died=1996)
+    jar, _ = w.person("Jaruska", "Karlickova", "F", born=None)      # the granddaughter, filed as a daughter
+    hugo, _ = w.person("Hugo", "Jonak", "M", born=None)
+    milan, _ = w.person("Milan", "Jonak", "M", born=None)
+    wrong = w.family(gf, gm, [marie, jar, anna])
+    own = w.family(hugo, jar, [milan])
+    everyone, fams = [gf, gm, marie, anna, jar, hugo, milan], [wrong, own]
+    was, own_was = snapshot(w, everyone, fams), snapshot(w, [hugo, milan], [own])
+    wid = w.gid("families", wrong)
+    name = b.file("move_child", child={"gramps_id": w.gid("people", jar)}, to={"mother": {"gramps_id": w.gid("people", marie)}},
+                  citation=cit(tier="compiled", confidence=3, source_title="A chart drawn by the family", page="the chart"),
+                  **{"from": {"gramps_id": wid}})
+    out = b.run()
+    eq(b.where(name), "held", out); has(out, "takes a child out of a family")
+    eq(snapshot(w, everyone, fams), was, "nothing changes before Chris approves")
+    listing = b.run("--held")
+    has(listing, "MOVE CHILD"); has(listing, "Jaruska Karlickova (no dates)")
+    has(listing, f"out of  {wid} ("); has(listing, "where they are a child by birth")
+    has(listing, "staying there: "); has(listing, "Marie Lukasova (1922–1964)"); has(listing, "Anna Lukasova (1931–1996)")
+    has(listing, "into    a new family (father: not named; mother: "); has(listing, "as a child by birth")
+    has(listing, "A chart drawn by the family"); has(listing, "rated 3 (high)")
+    out = b.run("--approve", "all")
+    has(out, "APPLIED"); eq(b.where(name), "applied", out)
+    eq([c["ref"] for c in w.get("families", wrong)["child_ref_list"]], [marie, anna], "the others stay, in their order")
+    made = w.families_of(marie)
+    eq(len(made), 1, "one new family, with Marie as the mother")
+    made = made[0]
+    eq((made["father_handle"] or None, made["mother_handle"]), (None, marie))
+    eq([(c["ref"], c["frel"], c["mrel"]) for c in made["child_ref_list"]], [(jar, "Birth", "Birth")])
+    eq(len(made["citation_list"]), 1, "the citation is on the family she was put into")
+    c = w.get("citations", made["citation_list"][0])
+    eq((c["confidence"], w.get("sources", c["source_handle"])["title"]), (3, "A chart drawn by the family"))
+    per = w.get("people", jar)
+    eq(per["parent_family_list"], [made["handle"]]); eq(per["family_list"], [own])
+    eq(w.get("people", marie)["family_list"], [made["handle"]])
+    said = [w.get("notes", h)["text"]["string"] for h in per["note_list"]]
+    eq(len(said), 1, "what the tree said before stays on the record")
+    has(said[0], f"a family link on this record was corrected ({name}.json)")
+    has(said[0], f"was recorded as a child of Bartolomej Lukas and Bozena Tauber (family {wid}).")
+    note_h = per["note_list"][0]
+    eq(snapshot(w, [hugo, milan], [own]), own_was, "her own family is not touched")
+    assert (ap.UNDO / f"{name}.undo.json").exists()
+    # filed a second time it changes nothing, so it does not wait and nothing is written
+    again = b.file("move_child", child={"gramps_id": w.gid("people", jar)}, to={"mother": {"gramps_id": w.gid("people", marie)}},
+                   **{"from": {"gramps_id": wid}})
+    after = snapshot(w, everyone, fams + [made["handle"]])
+    out = b.run()
+    eq(b.where(again), "applied", out); lacks(out, "HOLD"); has(out, "already so")
+    eq(snapshot(w, everyone, fams + [made["handle"]]), after)
+    # undo: every link is back, and the family that was made is gone
+    has(b.run("--undo", name), ": undone")
+    eq(b.where(name), "rejected")
+    strip_tags = lambda s: re.sub(r'"tag_list": \[[^\]]*\]', '"tag_list": []', s)
+    eq(strip_tags(snapshot(w, everyone, fams)), strip_tags(was), "everything is as it was")
+    eq(w.get("families", made["handle"]), None, "the family that was made is gone")
+    eq(w.get("people", jar)["parent_family_list"], [wrong]); eq(w.get("people", marie)["family_list"], [])
+    eq(w.get("notes", note_h), None, "and so is the note")
+
+
+def test_move_child_into_a_family_that_is_there(w, b):
+    fa, fa_anc = w.person("Otto", "Right", "M", born=1850)
+    mo, mo_anc = w.person("Ida", "Right", "F", born=1852)
+    k1, _ = w.person("Emil", "Right", "M", born=1875)
+    other_f, _ = w.person("Karl", "Wrong", "M", born=1848)
+    other_m, _ = w.person("Lena", "Wrong", "F", born=1849)
+    stay, _ = w.person("Paul", "Wrong", "M", born=1872)
+    kid, kid_anc = w.person("Rosa", "Right", "F", born=1878)
+    wrong, right = w.family(other_f, other_m, [kid, stay]), w.family(fa, mo, [k1])
+    wid, rid = w.gid("families", wrong), w.gid("families", right)
+    # the destination named by its parents (they have one family) and by its Gramps ID: the same thing
+    by_parents = b.file("move_child", child={"ancestry_id": kid_anc}, to={"father": {"ancestry_id": fa_anc}, "mother": {"ancestry_id": mo_anc}},
+                        **{"from": wid})
+    out = b.run(); eq(b.where(by_parents), "held", out)
+    listing = b.run("--held")
+    has(listing, f"into    {rid} ("); has(listing, "already there: "); has(listing, "Emil Right (1875–)")
+    has(listing, "staying there: "); has(listing, "Paul Wrong (1872–)")
+    has(b.run("--approve", "all"), "APPLIED")
+    eq([c["ref"] for c in w.get("families", wrong)["child_ref_list"]], [stay])
+    eq([c["ref"] for c in w.get("families", right)["child_ref_list"]], [k1, kid], "added after the children already there")
+    eq(w.get("people", kid)["parent_family_list"], [right]); eq(len(w.get("families", right)["citation_list"]), 1)
+    eq(len(w.families_of(fa)), 1, "no second family was made for the couple")
+    # someone linked to both families by mistake: the move takes the wrong link away and keeps the right one as it is
+    twice, twice_anc = w.person("Max", "Right", "M", born=1880)
+    for fam in (wrong, right):
+        f = w.get("families", fam)
+        f["child_ref_list"].append({"_class": "ChildRef", "ref": twice, "frel": "Birth", "mrel": "Birth", "private": False})
+        w.send("PUT", f"families/{fam}", json=f)
+    eq(sorted(w.get("people", twice)["parent_family_list"]), sorted([wrong, right]))
+    both = b.file("move_child", child={"ancestry_id": twice_anc}, to=rid, **{"from": wid})
+    b.run(); has(b.run("--held"), "where they are a child already: nothing is added")
+    out = b.run("--approve", "all")
+    eq(b.where(both), "applied", out)
+    eq(w.get("people", twice)["parent_family_list"], [right])
+    eq([c["ref"] for c in w.get("families", right)["child_ref_list"]].count(twice), 1, "not linked a second time")
+    # an adopted child goes into the adoptive family as adopted
+    adopted, ad_anc = w.person("Vera", "Taken", "F", born=1882)
+    f = w.get("families", wrong)
+    f["child_ref_list"].append({"_class": "ChildRef", "ref": adopted, "frel": "Birth", "mrel": "Birth", "private": False})
+    w.send("PUT", f"families/{wrong}", json=f)
+    as_adopted = b.file("move_child", child={"ancestry_id": ad_anc}, to=rid, rel="Adopted", **{"from": wid})
+    b.run(); listing = b.run("--held")
+    has(listing, "as a child (father: adopted, mother: adopted)")
+    b.run("--approve", "all")
+    ref = [c for c in w.get("families", right)["child_ref_list"] if c["ref"] == adopted][0]
+    eq((ref["frel"], ref["mrel"]), ("Adopted", "Adopted"))
+
+
+def test_move_child_with_nowhere_to_go(w, b):
+    """With no 'to' the link is only taken away. That is allowed when the person is still tied to somebody."""
+    fa, _ = w.person("Josef", "Only", "M", born=1850)
+    mo, _ = w.person("Marta", "Only", "F", born=1852)
+    kid, kid_anc = w.person("Alone", "Only", "F", born=1878)
+    married, married_anc = w.person("Wed", "Only", "F", born=1880)
+    husband, _ = w.person("Hans", "Other", "M", born=1878)
+    fam = w.family(fa, mo, [kid, married])
+    own = w.family(husband, married)
+    fid = w.gid("families", fam)
+    lonely = b.file("move_child", child={"ancestry_id": kid_anc}, **{"from": fid})
+    fine = b.file("move_child", child={"ancestry_id": married_anc}, **{"from": fid})
+    out = b.run()
+    eq(b.where(lonely), "rejected", out); has(b.reason(lonely), "would be left linked to no one")
+    eq(b.where(fine), "held", out)
+    has(b.run("--held"), "into    no family: the link is taken away and nothing is put in its place")
+    has(b.run("--approve", "all"), "APPLIED")
+    eq([c["ref"] for c in w.get("families", fam)["child_ref_list"]], [kid])
+    per = w.get("people", married)
+    eq((per["parent_family_list"], per["family_list"]), ([], [own]))
+    eq(len(per["citation_list"]), 1, "with no family to put it on, the citation goes on the person")
+    has(b.run("--undo", fine), ": undone")
+    eq([c["ref"] for c in w.get("families", fam)["child_ref_list"]], [kid, married])
+    per = w.get("people", married)
+    eq((per["parent_family_list"], per["citation_list"]), ([fam], []))
+
+
+def test_move_child_rejections(w, b):
+    fa, fa_anc = w.person("Adam", "Strict", "M", born=1850)
+    mo, mo_anc = w.person("Eva", "Strict", "F", born=1852)
+    kid, kid_anc = w.person("Kain", "Strict", "M", born=1875)
+    out_f, of_anc = w.person("Noah", "Elsewhere", "M", born=1848)
+    out_m, om_anc = w.person("Naama", "Elsewhere", "F", born=1849)
+    stranger, st_anc = w.person("Some", "Stranger", "M", born=1877)
+    fam, other = w.family(fa, mo, [kid]), w.family(out_f, out_m)
+    fid, oid = w.gid("families", fam), w.gid("families", other)
+    twin_a, twin_b = w.family(out_f, None), w.family(out_f, None)       # two families with the same single parent
+    # a third family in which the child already has parents by birth
+    birth_f, _ = w.person("Seth", "Birth", "M", born=1845)
+    birth_m, _ = w.person("Ada", "Birth", "F", born=1846)
+    both, both_anc = w.person("Twice", "Born", "M", born=1876)
+    birth_fam = w.family(birth_f, birth_m, [both])
+    f = w.get("families", fam)
+    f["child_ref_list"].append({"_class": "ChildRef", "ref": both, "frel": "Adopted", "mrel": "Adopted", "private": False})
+    w.send("PUT", f"families/{fam}", json=f)
+    was = snapshot(w, [fa, mo, kid, out_f, out_m, stranger, both], [fam, other, birth_fam])
+    cases = {
+        b.file("move_child", child={"ancestry_id": st_anc}, to=oid, **{"from": fid}): "is not a child in",
+        b.file("move_child", child={"ancestry_id": kid_anc}, to=fid, **{"from": fid}): "from and to are the same family",
+        b.file("move_child", child={"ancestry_id": kid_anc}, to={"father": {"ancestry_id": kid_anc}}, **{"from": fid}): "cannot also be its child",
+        b.file("move_child", child={"ancestry_id": kid_anc}, to=oid, **{"from": "F99999"}): "from: family F99999 not found",
+        b.file("move_child", child={"ancestry_id": kid_anc}, to="F99998", **{"from": fid}): "to: family F99998 not found",
+        b.file("move_child", child={"ancestry_id": kid_anc}, to={"father": {"ancestry_id": of_anc}}, **{"from": fid}): "2 families have exactly these parents",
+        b.file("move_child", child={"ancestry_id": kid_anc}, to={"father": {"ancestry_id": fa_anc}, "mother": {"ancestry_id": fa_anc}}, **{"from": fid}): "the same person",
+        b.file("move_child", child={"ancestry_id": kid_anc}, to={"note": "her mother"}, **{"from": fid}): "to must be a family's Gramps ID",
+        b.file("move_child", child={"ancestry_id": kid_anc}, to=oid, rel="Natural", **{"from": fid}): "child relationship must be one of",
+        b.file("move_child", to=oid, **{"from": fid}): "child missing",
+        b.file("move_child", child={"ancestry_id": kid_anc}, to=oid): "from: family must be given",
+        b.file("move_child", child={"ancestry_id": "700000000001"}, to=oid, **{"from": fid}): "child not found in Gramps",
+        b.file("move_child", child=kid_anc, to=oid, **{"from": fid}): "'child' must be an object",
+        b.file("move_child", child={"ancestry_id": kid_anc}, to=[oid], **{"from": fid}): "'to' must be an object or a Gramps ID",
+        b.file("move_child", child={"ancestry_id": kid_anc}, to=oid, citation=None, **{"from": fid}): "confidence missing",
+        # by birth into a second set of parents while the first birth family still stands
+        b.file("move_child", child={"ancestry_id": both_anc}, to=oid, **{"from": fid}): "already has a father by birth",
+        b.file("update_family", family=fid, remove_children=[{"ancestry_id": kid_anc}]): "use move_child",
+        b.file("remove_child", family=fid, child={"ancestry_id": kid_anc}): "use move_child",
+        b.file("reparent", child={"ancestry_id": kid_anc}): "use move_child",
+    }
+    out = b.run()
+    for name, why in cases.items():
+        eq(b.where(name), "rejected", f"{name}: {why}\n{out}"); has(b.reason(name), why)
+    eq(snapshot(w, [fa, mo, kid, out_f, out_m, stranger, both], [fam, other, birth_fam]), was, "nothing was touched")
+    # the same move as adopted is fine: the birth family stands, and the adoptive link moves
+    ok = b.file("move_child", child={"ancestry_id": both_anc}, to=oid, rel="Adopted", **{"from": fid})
+    b.run(); out = b.approve_all()
+    eq(b.where(ok), "applied", out)
+    eq(sorted(w.get("people", both)["parent_family_list"]), sorted([birth_fam, other]))
+    # with no citation and a rating it stands on the Ancestry tree, like any other claim, and says so
+    bare = b.file("move_child", child={"ancestry_id": kid_anc}, to=oid, citation=None, confidence=3, **{"from": fid})
+    b.run(); listing = b.run("--held")
+    has(listing, "rated 1 (low): no citation, so the Ancestry tree is its source")
+
+
+def test_move_child_dry_run_and_a_failure_half_way(w, b):
+    fa, _ = w.person("Anton", "Half", "M", born=1850)
+    mo, _ = w.person("Anna", "Half", "F", born=1852)
+    kid, kid_anc = w.person("Moved", "Half", "F", born=1878)
+    stays, _ = w.person("Stays", "Half", "F", born=1880)
+    right_m, rm_anc = w.person("Berta", "Whole", "F", born=1855)
+    wrong = w.family(fa, mo, [kid, stays])
+    everyone, fams = [fa, mo, kid, stays, right_m], [wrong]
+    was = snapshot(w, everyone, fams)
+    name = b.file("move_child", child={"ancestry_id": kid_anc}, to={"mother": {"ancestry_id": rm_anc}}, **{"from": w.gid("families", wrong)})
+    has(b.run("--dry-run"), "WOULD HOLD"); eq(snapshot(w, everyone, fams), was)
+    b.run(); b.run("--held")
+    strip_tags = lambda s: re.sub(r'"tag_list": \[[^\]]*\]', '"tag_list": []', s)
+    # a failure at each step in turn, the last one after everything is written, while the result is checked:
+    # each time everything is put back, the new family included, and the file waits for the next run
+    steps = [("GET", f"people/{kid}", 0), ("POST", "families/", 0), ("PUT", f"people/{right_m}", 0), ("POST", "citations/", 0),
+             ("PUT", f"families/{wrong}", 0), ("PUT", f"people/{kid}", 0), ("PUT", "families/", 1), ("GET", f"people/{kid}", 3)]
+    for i, (method, path, skip) in enumerate(steps):
+        FAULTS.append((method, path, 500, "boom", skip))
+        out = b.run("--approve", "all") if i == 0 else b.run()
+        has(out, "STOP at"); eq(b.where(name), "held", out)
+        eq(FAULTS, [], f"the failure at step {i} ({method} {path}) was reached")
+        eq(strip_tags(snapshot(w, everyone, fams)), strip_tags(was), f"everything is as it was after a failure at {method} {path}")
+        eq(w.families_of(right_m), [], "the family that was half made is gone")
+    # approved now, so a dry run goes through the move without writing anything
+    out = b.run("--dry-run")
+    has(out, "WOULD APPLY"); eq(strip_tags(snapshot(w, everyone, fams)), strip_tags(was)); eq(w.families_of(right_m), [])
+    out = b.run()
+    has(out, "APPLIED"); eq(b.where(name), "applied", out)
+    made = w.families_of(right_m)
+    eq(len(made), 1); eq(w.get("people", kid)["parent_family_list"], [made[0]["handle"]])
+    eq([c["ref"] for c in w.get("families", wrong)["child_ref_list"]], [stays])
+
+
+def test_move_child_to_a_parent_filed_in_the_same_batch(w, b):
+    """The right parent may be new: once their own file is in, the move is looked at; while it waits, so does the move."""
+    fa, _ = w.person("Anton", "Batch", "M", born=1850)
+    mo, _ = w.person("Anna", "Batch", "F", born=1852)
+    kid, kid_anc = w.person("Moved", "Batch", "F", born=1878)
+    late, late_anc = w.person("Later", "Batch", "F", born=1990)
+    wrong = w.family(fa, mo, [kid, late])
+    wid = w.gid("families", wrong)
+    old_m, living_m = anc_id(), anc_id()
+    b.file("add_person", name="010-mother", person=new_person(old_m, "Berta", "New", "F", birth={"date": "1855"}))
+    move = b.file("move_child", name="005-move", child={"ancestry_id": kid_anc}, to={"mother": {"ancestry_id": old_m}}, **{"from": wid})
+    waiting = b.file("add_person", name="020-living", person=new_person(living_m, "Clara", "Living", "F", birth={"date": "1960"}))
+    second = b.file("move_child", name="015-move", child={"ancestry_id": late_anc}, to={"mother": {"ancestry_id": living_m}}, **{"from": wid})
+    out = b.run()
+    eq(b.where("010-mother"), "applied", out); eq(b.where(move), "held"); has(out, "HOLD 005-move.json: takes a child out of a family")
+    eq(b.where(waiting), "held"); eq(b.where(second), "held"); has(out, "HOLD 015-move.json: waits for Clara Living")
+    listing = b.run("--held")
+    has(listing, "mother: Clara Living, born 1960 (also new, in this batch)")
+    out = b.run("--approve", "all")
+    eq(out.count("APPLIED"), 3, out)
+    for child, anc in ((kid, old_m), (late, living_m)):
+        fams = w.families_of(w.by_anc(anc)["handle"])
+        eq(len(fams), 1); eq(w.get("people", child)["parent_family_list"], [fams[0]["handle"]])
+    eq(w.get("families", wrong)["child_ref_list"], [])
 
 
 def test_merge_family(w, b):

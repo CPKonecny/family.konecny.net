@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""apply_proposals.py  v0.4.0  (2026-12-13)
+"""apply_proposals.py  v0.5.0  (2026-12-25)
 
 Promotes Karel's proposal files into the Gramps master, and applies validator verdicts.
 
@@ -21,11 +21,12 @@ else prompted (never stored here). The proposal format is described in tools/PRO
 
 Additions: add_person, add_family (with the marriage, if wanted), add_event (person or family events),
 add_citation (on a person, event or family), add_note, add_media.
-Changes to what is already in the tree: update_person, update_family, update_event, merge_family, merge_event,
-set_private, and rate (a new tier, confidence and caveats for citations that are there).
+Changes to what is already in the tree: update_person, update_family, update_event, move_child (takes a child
+out of a family they were put in by mistake and, where the right one is known, puts them there), merge_family,
+merge_event, set_private, and rate (a new tier, confidence and caveats for citations that are there).
 
-Every claim (add_person, add_family, add_event, update_person, update_family, update_event) carries a
-confidence, 0-4, on the file or its citation, and may carry caveats. What goes in is written to Gramps with
+Every claim (add_person, add_family, add_event, update_person, update_family, update_event, move_child) carries
+a confidence, 0-4, on the file or its citation, and may carry caveats. What goes in is written to Gramps with
 its citation, its rating, the reasoning and the caveats (a public note beginning "Caveat"). A claim filed
 with no citation is cited to the Ancestry tree (tier "tree") and so is rated 1 at most.
 
@@ -35,7 +36,7 @@ What is never applied without Chris's approval (it goes to held/ and waits):
     of their own, of a family they head, of their children, partner or parents counts), or someone born in the
     last 100 years who died before 50; and anything that makes a record private or public;
   * a claim rated 0 or 1 (very low, low), which includes every claim with no citation;
-  * merges (merge_family, merge_event);
+  * merges (merge_family, merge_event), and move_child, the one change that takes a link away;
   * Chris's own line: a correction to a record of his or of one of his ancestors (update_person, update_event,
     update_family with "set"), and anything that gives him or one of his ancestors new parents;
   * anything that depends on a person whose own proposal is waiting.
@@ -84,7 +85,7 @@ from pathlib import Path
 
 import requests
 
-VERSION = "0.4.0"
+VERSION = "0.5.0"
 BASE = os.environ.get("GRAMPS_API", "http://127.0.0.1:5055/api")
 HERE = Path(__file__).resolve().parent
 APPROVALS = Path(os.environ.get("APPLIER_APPROVALS", os.path.expanduser("~/.config/family-site/approved-proposals.txt")))
@@ -107,8 +108,8 @@ TAG_COLORS = {"minor": "#607d8b", "agent-karel": "#3f51b5", "agent-proposed": "#
               "ai-validated": "#8bc34a", "needs-human": "#f44336", "reviewed": "#4caf50",
               "sync-to-ancestry": "#9c27b0", "unreviewed": "#ff9800", "needs-place": "#795548"}
 ADDS = {"add_person", "add_family", "add_event", "add_citation", "add_note", "add_media"}
-CHANGES = {"update_person", "update_family", "update_event", "merge_family", "merge_event", "set_private", "rate"}
-CLAIMS = {"add_person", "add_family", "add_event", "update_person", "update_family", "update_event"}   # need a rating
+CHANGES = {"update_person", "update_family", "update_event", "move_child", "merge_family", "merge_event", "set_private", "rate"}
+CLAIMS = {"add_person", "add_family", "add_event", "update_person", "update_family", "update_event", "move_child"}   # need a rating
 MERGES = {"merge_family", "merge_event"}
 SUPPORTED = ADDS | CHANGES
 # names an agent might reach for, and what the thing is called here (used only to make a rejection helpful)
@@ -122,6 +123,9 @@ OTHER_NAMES = {
     "edit_event": "update_event", "change_event": "update_event", "replace_event": "update_event",
     "add_marriage": "add_event with type Marriage, or family.marriage in add_family",
     "rate_citation": "rate", "rate_citations": "rate", "set_confidence": "rate", "rerate": "rate",
+    "remove_child": "move_child (with no 'to', it only takes the child out)", "unlink_child": "move_child",
+    "remove_children": "move_child, one file for each child", "reparent": "move_child", "change_parents": "move_child",
+    "move_person": "move_child",
 }
 FIRST = {"add_person": 0, "add_family": 1}
 FAMILY_EVENTS = {"Marriage", "Marriage Banns", "Marriage License", "Marriage Contract", "Marriage Settlement",
@@ -1223,6 +1227,9 @@ def links_named(p):
     elif act == "update_family":
         s = p.get("set") or {}
         out += [ref_anc(s.get("father")), ref_anc(s.get("mother"))] + [ref_anc(c) for c in p.get("add_children") or []]
+    elif act == "move_child":
+        to = p.get("to") if isinstance(p.get("to"), dict) else {}
+        out += [ref_anc(to.get("father")), ref_anc(to.get("mother"))]
     return {str(x) for x in out if x}
 
 
@@ -1256,7 +1263,7 @@ def validate(p, tree, batch_ids=None, batch_links=frozenset()):
         errs.append("ancestry_attached must be true (attach on Ancestry first)")
     check_rating(p, errs)
     if p.get("citation") and act in {"add_person", "add_family", "add_event", "add_citation", "add_media",
-                                     "update_person", "update_family", "update_event"}:
+                                     "update_person", "update_family", "update_event", "move_child"}:
         check_citation(p["citation"], errs)
     if act == "rate":
         check_ratings(p, tree, errs)
@@ -1324,6 +1331,8 @@ def validate(p, tree, batch_ids=None, batch_links=frozenset()):
             errs.append(f"set may contain only: {', '.join(sorted(FAMILY_SET))}")
             return errs, waits
         kids = p.get("add_children") or []
+        if any(k in p for k in ("remove_children", "remove_child")):
+            errs.append("update_family cannot take a child out of a family: use move_child, one file for each child")
         if not s and not kids:
             errs.append("nothing to do: give set and/or add_children")
         fam, why = tree.find_family(p.get("family"))
@@ -1366,6 +1375,59 @@ def validate(p, tree, batch_ids=None, batch_links=frozenset()):
                                        mrel or tname({"type": (have or {}).get("mrel")}) or "Birth", tree,
                                        new_f or "", new_m or "")
             if clash: errs.append(clash)
+        return errs, waits
+
+    if act == "move_child":
+        child = person(p.get("child"), "child")
+        src, why = tree.find_family(p.get("from"))
+        if not src: errs.append(f"from: {why}")
+        frel, mrel = child_rels(p)
+        if {frel, mrel} - CHILD_REL - {None}:
+            errs.append(f"child relationship must be one of {', '.join(sorted(CHILD_REL))}")
+        to, dst, fa, mo = p.get("to"), None, None, None
+        going = to not in (None, "", {})
+        if going:
+            if isinstance(to, str) or to.get("gramps_id"):
+                dst, why = tree.find_family(to)
+                if not dst: errs.append(f"to: {why}")
+            elif to.get("father") or to.get("mother"):
+                fa = person(to.get("father"), "to.father", required=False)
+                mo = person(to.get("mother"), "to.mother", required=False)
+            else:
+                errs.append("to must be a family's Gramps ID (F0123) or its parents (father and/or mother)")
+        if errs or waits:
+            return errs, waits
+        parents = ((fa or {}).get("handle") or "", (mo or {}).get("handle") or "")
+        if going and dst is None:                       # named by its parents: the one family they have, or a new one
+            if parents[0] and parents[0] == parents[1]:
+                errs.append("to.father and to.mother are the same person")
+                return errs, waits
+            hits = tree.family_with(fa, mo)
+            if len(hits) > 1:
+                errs.append(f"{len(hits)} families have exactly these parents; give the family's Gramps ID in 'to'")
+                return errs, waits
+            dst = hits[0] if hits else None
+        if dst is not None:
+            parents = (dst.get("father_handle") or "", dst.get("mother_handle") or "")
+            if dst["handle"] == src["handle"]:
+                errs.append(f"from and to are the same family ({src.get('gramps_id')})")
+                return errs, waits
+        here = child["handle"]
+        have = next((r for r in (dst or {}).get("child_ref_list", []) if r["ref"] == here), None)
+        if not any(r["ref"] == here for r in src.get("child_ref_list", [])):
+            if not have:                                # nothing to take out, and not where the file would put them
+                errs.append(f"{person_label(child)} is not a child in {src.get('gramps_id')}")
+            return errs, waits                          # filed a second time: already moved, nothing to do
+        if going:
+            if here in parents:
+                errs.append("a parent of the family cannot also be its child")
+            after = dict(child, parent_family_list=[h for h in child.get("parent_family_list", []) if h != src["handle"]])
+            clash = birth_parent_clash(after, dst, frel or tname({"type": (have or {}).get("frel")}) or "Birth",
+                                       mrel or tname({"type": (have or {}).get("mrel")}) or "Birth", tree, parents[0], parents[1])
+            if clash: errs.append(clash)
+        elif not ([h for h in child.get("parent_family_list", []) if h != src["handle"]] or child.get("family_list")):
+            errs.append(f"{person_label(child)} would be left linked to no one: name the family they belong to in 'to', "
+                        "or put the question to Chris")
         return errs, waits
 
     if act == "merge_family":
@@ -1584,6 +1646,13 @@ def needs_approval(p, tree):
         return "makes a record private or public"
     if act in MERGES:
         return "merges two records"
+    if act == "move_child":
+        child, src = tree.find(p.get("child")), tree.find_family(p.get("from"))[0]
+        if child and src and not any(r["ref"] == child["handle"] for r in src.get("child_ref_list", [])):
+            return None                                 # already moved: applying it again changes nothing
+        if child and child["handle"] in tree.direct_line():
+            return f"takes {person_label(child)}, on your direct line, out of a family: your own ancestry changes"
+        return "takes a child out of a family"
     if act == "add_person" and (p.get("person") or {}).get("private"):
         return "adds a private person"
     if act == "update_family" or (act in ("update_event", "add_citation") and p.get("family")):
@@ -1718,6 +1787,45 @@ def describe(p, tree):
             lines.append(f"    child: {who(c)}  ({how})")
         if "private" in s: lines.append(f"    private: {'yes' if s['private'] else 'no'}")
         if "type" in s: lines.append(f"    type: {s['type']}")
+    elif act == "move_child":
+        child, src = tree.find(p.get("child")), tree.find_family(p.get("from"))[0]
+        lines.append(f"MOVE CHILD  {tree.person_text(child) if child else ref_text(p.get('child'))}")
+        how = lambda f, m: "by birth" if (f or "Birth", m or "Birth") == ("Birth", "Birth") else \
+            f"(father: {(f or 'Birth').lower()}, mother: {(m or 'Birth').lower()})"
+        names = lambda fam, skip=None: ", ".join(tree.person_text(tree.people_h[c["ref"]]) for c in fam.get("child_ref_list", [])
+                                                 if c["ref"] in tree.people_h and c is not skip)
+        if src:
+            ref = next((r for r in src.get("child_ref_list", []) if child and r["ref"] == child["handle"]), None)
+            lines.append(f"    out of  {tree.family_text(src)}" +
+                         (f", where they are a child {how(tname({'type': ref.get('frel')}), tname({'type': ref.get('mrel')}))}"
+                          if ref else "  (not a child there now: nothing is taken out)"))
+            lines.append(f"            staying there: {names(src, ref) or 'no other children'}")
+        else:
+            lines.append(f"    out of  {p.get('from')} (not found)")
+        to = p.get("to")
+        frel, mrel = child_rels(p)
+        if to in (None, "", {}):
+            lines.append("    into    no family: the link is taken away and nothing is put in its place")
+        else:
+            dst = None
+            if isinstance(to, str) or to.get("gramps_id"):
+                dst = tree.find_family(to)[0]
+            elif all(tree.find(to[k]) for k in ("father", "mother") if to.get(k)):
+                hits = tree.family_with(tree.find(to.get("father")), tree.find(to.get("mother")))
+                dst = hits[0] if len(hits) == 1 else None
+            if dst:
+                there = next((r for r in dst.get("child_ref_list", []) if child and r["ref"] == child["handle"]), None)
+                if there:
+                    lines.append(f"    into    {tree.family_text(dst)}, where they are a child already: nothing is added" +
+                                 (f", the link is recorded as {how(frel, mrel)}" if frel or mrel else ""))
+                else:
+                    lines.append(f"    into    {tree.family_text(dst)}, as a child {how(frel, mrel)}")
+                lines.append(f"            already there: {names(dst, there) or 'no children yet'}")
+            elif isinstance(to, dict) and (to.get("father") or to.get("mother")):
+                made = "; ".join(f"{side}: {who(to[side]) if to.get(side) else 'not named'}" for side in ("father", "mother"))
+                lines.append(f"    into    a new family ({made}), as a child {how(frel, mrel)}")
+            else:
+                lines.append(f"    into    {to} (not found)")
     elif act == "merge_family":
         for what, word in (("keep", "keep"), ("drop", "fold in and delete")):
             fam, _ = tree.find_family(p.get(what))
@@ -2107,6 +2215,85 @@ def apply(p, tree, api, fname):
         handles["family"] = fam.get("gramps_id"); handles["changed"] = done or "nothing (already so)"
         return handles, family_label(fam, tree)
 
+    if act == "move_child":
+        child, src = tree.find(p["child"]), tree.find_family(p["from"])[0]
+        here, to = child["handle"], p.get("to")
+        handles["child"] = child.get("gramps_id")
+        if not any(r["ref"] == here for r in src.get("child_ref_list", [])):
+            handles["changed"] = "nothing (already so)"
+            return handles, person_label(child)
+        frel, mrel = child_rels(p)
+        if not DRY:
+            # the child as they are now, first in the journal: changing a family makes the API rewrite the family
+            # lists of its people, so a copy taken any later would no longer show the link that is taken away,
+            # and an undo would put the child back into the family without the family back onto the child
+            api.journal.append(("update", "people", here, api.get(f"people/{here}")))
+        dst = None
+        if to not in (None, "", {}):
+            dst = tree.find_family(to)[0] if isinstance(to, str) or to.get("gramps_id") else \
+                ensure_family(tree.find(to.get("father")), tree.find(to.get("mother")), tree, api, tags, handles)
+        cit_h = build_citation(p, tree, api, tags, fname, handles)
+        new_ref = {"_class": "ChildRef", "ref": here, "frel": frel or "Birth", "mrel": mrel or "Birth", "private": False}
+        was = [name_text(tree.people_h[h].get("primary_name", {})) for h in (src.get("father_handle"), src.get("mother_handle"))
+               if h in tree.people_h]
+        n = note(f"{date.today()} ({p['agent']}): a family link on this record was corrected ({fname}). Before, this person "    # what it said before
+                 f"was recorded as a child " + (f"of {' and '.join(was)} (family {src.get('gramps_id')})." if was else
+                                                f"in family {src.get('gramps_id')}, which has no parents on record."))
+        n["private"] = bool(child.get("private"))           # stays on the record; the reason is in the citation's own note
+        note_h = api.post("notes/", n); handles["note"] = note_h
+        handles["out of"] = src.get("gramps_id")
+        if dst: handles["into"] = dst.get("gramps_id")
+        if DRY:                                         # in what we remember only, so the rest of the run sees it done
+            src["child_ref_list"] = [r for r in src.get("child_ref_list", []) if r["ref"] != here]
+            child["parent_family_list"] = [h for h in child.get("parent_family_list", []) if h != src["handle"]]
+            if dst:
+                if not any(r["ref"] == here for r in dst.setdefault("child_ref_list", [])):
+                    dst["child_ref_list"].append(new_ref)
+                if dst["handle"] not in child["parent_family_list"]:
+                    child["parent_family_list"].append(dst["handle"])
+            tree._direct = None; api.writes += 1
+            return handles, person_label(child)
+
+        # What is written to the child's own record is written first, while their lists still match the families:
+        # every "before" in the journal is then a state the tree was really in, and an undo writes no half-way one.
+        def mark(pe):
+            if cit_h and not dst and cit_h not in pe.get("citation_list", []):
+                pe["citation_list"] = pe.get("citation_list", []) + [cit_h]     # no family to put the citation on
+            pe["note_list"] = pe.get("note_list", []) + [note_h]
+            add_tags(pe, tags)
+        api.modify("people", here, mark)
+
+        def out(f):
+            f["child_ref_list"] = [r for r in f.get("child_ref_list", []) if r["ref"] != here]
+            add_tags(f, tags)
+        api.modify("families", src["handle"], out)
+        if dst:
+            def into(f):
+                ref = next((r for r in f.setdefault("child_ref_list", []) if r["ref"] == here), None)
+                if ref is None:
+                    f["child_ref_list"].append(new_ref)
+                else:
+                    for key, rel in (("frel", frel), ("mrel", mrel)):
+                        if rel and tname({"type": ref.get(key)}) != rel:
+                            ref[key] = rel
+                if cit_h and cit_h not in f.get("citation_list", []):
+                    f["citation_list"] = f.get("citation_list", []) + [cit_h]
+                add_tags(f, tags)
+            api.modify("families", dst["handle"], into)
+            dst = settle_family(dst["handle"], tree, api)
+            handles["into"] = dst.get("gramps_id")
+        if src["handle"] in tree.refresh("people", here).get("parent_family_list", []):
+            # the API takes the family off the child's own list in the same step; if one ever does not, do it here
+            api.modify("people", here, lambda pe: pe.update(
+                parent_family_list=[h for h in pe.get("parent_family_list", []) if h != src["handle"]]))
+        old, kid = tree.refresh("families", src["handle"]), tree.refresh("people", here)
+        if any(r["ref"] == here for r in old.get("child_ref_list", [])) or src["handle"] in kid.get("parent_family_list", []):
+            raise RuntimeError(f"{person_label(kid)} is still linked to {src.get('gramps_id')} after the move")
+        if dst and (not any(r["ref"] == here for r in dst.get("child_ref_list", []))
+                    or dst["handle"] not in kid.get("parent_family_list", [])):
+            raise RuntimeError(f"{person_label(kid)} did not arrive in {dst.get('gramps_id')}")
+        return handles, person_label(kid)
+
     if act == "merge_family":
         keep, drop = tree.find_family(p["keep"])[0], tree.find_family(p["drop"])[0]
         handles.update(kept=keep.get("gramps_id"), merged=drop.get("gramps_id"))
@@ -2381,6 +2568,12 @@ def shape_problem(p):
             return "'family' must be an object or a Gramps ID"
         if p.get("add_children") is not None and not isinstance(p["add_children"], list):
             return "'add_children' must be a list"
+        if p.get("action") == "move_child":
+            if p.get("child") is not None and not isinstance(p["child"], dict):
+                return "'child' must be an object"
+            for k in ("from", "to"):
+                if p.get(k) is not None and not isinstance(p[k], (dict, str)):
+                    return f"'{k}' must be an object or a Gramps ID"
         for k in ("birth", "death"):
             if isinstance(p.get("person"), dict) and p["person"].get(k) is not None and not isinstance(p["person"][k], dict):
                 return f"'person.{k}' must be an object"
@@ -2501,6 +2694,13 @@ def records_changed(p, tree):
         s = p.get("set") or {}
         out += [tree.find_family(p.get("family"))[0], tree.find(s.get("father")), tree.find(s.get("mother"))]
         out += [tree.find(c) for c in p.get("add_children") or []]
+    elif act == "move_child":
+        to = p.get("to")
+        out += [tree.find(p.get("child")), tree.find_family(p.get("from"))[0]]
+        if isinstance(to, str) or (isinstance(to, dict) and to.get("gramps_id")):
+            out.append(tree.find_family(to)[0])
+        elif isinstance(to, dict):
+            out += [tree.find(to.get("father")), tree.find(to.get("mother"))]
     elif act == "merge_family":
         out += [tree.find_family(p.get("keep"))[0], tree.find_family(p.get("drop"))[0]]
     elif act in ("merge_event", "update_event"):

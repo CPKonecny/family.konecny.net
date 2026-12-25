@@ -5,7 +5,7 @@ Nothing is typed into Gramps by an agent. A researcher writes one JSON file per 
 rejects it, or holds it for Chris. This page is the reference for those files. The applier is the
 judge: if this page and the applier disagree, tell Claude.
 
-Version: applier 0.4.0, 13 December 2026.
+Version: applier 0.5.0, 25 December 2026.
 
 ## Where a file goes, and when
 
@@ -38,7 +38,8 @@ Everything goes in at once, with its rating and its caveats written onto the rec
    Ancestry tree and counts as 1 at most, so it always waits; approved, it goes in cited to the source
    "Konecny Family Tree (Ancestry)", tier `tree`. Evidence for a fact that is already there
    (`add_citation`, `add_media`, `add_note`) and `rate` do not wait for being low: they add no claim.
-3. **Merges**: `merge_family`, `merge_event`.
+3. **Merges**: `merge_family`, `merge_event`. **And `move_child`**, whatever its rating: it is the one
+   change that takes a link away.
 4. **Chris's own line** (him and every ancestor of his in the tree): a correction to a record of his or
    an ancestor's (`update_person`, `update_event`, `update_family` with `set`), and anything that gives
    him or an ancestor new parents (`add_children` or `add_family` with an ancestor as the child).
@@ -57,6 +58,7 @@ Proposals that change the same record are marked there to be read together.
 | You want to | Use |
 |---|---|
 | put a person who is already in the tree into a family that exists (`link_child`) | `update_family` with `add_children` |
+| take a person out of a family they were put in by mistake, and put them with the right parents (`remove_child`, `reparent`) | `move_child` |
 | the same, as an adopted, step or foster child | `update_family` with `add_children` and `rel` (or `father_rel` / `mother_rel`) |
 | correct a name, add a suffix, a married name or another name (`rename_person`) | `update_person` |
 | correct the sex recorded (`set_gender`) | `update_person`, `set.gender` |
@@ -71,7 +73,7 @@ Proposals that change the same record are marked there to be read together.
 | cite who belongs to a family (the source for the links) | `add_citation` with `family` |
 
 Two things cannot be asked for: taking a parent out of a family, and deleting a person. Write those to
-Chris as a question.
+Chris as a question. (A child can be taken out: `move_child`.)
 
 ## Every file
 
@@ -88,8 +90,8 @@ Chris as a question.
 }
 ```
 
-**Every claim is rated.** `add_person`, `add_family`, `add_event`, `update_person`, `update_family` and
-`update_event` carry a confidence, 0-4, how sure you are of the claim as a whole (the record and that it
+**Every claim is rated.** `add_person`, `add_family`, `add_event`, `update_person`, `update_family`,
+`update_event` and `move_child` carry a confidence, 0-4, how sure you are of the claim as a whole (the record and that it
 is this person): 0 very low, 1 low, 2 normal, 3 high, 4 very high. Give it once: as `confidence` on the
 file, or as the citation's `confidence` (if both are given they must agree). It may not be higher than
 the citation's tier allows (below). A claim with no rating is rejected.
@@ -313,8 +315,47 @@ person. Filing the same change twice does nothing the second time.
   the parent of every child already in the family, so the source has to say so for each of them.
 * A person has one father and one mother by birth. Linking a child by birth to a second set of
   parents is rejected; so is linking a child into two families that share a parent (merge them).
+  If the first set of parents is the mistake, do not add a second: move the child (`move_child`).
+* A child is never taken out of a family here: `remove_children` is rejected.
 * If the couple already has another family, the applier says to merge instead.
 * `type`: `Married`, `Unmarried`, `Civil Union`, `Unknown`.
+
+### move_child
+
+Takes a person out of a family in which they were recorded as a child by mistake and, where the right
+parents are known, puts them there. One file for each child.
+
+```json
+{
+  "action": "move_child",
+  "child": {"gramps_id": "I0160"},
+  "from": {"gramps_id": "F0081"},
+  "to": {"mother": {"gramps_id": "I0159"}},
+  "confidence": 3,
+  "citation": { },
+  "caveats": "Her father is not named in anything read."
+}
+```
+
+* `from` is the family the person is a child in now, by Gramps ID.
+* `to` is where they belong: a family's Gramps ID (`"F0123"`), or its parents as
+  `{"father": {…}, "mother": {…}}`, either of which may be left out. If one family has exactly those
+  parents, it is used; if none has, one is made; if several have, give the Gramps ID. Name only the
+  parents the source names: a family with one parent is right when only one is known.
+* With no `to` the link is only taken away. That is rejected when it would leave the person tied to
+  nobody (no other parents, no family of their own): name where they belong, or write to Chris.
+* The person goes in by birth unless `rel` (or `father_rel` / `mother_rel`) says otherwise. The rule of
+  one father and one mother by birth applies to the family they join; the one they leave no longer counts.
+* **It always waits for Chris**, whatever its rating. `held/_WAITING.txt` names the person, the family
+  they leave with the children who stay there, and the family they join.
+* Cite what shows that the old link is wrong. The citation goes on the family the person joins, or on
+  the person when there is none. A note on the person says which family they were recorded in before.
+* Nothing else moves: the person's own marriage and children, their events and their other records
+  stay as they are, and so do the other children of the family they leave, in their order.
+* A parent filed in the same batch (`add_person`) may be named in `to`; the move waits until that
+  person is in the tree.
+* Filed again after it was applied, it does nothing. `--undo` puts every link back and removes a
+  family that the move made.
 
 ### update_event
 
