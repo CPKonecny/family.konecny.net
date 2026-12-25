@@ -304,12 +304,22 @@ def test_a_reading_or_a_timeline_card_that_names_a_child_is_marked_too(work):
         "artifacts/living-ok.txt": "I0001  # Tove Lindqvist's grandfather\n",
         "timeline/cards.json": {"items": [{"id": "T1", "year": 1931, "title": "The deed to the lake field"},
                                           {"id": "T2", "year": 2015, "title": "Lindqvist, Nils is born"}]},
+        # site update 25f: what a research card says was searched, the record that would settle it, and the notes kept
+        # beside the open ends of the tree are published too. A card is marked by its id, the open ends by their file
+        "research/board.json": {"items": [
+            {"id": "R5", "status": "open", "title": "The deed", "negatives": [{"date": "2026-11-09", "source": "Asked Nils Lindqvist"}]},
+            {"id": "R6", "status": "open", "title": "The boat", "deciding_record": "A letter that Lindqvist, Tove holds"},
+            {"id": "R7", "status": "open", "title": "The farm", "deciding_record": "The 1931 deed",
+             "negatives": [{"date": "2026-11-09", "source": "The county deed index", "query": "Anton Lindqvist"}]}]},
+        "research/frontier.json": {"items": [{"person": "I0001", "father": "open", "note": "Nils Lindqvist asked who they were"}]},
     }
     rc, B, _text, report, err, _out = run_export(t, work, extra=extra)
     assert rc == 0, report[-3000:] + err
     got = sorted((e["file"], e["id"]) for e in B["meta"]["minor_text"])
     assert ("content/artifacts/A-letter.json", None) in got, got
     assert ("content/timeline/cards.json", "T2") in got and ("content/timeline/cards.json", "T1") not in got, got
+    assert ("content/research/board.json", "R5") in got and ("content/research/board.json", "R6") in got, got
+    assert ("content/research/board.json", "R7") not in got and ("content/research/frontier.json", None) in got, got
     assert not any("A-deed" in f or "README" in f or "living-ok" in f for f, _ in got), "the dead grandfather's name, and files that are not published"
     assert "artifacts/A-letter.json (the whole file)" in report and "cards.json (T2)" in report
 

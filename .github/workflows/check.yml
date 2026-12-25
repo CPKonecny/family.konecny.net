@@ -57,8 +57,16 @@ jobs:
           set -o pipefail
           python3 site/build.py | tee build.log
           if grep -q '^warning: board .*dropped' build.log; then
-            echo "A research-board card names a living person in full, or a child under 18, so the site would hide it."
-            echo "Reword it: first name and relationship only, and no name at all for a child under 18."
+            grep '^warning: board .*dropped' build.log
+            echo "The site would hide a research-board card, or leave part of one out. The lines above say which, and why."
+            echo "A whole card: it names a living person in full, or a child under 18. Reword it: first name and relationship only, and no name at all for a child under 18."
+            echo "Part of a card (a negative finding, the deciding record): content/research/README.md says how each is written."
+            exit 1
+          fi
+          if grep -q '^warning: frontier.*dropped' build.log; then
+            grep '^warning: frontier.*dropped' build.log
+            echo "content/research/frontier.json has an entry the site would leave out. The lines above say which, and why."
+            echo "See content/research/README.md, 'The edge of the tree'."
             exit 1
           fi
           if grep -q '^warning: timeline card .*dropped' build.log; then

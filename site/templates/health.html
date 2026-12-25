@@ -15,19 +15,22 @@
 
   <nav class="jumps row" aria-label="Sections">
     <a href="#checks">Nightly checks</a><a href="#flagged">Flagged facts</a><a href="#coverage">Sources by line</a><a href="#activity">Activity</a>
+    {% if health.frontier %}
+    <a href="/research/frontier/">Parents still to find</a>
+    {% endif %}
   </nav>
 
   <section class="bsec" id="checks">
     <h2 class="eyebrow">Nightly checks</h2>
     {% if groups %}
-    <p class="muted">Read from the same export the rest of the site is built from. Living relatives are never the subject of a check; the one list that names people shown as living is of people who certainly are not.</p>
+    <p class="muted">Read from the same export the rest of the site is built from. Living relatives are never the subject of a check; the one list that names people shown as living is of people who certainly are not.{% if health.work %} The lists marked <i>worklist</i> are where the evidence is thin: nothing in them is known to be wrong, and they are not counted in the numbers above.{% endif %}</p>
     {% for g in groups %}
     <details class="chk lv-{{ g.level }}"{% if g.level == 'fix' %} open{% endif %} id="chk-{{ g.key }}">
       <summary><span class="chkn">{{ g.rows|length }}</span> <span class="chkt">{{ g.title }}</span> <span class="chkl">{{ g.label }}</span></summary>
       <p class="muted small">{{ g.what|typo }}</p>
       <ul class="chklist">
         {% for r in g.rows %}
-        <li>{% if r.persons %}{{ plink(r.persons[0], years=False) }}{% if r.rest %} <span class="chkx">{{ r.rest|typo }}</span>{% endif %}{% elif r.pl %}<a class="pl" href="/place/{{ r.pl.id }}/">{{ r.text|typo }}</a>{% else %}<span class="chkx">{{ r.text|typo }}</span>{% endif %}{% if r.fam %} <a class="famlink" href="/family/{{ r.fam.id }}/">family</a>{% endif %}{% if r.events %} <span class="chkid">{{ r.events|join(' ') }}</span>{% endif %}</li>
+        <li>{% if r.persons %}{{ plink(r.persons[0], years=False) }}{% if r.rest %} <span class="chkx">{{ r.rest|typo }}</span>{% endif %}{% elif r.pl %}<a class="pl" href="/place/{{ r.pl.id }}/">{{ r.text|typo }}</a>{% else %}<span class="chkx">{{ r.text|typo }}</span>{% endif %}{% if r.fam %} <a class="famlink" href="/family/{{ r.fam.id }}/">family</a>{% endif %}{% if r.events %} <span class="chkid">{{ r.events|join(' ') }}</span>{% endif %}{% for c in r.cits %} <a class="chkc" href="/citation/{{ c.id }}/">{{ c.id }} <small>{{ c.kind }}</small></a>{% endfor %}</li>
         {% endfor %}
       </ul>
       {% set hints = g.rows|map(attribute='hint')|select|unique|list %}

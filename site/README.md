@@ -9,7 +9,7 @@ applier update before it (22) merge in either order; fold it into the README whe
 | File | What it does |
 |---|---|
 | `site/sitedata.py` | the data behind search, On this day, the numbers page, places by town, the research cards, a life in a few sentences |
-| `site/checks.py` | the nightly consistency checks; also a command (`python3 site/checks.py`, `--csv`, `--level`) |
+| `site/checks.py` | the nightly consistency checks and the three worklists; what a citation counts as; the open ends of the direct line; also a command (`python3 site/checks.py`, `--csv`, `--level`, `--frontier`) |
 | `site/gitlog.py` | what changed when, read from git: how many people each period added, and when each research card was last edited (update 24) |
 | `site/test_site.py` | tests for both, and for the privacy rules of the pages they feed (`python3 site/test_site.py`) |
 | `site/static/search.js`, `pages.js`, `pages.css` | search in the browser; the research filters, sort and staleness labels, and On this day; the styles for all of it |
@@ -65,6 +65,40 @@ The same “People added” row leads the activity table, where the last column 
 - `python3 site/checks.py` prints the same list; `--csv worklist.csv` writes it as a worklist with what a proposal file would have to do for each finding. It changes nothing.
 - A living person or a child under 18 is never the subject of a finding. The one list that names people shown as living is of people who certainly are not (the husband, wife or parent of someone born so long ago that they would be over 110).
 - `tools/check_tree.py` (unlinked people, split families, doubled events, with the repairing proposal) is still there; the checks page is the standing list, that tool the repair kit.
+
+### The worklists (update 25f)
+
+Three of the checks are not errors. They list where the evidence is thin, and came from Karel's note of 24 December 2026 (research mechanics adapted from the Tracery genealogy toolkit). Their keys are the note's names, and `--csv` carries the key in its last column.
+
+| key | level | what it lists |
+|---|---|---|
+| `tree-parent` | needs a decision | a child's link to a father or mother for which everything cited (on the family, on the child, on the child's birth or baptism) is an online tree or a Find a Grave memorial. One row for each child in each family. A link with nothing cited is uncited, not tree-only, and is not listed |
+| `confirmed-no-original` | worklist | a person shown in full who is a direct ancestor of the starting person, or has a citation rated high or very high (confidence 3 or 4), and has no original record cited for themselves, for an event of theirs, for a family they head or for its events. The direct line comes first, the nearest generation first. It overlaps “a direct ancestor's birth or death with no source”, which asks only about those two events |
+| `derivative-alongside-original` | worklist | an event, or a person's own list of sources, that cites an original record and also an index entry, a Find a Grave memorial or an online tree. A compiled work beside a record is left alone. Nothing is removed by it: a gravestone can give dates the record lacks, and the applier has no action that takes a citation off a fact |
+
+- **A fourth level, `work` (“worklist”),** sits between *needs a decision* and *housekeeping*. It is counted in neither headline number (the checks page's “need a decision”, the research page's “cannot be right or need a decision”), so those numbers still mean what they did.
+- **What a citation counts as** is one rule, `kind_of()` in `site/checks.py`: *original* when it is rated `record`, or its source is marked original (`source_type`); *Find a Grave* by the source's title, whatever the tier, unless the title says the item was only transcribed there (an obituary keeps its own tier); otherwise its tier. A citation with no tier counts as the estimate its page shows marked “est.” (`estimate_tier()`, which moved here from `build.py`, so the evidence ladders and the worklists cannot disagree): an imported census or newspaper with no image attached is an index entry until someone rates it.
+- Each row links the sources it weighed, each with what it was counted as, so a wrong tier is one click from the list.
+- The same privacy rule as every check: the subject is always a person shown in full, and a parent shown by name only is not named in a `tree-parent` row.
+
+## The edge of the tree (update 25f)
+
+**`/research/frontier/`**, “Parents still to find”: every direct ancestor of the starting person (`root_person` in `site/config.json`) whose father or mother is not on record, the nearest generation first and, within a generation, the father's side first.
+
+- `open_slots()` in `site/checks.py` reads the gaps from the bundle each night (`python3 site/checks.py --frontier` prints them); nothing is kept by hand for the list itself. A parent is missing when the family the person was born into has nobody in that place, or the person has no such family. Only people shown in full are listed: nothing is said about a living ancestor.
+- What a researcher has judged about a gap is in `content/research/frontier.json` (`frontier()` in `site/sitedata.py`; the rules are in `content/research/README.md`): one of seven states for the father or the mother (`unassessed`, `open`, `stalled`, `brick_wall`, `disputed`, `probable`, `confirmed`), a research card, a one-line note. A gap nobody has listed is “Not yet looked at”. The cards that are open on the person are linked without being listed.
+- A gap marked `brick_wall` is shown as stalled until five different searches are logged as negative findings on its card (`WALL_AVENUES`), and the page says how many there are.
+- The nearest generations are open on the page and the rest fold away (about thirty people open, never fewer than two generations); each generation is a `<details>`, so nothing needs a script.
+- An entry that is not shaped as the README says is dropped and the build says so; the pull-request check fails on that line (`warning: frontier … dropped`), the nightly build goes on. An entry that no longer applies is only reported.
+- The research page has a tile for it and the checks page a link; it is in the sitemap. With no `root_person` there is no page.
+
+## A card's searches, and the record that would settle it (update 25f)
+
+Two optional fields on a research card (`content/research/README.md`):
+
+- **`negatives`**: searches that were run and found nothing, each with its date, what was searched, the years, the query and whether a control search for a known name succeeded (`control_ok`: true, false or null). `card_negatives()` in `site/sitedata.py` checks them; the card's page lists them under “Searched, and not found”. The newest one's date counts as work on the question, like `last_worked`. `avenues()` counts the different sources searched, leaving out any whose control failed.
+- **`deciding_record`**: one line naming the record that would settle the question. Shown under the summary of an open card, and beside the gap on `/research/frontier/` when `frontier.json` names the card.
+- Both are read by the living-name check (`card_text()`), and by the export's scan for children's names, like every other word of a card.
 
 ## Content pull requests can merge themselves (off until switched on)
 
