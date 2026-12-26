@@ -1,7 +1,7 @@
 {
  "_readme": [
  "One reading for each source the checker has flagged: which kind of remark it is, and what would settle it.",
- "The pages print it under the fact, on the source's page and at /research/health/#flagged. It clears nothing: the flag stays until a person removes it in the database.",
+ "The pages print it under the fact, on the source's page and at /research/health/#flagged. It clears nothing: a flag comes off when Chris approves a review proposal that says why it can (tools/PROPOSALS.md).",
  "id: the citation. note: the date of the checker's note the reading was made from; a newer note from the checker retires the reading.",
  "kind: ok (nothing more to find), detail, part, wrong, fix, open. An ok reading gives why (m married name, a age, s spelling, p page number, t the record contradicts itself, l last home or Bohemia for Moravia); every other kind gives settle, one or two plain sentences.",
  "No living person's name, and no child's. See site/flags.py."
@@ -11,7 +11,7 @@
  "export": "7ad060e",
  "items": [
   {"id": "C0019", "note": "2026-10-28", "kind": "part", "settle": "The form gives the birth date and not the place. The place needs a source of its own."},
-  {"id": "C0022", "note": "2026-10-28", "kind": "ok", "why": ["t"]},
+  {"id": "C0022", "note": "2026-10-28", "kind": "open", "settle": "Two obituaries print the birthplace as Richfield, New Jersey: Norman’s in 1950 and his brother George’s in 1977. Norman’s also calls him a native of Ridgefield, which is what the tree has for both brothers. They are different places: Richfield is part of Clifton, in Passaic County, and Ridgefield is in Bergen County. A New Jersey birth record for either brother, or the family in the state census of 1895, would show which it was."},
   {"id": "C0043", "note": "2026-10-28", "kind": "fix", "settle": "Her birth is entered as the words “27 JULI 1891”, which nothing can read as a date: the page shows no year of birth, and the checker took 1892 from her baptism. Enter it as 27 July 1891, as the baptism register has it."},
   {"id": "C0047", "note": "2026-10-28", "kind": "wrong", "settle": "This page of the marriage index has no Meta Chill on it. Find the page with her marriage, or take the source off."},
   {"id": "C0049", "note": "2026-10-28", "kind": "fix", "settle": "Her birth is entered as the words “27 JULI 1891”, which nothing can read as a date: the page shows no year of birth, and the checker took 1892 from her baptism. Enter it as 27 July 1891, as the baptism register has it."},
@@ -153,7 +153,7 @@
   {"id": "C1028", "note": "2026-10-28", "kind": "open", "settle": "The obituary is for an Emily Preskar, and the tree has no marriage for Emma Bouska. A record of her marriage to a Preskar, or an obituary naming her parents, would show it is her."},
   {"id": "C1030", "note": "2026-10-28", "kind": "open", "settle": "The memorial is for a Sylvia Raichle, and the tree has no marriage for Sylvia Bouska. A record of her marriage to a Raichle, or an obituary naming her parents, would show it is her."},
   {"id": "C1033", "note": "2026-10-28", "kind": "open", "settle": "The memorial is for a Sylvia Raichle, and the tree has no marriage for Sylvia Bouska. A record of her marriage to a Raichle, or an obituary naming her parents, would show it is her."},
-  {"id": "C1034", "note": "2026-10-28", "kind": "ok", "why": ["m", "s"]},
+  {"id": "C1034", "note": "2026-10-28", "kind": "open", "settle": "The citation gives only a name, “Towny Tauber”, and the place. It has no image and no transcription, so nothing in it shows her line or her age. The 1910 census page for Collinsville, read, would settle it."},
   {"id": "C1036", "note": "2026-10-28", "kind": "ok", "why": ["m"]},
   {"id": "C1062", "note": "2026-10-28", "kind": "wrong", "settle": "The memorial is his wife’s. It says nothing of his birth: take it off."},
   {"id": "C1063", "note": "2026-10-28", "kind": "wrong", "settle": "The memorial is his wife’s, not a record of his death. His own memorial, death notice or death record is the source to attach."},
@@ -205,7 +205,7 @@
   {"id": "C1583", "note": "2026-12-22", "kind": "ok", "why": ["s"]},
   {"id": "C1584", "note": "2026-12-22", "kind": "open", "settle": "Her Social Security record gives 9 June 1915; her obituary’s age and her memorial point to 1914. A birth record from Louisville, Kentucky would settle it."},
   {"id": "C1588", "note": "2026-12-22", "kind": "fix", "settle": "The notice says he died at home in Torrance, which is in Los Angeles County; the tree says Los Angeles. Correct the place."},
-  {"id": "C1591", "note": "2026-12-22", "kind": "ok", "why": ["s"]},
+  {"id": "C1591", "note": "2026-12-22", "kind": "open", "settle": "Two obituaries print the birthplace as Richfield, New Jersey: Norman’s in 1950 and his brother George’s in 1977. Norman’s also calls him a native of Ridgefield, which is what the tree has for both brothers. They are different places: Richfield is part of Clifton, in Passaic County, and Ridgefield is in Bergen County. A New Jersey birth record for either brother, or the family in the state census of 1895, would show which it was."},
   {"id": "C1597", "note": "2026-12-22", "kind": "open", "settle": "The newspaper notice says he died on 9 October 1918; the tree has 11 October. He died in France in the war: his army burial file or headstone record would decide."},
   {"id": "C1606", "note": "2026-12-22", "kind": "ok", "why": ["a"]},
   {"id": "C1619", "note": "2026-12-22", "kind": "fix", "settle": "His obituary gives his birth as 17 August 1924, and its age of 77 agrees; the tree has 1925. Correct the birth."},

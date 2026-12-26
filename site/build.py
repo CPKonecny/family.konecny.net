@@ -388,6 +388,7 @@ class Site:
         self.meta = bundle["meta"]
         self.warnings: list[str] = []
         self.flag_readings = None      # content/research/flags.json, loaded by main(): see flags.py
+        self.names_living = lambda text: any(n in (text or "").lower() for n in self.living_names)
         self.surname_line = {}
         for line in config.get("lines", []):
             for s in line.get("surnames", []):
@@ -695,7 +696,7 @@ class Site:
                 "has_image": bool(c.get("media")), "public_image": any(self.media.get(m["ref"], {}).get("access") == "public" for m in c.get("media", [])),
                 "notes": [n for n in notes if not n.get("caveat")],
                 "caveats": [caveat_of(n) for n in notes if n.get("caveat")],
-                "look": flags_mod.reading(c, notes, self.flag_readings),
+                "look": flags_mod.reading(c, notes, self.flag_readings, self.names_living),
             })
         rows.sort(key=lambda r: (r["rank"], -int(r["confidence"] or 0) if r["rated"] else 1))
         return rows
@@ -1088,7 +1089,7 @@ def main(argv=None) -> int:
     # the readings of the checker's remarks, kept by hand like the board; the living-name check is the board's
     site.flag_readings = flags_mod.load(
         os.path.join(args.content, "research", "flags.json"), warn=site.warnings.append,
-        names_living=lambda text: any(n in text.lower() for n in site.living_names),
+        names_living=site.names_living,
         names_child=lambda cid: site.names_child("research/flags.json") or site.names_child("research/flags.json", cid))
 
     env = Environment(loader=FileSystemLoader(os.path.join(HERE, "templates")),

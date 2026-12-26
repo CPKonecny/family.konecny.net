@@ -28,7 +28,7 @@
   <section class="lookcard" id="look">
     <h2>Why it needs a look</h2>
     {{ looksay(look) }}
-    <p class="muted small">{% if look.sorted %}This sorts what the checker wrote on {{ checker_note.when|day }}; its own note is {% if notes %}<a href="#reasoning">below</a>{% else %}in the research database{% endif %}.{% else %}Nobody has sorted the checker’s remark yet; its own note is {% if notes %}<a href="#reasoning">below</a>{% else %}in the research database{% endif %}.{% endif %} The stamp stays until a person clears it in the research database.</p>
+    <p class="muted small">{% if look.by == 'reading' %}This sorts what the checker wrote on {{ checker_note.when|day }}; its own note is {% if notes %}<a href="#reasoning">below</a>{% else %}in the research database{% endif %}.{% elif look.by == 'checker' %}This is the checker’s own account, from its note of {{ checker_note.when|day }}{% if notes %} <a href="#reasoning">below</a>{% endif %}.{% else %}Nobody has sorted the checker’s remark yet; its own note is {% if notes %}<a href="#reasoning">below</a>{% else %}in the research database{% endif %}.{% endif %} The stamp comes off when Chris approves a note that says why it can, and that note then stays with the source.</p>
   </section>
 
   {% endif %}

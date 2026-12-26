@@ -46,6 +46,9 @@ jobs:
       - name: The export's own tests (children under 18, adopted and step children)
         run: python3 export/test_gramps_export.py
 
+      - name: The checker's own tests (what the model is told; a flag is never taken off)
+        run: python3 export/test_validator.py
+
       - name: Stories name no living person
         run: python3 tools/check_stories.py
 

@@ -338,6 +338,25 @@ def test_a_living_adult_carries_her_married_name_and_nothing_more(work):
         assert "alt_names" not in B["people"][t.gid(h[key])]
 
 
+def test_chriss_own_mark_on_a_person_never_reaches_the_bundle(work):
+    """Applier 0.7.0: Chris tags a person "ask-chris" to see whatever is filed about them. Whom he keeps an eye on
+    stays in the research database: the tag is in no record of the bundle, for the living or the dead."""
+    t, h = lindqvist()
+    ask = t.tag("ask-chris")
+    person = lambda key: next(p for p in t.t["people"] if p["handle"] == h[key])      # noqa: E731
+    for key in ("anton", "maja"):                         # one who has died and is shown in full, one living
+        person(key)["tag_list"].append(ask)
+    birth = next(e for e in t.t["events"] if e["handle"] == person("anton")["event_ref_list"][0]["ref"])
+    birth["tag_list"].append(ask)
+    rc, B, text, report, err, _out = run_export(t, work)
+    assert rc == 0, report[-3000:] + err
+    assert "ask-chris" not in text, "not in the bundle, anywhere"
+    anton = B["people"][t.gid(h["anton"])]
+    assert anton["status"] == "full" and "tags" in anton and "ask-chris" not in anton["tags"]
+    assert "tags not in the operating model" not in report or "ask-chris" not in report.split("tags not in the operating model")[1].split("\n")[0]
+    assert gx.WORKING_TAGS == {"ask-chris"}
+
+
 def test_a_local_id_is_a_cross_reference_not_a_detail(work):
     """Someone filed without the Ancestry tree carries the attribute "Local ID" (applier 0.6.0). For a person shown in
     full it goes with the other cross-references, not among their details; for the living it goes nowhere."""

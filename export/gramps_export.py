@@ -54,7 +54,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-VERSION = "0.5.1"
+VERSION = "0.5.2"
 SCHEMA_VERSION = "0.5"
 CAVEAT_RE = re.compile(r"^Caveat \(")      # the applier's caveat notes (applier 0.4.0): shown beside the fact
 
@@ -83,6 +83,9 @@ REVIEW_TAGS = {
     "unreviewed": "unreviewed",
 }
 REVIEW_FLAGS = {"needs-human", "agent-proposed", "sync-to-ancestry"}
+# Chris's own working marks on a record. "ask-chris" (applier 0.7.0) makes every proposal about a person wait for
+# him; whom he keeps an eye on is nobody else's business, so the tag is never written into the bundle.
+WORKING_TAGS = {"ask-chris"}
 PROVENANCE_PREFIXES = ("import-", "agent-", "chris")
 TIERS = ["record", "index", "compiled", "tree", "oral", "ai-draft"]
 CITATION_ATTRS = {
@@ -712,6 +715,10 @@ class Index:
 
     def tags_of(self, obj: dict) -> list[str]:
         return tag_names(obj, self.tags)
+
+    def public_tags(self, obj: dict) -> list[str]:
+        """An object's tags as the bundle carries them: all but Chris's own working marks."""
+        return [t for t in self.tags_of(obj) if t not in WORKING_TAGS]
 
 
 class Report:
@@ -1438,7 +1445,7 @@ class Exporter:
                              for fh, role in self.event_families.get(h, [])],
             }
             rec.update(review_of(idx.tags_of(ev)))
-            rec["tags"] = idx.tags_of(ev)
+            rec["tags"] = idx.public_tags(ev)
             rec["attributes"] = attrs(ev, owner)
             rec["citations"] = cites(ev, owner)
             rec["notes"] = notes(ev, owner)
@@ -1471,7 +1478,7 @@ class Exporter:
                 "enclosed_by": encl,
             }
             rec.update(review_of(idx.tags_of(pl)))
-            rec["tags"] = idx.tags_of(pl)
+            rec["tags"] = idx.public_tags(pl)
             rec["citations"] = cites(pl, owner)
             rec["notes"] = notes(pl, owner)
             rec["media"] = media(pl, owner)
@@ -1520,7 +1527,7 @@ class Exporter:
                 continue
             owner = ("person", g)
             rec.update(review_of(idx.tags_of(p)))
-            rec["tags"] = idx.tags_of(p)
+            rec["tags"] = idx.public_tags(p)
             rec["alt_names"] = alt_names_of(p)
             evs = []
             for ref in p.get("event_ref_list") or []:
@@ -1605,7 +1612,7 @@ class Exporter:
             owner = ("family", g)
             rec["type"] = typestr(f.get("type")) or "Married"
             rec.update(review_of(idx.tags_of(f)))
-            rec["tags"] = idx.tags_of(f)
+            rec["tags"] = idx.public_tags(f)
             evs = []
             for ref in f.get("event_ref_list") or []:
                 eg = self.pub("events", ref.get("ref"))
@@ -1660,7 +1667,7 @@ class Exporter:
             if extra:
                 rec["attributes"] = extra
             rec.update(review_of(idx.tags_of(cit)))
-            rec["tags"] = idx.tags_of(cit)
+            rec["tags"] = idx.public_tags(cit)
             rec["notes"] = notes(cit, owner)
             rec["media"] = media(cit, owner)
             rec["change"] = cit.get("change")
@@ -1685,7 +1692,7 @@ class Exporter:
             rec["attributes"] = {typestr(a.get("type")): a.get("value", "")
                                  for a in (src.get("attribute_list") or []) if not a.get("private")}
             rec.update(review_of(idx.tags_of(src)))
-            rec["tags"] = idx.tags_of(src)
+            rec["tags"] = idx.public_tags(src)
             rec["notes"] = notes(src, owner)
             rec["media"] = media(src, owner)
             B["sources"][g] = rec
@@ -1713,7 +1720,7 @@ class Exporter:
             if CAVEAT_RE.match(rec["text"]):
                 rec["caveat"] = True
             rec.update(review_of(idx.tags_of(n)))
-            rec["tags"] = idx.tags_of(n)
+            rec["tags"] = idx.public_tags(n)
             B["notes"][g] = rec
 
         # media
@@ -1732,7 +1739,7 @@ class Exporter:
             else:
                 rec["private_url"] = self.args.private_site.rstrip("/") + f"/media/{g}"
             rec.update(review_of(idx.tags_of(m)))
-            rec["tags"] = idx.tags_of(m)
+            rec["tags"] = idx.public_tags(m)
             rec["attributes"] = {typestr(a.get("type")): a.get("value", "")
                                  for a in (m.get("attribute_list") or []) if not a.get("private")}
             rec["citations"] = cites(m, owner)
@@ -1871,7 +1878,8 @@ class Exporter:
             lines.append(f"| {t} | " + " | ".join(str(tag_counts[t].get(tb, 0) or "") for tb in idx.by_table) + " |")
         r.add("Tags in Gramps (all objects, before filtering)", "\n".join(lines))
         unknown = sorted(t for t in tag_counts if t not in REVIEW_TAGS and t not in REVIEW_FLAGS
-                         and not t.startswith(PROVENANCE_PREFIXES) and t != self.args.public_media_tag)
+                         and not t.startswith(PROVENANCE_PREFIXES) and t != self.args.public_media_tag
+                         and t not in WORKING_TAGS)
         if unknown:
             r.warn("tags not in the operating model (ignored for review state): " + ", ".join(unknown))
         no_review = collections.Counter()

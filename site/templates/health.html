@@ -44,7 +44,7 @@
   <section class="bsec" id="flagged">
     <h2 class="eyebrow">Flagged by the checker</h2>
     {% if work.total %}
-    <p class="muted">{{ work.total }} source{{ 's' if work.total != 1 }} carr{{ 'y' if work.total != 1 else 'ies' }} a <span class="stamp needs">needs a look</span> stamp, and they are about {{ work.people }} {{ 'people' if work.people != 1 else 'person' }}. The automated check marks a source whenever it has any remark to make, so many of these are not problems at all. {% if work.sorted == work.total %}Each has been read and sorted{% else %}{{ work.sorted }} of them have been read and sorted{% endif %} by what would settle it{% if readings.read %}, most recently on {{ readings.read|day }}{% endif %}. Sorting clears nothing: a stamp goes when a person removes it in the research database.</p>
+    <p class="muted">{{ work.total }} source{{ 's' if work.total != 1 }} carr{{ 'y' if work.total != 1 else 'ies' }} a <span class="stamp needs">needs a look</span> stamp, and they are about {{ work.people }} {{ 'people' if work.people != 1 else 'person' }}. The automated check marks a source whenever it has any remark to make, so many of these are not problems at all. {% if work.sorted == work.total %}Each has been read and sorted{% else %}{{ work.sorted }} of them have been read and sorted{% endif %} by what would settle it{% if readings.read %}, most recently on {{ readings.read|day }}{% endif %}. Sorting clears nothing. A stamp comes off when Chris approves a note that says why it can, and that note then stays with the source.</p>
     {% for k in work.kinds %}
     <details class="chk wk k-{{ k.kind }}" id="look-{{ k.kind }}">
       <summary><span class="chkn">{{ k.n }}</span> <span class="chkt">{{ k.label }}</span></summary>

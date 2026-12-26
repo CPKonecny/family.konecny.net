@@ -961,65 +961,257 @@ def test_new_arrivals_are_not_covered_by_approve_all(w, b):
     has(out, "NOT approved"); eq(b.where(one), "applied"); eq(b.where(two), "held")
 
 
-def test_living_or_recent_people_wait_and_old_ones_do_not(w, b):
+def born_on(day):
+    """Today's date, `day` days on, eighteen years back: someone born then turns 18 in `day` days (None on 29 February)."""
+    d = ap.date.today() + ap.timedelta(days=day)
+    try:
+        return d.replace(year=d.year - ap.ADULT_AGE).isoformat()
+    except ValueError:
+        return None
+
+
+def test_living_adults_go_in_and_children_the_undated_and_the_private_wait(w, b):
+    """0.7.0. Someone who may be living goes in at once when the tree shows them to be 18 or over and nothing is
+    marked private. A child waits, and so does someone whom nothing shows to be 18, a private record, a young
+    death, and a death filed for someone the site shows as living."""
+    Y = ap.date.today().year
     old, old_anc = w.person("Long", "Ago", "M", born=1850)
     nodates, nodates_anc = w.person("No", "Dates", "F", born=None)
     kid_of_nodates, _ = w.person("Child", "Dates", "M", born=1890)
     w.family(None, nodates, [kid_of_nodates])
-    lately, lately_anc = w.person("Died", "Lately", "F", born=1958, died=2018)       # died at 60: no longer waits
-    alive, alive_anc = w.person("Born", "Lately", "M", born=1958)                     # no death in the tree: may be living
+    lately, lately_anc = w.person("Died", "Lately", "F", born=1958, died=2018)       # died at 60: nothing to wait for
+    alive, alive_anc = w.person("Born", "Lately", "M", born=1958)                     # no death in the tree: may be living, an adult
+    recent, recent_anc = w.person("Thirty", "Now", "M", born=Y - 30)                 # the same, a generation on
+    child, child_anc = w.person("Small", "Child", "F", born=Y - 9)                   # may be living, and a child
+    about, about_anc = w.person("About", "Nineteen", "M", born=None, events=[w.event("Birth", (Y - 19,), modifier=3)])  # "about": two years later at most
     young, young_anc = w.person("Died", "Young", "F", born=1984, died=2002)          # died at 18: Chris decides
     priv, priv_anc = w.person("Private", "Person", "M", born=1800, private=True)
     undated, undated_anc = w.person("Nothing", "Known", "M", born=None)
+    (_, undated2_anc), (_, undated3_anc), (_, undated4_anc), (_, undated5_anc), (_, undated6_anc) = (
+        w.person("Nothing", f"Known{i}", "M", born=None) for i in range(2, 7))
     gp, gp_anc = w.person("Grand", "Parent", "M", born=1900, died=1970)
+    dead_undated, dead_undated_anc = w.person("Dead", "Undated", "M", born=None, events=[w.event("Death")])
+    note = lambda anc: b.file("add_note", subject={"ancestry_id": anc}, note="x")
     names = {
         b.file("add_event", subject={"ancestry_id": old_anc}, event={"type": "Death", "date": "1910"}, citation=cit()): "applied",
         b.file("add_event", subject={"ancestry_id": nodates_anc}, event={"type": "Death", "date": "1925"}, citation=cit()): "applied",
         b.file("add_event", subject={"ancestry_id": lately_anc}, event={"type": "Burial", "date": "2018"}, citation=cit()): "applied",
-        b.file("add_note", subject={"ancestry_id": alive_anc}, note="x"): "held",
-        # a death for someone the site shows as living: Chris sees it first, because it puts them on the site in full
-        b.file("add_event", subject={"ancestry_id": alive_anc}, event={"type": "Death", "date": "2020"}, citation=cit()): "held",
-        b.file("add_note", subject={"ancestry_id": young_anc}, note="x"): "held",
-        b.file("add_note", subject={"ancestry_id": priv_anc}, note="x"): "held",
-        b.file("add_note", subject={"ancestry_id": undated_anc}, note="x"): "held",
-        b.file("add_person", person=new_person(anc_id(), "Grand", "Child", birth={"date": "1990"}),
-               relations={"father_ancestry_id": old_anc}): "held",
+        # a living adult: what is about them goes in at once ...
+        note(alive_anc): "applied", note(recent_anc): "applied",
+        b.file("add_event", name="adult-event", subject={"ancestry_id": alive_anc}, event={"type": "Residence", "date": "2019"}, citation=cit()): "applied",
+        b.file("update_person", name="adult-update", subject={"ancestry_id": alive_anc}, set={"nickname": "Al"}): "applied",
+        b.file("add_event", name="adult-witness", subject={"ancestry_id": recent_anc}, citation=cit(),
+               event={"type": "Death", "date": "2020", "role": "Witness"}): "applied",          # he was at a death; it is not his
+        # ... but for what is marked private, and a death: that puts a person the site shows as living on it in full
+        b.file("add_event", name="adult-private-event", subject={"ancestry_id": alive_anc}, citation=cit(),
+               event={"type": "Residence", "date": "2019", "private": True}): "held",
+        b.file("add_event", name="dead-private-event", subject={"ancestry_id": lately_anc}, citation=cit(),
+               event={"type": "Residence", "date": "2010", "private": True}): "applied",     # private, about someone who has died: as before
+        b.file("add_note", name="adult-private-note", subject={"ancestry_id": alive_anc}, note={"text": "x", "private": True}): "held",
+        b.file("add_event", name="adult-death", subject={"ancestry_id": alive_anc}, event={"type": "Death", "date": "2020"}, citation=cit()): "held",
+        b.file("add_event", name="adult-burial", subject={"ancestry_id": recent_anc}, event={"type": "Burial", "date": "2021"}, citation=cit()): "held",
+        # a child, someone "about" 19, a young death, a private record and someone nothing dates all wait, as before
+        b.file("add_note", name="child-note", subject={"ancestry_id": child_anc}, note="x"): "held",
+        b.file("add_note", name="about-note", subject={"ancestry_id": about_anc}, note="x"): "held",
+        b.file("add_note", name="young-note", subject={"ancestry_id": young_anc}, note="x"): "held",
+        b.file("add_note", name="private-note", subject={"ancestry_id": priv_anc}, note="x"): "held",
+        b.file("add_note", name="undated-note", subject={"ancestry_id": undated_anc}, note="x"): "held",
+        # ... until a file dates them: an event of their own shows that they were born by then
+        b.file("add_event", name="undated-birth-child", subject={"ancestry_id": undated2_anc}, citation=cit(),
+               event={"type": "Birth", "date": str(Y - 5)}): "held",
+        b.file("add_event", name="undated-birth-about", subject={"ancestry_id": undated3_anc}, citation=cit(),
+               event={"type": "Birth", "date": "1975", "date_quality": "about"}): "applied",
+        b.file("add_event", name="undated-seen", subject={"ancestry_id": undated4_anc}, citation=cit(),
+               event={"type": "Residence", "date": str(Y - 20)}): "applied",
+        b.file("add_event", name="undated-seen-lately", subject={"ancestry_id": undated5_anc}, citation=cit(),
+               event={"type": "Residence", "date": str(Y - 2)}): "held",
+        b.file("add_event", name="undated-research", subject={"ancestry_id": undated6_anc}, citation=cit(),
+               event={"type": "Research Note", "date": "1990"}): "held",
+        # new people: an adult goes in, a child waits; the day decides
+        b.file("add_person", name="new-adult", person=new_person(anc_id(), "Grand", "Child", birth={"date": "1990"}),
+               relations={"father_ancestry_id": old_anc}): "applied",
+        b.file("add_person", name="new-child", person=new_person(anc_id(), "New", "Child", birth={"date": str(Y - 9)}),
+               relations={"father_ancestry_id": alive_anc}): "held",
+        b.file("add_person", name="new-about", person=new_person(anc_id(), "New", "About", birth={"date": str(Y - 19), "date_quality": "about"}),
+               relations={"father_ancestry_id": alive_anc}): "held",
+        b.file("add_person", name="new-year-only", person=new_person(anc_id(), "Year", "Only", birth={"date": str(Y - 18)}),
+               relations={"father_ancestry_id": alive_anc}): "held" if ap.date.today() < ap.date(Y, 12, 31) else "applied",
         b.file("add_person", person=new_person(anc_id(), "Old", "Child", birth={"date": "1880"}),
                relations={"father_ancestry_id": old_anc}): "applied",
         b.file("add_person", person=new_person(anc_id(), "Undated", "Child"), relations={"father_ancestry_id": old_anc}): "applied",
-        b.file("add_person", person=new_person(anc_id(), "Undated", "Spouse", "F"), relations={"spouse_ancestry_id": lately_anc}): "held",
+        # no birth date: the family's dates decide. The wife of a woman born in 1958 was born by 1998; of a man of thirty, who knows
+        b.file("add_person", name="new-spouse-old", person=new_person(anc_id(), "Undated", "Spouse", "F"),
+               relations={"spouse_ancestry_id": lately_anc}): "applied",
+        b.file("add_person", name="new-spouse-young", person=new_person(anc_id(), "Undated", "Wife", "F"),
+               relations={"spouse_ancestry_id": recent_anc}): "held",
+        b.file("add_person", name="new-child-undated", person=new_person(anc_id(), "Undated", "Kid"),
+               relations={"father_ancestry_id": recent_anc}): "held",
+        b.file("add_person", name="new-nothing", person=new_person(anc_id(), "Nobody", "Knows"),
+               relations={"father_ancestry_id": dead_undated_anc}): "held",                  # a father who died, nobody knows when
         # new people who have died: born 1931, died 2004 goes in; died at 15 waits; a death with no birth goes in
         b.file("add_person", person=new_person(anc_id(), "Died", "Old", birth={"date": "1931"}, death={"date": "2004-03-02"}),
                relations={"father_ancestry_id": gp_anc}): "applied",
-        b.file("add_person", person=new_person(anc_id(), "Died", "Child", birth={"date": "1990"}, death={"date": "2005"}),
+        b.file("add_person", name="new-young-death", person=new_person(anc_id(), "Died", "Child", birth={"date": "1990"}, death={"date": "2005"}),
                relations={"father_ancestry_id": lately_anc}): "held",
         b.file("add_person", person=new_person(anc_id(), "Death", "Only", death={"date": "1995", "place": "Two Rivers"}),
                relations={"father_ancestry_id": gp_anc}): "applied",
     }
+    for name, day, place in (("new-18-today", 0, "applied"), ("new-18-tomorrow", 1, "held")):
+        if born_on(day):
+            names[b.file("add_person", name=name, person=new_person(anc_id(), "Day", "Counts", birth={"date": born_on(day)}),
+                         relations={"father_ancestry_id": alive_anc})] = place
     # someone with no dates and no relatives yet, filed as the mother of people born in the 1880s, is not recent …
     mary, mary_anc = w.person("Mary", "Weihler", "F", born=None)
     oscar, oscar_anc = w.person("Oscar", "Toepel", "M", born=1882)
     names[b.file("add_family", family={"mother_ancestry_id": mary_anc, "children_ancestry_ids": [oscar_anc]})] = "applied"
-    # … nor is the undated father of a new person born in 1890; but the undated mother of someone born in 1960 is
+    # … nor is the undated father of a new person born in 1890
     und_f, und_f_anc = w.person("Undated", "Father", "M", born=None)
     names[b.file("add_person", person=new_person(anc_id(), "Dated", "Child", birth={"date": "1890"}),
                  relations={"father_ancestry_id": und_f_anc})] = "applied"
+    # the undated mother of a man born in 1960 was born by 1948: both may be living, both are adults, the family goes in
     und_m, und_m_anc = w.person("Undated", "Mother", "F", born=None)
-    kid60, kid60_anc = w.person("Kid", "Sixty", "M", born=1960, died=2001)
-    names[b.file("add_family", family={"mother_ancestry_id": und_m_anc, "children_ancestry_ids": [kid60_anc]})] = "held"
+    kid60, kid60_anc = w.person("Kid", "Sixty", "M", born=1960)
+    names[b.file("add_family", name="family-of-adults", family={"mother_ancestry_id": und_m_anc, "children_ancestry_ids": [kid60_anc]})] = "applied"
+    # the family of a child waits, whoever the mother is; and so does a family that the file marks private
+    und_m2, und_m2_anc = w.person("Other", "Mother", "F", born=1980)
+    names[b.file("add_family", name="family-of-a-child", family={"mother_ancestry_id": und_m2_anc, "children_ancestry_ids": [child_anc]})] = "held"
+    wife, wife_anc = w.person("Adult", "Wife", "F", born=1961)
+    names[b.file("add_family", name="family-private", family={"father_ancestry_id": kid60_anc, "mother_ancestry_id": wife_anc, "private": True})] = "held"
+    # an adult by the tree, a child by the date the file gives: a later baptism, or a birth date corrected to a child's
+    names[b.file("add_event", name="adult-late-baptism", subject={"ancestry_id": kid60_anc}, citation=cit(),
+                 event={"type": "Baptism", "date": str(Y - 5)})] = "held"
+    names[b.file("update_event", name="adult-made-a-child", subject={"ancestry_id": wife_anc}, event={"type": "Birth"},
+                 set={"date": str(Y - 5)}, citation=cit())] = "held"
+    names[b.file("update_event", name="adult-birth-corrected", subject={"ancestry_id": und_m2_anc}, event={"type": "Birth"},
+                 set={"date": "1979-04-02"}, citation=cit())] = "applied"
+    names[b.file("add_event", name="adult-baptism", subject={"ancestry_id": und_m2_anc}, citation=cit(),
+                 event={"type": "Baptism", "date": "1980-06-01"})] = "applied"
+    names[b.file("add_event", name="dead-late-baptism", subject={"ancestry_id": lately_anc}, citation=cit(),
+                 event={"type": "Baptism", "date": str(Y - 5)})] = "applied"            # she has died: nobody is made a child
+    names[b.file("add_event", name="adult-at-a-baptism", subject={"ancestry_id": kid60_anc}, citation=cit(),
+                 event={"type": "Baptism", "date": str(Y - 5), "role": "Witness"})] = "applied"   # he stood godfather
     out = b.run()
     for name, place in names.items():
         eq(b.where(name), place, f"{name}\n{out}")
-    has(out, "about someone who may be living (I"); has(out, "Born Lately, born 1958)")
-    has(out, "about someone who died young ("); has(out, "Died Young, 1984–2002)")
-    has(out, "about someone who may be living: nothing dates them ("); has(out, "about a private record")
-    has(out, "adds someone who may be living (Grand Child, born 1990)"); has(out, "adds someone who died young (Died Child, 1990–2005)")
+    for line in (f"HOLD child-note.json: about someone who may be under 18 ({w.gid('people', child)} Small Child, born by 31 Dec {Y - 9})",
+                 f"HOLD about-note.json: about someone who may be under 18 ({w.gid('people', about)} About Nineteen, born by 31 Dec {Y - 17})",
+                 f"HOLD young-note.json: about someone who died young ({w.gid('people', young)} Died Young, 1984–2002)",
+                 "HOLD private-note.json: about a private record",
+                 f"HOLD undated-note.json: about someone who may be living, and whom nothing dates: nothing shows that they are 18 or over "
+                 f"({w.gid('people', undated)} Nothing Known)",
+                 f"HOLD new-child.json: adds someone who may be under 18 (New Child, born by 31 Dec {Y - 9})",
+                 f"HOLD new-about.json: adds someone who may be under 18 (New About, born by 31 Dec {Y - 17})",
+                 "HOLD new-spouse-young.json: adds someone who may be living, and whom nothing shows to be 18 or over "
+                 "(Undated Wife: no birth date, and no date in hand narrows it)",
+                 "HOLD new-child-undated.json: adds someone who may be living, and whom nothing shows to be 18 or over "
+                 "(Undated Kid: no birth date, and no date in hand narrows it)",
+                 "HOLD new-young-death.json: adds someone who died young (Died Child, 1990–2005)",
+                 "HOLD new-nothing.json: adds someone who may be living, and whom nothing dates: nothing shows that they are 18 or over (Nobody Knows)",
+                 f"HOLD adult-death.json: records a death for someone the site shows as living ({w.gid('people', alive)} Born Lately): "
+                 "all of their details become public",
+                 f"HOLD adult-burial.json: records a burial for someone the site shows as living ({w.gid('people', recent)} Thirty Now)",
+                 f"HOLD adult-private-event.json: adds a private record about someone who may be living ({w.gid('people', alive)} Born Lately)",
+                 f"HOLD adult-private-note.json: adds a private record about someone who may be living ({w.gid('people', alive)} Born Lately)",
+                 f"HOLD family-of-a-child.json: about someone who may be under 18 ({w.gid('people', child)} Small Child",
+                 f"HOLD adult-late-baptism.json: gives {w.gid('people', kid60)} Kid Sixty a baptism date under which they may be under 18 "
+                 f"(born by 31 Dec {Y - 5})",
+                 f"HOLD adult-made-a-child.json: gives {w.gid('people', wife)} Adult Wife a birth date under which they may be under 18 "
+                 f"(born by 31 Dec {Y - 5})",
+                 "HOLD family-private.json: adds a private record about someone who may be living ("):
+        has(out, line)
+    for old_reason in (": about someone who may be living (", ": adds someone who may be living ("):
+        lacks(out, old_reason)                              # being alive is no longer a reason to wait
+    # one person at a time: Chris tags someone "ask-chris" in Gramps Web, and what is about them waits for him again
+    ask = w.make("tags", {"_class": "Tag", "name": ap.ASK_TAG, "color": "#e91e63", "priority": 0})
+    p = w.get("people", recent); p["tag_list"] = p.get("tag_list", []) + [ask]; w.send("PUT", f"people/{recent}", json=p)
+    asked = b.file("add_note", name="asked-first", subject={"ancestry_id": recent_anc}, note="x")
+    wife_of = b.file("add_person", name="asked-first-wife", person=new_person(anc_id(), "Dated", "Wife", "F", birth={"date": "1990"}),
+                     relations={"spouse_ancestry_id": recent_anc})
+    free = b.file("add_note", name="not-asked", subject={"ancestry_id": kid60_anc}, note="x")
+    out = b.run()
+    eq(b.where(asked), "held", out); eq(b.where(wife_of), "held", out); eq(b.where(free), "applied", out)
+    has(out, f"HOLD asked-first.json: about someone you asked to see first ({w.gid('people', recent)} Thirty Now, tagged ask-chris)")
+    # approved, the death goes in; the man is then shown as dead, and what is about him no longer waits for anything
+    out = b.run("--approve", "adult-death")
+    eq(b.where("adult-death"), "applied", out)
+    late = b.file("add_note", subject={"ancestry_id": alive_anc}, note={"text": "after his death", "private": True})
+    b.run(); eq(b.where(late), "applied")
+
+
+def test_a_batch_of_living_adults_goes_in_and_only_the_child_waits(w, b):
+    """A family from a paper chart, most of them living and half of them undated. The husband's year dates his wife;
+    a son's wife with no date is dated by her own child in the same batch, and a couple by their wedding. The
+    mother of a child of three, with no date of her own, cannot be shown to be 18: she waits, and her daughter
+    after her. Nobody has to approve the others."""
+    Y = ap.date.today().year
+    kin, kin_anc = w.person("Old", "Folio", "M", born=1912, died=1988)
+    own = cit(**PAPER)
+    add = lambda name, person, **rel: b.file("add_person", name, ancestry_attached=False, citation=own, person=person, relations=rel)
+    add("01-father", local("C-1", "Olof", "Folio", born=1941), father_ancestry_id=kin_anc, spouse_local_id="C-2")
+    add("02-mother", local("C-2", "Signe", "Folio", "F"), spouse_local_id="C-1")                     # born by 1981: her husband's year
+    add("03-son", local("C-3", "Torsten", "Folio", born=1971), father_local_id="C-1", mother_local_id="C-2")
+    add("04-sons-wife", local("C-4", "Birgit", "Folio", "F"), spouse_local_id="C-3")                  # by 2011 from him: not enough …
+    add("05-grandson", local("C-5", "Viggo", "Folio", born=1996), father_local_id="C-3", mother_local_id="C-4")   # … by 1984 from her son
+    add("06-grandsons-wife", local("C-6", "Liv", "Folio", "F"), spouse_local_id="C-5")               # nothing shows her age
+    add("07-great-grandchild", local("C-7", "Runa", "Folio", "F", born=Y - 3), father_local_id="C-5", mother_local_id="C-6")
+    b.file("add_event", "08-adult-event", ancestry_attached=False, subject={"local_id": "C-3"}, citation=own,
+           event={"type": "Residence", "date": "2011", "place": "Testov"})
+    b.file("add_event", "09-child-event", ancestry_attached=False, subject={"local_id": "C-7"}, citation=own,
+           event={"type": "Residence", "date": str(Y - 1), "place": "Testov"})
+    b.file("add_family", "10-married", ancestry_attached=False, citation=own,
+           family={"father_local_id": "C-8", "mother_local_id": "C-9", "marriage": {"date": "1997-05-01"}})
+    add("11-groom", local("C-8", "Arvid", "Folio"), father_local_id="C-1", mother_local_id="C-2")        # married in 1997: born by 1985
+    add("12-bride", local("C-9", "Solveig", "Folio", "F"), spouse_local_id="C-8")
+    # files in shapes that nobody should send do not stop the run, or the others: each is turned away on its own
+    odd = [b.file("add_person", f"9{i}-odd", ancestry_attached=False, citation=own, **fields) for i, fields in enumerate((
+        {"person": "C-1", "relations": ["C-2"]}, {"person": {"local_id": "C-90", "birth": "1990"}, "relations": {"father_local_id": ["C-1"]}},
+        {"person": {"local_id": "C-91", "first_name": "Odd", "surname": "Folio", "gender": "M", "birth": {"date": 1990}},
+         "relations": {"father_local_id": "C-1"}}))]
+    odd.append(b.file("add_family", "99-odd", ancestry_attached=False, citation=own, family={"father_local_id": {"x": 1}, "marriage": {"date": ["1997"]}}))
+    (ap.INBOX / "98-odd.json").write_text(json.dumps({"proposal_version": 1, "agent": "karel", "action": ["add_person"], "reasoning": "r"}))
+    odd.append("98-odd")
+    out = b.run()
+    for name in odd:
+        eq(b.where(name), "rejected", f"{name}\n{out}")
+    has(b.reason("98-odd"), "'action' must be a word")
+    # the step that reads a whole batch for dates comes before any file is judged: whatever it is handed, it goes on
+    eq(ap.batch_limits([(Path("x.json"), {"action": "add_person", "person": {"birth": {"date": "9" * 400}}, "relations": {"father_local_id": "C-1"}}),
+                        (Path("y.json"), {"action": "add_person", "person": {"birth": {"date": "1990"}}, "relations": {"father_local_id": "C-1"}})]),
+       {"C-1": [1978]})
+    for name in ("01-father", "02-mother", "03-son", "04-sons-wife", "05-grandson", "08-adult-event", "10-married", "11-groom", "12-bride"):
+        eq(b.where(name), "applied", f"{name}\n{out}")
+    for name in ("06-grandsons-wife", "07-great-grandchild", "09-child-event"):
+        eq(b.where(name), "held", f"{name}\n{out}")
+    has(out, "HOLD 06-grandsons-wife.json: adds someone who may be living, and whom nothing shows to be 18 or over "
+             f"(Liv Folio: no birth date; the dates in hand show only that they were born by {Y - 15})")
+    has(out, "HOLD 07-great-grandchild.json: waits for Liv Folio, who is not approved yet")
+    has(out, f"HOLD 09-child-event.json: waits for Runa Folio, born {Y - 3}, who is not approved yet")
+    eq(out.count("HOLD "), 3, out)
+    birgit = w.by_local("C-4")
+    eq(w.families_of(birgit["handle"])[0]["father_handle"], w.by_local("C-3")["handle"])
+    eq(w.by_local("C-7"), None, "the child is not in the tree until Chris says so")
+    # the wife goes in once Chris approves her. The tree still cannot show her age, so what is about her waits again,
+    # her daughter's file first; and the daughter is a child in any case
+    b.run("--held"); out = b.run("--approve", "06-grandsons-wife")
+    eq(b.where("06-grandsons-wife"), "applied", out)
+    eq(b.where("07-great-grandchild"), "held")
+    has(b.run("--held"), "07-great-grandchild  —  about someone who may be living, and whom nothing shows to be 18 or over "
+                         f"({w.by_local('C-6')['gramps_id']} Liv Folio: no birth date; the dates in hand show only that they were born by {Y - 15})")
+    out = b.run("--approve", "all")
+    for name in ("07-great-grandchild", "09-child-event"):
+        eq(b.where(name), "applied", f"{name}\n{out}")
+    minor = ap.MINOR_TAG
+    tags = {t["handle"]: t["name"] for t in w.send("GET", "tags/", params={"page": 1, "pagesize": 500})}
+    eq([tags[t] for t in w.by_local("C-7")["tag_list"] if tags.get(t) == minor], [minor], "and is tagged as a child for the public site")
+    eq([tags[t] for t in w.by_local("C-4")["tag_list"] if tags.get(t) == minor], [])
 
 
 def test_people_with_no_birth_are_dated_by_any_event(w, b):
     """Parents with no dates of their own whose son has only an occupation in 1840 and a death in 1870 are not
     recent; nor is someone with only a census of 1920, or a man whose family has a residence of 1915. "After 1920"
-    may be 1930, and a research note dates nobody."""
+    may be 1930: she may be living, and is an adult. An event of 25 years ago shows an adult, "after" it may be ten
+    years later and does not; and a research note dates nobody."""
+    Y = ap.date.today().year
     adam, adam_anc = w.person("Adam", "Oldline", "M", born=None)
     eva, eva_anc = w.person("Eva", "Oldline", "F", born=None)
     son, _ = w.person("Jan", "Oldline", "M", born=None, died=1870, events=[w.event("Occupation", (1840,))])
@@ -1029,24 +1221,29 @@ def test_people_with_no_birth_are_dated_by_any_event(w, b):
     noted, noted_anc = w.person("Research", "Only", "M", born=None, events=[w.event("Research Note", (1900,))])
     head, head_anc = w.person("Family", "Head", "M", born=None)
     w.family(head, None, [], event_ref_list=[{"_class": "EventRef", "ref": w.event("Residence", (1915,)), "role": "Family", "private": False}])
+    seen, seen_anc = w.person("Seen", "Lately", "F", born=None, events=[w.event("Residence", (Y - 25,))])
+    after_seen, after_seen_anc = w.person("After", "Lately", "F", born=None, events=[w.event("Residence", (Y - 25,), modifier=2)])
     old_dead, old_dead_anc = w.person("Undated", "Death", "M", born=1930, events=[w.event("Death")])     # died, we don't know when
     young_dead, young_dead_anc = w.person("Undated", "Young", "F", born=2000, events=[w.event("Death")])  # young, whenever it was
     names = {
         b.file("add_note", subject={"ancestry_id": a}, note="x"): place for a, place in (
             (adam_anc, "applied"), (eva_anc, "applied"), (census_anc, "applied"), (head_anc, "applied"),
-            (old_dead_anc, "applied"), (after_anc, "held"), (noted_anc, "held"), (young_dead_anc, "held"))
+            (old_dead_anc, "applied"), (after_anc, "applied"), (seen_anc, "applied"), (after_seen_anc, "held"),
+            (noted_anc, "held"), (young_dead_anc, "held"))
     }
     out = b.run()
     for name, place in names.items():
         eq(b.where(name), place, f"{name}\n{out}")
-    has(out, "After Twenty, born 1930 or earlier)"); has(out, "Research Only)"); has(out, "Undated Young, 2000–?)")
+    has(out, f"whom nothing shows to be 18 or over ({w.gid('people', after_seen)} After Lately: no birth date; the dates in hand "
+             f"show only that they were born by {Y - 15})")
+    has(out, "whom nothing dates: nothing shows that they are 18 or over ("); has(out, "Research Only)"); has(out, "Undated Young, 2000–?)")
     # a new child of the undated couple, with no dates of their own: dated through the brother as well
     kid = b.file("add_person", person=new_person(anc_id(), "Lena", "Oldline", "F"),
                  relations={"father_ancestry_id": adam_anc, "mother_ancestry_id": eva_anc})
     out = b.run(); eq(b.where(kid), "applied", out)
 
 
-def test_family_changes_go_in_unless_they_touch_the_living_or_are_rated_low(w, b):
+def test_family_changes_go_in_unless_they_touch_a_child_or_the_private_or_are_rated_low(w, b):
     fa, _ = w.person("Karl", "Linker", "M", born=1854, died=1926)
     mo, _ = w.person("Rosa", "Linker", "F", born=1860, died=1930)
     sis, sis_anc = w.person("Ida", "Linker", "F", born=1884, died=1940)
@@ -1060,6 +1257,7 @@ def test_family_changes_go_in_unless_they_touch_the_living_or_are_rated_low(w, b
     ymo, _ = w.person("Young", "Mother", "F", born=1955)
     yfam = w.family(yfa, ymo, []); yfid = w.gid("families", yfam)
     ykid, ykid_anc = w.person("Undated", "Son", "M", born=None)
+    yadult, yadult_anc = w.person("Grown", "Daughter", "F", born=1980)
     pfam = w.family(w.person("Private", "Father", "M", born=1850, died=1920)[0], None, [], private=True)
     pkid, pkid_anc = w.person("Child", "Ofprivate", "M", born=1880, died=1950)
     priv_kid, priv_kid_anc = w.person("Private", "Child", "M", born=1890, died=1960, private=True)
@@ -1071,6 +1269,7 @@ def test_family_changes_go_in_unless_they_touch_the_living_or_are_rated_low(w, b
         b.file("update_family", name="c-correction", family={"gramps_id": fid}, add_children=[{"ancestry_id": sis_anc, "rel": "Adopted"}]): "applied",
         b.file("update_family", name="d-with-set", family={"gramps_id": w.gid("families", lone_fam)}, set={"type": "Married"}): "applied",
         b.file("update_family", name="e-young-parents", family={"gramps_id": yfid}, add_children=[{"ancestry_id": ykid_anc}]): "held",
+        b.file("update_family", name="j-living-adults", family={"gramps_id": yfid}, add_children=[{"ancestry_id": yadult_anc}]): "applied",
         b.file("update_family", name="f-private-family", family={"gramps_id": w.gid("families", pfam)},
                add_children=[{"ancestry_id": pkid_anc}]): "held",
         b.file("update_family", name="g-private-child", family={"gramps_id": fid}, add_children=[{"ancestry_id": priv_kid_anc}]): "held",
@@ -1087,7 +1286,8 @@ def test_family_changes_go_in_unless_they_touch_the_living_or_are_rated_low(w, b
     eq(next(c for c in f["child_ref_list"] if c["ref"] == sis)["frel"], "Adopted")
     eq(w.get("families", lone_fam)["type"], "Married")
     assert all((ap.UNDO / f"{n}.undo.json").exists() for n in ("a-otto", "b-second-family", "c-correction", "d-with-set"))
-    has(out, f"e-young-parents.json: about someone who may be living (")
+    has(out, "e-young-parents.json: about someone who may be living, and whom nothing shows to be 18 or over (")
+    eq([c["ref"] for c in w.get("families", yfam)["child_ref_list"]], [yadult], "living parents, a grown daughter: nobody had to approve")
     has(out, "f-private-family.json: is about a private family"); has(out, "g-private-child.json: about a private record (")
     has(out, "h-rated-low.json: is rated 1 (low)")
     has(out, "i-no-citation.json: has no citation, so it stands on the Ancestry tree and is rated 1 (low) at most")
@@ -1124,10 +1324,14 @@ def test_chris_own_line_waits_for_him(w, b):
         b.file("add_event", name="e-addition", subject={"ancestry_id": gg_anc}, event={"type": "Residence", "date": "1900"}): "applied",
         b.file("update_family", name="f-sibling", family={"gramps_id": w.gid("families", gp_fam)}, add_children=[{"ancestry_id": sib_anc}]): "applied",
         b.file("add_family", name="g-parents-for-dad", family={"father_ancestry_id": sib_anc, "children_ancestry_ids": [dad_anc]}): "held",
+        # Chris himself: living, an adult. An addition about him goes in (0.7.0); a correction to his record is still his to approve
+        b.file("add_event", name="j-me-addition", subject={"ancestry_id": me_anc}, event={"type": "Residence", "date": "2015"}): "applied",
+        b.file("update_person", name="k-me-correction", subject={"ancestry_id": me_anc}, set={"nickname": "M"}): "held",
     }
     out = b.run()
     for name, place in names.items():
         eq(b.where(name), place, f"{name}\n{out}")
+    has(out, "k-me-correction.json: corrects a record on your direct line (")
     has(out, "a-new-parents.json: gives "); has(out, "Great Grandfather, on your direct line, new parents")
     has(out, "b-correction.json: corrects a record on your direct line (")
     has(out, "c-set-on-line.json: changes F"); has(out, ", a family on your direct line")
@@ -1254,7 +1458,7 @@ def test_what_depends_on_a_waiting_person_waits_too(w, b):
 def test_refusing_a_proposal(w, b):
     gp, gp_anc = w.person("Grand", "Refuse", "M", born=1900, died=1980)
     parent = anc_id()
-    one = b.file("add_person", name="001-wrong", person=new_person(parent, "Wrong", "Generation", birth={"date": "1993"}),
+    one = b.file("add_person", name="001-wrong", person=new_person(parent, "Wrong", "Generation", birth={"date": "1993"}, private=True),
                  relations={"father_ancestry_id": gp_anc, "father_rel": "Adopted"})
     two = b.file("add_event", name="002-event", subject={"ancestry_id": parent}, event={"type": "Death", "date": "2019"}, citation=cit())
     b.run()
@@ -1394,13 +1598,13 @@ def test_move_child(w, b):
     gm, _ = w.person("Bozena", "Tauber", "F", born=1897, died=1975)
     marie, _ = w.person("Marie", "Lukasova", "F", born=1922, died=1964)
     anna, _ = w.person("Anna", "Lukasova", "F", born=1931, died=1996)
-    jar, _ = w.person("Jaruska", "Karlickova", "F", born=None)      # the granddaughter, filed as a daughter
-    hugo, _ = w.person("Hugo", "Jonak", "M", born=None)
-    milan, _ = w.person("Milan", "Jonak", "M", born=None)
+    jar, _ = w.person("Jitka", "Kopecka", "F", born=None)      # the granddaughter, filed as a daughter
+    husband, _ = w.person("Hubert", "Jarolim", "M", born=None)
+    son, _ = w.person("Otakar", "Jarolim", "M", born=None)
     wrong = w.family(gf, gm, [marie, jar, anna])
-    own = w.family(hugo, jar, [milan])
-    everyone, fams = [gf, gm, marie, anna, jar, hugo, milan], [wrong, own]
-    was, own_was = snapshot(w, everyone, fams), snapshot(w, [hugo, milan], [own])
+    own = w.family(husband, jar, [son])
+    everyone, fams = [gf, gm, marie, anna, jar, husband, son], [wrong, own]
+    was, own_was = snapshot(w, everyone, fams), snapshot(w, [husband, son], [own])
     wid = w.gid("families", wrong)
     name = b.file("move_child", child={"gramps_id": w.gid("people", jar)}, to={"mother": {"gramps_id": w.gid("people", marie)}},
                   citation=cit(tier="compiled", confidence=3, source_title="A chart drawn by the family", page="the chart"),
@@ -1409,7 +1613,7 @@ def test_move_child(w, b):
     eq(b.where(name), "held", out); has(out, "takes a child out of a family")
     eq(snapshot(w, everyone, fams), was, "nothing changes before Chris approves")
     listing = b.run("--held")
-    has(listing, "MOVE CHILD"); has(listing, "Jaruska Karlickova (no dates)")
+    has(listing, "MOVE CHILD"); has(listing, "Jitka Kopecka (no dates)")
     has(listing, f"out of  {wid} ("); has(listing, "where they are a child by birth")
     has(listing, "staying there: "); has(listing, "Marie Lukasova (1922–1964)"); has(listing, "Anna Lukasova (1931–1996)")
     has(listing, "into    a new family (father: not named; mother: "); has(listing, "as a child by birth")
@@ -1433,7 +1637,7 @@ def test_move_child(w, b):
     has(said[0], f"a family link on this record was corrected ({name}.json)")
     has(said[0], f"was recorded as a child of Bartolomej Lukas and Bozena Tauber (family {wid}).")
     note_h = per["note_list"][0]
-    eq(snapshot(w, [hugo, milan], [own]), own_was, "her own family is not touched")
+    eq(snapshot(w, [husband, son], [own]), own_was, "her own family is not touched")
     assert (ap.UNDO / f"{name}.undo.json").exists()
     # filed a second time it changes nothing, so it does not wait and nothing is written
     again = b.file("move_child", child={"gramps_id": w.gid("people", jar)}, to={"mother": {"gramps_id": w.gid("people", marie)}},
@@ -1628,7 +1832,7 @@ def test_move_child_to_a_parent_filed_in_the_same_batch(w, b):
     old_m, living_m = anc_id(), anc_id()
     b.file("add_person", name="010-mother", person=new_person(old_m, "Berta", "New", "F", birth={"date": "1855"}))
     move = b.file("move_child", name="005-move", child={"ancestry_id": kid_anc}, to={"mother": {"ancestry_id": old_m}}, **{"from": wid})
-    waiting = b.file("add_person", name="020-living", person=new_person(living_m, "Clara", "Living", "F", birth={"date": "1960"}))
+    waiting = b.file("add_person", name="020-living", person=new_person(living_m, "Clara", "Living", "F", birth={"date": "1960"}, private=True))
     second = b.file("move_child", name="015-move", child={"ancestry_id": late_anc}, to={"mother": {"ancestry_id": living_m}}, **{"from": wid})
     out = b.run()
     eq(b.where("010-mother"), "applied", out); eq(b.where(move), "held"); has(out, "HOLD 005-move.json: takes a child out of a family")
@@ -1717,9 +1921,9 @@ def test_new_people_with_local_ids_in_one_batch(w, b):
     eq(len(fams), 1, "one family for the couple"); eq(fams[0]["mother_handle"], mo["handle"])
     eq([c["ref"] for c in fams[0]["child_ref_list"]], [kid["handle"]]); eq(len(fams[0]["event_ref_list"]), 1, "the marriage")
     eq(w.get("families", fa["parent_family_list"][0])["father_handle"], kin, "a parent in the Ancestry tree, a child who is not")
-    # a living relative waits for Chris; so does everything that needs them
+    # a private relative waits for Chris; so does everything that needs them
     b.file("add_person", "010-living", ancestry_attached=False, citation=own,
-           person=local("K-10", "Living", "Batch", born=1960), relations={"father_local_id": "K-1", "mother_local_id": "K-2"})
+           person=local("K-10", "Living", "Batch", born=1960, private=True), relations={"father_local_id": "K-1", "mother_local_id": "K-2"})
     b.file("add_person", "011-grandchild", ancestry_attached=False, citation=own,
            person=local("K-11", "Grand", "Batch", "F", born=1985), relations={"father_local_id": "K-10"})
     b.file("add_event", "012-event", ancestry_attached=False, subject={"local_id": "K-10"}, citation=own,
@@ -1727,7 +1931,7 @@ def test_new_people_with_local_ids_in_one_batch(w, b):
     out = b.run()
     for name in ("010-living", "011-grandchild", "012-event"):
         eq(b.where(name), "held", out)
-    has(out, "HOLD 010-living.json: adds someone who may be living"); has(out, "HOLD 012-event.json: waits for Living Batch, born 1960")
+    has(out, "HOLD 010-living.json: adds a private person"); has(out, "HOLD 012-event.json: waits for Living Batch, born 1960")
     listing = b.run("--held")
     has(listing, "not in the Ancestry tree; known here as K-10"); has(listing, "not on Ancestry: it stands on this source alone")
     has(listing, "Living Batch, born 1960 (also new, in this batch)")
@@ -1853,7 +2057,7 @@ def test_a_new_person_who_looks_like_one_in_the_tree(w, b):
     out = b.run()
     eq(b.where(twin), "applied", out)
     living = b.file("add_person", ancestry_attached=False, citation=own, relations={"father_local_id": "D-1"},
-                    person=local("D-31", "Marie", "Dvořáková", "F", born=1965, not_same_as=[w.by_local("D-2")["gramps_id"]]))
+                    person=local("D-31", "Marie", "Dvořáková", "F", born=1965, private=True, not_same_as=[w.by_local("D-2")["gramps_id"]]))
     out = b.run()
     eq(b.where(living), "held", out)
     has(b.run("--held"), f"said not to be {w.by_local('D-2')['gramps_id']} Marie Nováková (1902–1975)")
@@ -1931,7 +2135,7 @@ def test_the_ancestry_id_of_someone_filed_without_one(w, b):
     own = cit(**PAPER)
     b.file("add_person", ancestry_attached=False, citation=own, person=local("S-1", "Late", "Sync", born=1905, died=1980),
            relations={"mother_ancestry_id": mo_anc})
-    b.file("add_person", ancestry_attached=False, citation=own, person=local("S-2", "Young", "Sync", born=1970),
+    b.file("add_person", ancestry_attached=False, citation=own, person=local("S-2", "Young", "Sync", born=ap.date.today().year - 9),
            relations={"father_local_id": "S-1"})
     b.run(); b.approve_all()
     late, young = w.by_local("S-1"), w.by_local("S-2")
@@ -1954,7 +2158,7 @@ def test_the_ancestry_id_of_someone_filed_without_one(w, b):
     kid = b.file("update_person", "101-sync-living", citation=None, subject={"gramps_id": young["gramps_id"]}, set={"ancestry_id": anc_id()})
     out = b.run()
     eq(b.where(good), "applied", out); has(out, f"Ancestry ID {new_id}")
-    eq(b.where(kid), "held", out); has(out, "HOLD 101-sync-living.json: about someone who may be living")
+    eq(b.where(kid), "held", out); has(out, "HOLD 101-sync-living.json: about someone who may be under 18")
     has(b.run("--held"), "now in the Ancestry tree: Ancestry ID (none)  →  ")
     p = w.get("people", late["handle"])
     eq({a["type"]: a["value"] for a in p["attribute_list"]}, {"Local ID": "S-1", "Ancestry ID": new_id}, "both kept")
@@ -1974,28 +2178,29 @@ def test_the_ancestry_id_of_someone_filed_without_one(w, b):
 
 def test_a_first_name_alone(w, b):
     """Someone whose surname no source gives is filed by first name, said in so many words; a surname is never guessed."""
-    hu, hu_anc = w.person("Dustin", "Stone", "M", born=1890, died=1960)
-    plain = b.file("add_person", person={"ancestry_id": anc_id(), "first_name": "Ivy", "gender": "F", "death": {"date": "1970"}},
+    hu, hu_anc = w.person("Edgar", "Flint", "M", born=1890, died=1960)
+    plain = b.file("add_person", person={"ancestry_id": anc_id(), "first_name": "Astrid", "gender": "F", "death": {"date": "1970"}},
                    relations={"spouse_ancestry_id": hu_anc})
-    both = b.file("add_person", person=new_person(anc_id(), "Ivy", "Stone", "F", surname_unknown=True, death={"date": "1970"}),
+    both = b.file("add_person", person=new_person(anc_id(), "Astrid", "Flint", "F", surname_unknown=True, death={"date": "1970"}),
                   relations={"spouse_ancestry_id": hu_anc})
-    word = b.file("add_person", person={"ancestry_id": anc_id(), "first_name": "Ivy", "gender": "F", "surname_unknown": "yes"},
+    word = b.file("add_person", person={"ancestry_id": anc_id(), "first_name": "Astrid", "gender": "F", "surname_unknown": "yes"},
                   relations={"spouse_ancestry_id": hu_anc})
     aid = anc_id()
-    good = b.file("add_person", person={"ancestry_id": aid, "first_name": "Ivy", "gender": "F", "surname_unknown": True,
+    good = b.file("add_person", person={"ancestry_id": aid, "first_name": "Astrid", "gender": "F", "surname_unknown": True,
                                         "death": {"date": "1970"}}, relations={"spouse_ancestry_id": hu_anc})
     here = b.file("add_person", ancestry_attached=False, citation=cit(**PAPER), relations={"father_ancestry_id": hu_anc},
-                  person={"local_id": "ST-1", "first_name": "Kristy", "gender": "F", "surname_unknown": True, "birth": {"date": "1990"}})
+                  person={"local_id": "FL-1", "first_name": "Tilda", "gender": "F", "surname_unknown": True,
+                          "birth": {"date": str(ap.date.today().year - 9)}})
     out = b.run()
     eq(b.where(plain), "rejected", out); has(b.reason(plain), "person needs surname or married_surname"); has(b.reason(plain), "surname_unknown")
     eq(b.where(both), "rejected"); has(b.reason(both), "but a surname is given")
     eq(b.where(word), "rejected"); has(b.reason(word), "surname_unknown must be true or false")
     eq(b.where(good), "applied", out)
     p = w.by_anc(aid)
-    eq(p["primary_name"]["first_name"], "Ivy"); eq(ap.name_text(p["primary_name"]), "Ivy")
+    eq(p["primary_name"]["first_name"], "Astrid"); eq(ap.name_text(p["primary_name"]), "Astrid")
     eq(w.families_of(hu)[0]["mother_handle"], p["handle"])
     eq(b.where(here), "held", out)
-    has(b.run("--held"), "ADD PERSON  Kristy (no surname known): female; born 1990")
+    has(b.run("--held"), f"ADD PERSON  Tilda (no surname known): female; born {ap.date.today().year - 9}")
 
 
 def test_local_ids_in_a_dry_run(w, b):
@@ -2055,7 +2260,7 @@ def test_merge_family_takes_the_parent_the_kept_one_lacks(w, b):
     fa, _ = w.person("Felix", "Takes", "M", born=1886)
     mo, _ = w.person("Anna", "Takes", "F", born=1889)
     k1, _ = w.person("Ernest", "Takes", "M", born=1910)
-    k2, _ = w.person("Gladys", "Takes", "F", born=1922)
+    k2, _ = w.person("Gerda", "Takes", "F", born=1922)
     keep, drop = w.family(fa, None, [k1]), w.family(fa, mo, [k2])
     name = b.file("merge_family", keep=w.gid("families", keep), drop=w.gid("families", drop))
     b.run(); out = b.approve_all()
@@ -2596,6 +2801,263 @@ def test_only_one_run_at_a_time(w, b):
         held.close()
     has(out, "another applier run"); eq(b.where(name), "inbox")
     has(b.run(), "APPLIED")
+
+
+# ---------------------------------------------------------------- closing the checker's flag (review)
+def flag_kit(w):
+    """The tags as the checker leaves them, a source, and a maker of citations: (tags by name, citation(...))."""
+    have = {t["name"]: t["handle"] for t in w.send("GET", "tags/", params={"page": 1, "pagesize": 500})}
+    tag = {n: have.get(n) or w.make("tags", {"_class": "Tag", "name": n, "color": "#000000", "priority": 0})
+           for n in ("needs-human", "ai-validated", "unreviewed", "agent-proposed", "agent-validator", "reviewed")}
+    src = w.make("sources", {"_class": "Source", "title": "Test census of 1900", "author": "", "pubinfo": "", "private": False, "tag_list": []})
+
+    def citation(page, tags=("needs-human", "agent-validator"), said="consistent", flags="surname Smith differs from Novak"):
+        notes = []
+        if said:
+            notes.append(w.make("notes", {"_class": "Note", "type": "Research", "format": 0, "private": False, "tag_list": [],
+                                          "text": {"_class": "StyledText", "tags": [], "string":
+                                                   f"Validator (test-model, 2026-10-28): {said}, confidence 3/4, tier record.\nReads well."
+                                                   + (f"\nFlags: {flags}" if flags else "")}}))
+        return w.make("citations", {"_class": "Citation", "source_handle": src, "page": page, "confidence": 2, "private": False,
+                                    "tag_list": [tag[t] for t in tags], "note_list": notes, "media_list": [], "attribute_list": []})
+    return tag, citation
+
+
+def tags_of(w, endpoint, handle, tag):
+    """The names of the tags an object carries, of those the kit knows."""
+    back = {h: n for n, h in tag.items()}
+    return sorted(back[t] for t in w.get(endpoint, handle)["tag_list"] if t in back)
+
+
+def closing_notes(w, citation):
+    texts = [w.get("notes", h)["text"]["string"] for h in w.get("citations", citation)["note_list"]]
+    return [t for t in texts if t.startswith("Flag closed (")]
+
+
+def test_review_waits_for_chris_then_closes_the_flag_and_keeps_the_reason(w, b):
+    tag, citation = flag_kit(w)
+    c1, c2, c3, c4 = citation("page 1"), citation("page 2"), citation("page 3", said="partial", flags=""), citation("page 4")
+    born = w.event("Birth", (1880, 3, 12), citation_list=[c1, c2], tag_list=[tag["needs-human"], tag["agent-validator"]])
+    lived = w.event("Residence", (1900,), citation_list=[c3], tag_list=[tag["ai-validated"], tag["needs-human"]])
+    per, anc = w.person("Anna", "Novak", "F", born=None, died=1950, events=(born, lived))
+    p = w.get("people", per); p["citation_list"] = [c4]; w.send("PUT", f"people/{per}", json=p)
+    g = lambda h: w.gid("citations", h)
+    first = b.file("review", ancestry_attached=None, reasoning="Ordinary differences for a census.", reviews=[
+        {"citation": g(c1), "why": "The census lists her as Smith, her married name, which the tree has"},
+        {"citation": g(c3)}, {"citation": g(c4)}])
+    out = b.run()
+    eq(b.where(first), "held", out); has(out, f"HOLD {first}.json: closes 3 “needs a look” flags")
+    eq(tags_of(w, "citations", c1, tag), ["agent-validator", "needs-human"], "nothing changes before Chris approves")
+    eq(closing_notes(w, c1), [])
+    listing = b.run("--held")
+    for part in ("CLOSE FLAGS  3 source(s) marked “needs a look”", "Approving says that the reason given for each one holds",
+                 "reason: The census lists her as Smith, her married name, which the tree has",
+                 "reason: Ordinary differences for a census.   [2 sources]",
+                 f"{g(c1)}  Test census of 1900; page 1", f"on: Birth {w.gid('events', born)} (12 Mar 1880) of {w.gid('people', per)} Anna Novak",
+                 f"on: the person {w.gid('people', per)} Anna Novak",
+                 "the checker, 2026-10-28: consistent — surname Smith differs from Novak",
+                 "        ! the checker, 2026-10-28: partial, and no flag of its own",
+                 "    ! 1 of them: the checker did not find that the record supports the fact. Closing says that this has been put right.",
+                 f"{w.gid('events', born)} keeps its flag: {g(c2)}, also cited there, is still flagged", "proposed by: karel"):
+        has(listing, part)
+    has((ap.HELD / "_WAITING.txt").read_text(encoding="utf-8"), "CLOSE FLAGS  3 source(s)")
+    out = b.run("--dry-run", "--approve", first)
+    has(out, f"WOULD APPLY {first}.json"); eq(b.where(first), "held")
+    eq(tags_of(w, "citations", c1, tag), ["agent-validator", "needs-human"], "a dry run writes nothing")
+    eq(closing_notes(w, c1), [])
+    out = b.run()                                          # the approval was recorded: the next run applies it
+    eq(b.where(first), "applied", out); has(out, "review for 3 source(s) and 1 fact(s)")
+    for c in (c1, c3, c4):
+        eq(tags_of(w, "citations", c, tag), ["agent-validator", "ai-validated"], "the flag gives way to ai-validated")
+    today = ap.date.today().isoformat()
+    eq(closing_notes(w, c1), [f"Flag closed ({today}, approved by Chris): The census lists her as Smith, her married name, "
+                              f"which the tree has. Proposed by karel in {first}."])
+    eq(closing_notes(w, c3), [f"Flag closed ({today}, approved by Chris): Ordinary differences for a census. Proposed by karel in {first}."])
+    eq(tags_of(w, "events", born, tag), ["agent-validator", "needs-human"], "another flagged source is still on the birth")
+    eq(tags_of(w, "events", lived, tag), ["ai-validated"], "the residence had the one source: its flag goes, and one state is left")
+    eq(tags_of(w, "citations", c2, tag), ["agent-validator", "needs-human"], "a source the file did not name is not touched")
+    has(out, "facts still flagged")
+    second = b.file("review", ancestry_attached=None, agent="validator", reasoning="Read again: nothing left to remark on.",
+                    reviews=[{"citation": g(c2)}])
+    b.run(); out = b.run("--approve", second)
+    eq(b.where(second), "applied", out)
+    eq(tags_of(w, "events", born, tag), ["agent-validator", "ai-validated"], "with its last flagged source closed, the birth's flag goes")
+    has(closing_notes(w, c2)[0], "Proposed by validator in")
+    has(b.run("--undo", second), ": undone")
+    eq(tags_of(w, "citations", c2, tag), ["agent-validator", "needs-human"]); eq(closing_notes(w, c2), [])
+    eq(tags_of(w, "events", born, tag), ["agent-validator", "needs-human"])
+    has(b.run("--undo", first), ": undone")
+    for c in (c1, c3, c4):
+        eq(tags_of(w, "citations", c, tag), ["agent-validator", "needs-human"], "undone: flagged again")
+        eq(closing_notes(w, c), [])
+    eq(tags_of(w, "events", lived, tag), ["ai-validated", "needs-human"], "undone: exactly as it was")
+
+
+def test_review_names_flagged_citations_or_is_rejected(w, b):
+    tag, citation = flag_kit(w)
+    c1, c2 = citation("page 1"), citation("page 2", tags=("ai-validated",), flags="")
+    born = w.event("Birth", (1880,), citation_list=[c1, c2], tag_list=[tag["needs-human"]])
+    per, anc = w.person("Anna", "Novak", "F", born=None, died=1950, events=(born,))
+    g = lambda h: w.gid("citations", h)
+    one = {"citation": g(c1), "why": "her married name"}
+    bad = {
+        b.file("review", reviews=[{"citation": "C9999", "why": "x"}]): "citation not found in Gramps",
+        b.file("review", reviews=[one, dict(one)]): "named twice in this file",
+        b.file("review", reviews=[]): "reviews must be a list of {citation, why}",
+        b.file("review", reviews="C0001"): "reviews must be a list of {citation, why}",
+        b.file("review", reviews=[g(c1)]): "must be {citation, why}",
+        b.file("review", reviews=[{"citation": g(c1), "why": ["a list"]}]): "why must be text",
+        b.file("review", reviews=[{"citation": g(c1), "reason": "her married name"}]): "'reason' is not read (the reason goes in why)",
+        b.file("review", reviews=[{"citation": g(c2)}]): "nothing to close",
+        b.file("review", reviews=[one], reasoning=""): "reasoning missing",
+        b.file("review", reviews=[one], agent="somebody"): "agent must be karel, validator or claude",
+        b.file("review", reviews=[one] * (ap.MAX_REVIEWS + 1)): f"at most {ap.MAX_REVIEWS} reviews in one file",
+        b.file("add_event", agent="claude", subject={"ancestry_id": anc}, event={"type": "Residence", "date": "1900"}): "agent must be karel",
+        b.file("add_event", agent="validator", ancestry_attached=None, subject={"ancestry_id": anc},
+               event={"type": "Residence", "date": "1900"}): "ancestry_attached must be true",
+    }
+    mine = b.file("review", ancestry_attached=None, agent="claude", reviews=[one])     # no ancestry_attached, and from Claude: in order
+    out = b.run()
+    for name, why in bad.items():
+        eq(b.where(name), "rejected", f"{name}: {why}\n{out}"); has(b.reason(name), why)
+    eq(b.where(mine), "held", out)
+    eq(tags_of(w, "citations", c1, tag), ["agent-validator", "needs-human"])
+    lacks(out, "APPLIED")
+
+
+def test_a_review_overtaken_by_another_changes_nothing_more(w, b):
+    tag, citation = flag_kit(w)
+    c1, c5 = citation("page 1"), citation("page 5")
+    born = w.event("Birth", (1880,), citation_list=[c1], tag_list=[tag["needs-human"]])
+    died = w.event("Death", (1950,), citation_list=[c5], tag_list=[tag["needs-human"]])
+    w.person("Anna", "Novak", "F", born=None, died=None, events=(born, died))
+    g = lambda h: w.gid("citations", h)
+    a = b.file("review", name="a-karel", reviews=[{"citation": g(c1), "why": "her married name"}])
+    same = b.file("review", name="b-checker", agent="validator", reviews=[{"citation": g(c1), "why": "read again"}])
+    both = b.file("review", name="c-both", reviews=[{"citation": g(c1), "why": "her married name"}, {"citation": g(c5), "why": "age a year out"}])
+    out = b.run()
+    for n in (a, same, both):
+        eq(b.where(n), "held", out)
+    has(b.run("--held"), "read together with no.")
+    out = b.run("--approve", a)
+    eq(b.where(a), "applied", out)
+    eq(b.where(same), "rejected", "a review with nothing left to close is turned away\n" + out); has(b.reason(same), "nothing to close")
+    eq(b.where(both), "held", "one that still has something to close waits on")
+    listing = b.run("--held")
+    has(listing, "CLOSE FLAGS  1 source(s)"); has(listing, f"nothing to do for {g(c1)}: no longer flagged")
+    has(listing, "closes 1 “needs a look” flag\n")
+    out = b.run("--approve", both)
+    eq(b.where(both), "applied", out); has(out, "'nothing to do': ['" + g(c1) + "']")
+    eq(len(closing_notes(w, c1)), 1, "the citation closed earlier gets no second note")
+    eq(tags_of(w, "citations", c5, tag), ["agent-validator", "ai-validated"])
+    eq(tags_of(w, "events", died, tag), ["ai-validated"])
+
+
+def test_review_lifts_a_flag_left_on_a_fact_and_leaves_reviewed_alone(w, b):
+    tag, citation = flag_kit(w)
+    left = citation("page 6", tags=("ai-validated", "agent-validator"), flags="")              # its own flag is gone; the fact's is not
+    seen = citation("page 7", tags=("reviewed", "needs-human"))                                # Chris has read this one himself
+    wed = citation("page 8")
+    byhand = citation("page 9", tags=("needs-human",), said=None)                              # flagged by hand: no checker's note
+    e_left = w.event("Residence", (1900,), citation_list=[left], tag_list=[tag["needs-human"]])
+    e_seen = w.event("Census", (1910,), citation_list=[seen, byhand], tag_list=[tag["needs-human"], tag["agent-proposed"]])
+    fa, _ = w.person("Jan", "Novak", "M", born=1850, died=1910, events=(e_left, e_seen))
+    mo, _ = w.person("Marie", "Vesela", "F", born=1855, died=1920)
+    fam = w.family(fa, mo, citation_list=[wed], tag_list=[tag["needs-human"], tag["unreviewed"]])
+    g = lambda h: w.gid("citations", h)
+    name = b.file("review", reasoning="Ordinary for the kind of record.",
+                  reviews=[{"citation": g(c)} for c in (left, seen, wed, byhand)])
+    out = b.run()
+    eq(b.where(name), "held", out)
+    listing = b.run("--held")
+    has(listing, "its own flag is closed already: this closes the one left on the fact")
+    has(listing, "the checker left no note on it: the flag was put there by hand")
+    has(listing, f"on: the family {w.gid('families', fam)} (")
+    lacks(listing, "keeps its flag")                       # both sources of the census are in this file
+    out = b.run("--approve", name)
+    eq(b.where(name), "applied", out); has(out, "review for 3 source(s) and 3 fact(s)")
+    eq(tags_of(w, "citations", left, tag), ["agent-validator", "ai-validated"]); eq(len(closing_notes(w, left)), 1)
+    eq(tags_of(w, "events", e_left, tag), ["ai-validated"])
+    eq(tags_of(w, "citations", seen, tag), ["reviewed"], "reviewed stays, and nothing is put beside it")
+    eq(tags_of(w, "citations", byhand, tag), ["ai-validated"])
+    eq(tags_of(w, "events", e_seen, tag), ["ai-validated"], "one state is left on the fact")
+    eq(tags_of(w, "citations", wed, tag), ["agent-validator", "ai-validated"])
+    eq(tags_of(w, "families", fam, tag), ["ai-validated"])
+    eq(w.get("families", fam)["father_handle"], fa, "the family is otherwise as it was")
+    has(b.run("--undo", name), ": undone")
+    eq(tags_of(w, "citations", seen, tag), ["needs-human", "reviewed"]); eq(tags_of(w, "families", fam, tag), ["needs-human", "unreviewed"])
+    eq(tags_of(w, "events", e_seen, tag), ["agent-proposed", "needs-human"]); eq(closing_notes(w, left), [])
+
+
+def test_the_checkers_own_review_is_a_file_the_applier_takes_and_holds(w, b):
+    """The checker never takes a flag off: for a flagged citation that it now passes it files a review. That
+    file, exactly as export/validator.py writes it, is held, listed and applied like one of Karel's."""
+    import types
+    sys.path.insert(0, str(HERE.parent / "export"))
+    vspec = importlib.util.spec_from_file_location("validator", HERE.parent / "export" / "validator.py")
+    v = importlib.util.module_from_spec(vspec); vspec.loader.exec_module(v)
+    assert v.REVIEWS_PER_FILE <= ap.MAX_REVIEWS
+    eq(v.NOTE_HEAD.pattern, ap.CHECKER_NOTE.pattern, "both read the checker's note the same way")
+    tag, citation = flag_kit(w)
+    c1, c2 = citation("page 1"), citation("page 2")
+    born = w.event("Birth", (1880,), citation_list=[c1, c2], tag_list=[tag["needs-human"]])
+    w.person("Anna", "Novak", "F", born=None, died=1950, events=(born,))
+    passed = [{"gramps_id": w.gid("citations", c), "checked": "2026-12-27T08:00:00+00:00", "verdict": "consistent",
+               "confidence_suggested": 3, "model": "some-model",
+               "ordinary": ["record: Anna Smith; tree: Anna Novak, whose married name Smith is in the tree"]} for c in (c1, c2)]
+    said = v.propose_reviews(passed, types.SimpleNamespace(proposals=str(ap.ROOT), out=str(b.dir)))
+    name = f"{ap.date.today()}-checker-review-01"
+    has(said, f"{name}.json"); has(said, "2 flagged citation(s) now pass. Their flags stay until Chris approves:")
+    out = b.run()
+    eq(b.where(name), "held", out); has(out, f"HOLD {name}.json: closes 2 “needs a look” flags")
+    listing = b.run("--held")
+    has(listing, "proposed by: validator")
+    has(listing, "reason: Read again by the checker on 2026-12-27: consistent, confidence 3/4, and no remark left. What it met is ordinary "
+                 "for such a record: record: Anna Smith; tree: Anna Novak, whose married name Smith is in the tree.   [2 sources]")
+    out = b.run("--approve", name)
+    eq(b.where(name), "applied", out)
+    for c in (c1, c2):
+        eq(tags_of(w, "citations", c, tag), ["agent-validator", "ai-validated"])
+        has(closing_notes(w, c)[0], f"Proposed by validator in {name}.")
+    eq(tags_of(w, "events", born, tag), ["ai-validated"])
+    again = v.propose_reviews(passed, types.SimpleNamespace(proposals=str(ap.ROOT), out=str(b.dir)))
+    has(again, f"{ap.date.today()}-checker-review-02.json")           # a name already used, in any of the folders, is not used again
+
+
+def test_a_review_made_from_the_readings_is_one_the_applier_takes(w, b):
+    """site/flags.py --review turns the readings that say nothing is left to settle into review proposals, signed
+    by whoever made the readings. The applier takes such a file from Claude, holds it and applies it like any other."""
+    fspec = importlib.util.spec_from_file_location("flags", HERE.parent / "site" / "flags.py")
+    flags = importlib.util.module_from_spec(fspec); fspec.loader.exec_module(flags)
+    assert flags.PER_FILE <= ap.MAX_REVIEWS and set(flags.REVIEWERS) < ap.REVIEW_AGENTS
+    eq(flags.NOTE_HEAD.pattern, ap.CHECKER_NOTE.pattern)
+    tag, citation = flag_kit(w)
+    c1, c2 = citation("page 1"), citation("page 2", said="contradicts")
+    born = w.event("Birth", (1880,), citation_list=[c1], tag_list=[tag["needs-human"]])
+    died = w.event("Death", (1950,), citation_list=[c2], tag_list=[tag["needs-human"]])
+    w.person("Anna", "Novak", "F", born=None, died=None, events=(born, died))
+    g = lambda h: w.gid("citations", h)
+    note_of = lambda h: {"id": "N" + g(h), "type": "Research", "text": w.get("notes", w.get("citations", h)["note_list"][0])["text"]["string"]}
+    B = {"notes": {n["id"]: n for n in (note_of(c1), note_of(c2))},
+         "citations": {g(c): {"id": g(c), "flags": ["needs-human"], "review": "unreviewed", "notes": ["N" + g(c)]} for c in (c1, c2)}}
+    R = {"read": "2026-12-26", "by": "claude", "items": {
+        g(c1): {"note": "2026-10-28", "kind": "ok", "why": ["m"], "settle": ""},
+        g(c2): {"note": "2026-10-28", "kind": "open", "why": [], "settle": "The register and the stone give two dates. A third record would decide."}}}
+    paths = flags.write_reviews(flags.review_proposals(B, R), str(ap.ROOT), "2026-12-27")
+    eq([Path(p).name for p in paths], ["2026-12-27-readings-review-01.json"])
+    name = "2026-12-27-readings-review-01"
+    out = b.run()
+    eq(b.where(name), "held", out); has(out, f"HOLD {name}.json: closes 1 “needs a look” flag")
+    listing = b.run("--held")
+    has(listing, "reason: The record uses a married name that the tree already has."); has(listing, "proposed by: claude")
+    has(listing, "the checker, 2026-10-28: consistent — surname Smith differs from Novak")
+    lacks(listing, g(c2))                                  # an open question is not among them
+    out = b.run("--approve", name)
+    eq(b.where(name), "applied", out)
+    eq(tags_of(w, "citations", c1, tag), ["agent-validator", "ai-validated"]); eq(tags_of(w, "events", born, tag), ["ai-validated"])
+    eq(closing_notes(w, c1), [f"Flag closed ({ap.date.today()}, approved by Chris): The record uses a married name that the tree already has. "
+                              f"Proposed by claude in {name}."])
+    eq(tags_of(w, "citations", c2, tag), ["agent-validator", "needs-human"]); eq(tags_of(w, "events", died, tag), ["needs-human"])
 
 
 def test_verdicts_and_repair_links_still_work(w, b):

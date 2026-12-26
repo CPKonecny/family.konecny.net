@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""apply_proposals.py  v0.6.0  (2026-12-26)
+"""apply_proposals.py  v0.7.0  (2026-12-26)
 
 Promotes Karel's proposal files into the Gramps master, and applies validator verdicts.
 
@@ -24,7 +24,8 @@ Additions: add_person, add_family (with the marriage, if wanted), add_event (per
 add_citation (on a person, event or family), add_note, add_media.
 Changes to what is already in the tree: update_person, update_family, update_event, move_child (takes a child
 out of a family they were put in by mistake and, where the right one is known, puts them there), merge_family,
-merge_event, set_private, and rate (a new tier, confidence and caveats for citations that are there).
+merge_event, set_private, rate (a new tier, confidence and caveats for citations that are there), and review
+(closes the checker's "needs a look" flag on citations, for a reason that is kept on each as a note).
 
 Every claim (add_person, add_family, add_event, update_person, update_family, update_event, move_child) carries
 a confidence, 0-4, on the file or its citation, and may carry caveats. What goes in is written to Gramps with
@@ -43,16 +44,38 @@ who is not in the Ancestry tree is rejected: the Ancestry tree cannot be its sou
 set.ancestry_id records that such a person has since been added to the Ancestry tree.
 
 What is never applied without Chris's approval (it goes to held/ and waits):
-  * living people: anything about a private person, or someone who may be living (no death, burial or
-    cremation in the tree, and born in the last 100 years or with nothing at all to date them: any dated event
-    of their own, of a family they head, of their children, partner or parents counts), or someone born in the
-    last 100 years who died before 50; and anything that makes a record private or public;
+  * private records, and children: anything about a private person; anything about someone who may be living
+    (no death, burial or cremation in the tree, and born in the last 100 years or with nothing at all to date
+    them) who may be under 18, or of whom nothing shows that they are 18 or over; a birth, baptism or christening
+    date, new or corrected, under which such a person may be under 18; what a file marks private
+    (a person, family, event or note) about someone who may be living; a death, burial or cremation for someone
+    the tree has as living, which puts all of their details on the public site; anything about someone born in
+    the last 100 years who died before 50; and anything that makes a record private or public;
   * a claim rated 0 or 1 (very low, low), which includes every claim with no citation;
   * merges (merge_family, merge_event), and move_child, the one change that takes a link away;
   * Chris's own line: a correction to a record of his or of one of his ancestors (update_person, update_event,
     update_family with "set"), and anything that gives him or one of his ancestors new parents;
-  * anything that depends on a person whose own proposal is waiting.
+  * anything that depends on a person whose own proposal is waiting;
+  * a review, always: the checker's flag (the tag needs-human) never comes off a citation or a fact without him.
 Everything else goes in at once. A rate proposal always does: it records how sure we are, and claims nothing.
+
+Living adults (0.7.0). A proposal that adds someone who may be living, or is about such a person, used to wait
+whoever they were. It now goes in at once when the record is not private and the tree shows that the person is
+18 or over. Their own birth date decides, read as late as it allows, exactly as the "minor" tag reads it (a
+year alone counts as 31 December, "about" adds two years). With no birth date, the latest year that the dates
+of their parents, partner and children allow decides (Tree.latest_birth, which --minors goes by too), together
+with what other files in the same batch say of them (a child's birth, their own marriage) and what the file in
+hand says (an event of their own: they were born by its day). Someone with nothing at all to date them waits
+as before: the public site names a living adult, and must never name a child.
+
+One person at a time. Chris can tag a person "ask-chris" in Gramps Web: whatever a proposal says about them then
+waits for him, as it did for every living person before 0.7.0. Nothing sets or removes the tag but Chris.
+
+Closing a flag: the checker (export/validator.py) tags a citation needs-human, and the facts it is cited on,
+whenever it has a remark. A review names such citations and says why each flag can go. Once Chris approves it,
+the citation is tagged ai-validated instead and keeps the reason as a note beginning "Flag closed"; an event or
+a family loses the flag when none of the citations on it carries one any more. A review may come from Karel,
+from the checker itself after it has read a record again, or from Claude's reading of the checker's notes.
 An approval is tied to the exact content of the file and is kept outside the proposals folder, so a
 proposal that is edited after it was approved has to be approved again.
 
@@ -99,7 +122,7 @@ from pathlib import Path
 
 import requests
 
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 BASE = os.environ.get("GRAMPS_API", "http://127.0.0.1:5055/api")
 HERE = Path(__file__).resolve().parent
 APPROVALS = Path(os.environ.get("APPLIER_APPROVALS", os.path.expanduser("~/.config/family-site/approved-proposals.txt")))
@@ -119,15 +142,26 @@ ID_KINDS = ("ancestry_id", "local_id", "gramps_id")        # the three ways a pe
 ANCESTRY_URL = re.compile(r"(?i)^https?://([a-z0-9-]+\.)*ancestry(library|institution)?(\.[a-z]{2,3}){1,2}(/|$)")
 CAVEAT = "Caveat"                                          # caveat notes begin "Caveat (karel, 2026-12-13): ..."; the export shows them
 MAX_RATINGS = 100
+MAX_REVIEWS = 100
+FLAG = "needs-human"        # the checker's flag on a citation or a fact: the site stamps it "needs a look"
+CHECKED = "ai-validated"    # what a flag gives way to when Chris approves a review: the site stamps it "AI-checked"
+HUMAN = "reviewed"          # Chris has read the record himself: a review neither sets this nor takes it away
+REVIEW_STATES = ("unreviewed", "agent-proposed", "ai-validated", "needs-human")    # an object carries one of these, or HUMAN
+REVIEW_AGENTS = {"karel", "validator", "claude"}    # who may propose closing a flag; everything else is Karel's to file
+CLOSED = "Flag closed"      # closing notes begin "Flag closed (2026-12-27, approved by Chris): ..."; they stay on the citation
+CHECKER_NOTE = re.compile(r"^Validator \((?P<model>[^,)]*),\s*(?P<when>\d{4}-\d{2}-\d{2})\):\s*(?P<verdict>[a-z-]+)\b")
 
 AGENT_TAGS = {"karel": ["agent-karel", "agent-proposed"], "validator": ["agent-validator"]}
 MINOR_TAG = "minor"         # set by the applier from birth dates; the export shows these people as "Living child"
+ASK_TAG = "ask-chris"       # set by Chris on a person in Gramps Web: whatever is about them waits for him, whoever they are
 ADULT_AGE = 18
-TAG_COLORS = {"minor": "#607d8b", "agent-karel": "#3f51b5", "agent-proposed": "#ff9800", "agent-validator": "#009688",
+TAG_COLORS = {"minor": "#607d8b", "ask-chris": "#e91e63", "agent-karel": "#3f51b5", "agent-proposed": "#ff9800", "agent-validator": "#009688",
               "ai-validated": "#8bc34a", "needs-human": "#f44336", "reviewed": "#4caf50",
               "sync-to-ancestry": "#9c27b0", "unreviewed": "#ff9800", "needs-place": "#795548"}
 ADDS = {"add_person", "add_family", "add_event", "add_citation", "add_note", "add_media"}
-CHANGES = {"update_person", "update_family", "update_event", "move_child", "merge_family", "merge_event", "set_private", "rate"}
+CHANGES = {"update_person", "update_family", "update_event", "move_child", "merge_family", "merge_event", "set_private", "rate",
+           "review"}
+UNRATED = {"rate", "review"}                                # about citations that are there: no claim, nothing to attach on Ancestry
 CLAIMS = {"add_person", "add_family", "add_event", "update_person", "update_family", "update_event", "move_child"}   # need a rating
 CITED = CLAIMS | {"add_citation", "add_media"}              # the actions that carry a citation
 MERGES = {"merge_family", "merge_event"}
@@ -146,6 +180,8 @@ OTHER_NAMES = {
     "remove_child": "move_child (with no 'to', it only takes the child out)", "unlink_child": "move_child",
     "remove_children": "move_child, one file for each child", "reparent": "move_child", "change_parents": "move_child",
     "move_person": "move_child",
+    "close_flag": "review", "close_flags": "review", "clear_flag": "review", "clear_flags": "review", "unflag": "review",
+    "resolve_flag": "review", "mark_reviewed": "review", "approve_citation": "review",
 }
 FIRST = {"add_person": 0, "add_family": 1}
 FAMILY_EVENTS = {"Marriage", "Marriage Banns", "Marriage License", "Marriage Contract", "Marriage Settlement",
@@ -387,7 +423,9 @@ class Tree:
         for p in self.people:
             self.people_h[p["handle"]] = p
             self.index_person(p)
-        self.sources = {s["title"].strip().lower(): s["handle"] for s in api.all("sources")}
+        sources = api.all("sources")
+        self.sources = {s["title"].strip().lower(): s["handle"] for s in sources}
+        self.source_titles = {s["handle"]: " ".join(re.sub(r"</?i>", "", s.get("title") or "", flags=re.I).split()) for s in sources}
         self.repos = {r["name"].strip().lower(): r["handle"] for r in api.all("repositories")}
         self.places, self.place_names = {}, {}
         for pl in api.all("places"):
@@ -405,8 +443,11 @@ class Tree:
         self.pending = set()        # keys (Ancestry or local ID) of people whose own add_person is waiting for approval
         self.deferred = {}          # spouse's key -> people already added who named that spouse
         self.batch_names = {}       # key -> name, for the new people of this batch (to describe proposals)
+        self.batch_limits = {}      # key -> years by which that new person was born, as other files of this batch imply
         self.made = set()           # handles of what this run created: a family one proposal made is new to the next
-        self._citations = None      # Gramps ID -> citation, read when a rate proposal first needs them
+        self._citations = None      # Gramps ID -> citation, read when a rate or review proposal first needs them
+        self._citations_h = {}      # the same citations by handle
+        self._note_h = None         # handle -> note, read when a review is first put into words
         self._direct = None         # handles of Chris and his ancestors, worked out when first needed
 
     # ----- what we remember of the tree, kept in step with what we write -----
@@ -609,7 +650,8 @@ class Tree:
         born = self.years(person, {"Birth", "Baptism", "Christening"})
         if born:
             return min(born)
-        limits = list(also) + self.years(person, {"Death", "Burial", "Cremation", "Probate"}) + self.lived_by(person)
+        limits = list(also) + self.batch_years(person) + self.years(person, {"Death", "Burial", "Cremation", "Probate"}) + \
+            self.lived_by(person)
         for fh in person.get("family_list", []):
             fam = self.fam_h.get(fh) or {}
             limits += [y - 12 for y in self.years(fam, {"Marriage", "Marriage Banns", "Marriage License", "Engagement", "Divorce"})]
@@ -629,10 +671,25 @@ class Tree:
                 limits += [y + 1 for y in self.years(par, {"Death", "Burial", "Cremation"})]
         return min(limits) if limits else None
 
+    def batch_years(self, person):
+        """Years by which this person was born, as the files of the batch in hand imply (see batch_limits): they
+        may name the person by Ancestry ID, local ID or Gramps ID."""
+        keys = {str(k) for k in (anc_of(person), local_of(person), person.get("gramps_id")) if k}
+        return [y for k in keys for y in self.batch_limits.get(k, [])]
+
+    def may_be_living(self, person, also=()):
+        """No death, burial or cremation in the tree, and born in the last RECENT_YEARS years or nothing to date
+        them: the public site shows such a person by name and family links only."""
+        if self.own(person, DEATHLIKE)[1]:
+            return False
+        born = self.latest_birth(person, also)
+        return born is None or born >= date.today().year - RECENT_YEARS
+
     def why_recent(self, person, also=()):
         """Why a proposal about this person waits for Chris, in words that follow "someone who", or None.
-        Private; may be living (no death, burial or cremation in the tree, and born in the last RECENT_YEARS years
-        or nothing to date them); or born in the last RECENT_YEARS years and died before YOUNG_DEATH_AGE."""
+        Private; or born in the last RECENT_YEARS years and died before YOUNG_DEATH_AGE; or may be living (see
+        may_be_living) and not shown to be ADULT_AGE or over (see why_not_adult). Someone who may be living and is
+        an adult does not wait: a proposal about them goes in at once (0.7.0)."""
         label = person_label(person)
         if person.get("private"):
             return f"is private ({label})"
@@ -643,12 +700,25 @@ class Tree:
             if born and min(born) >= cutoff and (min(died) if died else date.today().year) - min(born) < YOUNG_DEATH_AGE:
                 return f"died young ({label}, {min(born)}–{min(died) if died else '?'})"
             return None
-        born = self.latest_birth(person, also)
-        if born is None:
-            return f"may be living: nothing dates them ({label})"
-        if born >= cutoff:
-            return f"may be living ({label}, born {born}{'' if self.years(person, set(BIRTHLIKE)) else ' or earlier'})"
-        return None
+        return self.why_not_adult(person, also) if self.may_be_living(person, also) else None
+
+    def why_not_adult(self, person, also=()):
+        """For someone who may be living: None if the tree shows that they are ADULT_AGE or over; otherwise why a
+        proposal about them waits, in words that follow "someone who". Their own birth date decides, read as late
+        as it allows (as minor_status reads it for the "minor" tag: a year alone is 31 December, "about" adds two
+        years). With none, the latest year that the dates of their parents, partner and children allow decides
+        (latest_birth, which --minors goes by too), with any further limits the proposal in hand implies (also).
+        With nothing at all to date them they wait: the public site names a living adult and never a child."""
+        label = person_label(person)
+        minor, latest = minor_status(person, self)
+        if minor is None:
+            year = self.latest_birth(person, also)
+            if year is None:
+                return f"may be living, and whom nothing dates: nothing shows that they are {ADULT_AGE} or over ({label})"
+            if is_minor_born(latest_day(year)):
+                return f"may be living, and whom nothing shows to be {ADULT_AGE} or over ({label}{no_later(year)})"
+            return None
+        return f"may be under {ADULT_AGE} ({label}, born by {latest:%d %b %Y})" if minor else None
 
     def recent(self, person, also=()):
         """True for someone Chris approves proposals about first (see why_recent)."""
@@ -658,7 +728,77 @@ class Tree:
         """A citation by Gramps ID (read from Gramps the first time a proposal names one)."""
         if self._citations is None:
             self._citations = {c["gramps_id"]: c for c in self.api.all("citations")}
+            self._citations_h = {c["handle"]: c for c in self._citations.values()}
         return self._citations.get(str(gid or "").strip())
+
+    def keep_citation(self, c):
+        """Our copy of a citation, as it now is."""
+        if c and self._citations is not None:
+            self._citations[c["gramps_id"]] = self._citations_h[c["handle"]] = c
+        return c
+
+    # ----- the checker's flag -----
+    def flagged(self, obj):
+        """Whether a citation, an event or a family carries the checker's flag."""
+        return bool(obj) and self.tags.get(FLAG) is not None and self.tags[FLAG] in (obj.get("tag_list") or [])
+
+    def facts_of(self, citation):
+        """The events and families a citation is cited on, as [(endpoint, object)]: the checker flags these along
+        with the citation. Read from what we remember of the tree each time, so that an event merged or cited
+        earlier in the same run is seen as it now is."""
+        h = citation["handle"]
+        return [("events", e) for e in self.events_h.values() if h in (e.get("citation_list") or [])] + \
+               [("families", f) for f in self.families if h in (f.get("citation_list") or [])]
+
+    def flagged_sources(self, fact, but=None):
+        """The citations on an event or a family that carry the flag, leaving out the citation `but`."""
+        self.citation("")
+        skip = (but or {}).get("handle")
+        found = (self._citations_h.get(h) for h in fact.get("citation_list") or [] if h != skip)
+        return [c for c in found if self.flagged(c)]
+
+    def note_text(self, handle):
+        """The text of a note, by handle (all notes are read the first time one is asked for)."""
+        if self._note_h is None:
+            self._note_h = {n["handle"]: n for n in self.api.all("notes")}
+        if handle not in self._note_h and not str(handle).startswith("DRY-"):
+            try:
+                self._note_h[handle] = self.api.get(f"notes/{handle}")
+            except ApiError:
+                self._note_h[handle] = {}
+        return str(((self._note_h.get(handle) or {}).get("text") or {}).get("string") or "")
+
+    def checker_said(self, citation):
+        """The checker's latest note on a citation, as (date, verdict, what it flagged), or None if it left none."""
+        best = None
+        for h in citation.get("note_list") or []:
+            text = self.note_text(h).lstrip()
+            m = CHECKER_NOTE.match(text)
+            if m and (best is None or m["when"] >= best[0]):
+                flags = next((ln[len("Flags:"):].strip() for ln in text.splitlines() if ln.startswith("Flags:")), "")
+                best = (m["when"], m["verdict"], flags)
+        return best
+
+    def cited_on(self, citation):
+        """In words, what a citation is cited on: its facts with whose they are, and the people it is cited on directly."""
+        h, out = citation["handle"], []
+        for endpoint, obj in self.facts_of(citation):
+            if endpoint == "families":
+                out.append("the family " + family_label(obj, self))
+                continue
+            whose = [person_label(p) for p in self.people
+                     if any(r.get("ref") == obj["handle"] and tname({"type": r.get("role")}) in ("", "Primary")
+                            for r in p.get("event_ref_list", []))]
+            whose += [family_label(f, self) for f in self.families
+                      if any(r.get("ref") == obj["handle"] for r in f.get("event_ref_list", []))]
+            out.append(event_text(obj, self) + (" of " + " and ".join(whose) if whose else ""))
+        for p in self.people:
+            names = [p.get("primary_name") or {}] + list(p.get("alternate_names") or [])
+            if h in (p.get("citation_list") or []):
+                out.append("the person " + person_label(p))
+            elif any(h in (n.get("citation_list") or []) for n in names):
+                out.append("the name of " + person_label(p))
+        return out
 
     def direct_line(self):
         """Handles of Chris (DIRECT_ROOT) and of every ancestor of his in the tree, by any parent link."""
@@ -762,6 +902,14 @@ def latest_birth_of(dateobj):
     return latest_day(y, m, d)
 
 
+def no_later(year):
+    """For someone with no birth date: what the dates in hand (their family's, and the file's own) say of when they
+    were born, in a few words."""
+    if year >= date.today().year:
+        return ": no birth date, and no date in hand narrows it"
+    return f": no birth date; the dates in hand show only that they were born by {year}"
+
+
 def adult_on(born):
     """The day someone born on `born` turns ADULT_AGE (29 February counts as 1 March)."""
     try:
@@ -776,6 +924,8 @@ def is_minor_born(born, today=None):
 
 BIRTHLIKE = ("Birth", "Baptism", "Christening")
 DEATHLIKE = ("Death", "Burial", "Cremation")
+# an event of one of these types makes the public site show a person as dead, with every detail (export: DEATH_TYPES)
+DEATH_EVENTS = {"Death", "Burial", "Cremation", "Cause Of Death", "Probate", "Stillbirth"}
 
 
 def minor_status(person, tree, today=None):
@@ -1282,6 +1432,53 @@ def check_ratings(p, tree, errs):
                 errs.append(f"{what}: {k} must be text")
 
 
+def review_plan(r, p, tree):
+    """What one item of a review would do, from the tree as it now is: the citation, the reason, whether the
+    citation itself is flagged, the flagged facts it is cited on (each with the other flagged citations on it),
+    and whether any of that leaves something to close."""
+    c = tree.citation(r.get("citation"))
+    why = " ".join(str(r.get("why") or p.get("reasoning") or "").split())
+    facts = [(endpoint, obj, tree.flagged_sources(obj, but=c)) for endpoint, obj in tree.facts_of(c) if tree.flagged(obj)]
+    return {"citation": c, "why": why, "flagged": tree.flagged(c), "facts": facts,
+            "todo": tree.flagged(c) or any(not others for _, _, others in facts)}
+
+
+def check_reviews(p, tree, errs):
+    """A review proposal: a list of {citation, why}, each naming a citation that carries the checker's flag."""
+    items = p.get("reviews")
+    if not isinstance(items, list) or not items:
+        errs.append("reviews must be a list of {citation, why}")
+        return
+    if len(items) > MAX_REVIEWS:
+        errs.append(f"at most {MAX_REVIEWS} reviews in one file (this one has {len(items)})")
+    seen, bad, live = set(), 0, 0
+    for i, r in enumerate(items, 1):
+        if not isinstance(r, dict):
+            errs.append(f"review {i}: must be {{citation, why}}"); bad += 1
+            continue
+        cid = str(r.get("citation") or "").strip()
+        what = f"review {i} ({cid or 'no citation named'})"
+        problems = []
+        extra = sorted(set(r) - {"citation", "why"})
+        if extra:
+            problems.append(f"{what}: '{extra[0]}' is not read (the reason goes in why)")
+        if "why" in r and (not isinstance(r["why"], str) or not r["why"].strip()):
+            problems.append(f"{what}: why must be text")
+        c = tree.citation(cid)
+        if not c:
+            problems.append(f"{what}: citation not found in Gramps")
+        elif cid in seen:
+            problems.append(f"{what}: named twice in this file")
+        seen.add(cid)
+        errs += problems
+        bad += bool(problems)
+        if c and not problems:
+            live += bool(review_plan(r, p, tree)["todo"])
+    if not bad and not live:
+        errs.append("nothing to close: none of these citations is flagged needs-human, and no fact is left flagged "
+                    "with only one of them on it")
+
+
 def check_citation(c, errs):
     for k in ("source_title", "page", "confidence", "tier"):
         if k not in c: errs.append(f"citation.{k} missing")
@@ -1348,7 +1545,7 @@ def off_ancestry_problems(p):
 
 
 def fold_name(text):
-    """A name with case, accents and punctuation set aside: 'Jonáková-Machová' -> 'jonakova machova'."""
+    """A name with case, accents and punctuation set aside: 'Nováková-Veselá' -> 'novakova vesela'."""
     plain = "".join(ch for ch in unicodedata.normalize("NFKD", str(text or "")) if not unicodedata.combining(ch))
     return " ".join(re.findall(r"[a-z0-9]+", plain.lower()))
 
@@ -1453,7 +1650,7 @@ def ancestry_checks(p, tree):
     """What can only be said once the people a file names are found: whether the Ancestry tree can be the source
     it would otherwise be given, and whether a note may skip Ancestry."""
     act = p.get("action")
-    if act == "rate" or act not in SUPPORTED:
+    if act in UNRATED or act not in SUPPORTED:
         return []
     outside = [x for x in people_claimed(p, tree) if not anc_of(x)] if is_claim(p) and not p.get("citation") else []
     if outside:
@@ -1514,12 +1711,14 @@ def check_file(p, tree, batch_ids=None, batch_links=frozenset()):
         return found
 
     if p.get("proposal_version") != 1: errs.append("proposal_version must be 1")
-    if p.get("agent") not in AGENT_TAGS: errs.append("agent must be karel")
     act = p.get("action")
+    if act == "review":
+        if p.get("agent") not in REVIEW_AGENTS: errs.append("agent must be karel, validator or claude")
+    elif p.get("agent") not in AGENT_TAGS: errs.append("agent must be karel")
     if act not in SUPPORTED:
         errs.append(f"action {act} not supported" + (f": use {OTHER_NAMES[act]} (see tools/PROPOSALS.md)" if act in OTHER_NAMES else ""))
     if not p.get("reasoning"): errs.append("reasoning missing")
-    if act != "rate" and not research_note_only(p):
+    if act not in UNRATED and not research_note_only(p):
         if p.get("ancestry_attached") is False:
             errs += off_ancestry_problems(p)
         elif p.get("ancestry_attached") is not True:
@@ -1530,6 +1729,9 @@ def check_file(p, tree, batch_ids=None, batch_links=frozenset()):
         check_citation(p["citation"], errs)
     if act == "rate":
         check_ratings(p, tree, errs)
+        return errs, waits
+    if act == "review":
+        check_reviews(p, tree, errs)
         return errs, waits
 
     if act == "add_person":
@@ -1843,16 +2045,20 @@ def new_person_recent(p, tree):
     if pe.get("private"):
         return f"is private ({name})"
     cutoff = date.today().year - RECENT_YEARS
-    born = (date_key((pe.get("birth") or {}).get("date")) or (0,))[0]
+    birth = pe.get("birth") or {}
+    born = (date_key(birth.get("date")) or (0,))[0]
     death = pe.get("death") or {}
     if death.get("date") or death.get("place"):         # the applier will make a death event: they have died
         died = (date_key(death.get("date")) or (0,))[0]
         if born and born >= cutoff and (died or date.today().year) - born < YOUNG_DEATH_AGE:
             return f"died young ({name}, {born}–{died or '?'})"
         return None
-    if born:
-        return f"may be living ({name}, born {born})" if born >= cutoff else None
-    limits = []
+    if born:                                            # may be living: goes in at once if 18 or over
+        if born < cutoff:
+            return None
+        latest = latest_birth_of(gramps_date(birth["date"], birth.get("date_quality", "exact")))
+        return f"may be under {ADULT_AGE} ({name}, born by {latest:%d %b %Y})" if is_minor_born(latest) else None
+    limits = list(tree.batch_limits.get(new_key(pe), []))
     for role, add in (("father", 70), ("mother", 70), ("spouse", 40)):
         other = tree.find(slot_key(rel, role))
         if other:
@@ -1861,8 +2067,43 @@ def new_person_recent(p, tree):
             if add == 70:
                 limits += [y + 1 for y in tree.years(other, {"Death", "Burial", "Cremation"})]
     if not limits:
-        return f"may be living: nothing dates them ({name})"
-    return f"may be living ({name}, born {min(limits)} or earlier)" if min(limits) >= cutoff else None
+        return f"may be living, and whom nothing dates: nothing shows that they are {ADULT_AGE} or over ({name})"
+    if min(limits) < cutoff or not is_minor_born(latest_day(min(limits))):
+        return None
+    return f"may be living, and whom nothing shows to be {ADULT_AGE} or over ({name}{no_later(min(limits))})"
+
+
+def batch_limits(loaded):
+    """For the new people of a batch: {key: years by which they were born}, from what the other files say of them.
+    Someone named as the father or mother of a child was born at least 12 years before the child, and someone
+    being married at least 12 years before the wedding. A person with no birth date of their own is judged by
+    these (new_person_recent): without them a wife filed with no dates would wait, and her children after her."""
+    out = {}
+
+    def year_of(e):
+        e = e if isinstance(e, dict) else {}
+        try:
+            day = latest_birth_of(gramps_date(e.get("date"), e.get("date_quality", "exact"))) if e.get("date") else None
+        except (ValueError, TypeError, AttributeError):
+            day = None                                  # a date that cannot be read: the file is rejected in its turn
+        return day.year if day else None
+    for _f, p in loaded:
+        try:                                            # whatever shape a file is in, this must never stop the run:
+            if p.get("action") == "add_person":         # a file that cannot be read here is rejected in its turn
+                year = year_of((p.get("person") or {}).get("birth") if isinstance(p.get("person"), dict) else None)
+                who = [slot_key(p.get("relations"), role) for role in ("father", "mother")]
+            elif p.get("action") == "add_family":
+                fam = p.get("family") if isinstance(p.get("family"), dict) else {}
+                year = year_of(fam.get("marriage"))
+                who = [slot_key(fam, "father"), slot_key(fam, "mother")]
+            else:
+                continue
+            for key in who:
+                if key and year:
+                    out.setdefault(str(key), []).append(year - 12)
+        except Exception:
+            continue
+    return out
 
 
 def family_people(fam, tree, add=(), set_parents=()):
@@ -1911,8 +2152,52 @@ def people_touched(p, tree):
             out = family_people(fam, tree, [tree.find(c) for c in p.get("add_children") or []],
                                 [tree.find(s.get("father")), tree.find(s.get("mother"))])
     else:
-        out = [(x, []) for x in (tree.find(p.get("subject")), tree.find(p.get("spouse"))) if x]
+        e, lim = p.get("event") if isinstance(p.get("event"), dict) else {}, []
+        if act == "add_event" and e.get("date") and (e.get("role") or "Primary") == "Primary" \
+                and not NOT_A_LIFE_EVENT.search(str(e.get("type") or "")):
+            try:                                            # whoever the event belongs to was born by its day: a birth filed
+                day = latest_birth_of(gramps_date(e["date"], e.get("date_quality", "exact")))    # for someone undated dates them
+            except (ValueError, TypeError, AttributeError):
+                day = None
+            lim = [day.year] if day else []
+        out = [(x, lim) for x in (tree.find(p.get("subject")), tree.find(p.get("spouse"))) if x]
     return out
+
+
+def makes_a_child(p, tree):
+    """Why a proposal that gives someone a birth, baptism or christening date waits, or None: the date, new or
+    corrected, is one under which a person with no death in the tree may be under ADULT_AGE. By the tree as it
+    is they are an adult (a child would be waiting already); it is the file in hand that says otherwise, and
+    once it is in, the person is tagged "minor" and no longer named on the public site."""
+    act = p.get("action")
+    if p.get("family") or act not in ("add_event", "update_event"):
+        return None
+    subject = tree.find(p.get("subject"))
+    if not subject or tree.own(subject, DEATHLIKE)[1]:
+        return None
+    if act == "add_event":
+        e = p.get("event") if isinstance(p.get("event"), dict) else {}
+        if (e.get("role") or "Primary") != "Primary":
+            return None
+        etype, when, quality = e.get("type"), e.get("date"), e.get("date_quality", "exact")
+    else:
+        ev, _ = pick_event(p.get("event"), subject, tree)
+        s = p.get("set") if isinstance(p.get("set"), dict) else {}
+        own = any(r.get("ref") == (ev or {}).get("handle") and tname({"type": r.get("role")}) in ("", "Primary")
+                  for r in subject.get("event_ref_list") or [])
+        if not ev or not own:
+            return None
+        etype, when, quality = tname(ev), s.get("date"), s.get("date_quality") or "exact"
+    if etype not in BIRTHLIKE or not when:
+        return None
+    try:
+        day = latest_birth_of(gramps_date(when, quality))
+    except (ValueError, TypeError, AttributeError):
+        return None                                     # a date that cannot be read: the file is rejected for it
+    if day and is_minor_born(day):
+        return (f"gives {person_label(subject)} a {etype.lower()} date under which they may be under {ADULT_AGE} "
+                f"(born by {day:%d %b %Y})")
+    return None
 
 
 def direct_line_change(p, tree):
@@ -1952,6 +2237,9 @@ def needs_approval(p, tree):
     act = p.get("action")
     if act == "rate":
         return None
+    if act == "review":                                     # always: a flag never comes off without Chris
+        n = sum(1 for r in p.get("reviews") or [] if isinstance(r, dict) and review_plan(r, p, tree)["todo"])
+        return f"closes {n} “needs a look” flag{'' if n == 1 else 's'}"
     if act == "set_private" or (act in ("update_person", "update_family", "update_event") and "private" in (p.get("set") or {})):
         return "makes a record private or public"
     if act in MERGES:
@@ -1969,16 +2257,30 @@ def needs_approval(p, tree):
         fam, _ = tree.find_family(p.get("family"))
         if fam and fam.get("private"):
             return f"is about a private family ({fam.get('gramps_id')})"
+    hidden = any(isinstance(p.get(k), dict) and p[k].get("private") is True for k in ("person", "family", "event", "note"))
     for person, limits in people_touched(p, tree):
         if person.get("private"):
             return f"about a private record ({person_label(person)})"
+        if tree.tags.get(ASK_TAG) and tree.tags[ASK_TAG] in (person.get("tag_list") or []):
+            return f"about someone you asked to see first ({person_label(person)}, tagged {ASK_TAG})"
         why = tree.why_recent(person, limits)
         if why:
             return f"about someone who {why}"
+        if hidden and tree.may_be_living(person, limits):   # what the file adds is marked private: as before, Chris sees it first
+            return f"adds a private record about someone who may be living ({person_label(person)})"
     if act == "add_person":
         why = new_person_recent(p, tree)
         if why:
             return f"adds someone who {why}"
+    child = makes_a_child(p, tree)                          # an adult by the tree, a child by the date this file gives
+    if child:
+        return child
+    e = p.get("event") if isinstance(p.get("event"), dict) else {}
+    if act == "add_event" and not p.get("family") and e.get("type") in DEATH_EVENTS and (e.get("role") or "Primary") == "Primary":
+        subject = tree.find(p.get("subject"))               # a living adult is no longer held, but this still is:
+        if subject and tree.may_be_living(subject):         # a wrong match would put a living person on the site in full
+            return (f"records a {e['type'].lower()} for someone the site shows as living ({person_label(subject)}): "
+                    "all of their details become public")
     if is_claim(p):
         conf = rating(p)
         if not p.get("citation"):
@@ -2018,9 +2320,54 @@ def proposal_date(e):
     q = e.get("date_quality", "exact")
     return ymd_text(date_key(e["date"]), MODIFIER.get(q, 0), QUALITY.get(q, 0))
 
+def describe_review(p, tree):
+    """A review, for Chris: each citation with what it is cited on, what the checker said of it and the reason
+    given for closing its flag. Citations that share a reason are listed under it."""
+    items = [r for r in p.get("reviews") or [] if isinstance(r, dict) and tree.citation(r.get("citation"))]
+    plans = [review_plan(r, p, tree) for r in items]
+    closing = {x["citation"]["handle"] for x in plans}
+    todo = [x for x in plans if x["todo"]]
+    lines = [f"CLOSE FLAGS  {len(todo)} source(s) marked “needs a look”",
+             "    Approving says that the reason given for each one holds. The source is then stamped AI-checked and",
+             "    keeps the reason as a note. A fact loses the flag once none of its sources carries one."]
+    hard = sum(1 for x in todo if (tree.checker_said(x["citation"]) or ("", "supports"))[1] not in ("supports", "consistent"))
+    if hard:
+        lines.append(f"    ! {hard} of them: the checker did not find that the record supports the fact. Closing says that this "
+                     "has been put right.")
+    groups = {}
+    for x in todo:
+        groups.setdefault(x["why"], []).append(x)
+    for why, xs in groups.items():
+        lines.append(f"    reason: {why[:600]}" + (f"   [{len(xs)} sources]" if len(xs) > 1 else ""))
+        for x in xs:
+            c = x["citation"]
+            lines.append(f"      {c['gramps_id']}  {tree.source_titles.get(c.get('source_handle'), '?')[:80]}; {c.get('page') or 'no page'}"[:200])
+            lines.append("          on: " + ("; ".join(tree.cited_on(c)) or "nothing in the tree")[:400])
+            said = tree.checker_said(c)
+            if said:
+                lines.append(f"        {' ' if said[1] in ('supports', 'consistent') else '!'} the checker, {said[0]}: {said[1]}"
+                             + (f" — {said[2][:240]}" if said[2] else ", and no flag of its own"))
+            else:
+                lines.append("          the checker left no note on it: the flag was put there by hand")
+            if not x["flagged"]:
+                lines.append("          its own flag is closed already: this closes the one left on the fact")
+            for _endpoint, obj, others in x["facts"]:
+                rest = [o["gramps_id"] for o in others if o["handle"] not in closing]
+                if rest:
+                    lines.append(f"          {obj.get('gramps_id')} keeps its flag: {', '.join(rest)}, also cited there, "
+                                 f"{'is' if len(rest) == 1 else 'are'} still flagged")
+    idle = [x["citation"]["gramps_id"] for x in plans if not x["todo"]]
+    if idle:
+        lines.append(f"    nothing to do for {', '.join(idle)}: no longer flagged")
+    lines.append(f"    proposed by: {p.get('agent')}")
+    return lines
+
+
 def describe(p, tree):
     """What a proposal would do, in plain words, with every name taken from Gramps or from the proposal itself."""
     act, lines = p.get("action"), []
+    if act == "review":
+        return "\n".join(describe_review(p, tree))
 
     def who(ref):
         if tree.find(ref):
@@ -2231,7 +2578,7 @@ def describe(p, tree):
     c = p.get("citation") or {}
     if c:
         lines.append(f"    source: {c.get('source_title', '?')}, {c.get('page', '')}".rstrip(", ") + f"  [tier {c.get('tier', '?')}]")
-    if p.get("ancestry_attached") is False and act != "rate" and not research_note_only(p):
+    if p.get("ancestry_attached") is False and act not in UNRATED and not research_note_only(p):
         lines.append("    not on Ancestry" + (": it stands on this source alone" if c else ""))
     conf = rating(p)
     if conf is not None and act != "rate":
@@ -2324,11 +2671,58 @@ def rate_citations(p, tree, api, tags, handles):
                 o["media_list"] = o.get("media_list", []) + [{"_class": "MediaRef", "ref": media_h, "private": False, "rect": []}]
             add_tags(o, tags)
         now = api.modify("citations", c["handle"], fn)
-        if now and tree._citations is not None:
-            tree._citations[c["gramps_id"]] = {**c, **now}
+        if now:
+            tree.keep_citation({**c, **now})
         done.append(f"{c['gramps_id']} {was[0] if was else '?'} -> {tier}, {conf}")
     handles["rated"] = done
     return handles, f"{len(done)} citation(s)"
+
+
+def close_flags(p, tree, api, fname, handles):
+    """A review that Chris has approved. Each citation named loses the checker's flag, is tagged ai-validated
+    instead (unless it is tagged reviewed, which stays) and gets a note that keeps the reason. An event or a
+    family it is cited on loses the flag too, unless another citation there still carries one. The undo file
+    keeps what each object was."""
+    flag, checked, human = tree.tags.get(FLAG), tree.tag(CHECKED), tree.tags.get(HUMAN)
+    states = {tree.tags[n] for n in REVIEW_STATES if n in tree.tags}
+
+    def settle(o):
+        tl = [t for t in o.get("tag_list", []) if t not in states]
+        o["tag_list"] = tl if human in tl else tl + [checked]
+
+    closed, lifted, kept, idle = [], [], [], []
+    for r in p["reviews"]:
+        plan = review_plan(r, p, tree)
+        c = plan["citation"]
+        if not plan["todo"]:
+            idle.append(c["gramps_id"])
+            continue
+        why = plan["why"] if plan["why"][-1:] in ".!?" else plan["why"] + "."
+        n_h = api.post("notes/", note(f"{CLOSED} ({date.today()}, approved by Chris): {why} "
+                                      f"Proposed by {p['agent']} in {Path(fname).stem}."))
+
+        def fn(o, n_h=n_h, flagged=plan["flagged"]):
+            if flagged:
+                settle(o)
+            o["note_list"] = o.get("note_list", []) + [n_h]
+        now = api.modify("citations", c["handle"], fn)
+        c = tree.keep_citation({**c, **(now or {})})
+        if plan["flagged"]:
+            closed.append(c["gramps_id"])
+        for endpoint, obj in tree.facts_of(c):
+            if flag not in (obj.get("tag_list") or []):
+                continue
+            others = tree.flagged_sources(obj, but=c)
+            if others:
+                kept.append(f"{obj.get('gramps_id')} ({', '.join(o['gramps_id'] for o in others)} still flagged)")
+                continue
+            api.modify(endpoint, obj["handle"], settle)
+            lifted.append(obj.get("gramps_id"))
+    handles["closed"] = closed
+    if lifted: handles["facts"] = lifted
+    if kept: handles["facts still flagged"] = list(dict.fromkeys(kept))
+    if idle: handles["nothing to do"] = idle
+    return handles, f"{len(closed)} source(s) and {len(lifted)} fact(s)"
 
 
 def place_handle(name, tree, api, tags, handles):
@@ -2418,9 +2812,11 @@ def couple(a, b):
 
 # ---------- apply ----------
 def apply(p, tree, api, fname):
-    tags = [tree.tag(t) for t in AGENT_TAGS[p["agent"]]]
     handles = {}
     act = p["action"]
+    if act == "review":
+        return close_flags(p, tree, api, fname, handles)
+    tags = [tree.tag(t) for t in AGENT_TAGS[p["agent"]]]
     if is_claim(p) and not p.get("citation"):          # approved with no record: it stands on the Ancestry tree
         p = dict(p, citation={"source_title": TREE_SOURCE, "page": f"as shown on Ancestry, {date.today():%d %b %Y}",
                               "tier": "tree", "confidence": rating(p), "repository": "Ancestry.com"})
@@ -2885,6 +3281,8 @@ def shape_problem(p):
     """Why a file cannot even be considered: a field of the wrong kind (a list where an object belongs, say) or a
     date that cannot be read. None if it is in order. Checked when the file is read, before anything looks inside."""
     def wrong():
+        if p.get("action") is not None and not isinstance(p["action"], str):
+            return "'action' must be a word, such as \"add_person\""
         for k in ("person", "relations", "event", "citation", "set"):
             if p.get(k) is not None and not isinstance(p[k], (dict, str) if (k, p.get("action")) == ("event", "update_event") else dict):
                 return f"'{k}' must be an object"
@@ -3035,6 +3433,8 @@ def records_changed(p, tree):
         out += [tree.record(ref)[1] for ref in p.get("records") or []]
     elif act == "rate":
         out += [tree.citation(r.get("citation")) for r in p.get("ratings") or [] if isinstance(r, dict)]
+    elif act == "review":
+        out += [tree.citation(r.get("citation")) for r in p.get("reviews") or [] if isinstance(r, dict)]
     return {x["gramps_id"] for x in out if x}
 
 
@@ -3085,7 +3485,7 @@ def no_ancestry_report():
             p = json.loads(f.read_text(encoding="utf-8-sig"))
         except Exception:
             continue
-        if isinstance(p, dict) and p.get("ancestry_attached") is False and p.get("action") != "rate" and not research_note_only(p):
+        if isinstance(p, dict) and p.get("ancestry_attached") is False and p.get("action") not in UNRATED and not research_note_only(p):
             said.append(f"  {f.stem}  ({p.get('action')})")
     print(f"\n{len(said)} applied file(s) said that what they add is not on Ancestry" + (":" if said else "."))
     print("\n".join(said)) if said else None
@@ -3107,6 +3507,7 @@ def run():
     for f, p in loaded:
         for anc in links_named(p):
             batch_links.setdefault(anc, set()).add(f.name)
+    tree.batch_limits = batch_limits(loaded)
     mark_pending(persons, tree, approved)
     for f, p in persons:
         pe = p.get("person") or {}
@@ -3178,7 +3579,7 @@ def run():
                     f"could not be applied: {ex if isinstance(ex, (Refused, ApiError)) else f'{type(ex).__name__}: {ex} (tell Claude)'}")
             was = tree                                # what we remembered may include the half-made proposal: read it all again
             tree = Tree(api)
-            tree.pending, tree.deferred, tree.batch_names = was.pending, was.deferred, was.batch_names
+            tree.pending, tree.deferred, tree.batch_names, tree.batch_limits = was.pending, was.deferred, was.batch_names, was.batch_limits
             continue
         print(f"{'WOULD APPLY' if DRY else 'APPLIED'} {f.name}: {p['action']} for {who} -> {handles}"); applied += 1
         if not DRY:

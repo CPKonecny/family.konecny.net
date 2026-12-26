@@ -129,8 +129,11 @@ The checker stamps a source “needs a look” whenever it has a remark to make.
 
 Rules:
 
-- A reading clears nothing. The stamp goes when a person removes `needs-human` in the database; the reading then simply stops being used, and `python3 site/flags.py data/bundle.json content` lists it as no longer needed.
-- When a flag is dealt with (the tree corrected, the citation repaired, the image replaced), leave the reading until the flag itself is gone.
-- A new flag has no reading. The page then says only what the checker's verdict allows, and the list shows it as “not sorted yet”: add a reading when you work it.
+- A reading clears nothing. A flag comes off in one way: a `review` proposal says why it can, and Chris approves it (`tools/PROPOSALS.md`, “review”; applier 0.7.0). The reading then simply stops being used, and `python3 site/flags.py data/bundle.json content` lists it as no longer needed.
+- A reading of kind `ok` is the reason a flag can be closed. `python3 site/flags.py --review` writes the `review` proposals for all of them at once, signed with the file's `by`; it leaves out a source that the checker thought might be someone else's (verdict not “supports” or “consistent”, or confidence 0 or 1), which the checker should read again first. For any other kind, close the flag only once the thing is settled (the tree corrected, the citation repaired), and say in `why` what was done.
+- `by` must be `karel` or `claude` for `--review` to sign the proposals. Change it, and `read`, when you go through the file.
+- When a flag is dealt with, leave the reading until the flag itself is gone.
+- A new flag has no reading. Since validator 0.6.0 the checker's note says what kind the flag is and what would settle it, and the page prints that; a reading made from that note replaces the checker's words with yours. For a note older than that the page says only what the verdict allows, and the list shows it as “not sorted yet”.
+- When the checker has read a flagged source again and has no remark left, the page says so and that the stamp waits for Chris: the checker has filed the `review` itself.
 - No living person's full name and no child's name, as on the board: the build drops a reading that names a living person, and the export marks one that names a child.
 - A reading with a field missing or a `kind` or `why` that is not in the table is dropped, and the build log says which.

@@ -19,10 +19,23 @@ A reading sorts one such note. The readings are kept by hand in content/research
     why     for "ok": one or more of WHY, the ordinary reasons a record differs from the tree
     settle  for every other kind: one or two plain sentences, what is wrong and what would put it right
 
-Nothing here changes the stamp or the database: a flag is cleared there, by a person. With no reading the page
-says only what the checker's verdict allows.
+Since validator 0.6.0 the checker says of each flag what kind it is and what would settle it, in the lines
+"Kind:" and "To settle:" of its note. With no reading made from that note, the page prints the checker's own
+account. When the checker has read a flagged source again and has no remark left, its new note has no "Flags:"
+line: the page then says so, and that the stamp waits for Chris.
+
+Nothing here changes the stamp or the database. A flag comes off in one way only: Chris approves a review
+proposal that says why it can (tools/PROPOSALS.md, "review"), and the applier then leaves the reason on the
+citation as a note beginning "Flag closed". With no reading and no account of the checker's own, the page says
+only what the verdict allows.
 
     python3 site/flags.py data/bundle.json content        # the count by kind, and what is not sorted
+    python3 site/flags.py --review                        # review proposals for the flags with nothing left to settle
+
+--review writes, into the applier's inbox, review proposals for every source that is still flagged and whose
+reading is of kind "ok": the reading's reason becomes the reason for closing the flag. Nothing is closed by
+writing them. Chris reads each one beside the checker's own words (apply_proposals.py --held) and approves or
+refuses. The proposals are signed by whoever made the readings ("by" in flags.json).
 """
 from __future__ import annotations
 
@@ -33,6 +46,11 @@ import re
 import sys
 
 NOTE_HEAD = re.compile(r"^Validator \((?P<model>[^,)]*),\s*(?P<when>\d{4}-\d{2}-\d{2})\):\s*(?P<verdict>[a-z-]+)\b")
+NOTE_CONF = re.compile(r"\bconfidence ([0-4])/4")
+NOTE_KIND = re.compile(r"^Kind:[ \t]*([a-z]+)[ \t]*$", re.M)
+NOTE_SETTLE = re.compile(r"^To settle:[ \t]*(\S.*)$", re.M)
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",
+          "December")
 
 # in the order a reader should meet them: what most needs someone comes first
 KINDS = {
@@ -55,7 +73,7 @@ KINDS = {
     "ok": {"label": "Nothing more to find",
            "what": "The record and the tree agree. The checker remarked on something that is normal for the kind "
                    "of record: a married name, a census age a year or two out, a spelling. These stay marked "
-                   "until someone passes them."},
+                   "until Chris has passed them."},
 }
 ORDER = {k: i for i, k in enumerate(KINDS)}
 
@@ -68,7 +86,8 @@ WHY = {
     "t": "contradicts itself on one point, and the rest of it agrees with the tree",
     "l": "says Bohemia where the tree says Moravia: it names the last home, or uses Bohemia for all the Czech lands",
 }
-PASS = "It stays marked until someone passes it."
+PASS = "It stays marked until Chris has passed it."
+AGAIN = "The checker read this record again on {day} and has no remark left. " + PASS
 
 # with no reading: what the verdict alone allows
 BY_VERDICT = {
@@ -96,17 +115,36 @@ def flagged(obj: dict) -> bool:
     return "needs-human" in (obj.get("flags") or []) and (obj.get("review") or "unreviewed") != "human"
 
 
+def _day(iso: str) -> str:
+    """2026-12-27 -> 27 December 2026 (the text as it is, if it is not a date)."""
+    try:
+        y, m, d = (int(x) for x in iso.split("-"))
+        return f"{d} {MONTHS[m - 1]} {y}"
+    except (ValueError, IndexError, AttributeError):
+        return str(iso)
+
+
 def checker_note(notes) -> dict | None:
-    """The checker's latest note among a citation's notes: {id, when, verdict, model}."""
+    """The checker's latest note among a citation's notes: {id, when, verdict, model, confidence, clean, kind, settle}.
+    confidence: how sure the checker was that the record fits, 0 to 4, or None if the note does not say.
+    clean: it found that the record supports the fact or is consistent with it, and flagged nothing.
+    kind, settle: what the checker itself says the flag is about and what would settle it, or None."""
     best = None
     for n in notes or []:
-        m = NOTE_HEAD.match((n.get("text") or "").lstrip())
+        text = (n.get("text") or "").lstrip()
+        m = NOTE_HEAD.match(text)
         if m and (best is None or m["when"] >= best["when"]):
-            best = {"id": n.get("id"), "when": m["when"], "verdict": m["verdict"], "model": m["model"].strip()}
+            kind, settle = NOTE_KIND.search(text), NOTE_SETTLE.search(text)
+            kind = kind.group(1) if kind and kind.group(1) in KINDS and kind.group(1) not in ("ok", "unsorted") else None
+            conf = NOTE_CONF.search(text.splitlines()[0])
+            best = {"id": n.get("id"), "when": m["when"], "verdict": m["verdict"], "model": m["model"].strip(),
+                    "confidence": int(conf.group(1)) if conf else None,
+                    "clean": m["verdict"] in ("supports", "consistent") and not any(ln.startswith("Flags:") for ln in text.splitlines()),
+                    "kind": kind, "settle": " ".join(settle.group(1).split()) if settle and kind else None}
     return best
 
 
-def _sentence(reasons: list) -> str:
+def _sentence(reasons: list, tail: str = PASS) -> str:
     parts = [WHY[c] for c in reasons]
     if len(parts) == 1:
         text = parts[0]
@@ -116,7 +154,7 @@ def _sentence(reasons: list) -> str:
         text = f"{parts[0]}, and {parts[1]}"
     else:
         text = ", ".join(parts[:-1]) + ", and " + parts[-1]
-    return "The record " + text + ". " + PASS
+    return ("The record " + text + ". " + tail).strip()
 
 
 def problem(item) -> str | None:
@@ -183,22 +221,29 @@ def load(path: str, warn=None, names_living=None, names_child=None) -> dict:
     return out
 
 
-def reading(cit: dict, notes, readings: dict | None) -> dict | None:
-    """For a citation stamped "needs a look": {kind, label, text, sorted, verdict, when}. None when it is not."""
+def reading(cit: dict, notes, readings: dict | None, names_living=None) -> dict | None:
+    """For a citation stamped "needs a look": {kind, label, text, sorted, by, why, verdict, when}. None when it
+    is not. by: "reading" (sorted by hand from the checker's latest note), "checker" (the checker's own account:
+    it has no remark left, or its note says what would settle the flag), or None (the verdict alone). An account
+    of the checker's that names a living person is not printed."""
     if not flagged(cit):
         return None
     note = checker_note(notes)
     r = ((readings or {}).get("items") or {}).get(cit["id"])
+    why = []
     if r and note and r["note"] == note["when"]:
-        kind = r["kind"]
+        kind, by = r["kind"], "reading"
         text = _sentence(r["why"]) if kind == "ok" else r["settle"]
-        done = True
+        why = list(r["why"]) if kind == "ok" else []
+    elif note and note["clean"]:
+        kind, text, by = "ok", AGAIN.format(day=_day(note["when"])), "checker"
+    elif note and note["kind"] and note["settle"] and not (names_living and names_living(note["settle"])):
+        kind, text, by = note["kind"], note["settle"], "checker"
     else:
-        kind, text = BY_VERDICT.get(note["verdict"], NO_NOTE) if note else NO_NOTE
-        done = False
-    return {"kind": kind, "label": KINDS[kind]["label"], "text": text, "sorted": done,
-            "why": list(r["why"]) if done and kind == "ok" else [],
-            "verdict": note["verdict"] if note else None, "when": note["when"] if note else None}
+        (kind, text), by = (BY_VERDICT.get(note["verdict"], NO_NOTE) if note else NO_NOTE), None
+    return {"kind": kind, "label": KINDS[kind]["label"], "text": text, "sorted": by is not None, "by": by, "why": why,
+            "verdict": note["verdict"] if note else None, "when": note["when"] if note else None,
+            "confidence": note["confidence"] if note else None}
 
 
 def of_fact(event: dict, rows: list) -> list:
@@ -298,21 +343,112 @@ def worklist(site, labels: dict, root=None) -> dict:
     return {"total": total, "sorted": done, "people": len(everyone), "kinds": kinds}
 
 
+REVIEWERS = ("karel", "claude")     # who may sign a review made from readings (the applier's REVIEW_AGENTS, less the checker)
+PER_FILE = 60                       # at most this many sources in one review: Chris reads every one before he approves
+
+
+SURE = 2                            # the checker's confidence, 0 to 4, from which a reading alone may close a flag
+
+
+def closable(look: dict | None) -> bool:
+    """Whether a reading alone is reason enough to propose closing the flag: it was made by hand from the checker's
+    latest note and says nothing is left to settle, AND the checker itself found that the record supports the fact
+    or is consistent with it, with a confidence of SURE or more. Where the checker doubted that the record is this
+    person's at all (a verdict of irrelevant or partial, or a confidence of 0 or 1), a reading that says "her
+    married name" is very likely right, and still the record wants reading again with that name in hand: that is
+    the checker's job (export/validator.py --flagged), not a reading's."""
+    return bool(look) and look["by"] == "reading" and look["kind"] == "ok" \
+        and look["verdict"] in ("supports", "consistent") and (look["confidence"] or 0) >= SURE
+
+
+def review_proposals(B: dict, R: dict, per_file: int = PER_FILE) -> list:
+    """Review proposals (tools/PROPOSALS.md, "review") for the sources that are flagged in bundle B and whose
+    reading in R is reason enough to close the flag (see closable). Sources with the same reason are kept
+    together, so that a file reads as a few reasons with their sources under them."""
+    if R.get("by") not in REVIEWERS:
+        raise ValueError(f"flags.json must say who made the readings: \"by\" is {R.get('by')!r}, and must be one of {', '.join(REVIEWERS)}")
+    items = []
+    for cid in sorted(B.get("citations") or {}):
+        c = B["citations"][cid]
+        look = reading(c, [B["notes"][n] for n in c.get("notes") or [] if n in B.get("notes", {})], R)
+        if closable(look):
+            items.append({"citation": cid, "why": _sentence(look["why"], "")})
+    items.sort(key=lambda x: (x["why"], x["citation"]))
+    reasoning = ("The checker flagged each of these sources for something that is ordinary for the kind of record. The reasons are the "
+                 f"readings in content/research/flags.json, made on {_day(R.get('read') or '?')} by {R['by']} from the checker’s own notes; "
+                 "the records themselves were not opened again.")
+    return [{"proposal_version": 1, "agent": R["by"], "action": "review", "reasoning": reasoning, "reviews": items[k:k + per_file]}
+            for k in range(0, len(items), per_file)]
+
+
+def write_reviews(proposals: list, root: str, day: str) -> list:
+    """Put review proposals into the inbox of the proposals folder `root`, under names not used there before in
+    any of its folders. Returns the paths."""
+    inbox = os.path.join(root, "inbox")
+    if not os.path.isdir(inbox):
+        raise OSError(f"{inbox} is not there")
+    paths, n = [], 0
+    for p in proposals:
+        while True:
+            n += 1
+            name = f"{day}-readings-review-{n:02d}.json"
+            if not any(os.path.exists(os.path.join(root, d, name)) for d in ("inbox", "held", "applied", "rejected")):
+                break
+        path = os.path.join(inbox, name)
+        with open(path + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(p, f, ensure_ascii=False, indent=1)
+        os.replace(path + ".tmp", path)                    # whole, or not there: the applier may be reading the inbox
+        paths.append(path)
+    return paths
+
+
 if __name__ == "__main__":
-    bundle_path = sys.argv[1] if len(sys.argv) > 1 else "data/bundle.json"
-    content = sys.argv[2] if len(sys.argv) > 2 else "content"
-    with open(bundle_path, encoding="utf-8") as f:
+    import argparse
+    import datetime
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    ap = argparse.ArgumentParser(description="Why each flagged source needs a look: the count by kind, and what is not sorted.")
+    ap.add_argument("bundle", nargs="?", default=os.path.join(here, "data", "bundle.json"))
+    ap.add_argument("content", nargs="?", default=os.path.join(here, "content"))
+    ap.add_argument("--review", action="store_true",
+                    help="write review proposals for the flagged sources whose reading says nothing is left to settle")
+    ap.add_argument("--proposals", default=os.environ.get("PROPOSALS_DIR", "/mnt/bulk8/Archive/Backup/family-history/proposals"),
+                    help="the applier's proposals folder (the files go to its inbox/)")
+    args = ap.parse_args()
+    with open(args.bundle, encoding="utf-8") as f:
         B = json.load(f)
-    R = load(os.path.join(content, "research", "flags.json"), warn=lambda m: print("warning:", m))
-    count, loose = collections.Counter(), []
+    R = load(os.path.join(args.content, "research", "flags.json"), warn=lambda m: print("warning:", m))
+    if args.review:
+        try:
+            made = review_proposals(B, R)
+            paths = write_reviews(made, args.proposals, datetime.date.today().isoformat())
+        except (ValueError, OSError) as e:
+            sys.exit(f"nothing written: {e}")
+        if not paths:
+            print("Nothing to propose: no flagged source has a reading that is reason enough to close its flag.")
+            sys.exit(0)
+        n_ok = sum(1 for cid in B["citations"] if (reading(B["citations"][cid], [B["notes"][n] for n in B["citations"][cid].get("notes") or []
+                                                                      if n in B["notes"]], R) or {}).get("kind") == "ok")
+        n = sum(len(p["reviews"]) for p in made)
+        print(f"{n} flagged sources have nothing left to settle, and the checker itself found the record to fit. "
+              f"Review proposals for them, signed {R['by']}:")
+        for path, p in zip(paths, made):
+            print(f"  {path}  ({len(p['reviews'])} sources)")
+        print("They close nothing until Chris approves them:  python3 ~/gramps-tools/apply_proposals.py --held")
+        if n_ok > n:
+            print(f"{n_ok - n} more are read as nothing more to find, and are left out: the checker doubted that the record is the person's, "
+                  "so it should read them again (export/validator.py --flagged).")
+        sys.exit(0)
+    count, loose, own = collections.Counter(), [], 0
     for cid in sorted(B["citations"]):
         c = B["citations"][cid]
         look = reading(c, [B["notes"][n] for n in c.get("notes") or [] if n in B["notes"]], R)
         if look:
             count[look["kind"]] += 1
+            own += look["by"] == "checker"
             if not look["sorted"]:
                 loose.append(f"{cid} ({look['verdict'] or 'no note'}, {look['when'] or '-'})")
-    print(f"{sum(count.values())} sources need a look; readings from {R['read'] or '-'} by {R['by'] or '-'}")
+    print(f"{sum(count.values())} sources need a look; readings from {R['read'] or '-'} by {R['by'] or '-'}"
+          + (f"; {own} in the checker's own words" if own else ""))
     for kind in KINDS:
         if count[kind]:
             print(f"  {count[kind]:4d}  {KINDS[kind]['label']}")

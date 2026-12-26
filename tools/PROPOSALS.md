@@ -5,7 +5,7 @@ Nothing is typed into Gramps by an agent. A researcher writes one JSON file per 
 rejects it, or holds it for Chris. This page is the reference for those files. The applier is the
 judge: if this page and the applier disagree, tell Claude.
 
-Version: applier 0.6.0, 26 December 2026.
+Version: applier 0.7.0, 26 December 2026.
 
 ## Where a file goes, and when
 
@@ -26,14 +26,33 @@ A file filed again under the same name replaces the one in `held/` and has to be
 
 Everything goes in at once, with its rating and its caveats written onto the record, except:
 
-1. **Living people.** Anything about a private person, or someone who may be living: no death, burial
-   or cremation in the tree (an undated one counts), and born in the last 100 years. With no birth date
-   the applier works out the latest year they can have been born from any dated event of their own, of a
-   family they head, of their children, partner or parents (research notes do not count); with nothing
-   to go on, they count as living. Also anyone born in the last 100 years who died before 50 (Chris
-   decides on young deaths; file them `"private": true` as before, this is the backstop), anything that
-   makes a record private or public (`set_private`, `"private"` in a `set`), and a private person or
-   family filed new.
+1. **Children, and private records.** Someone may be living when the tree has no death, burial or
+   cremation for them (an undated one counts) and they were born in the last 100 years, or nothing dates
+   them. Since applier 0.7.0 (26 Dec 2026) a file about such a person **goes in at once when they are 18
+   or over** and nothing in it is marked private. It waits when:
+   - they may be under 18. Their own birth date decides, read as late as it allows: a year alone counts
+     as 31 December, `about` adds two years, `after` ten;
+   - nothing shows that they are 18. With no birth date the applier takes the latest year they can have
+     been born from any dated event of their own, of a family they head, of their children, partner or
+     parents (research notes do not count), and from what other files in the same batch say of them: a
+     child's birth, their own wedding. If that year is less than 18 years back, or there is nothing to
+     go on, the file waits. The public site names a living adult and must never name a child;
+   - the file gives them a birth, baptism or christening date, new or corrected, under which they may
+     be under 18, though the tree has them as an adult;
+   - the person is private, the file adds a private person, or it marks what it adds about someone who
+     may be living as private (`"private": true` on the family, the event or the note);
+   - it records a death, burial or cremation for someone the tree has as living. That puts all of their
+     details on the public site, so Chris sees it first;
+   - they were born in the last 100 years and died before 50 (Chris decides on young deaths; file them
+     `"private": true` as before, this is the backstop);
+   - it makes a record private or public (`set_private`, `"private"` in a `set`);
+   - Chris has tagged the person `ask-chris` in Gramps Web: whatever is about them waits for him.
+
+   **To keep a living adult from waiting, give the birth year the source gives.** Where it gives none,
+   an estimate marked `"date_quality": "about"` will do, as for a child; say in the `reasoning` what the
+   estimate rests on (a husband's year, a wedding, the eldest child). Someone already in the tree is
+   dated the same way with an `add_event` of type `Birth`. A person with no date at all keeps waiting,
+   each time, also after Chris has approved them once.
 2. **Low confidence.** A claim rated 0 (very low) or 1 (low). A claim with no `citation` stands on the
    Ancestry tree and counts as 1 at most, so it always waits; approved, it goes in cited to the source
    "Konecny Family Tree (Ancestry)", tier `tree`. (About someone who is not in the Ancestry tree it is
@@ -45,7 +64,8 @@ Everything goes in at once, with its rating and its caveats written onto the rec
    an ancestor's (`update_person`, `update_event`, `update_family` with `set`), and anything that gives
    him or an ancestor new parents (`add_children` or `add_family` with an ancestor as the child).
    Additions about them go in: events, citations, notes, and their brothers, sisters and other marriages.
-5. Anything that depends on a person whose own `add_person` is waiting.
+5. **`review`**, always: the checker's flag never comes off a citation or a fact without Chris.
+6. Anything that depends on a person whose own `add_person` is waiting.
 
 The applier looks at held files again at every run, so a file that no longer needs Chris is applied at
 the next run without his approval.
@@ -71,6 +91,7 @@ Proposals that change the same record are marked there to be read together.
 | show a child under 18 without their name | nothing: give their birth year, and the applier tags them `minor` |
 | record a marriage | `family.marriage` in `add_family`, or `add_event` with type `Marriage` |
 | rate a citation that is there, or correct its tier (`rate_citation`, `set_confidence`) | `rate` |
+| say why a "needs a look" flag can come off a citation (`close_flag`, `unflag`) | `review` |
 | cite who belongs to a family (the source for the links) | `add_citation` with `family` |
 | file someone a family paper names who is not in the Ancestry tree | `add_person` with `local_id` and `"ancestry_attached": false` ("Not on Ancestry", below) |
 | file a fact that Ancestry does not have, about someone who is in the tree | any action with its own `citation` and `"ancestry_attached": false` |
@@ -340,6 +361,54 @@ A new tier, confidence and caveats for citations that are already in the tree: t
 the citation already, or as `image` (a file in the inbox beside the proposal). A transcription or an
 image also lets the validator check the citation. `ancestry_attached` is not needed.
 
+### review
+
+Closes the checker's flag on citations: the tag `needs-human`, which the site stamps "needs a look".
+The checker sets it on a citation, and on the facts the citation is cited on, whenever it has a remark.
+A review says, for each citation, why the flag can go. It **always waits for Chris**: nothing else
+takes a flag off. Up to 100 citations in one file. `ancestry_attached` is not needed.
+
+```json
+{"proposal_version": 1, "agent": "karel", "action": "review",
+ "reasoning": "The reason for every citation below that gives none of its own.",
+ "reviews": [
+  {"citation": "C0133", "why": "The census lists her as Smith, her married name, which the tree has."},
+  {"citation": "C0140", "why": "The tree was corrected on 27 Dec (update_event, E0072): the record and the tree now agree."},
+  {"citation": "C0151"}]}
+```
+
+Each item has `citation` and, unless the file's `reasoning` is the reason, `why`: one or two plain
+sentences. Nothing else is read (`reason`, `note` and the like are rejected, so that a reason is never
+dropped unseen).
+
+What Chris sees before he approves: each citation with its source and page, what it is cited on, what
+the checker said of it and when, and the reason. A citation that the checker did not find to support
+its fact (any verdict but `supports` or `consistent`) is marked `!`: closing it says that this has been
+put right, so say how in `why`.
+
+What approval does:
+
+- the citation loses `needs-human` and is tagged `ai-validated` (the site: "AI-checked"). One tagged
+  `reviewed` keeps that tag and gets no other;
+- the reason stays on the citation as a note: `Flag closed (2026-12-27, approved by Chris): … Proposed
+  by karel in FILE.` The site shows it with the citation's other notes;
+- an event or a family that the citation is cited on loses the flag too, **unless another citation there
+  still carries one**. Close that one as well, in the same file or a later one, and the fact follows;
+- a citation that is no longer flagged is skipped. If one of its facts is still flagged and no flagged
+  citation is left on it, naming the citation closes the flag on the fact;
+- `--undo` puts all of it back. Undo reviews in the reverse of the order they went in.
+
+Close a flag only when nothing is left to settle: the record and the tree agree, and what the checker
+remarked on is ordinary for the kind of record (a married name that the tree has, a census age within
+three years, another spelling, a stamped page number), or the tree or the citation has since been put
+right. **A flag on an open question stays.** So does one on a record that is attached to the wrong fact:
+no action takes a citation off a fact yet, so add a caveat with `rate` and leave the flag.
+
+A file whose citations are all closed already is rejected with "nothing to close". The checker files
+reviews of its own when it has read a flagged citation again and has no remark left (`agent`:
+`validator`), and Claude may file one from its reading of the checker's notes (`agent`: `claude`).
+Every other action is Karel's alone.
+
 
 ### update_person
 
@@ -521,9 +590,10 @@ Gramps IDs; a person may also be given as `{"ancestry_id": "…"}`. Only what is
   goes by the name and the dates on record, and cannot know a nickname or a second marriage.
 * From family papers (the Reunion Book, letters): names, relationships, and dates and places of
   birth, marriage and death only. No health, cause of death, character, work or addresses.
-* Living adults go in with `"private": false`. The public site shows a living person by name and family
-  links only: no dates, places or details. Make a living person private only when Chris has said so
-  for that person.
+* Living adults go in with `"private": false`, and since applier 0.7.0 without waiting for Chris when
+  the tree can show that they are 18 or over (see "What goes in, and what waits for Chris"). The public
+  site shows a living person by name and family links only: no dates, places or details. Make a living
+  person private only when Chris has said so for that person.
 * Give every child a birth year, an estimate if need be (`"date_quality": "about"`). From the birth date
   the applier tags anyone under 18 `minor`, at every run, private or not, and takes the tag off on
   their 18th birthday; the public site shows a tagged person as "Living child", with no name and no
@@ -573,8 +643,14 @@ python3 apply_proposals.py --minors                  # who the site shows as "Li
 python3 apply_proposals.py --no-ancestry             # who is in the tree and not in the Ancestry tree
 ```
 
+To see everything about one person before it goes in, living adult or not, tag them `ask-chris` in Gramps
+Web (the person's page, Tags). Take the tag off and their files go in like anyone's. To keep a file in
+`held/` from going in by itself when it no longer needs approval, refuse it (`--reject NAME --reason
+"parked"`): it can be filed again.
+
 `--approve all` covers only what the last `--held` listed, so nothing that arrived in between is
-approved unseen. `--minors` changes nothing: it lists everyone the rule counts as under 18, with the
+approved unseen. A `review` is listed like any other file: read the reasons, then approve it or refuse it
+as a whole (`--reject NAME --reason "C0133 is still open"` sends it back to be filed again without that one). `--minors` changes nothing: it lists everyone the rule counts as under 18, with the
 day each turns 18, then the children in the tree with no birth date at all. `--no-ancestry` changes
 nothing either: it lists the people with no Ancestry ID and the applied files that said
 `"ancestry_attached": false`, which is the list for bringing the Ancestry tree up to date. An approval is for one file with one content and is kept in

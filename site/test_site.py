@@ -2369,9 +2369,9 @@ def test_a_reading_of_a_flag_is_checked_and_counts_only_for_the_note_it_read(wor
     look = flags.reading(_cit("C1"), note, R)
     assert (look["kind"], look["label"], look["sorted"], look["why"]) == ("ok", "Nothing more to find", True, ["m", "a"])
     assert look["text"] == ("The record uses a married name that the tree already has, and gives an age or a year of birth within "
-                            "three years of the tree’s, as census ages often are. It stays marked until someone passes it.")
+                            "three years of the tree’s, as census ages often are. It stays marked until Chris has passed it.")
     assert flags._sentence(["a", "m"]) == ("The record gives an age or a year of birth within three years of the tree’s, as census ages "
-                                           "often are; and it uses a married name that the tree already has. It stays marked until someone passes it.")
+                                           "often are; and it uses a married name that the tree already has. It stays marked until Chris has passed it.")
     look = flags.reading(_cit("C2"), [_checker("N2", "2026-10-28", "contradicts")], R)
     assert (look["kind"], look["text"], look["sorted"], look["verdict"]) == ("open", opened["settle"], True, "contradicts")
     newer = note + [_checker("N3", "2026-12-22", "contradicts")]
@@ -2389,8 +2389,86 @@ def test_a_reading_of_a_flag_is_checked_and_counts_only_for_the_note_it_read(wor
     assert flags.reading(_cit("C9"), [], None)["kind"] == "unsorted"
     assert flags.checker_note([{"id": "N", "text": "A note that quotes it: Validator (x, 2026-10-28): supports"}]) is None
 
+    # validator 0.6.0: the checker's own account. Its note says what kind the flag is and what would settle it ...
+    own = _checker("N5", "2026-12-27", "contradicts", "Read.\nFlags: born 1901 in the register; 1900 in the tree\nLimits: none\n"
+                   "Kind: fix\nTo settle: The register gives 2 April 1901.  Correct the year in the tree.")
+    assert {k: flags.checker_note([own])[k] for k in ("kind", "settle", "clean")} == {
+        "kind": "fix", "settle": "The register gives 2 April 1901. Correct the year in the tree.", "clean": False}
+    look = flags.reading(_cit("C9"), [own], R)
+    assert (look["kind"], look["text"], look["sorted"], look["by"]) == ("fix", "The register gives 2 April 1901. Correct the year in the tree.", True, "checker")
+    # ... a reading made by hand from that same note comes first; one made from an older note does not count
+    mine = {"read": "x", "by": "y", "items": {"C9": {"note": "2026-12-27", "kind": "open", "why": [], "settle": "A reading by hand of the December note."}}}
+    look = flags.reading(_cit("C9"), [own], mine)
+    assert (look["kind"], look["by"], look["text"]) == ("open", "reading", "A reading by hand of the December note.")
+    look = flags.reading(_cit("C1"), note + [own], R)
+    assert (look["kind"], look["by"]) == ("fix", "checker"), "the older reading says ok; the checker has looked again and says otherwise"
+    # ... an account that names a living person is not printed; nor is a kind the site does not know, or half an account
+    look = flags.reading(_cit("C9"), [own], R, names_living=lambda t: "register" in t)
+    assert (look["kind"], look["by"], look["sorted"]) == ("open", None, False) and "register gives" not in look["text"]
+    for rest in ("Flags: x\nKind: ok\nTo settle: Nothing.", "Flags: x\nKind: sideways\nTo settle: Something.", "Flags: x\nKind: fix",
+                 "Flags: x\nTo settle: Something with no kind.", "Flags: x\nIn the text: Kind: fix. To settle: nothing, mid-line."):
+        look = flags.reading(_cit("C9"), [_checker("N6", "2026-12-27", "contradicts", rest)], R)
+        assert (look["kind"], look["by"]) == ("open", None), rest
+    # ... and a flagged source that it has read again and found in order says so, and waits for Chris
+    again = note + [_checker("N7", "2026-12-27", "consistent", "Read again.\nOrdinary: her married name\nLimits: an age, not a date")]
+    look = flags.reading(_cit("C8"), again, R)
+    assert (look["kind"], look["by"], look["sorted"], look["why"]) == ("ok", "checker", True, [])
+    assert look["text"] == "The checker read this record again on 27 December 2026 and has no remark left. It stays marked until Chris has passed it."
+    assert flags.reading(_cit("C8"), [_checker("N7", "2026-12-27", "partial", "No flags line, and not a clean verdict.")], R)["kind"] == "part"
+    assert flags._day("2026-01-05") == "5 January 2026" and flags._day("soon") == "soon"
+
+    # --review: the flags with nothing left to settle, as review proposals for the applier. Only a reading of kind
+    # "ok" made from the checker's latest note counts; not the checker's own account, not a flag that is gone
+    B = {"notes": {"N1": note[0], "N5": own, "N7": again[1]}, "citations": {
+        "C1": dict(_cit("C1"), notes=["N1"]), "C2": dict(_cit("C2"), notes=["N1"]),                      # ok; open
+        "C3": dict(_cit("C3"), notes=["N1"]), "C4": dict(_cit("C4", flagged_=False), notes=["N1"]),       # ok; ok, and no longer flagged
+        "C5": dict(_cit("C5"), notes=["N1", "N5"]), "C6": dict(_cit("C6"), notes=["N1", "N7"]),            # ok of an older note; read again, clean
+        "C7": dict(_cit("C7"), notes=["N1"]),                                                              # no reading
+        "C8": dict(_cit("C8"), notes=["N8"]), "C9": dict(_cit("C9"), notes=["N9"])}}                       # ok, but the checker doubted the record
+    B["notes"]["N8"] = _checker("N8", "2026-10-28", "irrelevant", "No Lindqvist on the page.\nFlags: the wife is Maria Berg")
+    B["notes"]["N9"] = {"id": "N9", "type": "Research", "text": "Validator (m, 2026-10-28): consistent, confidence 1/4, tier record.\nFlags: surname Berg"}
+    R2 = {"read": "2026-12-26", "by": "claude", "items": {
+        "C1": {"note": "2026-10-28", "kind": "ok", "why": ["m"], "settle": ""}, "C2": R["items"]["C2"],
+        "C3": {"note": "2026-10-28", "kind": "ok", "why": ["a", "s"], "settle": ""},
+        "C4": {"note": "2026-10-28", "kind": "ok", "why": ["m"], "settle": ""},
+        "C5": {"note": "2026-10-28", "kind": "ok", "why": ["m"], "settle": ""},
+        "C6": {"note": "2026-10-28", "kind": "ok", "why": ["m"], "settle": ""},
+        "C8": {"note": "2026-10-28", "kind": "ok", "why": ["m"], "settle": ""},
+        "C9": {"note": "2026-10-28", "kind": "ok", "why": ["m"], "settle": ""}}}
+    assert flags.reading(B["citations"]["C8"], [B["notes"]["N8"]], R2)["kind"] == "ok", "the page still says what the reading says"
+    assert (flags.checker_note([B["notes"]["N9"]])["confidence"], flags.checker_note([note[0]])["confidence"]) == (1, 2)
+    assert flags.checker_note([{"id": "N", "text": "Validator (m, 2026-10-28): consistent.\nIt speaks of confidence 4/4 further down."}])["confidence"] is None
+    made = flags.review_proposals(B, R2)
+    assert len(made) == 1 and {k: made[0][k] for k in ("proposal_version", "agent", "action")} == {
+        "proposal_version": 1, "agent": "claude", "action": "review"} and sorted(made[0]) == ["action", "agent", "proposal_version", "reasoning", "reviews"]
+    assert made[0]["reviews"] == [
+        {"citation": "C3", "why": "The record gives an age or a year of birth within three years of the tree’s, as census ages often are; "
+                                  "and it gives another spelling, initial or familiar form of the name."},
+        {"citation": "C1", "why": "The record uses a married name that the tree already has."}], made[0]["reviews"]
+    assert "made on 26 December 2026 by claude from the checker’s own notes; the records themselves were not opened again" in made[0]["reasoning"]
+    assert [len(p["reviews"]) for p in flags.review_proposals(B, R2, per_file=1)] == [1, 1]
+    assert flags.review_proposals({"citations": {}, "notes": {}}, R2) == []
+    for by in (None, "somebody", "validator"):
+        try:
+            flags.review_proposals(B, dict(R2, by=by))
+            raise AssertionError(f"readings signed {by!r} must not become a review")
+        except ValueError as e:
+            assert "must say who made the readings" in str(e)
+    root = os.path.join(work, "proposals")
+    try:
+        flags.write_reviews(made, root, "2026-12-27")
+        raise AssertionError("no inbox: nothing is written anywhere else")
+    except OSError:
+        pass
+    for d in ("inbox", "applied"):
+        os.makedirs(os.path.join(root, d))
+    open(os.path.join(root, "applied", "2026-12-27-readings-review-01.json"), "w").write("{}")
+    paths = flags.write_reviews(made * 2, root, "2026-12-27")
+    assert [os.path.basename(p) for p in paths] == ["2026-12-27-readings-review-02.json", "2026-12-27-readings-review-03.json"], paths
+    assert json.load(open(paths[0], encoding="utf-8")) == made[0] and not [f for f in os.listdir(os.path.join(root, "inbox")) if f.endswith(".tmp")]
+
     # the sentences for the ordinary reasons
-    assert flags._sentence(["m"]) == "The record uses a married name that the tree already has. It stays marked until someone passes it."
+    assert flags._sentence(["m"]) == "The record uses a married name that the tree already has. It stays marked until Chris has passed it."
     assert flags._sentence(["m", "s"]).startswith("The record uses a married name that the tree already has, and gives another spelling")
     assert flags._sentence(["m", "s", "t"]).count(", ") >= 2 and "; " not in flags._sentence(["m", "s"])
     assert set(flags.WHY) == set("maslpt") and all(not v.endswith(".") and v[0].islower() for v in flags.WHY.values())
@@ -2576,7 +2654,8 @@ def test_why_a_source_needs_a_look_on_the_pages(work):
     cp = page(f"citation/{ids['open']}/index.html")
     sec = cp[cp.index('<section class="lookcard" id="look">'):].split("</section>")[0]
     assert "Why it needs a look" in sec and SETTLE in words(sec) and "This sorts what the checker wrote on 28 October 2026" in words(sec)
-    assert 'href="#reasoning"' in sec and 'id="reasoning"' in cp and "The stamp stays until a person clears it" in words(sec)
+    assert 'href="#reasoning"' in sec and 'id="reasoning"' in cp
+    assert "The stamp comes off when Chris approves a note that says why it can, and that note then stays with the source." in words(sec)
     sp = page(f"citation/{ids['stale']}/index.html")
     assert "Nobody has sorted the checker’s remark yet" in words(sp) and "An older reading" not in sp
     assert 'id="look"' not in page(f"citation/{ids['fine']}/index.html")
@@ -2600,6 +2679,89 @@ def test_why_a_source_needs_a_look_on_the_pages(work):
     assert f'href="/person/{anton}/"' in passed and f'href="/person/{ebba}/"' in passed and words(passed).count("1 source") == 2
     assert "married name" not in words(passed).replace("a married name, a census age", ""), "who they are about, not line by line"
     assert 'id="look-people"' in sec
+
+
+def test_the_checkers_own_account_and_a_closed_flag_on_the_pages(work):
+    """Site update 25m, on the export test's invented tree. Anton's birth has two flagged sources: for one the
+    checker's note says what kind the flag is and what would settle it; the other it has read again and found in
+    order. A third had its flag closed with a reason, which stays on its page as a note."""
+    try:
+        import jinja2, markdown  # noqa: F401
+    except ImportError:
+        print("    (skipped: jinja2/markdown not installed)")
+        return
+    SETTLE = "The register gives 2 April 1901. Correct the year of birth in the tree."
+    CLOSED = "Flag closed (2026-12-27, approved by Chris): The index lists him under a shortened first name. Proposed by karel in 2026-12-27-review-01."
+    try:
+        x = _export_helpers()
+        t, h = x.lindqvist()
+        person = lambda handle: next(p for p in t.t["people"] if p["handle"] == handle)      # noqa: E731
+        obj = lambda table, handle: next(o for o in t.t[table] if o["handle"] == handle)      # noqa: E731
+        a_birth = person(h["anton"])["event_ref_list"][0]["ref"]
+        head = lambda when, verdict: f"Validator (claude-sonnet-5-6, {when}): {verdict}, confidence 3/4, tier record.\nThe page is readable."  # noqa: E731
+        old = t.note(head("2026-10-28", "consistent") + "\nFlags: a remark")
+        c_own = t.citation(t.source("Storvik birth register"), "1900, no. 4", tier="record", confidence=4, on=[a_birth], notes=[
+            t.note(head("2026-12-27", "contradicts") + "\nFlags: born 1901 in the register; 1900 in the tree\nKind: fix\nTo settle: " + SETTLE)])
+        c_again = t.citation(t.source("Gravestone survey"), "row 3", tier="record", confidence=3, on=[a_birth], notes=[
+            old, t.note(head("2026-12-27", "supports") + "\nOrdinary: the stone gives the year only\nLimits: a year, not a day")])
+        c_closed = t.citation(t.source("Birth index"), "1900", tier="index", confidence=2, on=[a_birth], notes=[
+            t.note(head("2026-10-28", "consistent") + "\nFlags: first name shortened"), t.note(CLOSED)])
+        for c in (c_own, c_again):
+            obj("citations", c)["tag_list"].append(t.tag("needs-human"))
+        obj("citations", c_closed)["tag_list"].append(t.tag("ai-validated"))
+        obj("events", a_birth)["tag_list"].append(t.tag("needs-human"))
+        ids = {"own": t.gid(c_own), "again": t.gid(c_again), "closed": t.gid(c_closed)}
+        readings = {"read": "2026-12-26", "by": "claude", "items": [
+            {"id": ids["again"], "note": "2026-10-28", "kind": "open", "settle": "A reading of the October note, which the December note retires."}]}
+        rc, B, _text, report, err, out = x.run_export(t, work, extra={"research/flags.json": readings})
+    except (AttributeError, TypeError, ValueError, StopIteration, KeyError, IndexError) as e:
+        print(f"    (skipped: the export test's helpers have changed: {e!r})")
+        return
+    assert rc == 0, report[-2000:] + err
+    anton, erik = t.gid(h["anton"]), t.gid(h["erik"])
+    cfg = json.load(open(ROOT / "site" / "config.json", encoding="utf-8"))
+    cfg.update({"lines": [], "root_person": erik})
+    cfg_path = os.path.join(work, "config.json")
+    json.dump(cfg, open(cfg_path, "w", encoding="utf-8"))
+    site = os.path.join(work, "_site")
+    r = subprocess.run([sys.executable, str(ROOT / "site" / "build.py"), "--bundle", os.path.join(out, "data", "bundle.json"),
+                        "--media", os.path.join(out, "media"), "--config", cfg_path, "--content", os.path.join(out, "content"),
+                        "--out", site, "--today", "2026-12-28"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+    def page(rel):
+        return open(os.path.join(site, rel), encoding="utf-8").read()
+
+    def words(html):
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
+
+    ap = page(f"person/{anton}/index.html")
+    fact = next(li for li in ap.split('<li class="fact">')[1:] if "Born" in words(li)[:60])
+    block = fact[fact.index('<div class="look">'):fact.index("</div>", fact.index('<div class="look">'))]
+    said = [(m.group(1), words(m.group(2))) for m in re.finditer(r'<p class="lk k-([a-z]+)">(.*?)</p>', block, re.S)]
+    assert [k for k, _ in said] == ["fix", "ok"], said
+    assert said[0][1] == "The tree needs correcting. " + SETTLE + " Source: Storvik birth register", said[0]
+    assert said[1][1] == ("Nothing more to find. The checker read this record again on 27 December 2026 and has no remark left. "
+                          "It stays marked until Chris has passed it. Source: Gravestone survey"), said[1]
+    assert "A reading of the October note" not in ap and "Birth index" not in words(block), "a retired reading and a closed flag say nothing here"
+    # the source's own page: whose account it is, and how the stamp comes off
+    cp = page(f"citation/{ids['own']}/index.html")
+    sec = cp[cp.index('<section class="lookcard" id="look">'):].split("</section>")[0]
+    assert SETTLE in words(sec) and "This is the checker’s own account, from its note of 27 December 2026" in words(sec) and 'href="#reasoning"' in sec
+    assert "The stamp comes off when Chris approves a note that says why it can" in words(sec) and "Nobody has sorted" not in words(sec)
+    # a closed flag: no card, the stamp of a checked source, and the reason among its notes for anyone to read
+    dp = page(f"citation/{ids['closed']}/index.html")
+    assert 'id="look"' not in dp and re.search(r'class="stamp ai"[^>]*>AI-checked<', dp) and "needs a look" not in words(dp)
+    assert "Flag closed (2026-12-27, approved by Chris): The index lists him under a shortened first name." in words(dp)
+    # the list on the checks page: both counted as sorted, the closed one not listed at all
+    hp = page("research/health/index.html")
+    sec = hp[hp.index('id="flagged"'):hp.index('id="coverage"')]
+    assert "2 sources carry a needs a look stamp, and they are about 1 person." in words(sec) and "Each has been read and sorted" in words(sec)
+    assert "A stamp comes off when Chris approves a note that says why it can, and that note then stays with the source." in words(sec)
+    assert f'/citation/{ids["closed"]}/' not in sec and f'href="/citation/{ids["own"]}/#look"' in sec
+    # a closing note is not research done on a day: it does not make a question look worked on
+    assert sitedata.research_note({"type": "Research", "text": CLOSED}) is None
+    assert sitedata.research_note({"type": "Research", "text": "2026-12-27 (karel): Read the register."}) is not None
 
 
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
