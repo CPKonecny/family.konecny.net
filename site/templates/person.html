@@ -39,6 +39,7 @@
     </dl>
     {% if kids_note %}<p class="muted small">Children under 18 are shown as “Living child”, without their names; they appear by name from their 18th birthday. Each one opens in the research database, for family members who have the login.</p>{% endif %}
   </section>
+  {% include "_roots.html" %}
   </div>
 
   <aside class="pside" aria-label="On this page">
@@ -54,11 +55,13 @@
       <p class="eyebrow">Tree</p>
       <a class="linetag c-{{ line_color }}" href="/tree/#long-{{ p.id }}"><span class="band" aria-hidden="true"></span><span class="lt">See {{ p.name.call or (p.name.first or p.name.display).split(' ')[0] }} in the tree <small>ancestors and descendants</small></span></a>
       {% if p.id != cfg.root_person %}<a class="linetag c-{{ line_color }}" href="/tree/#kin-{{ p.id }}"><span class="band" aria-hidden="true"></span><span class="lt">How are we related? <small>the relationship, in the tree</small></span></a>{% endif %}
+      {% if roots_link %}<a class="linetag c-{{ line_color }}" href="/roots/#{{ p.id }}"><span class="band" aria-hidden="true"></span><span class="lt">Roots <small>where the family before {{ p.name.call or (p.name.first or p.name.display).split(' ')[0] }} was born</small></span></a>{% endif %}
     </div>
     {% if full %}
     <nav class="sidebox jumps" aria-label="Sections">
       <p class="eyebrow">On this page</p>
       <a href="#family">Family</a>
+      {% if roots %}<a href="#roots">Roots</a>{% endif %}
       <a href="#life">Life, with the evidence{% if summary.total %} <small>{{ summary.total }}</small>{% endif %}</a>
       {% if p.attributes %}<a href="#details">Other details</a>{% endif %}
       {% if notes or extras.notes %}<a href="#notes">Notes <small>{{ notes|length + extras.notes|length }}</small></a>{% endif %}
