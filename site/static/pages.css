@@ -457,6 +457,13 @@ details.ev summary { min-height: 34px; display: inline-flex; align-items: center
 .rlist .sw { grid-column: 2; grid-row: 1; width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--rule); background: var(--rl, var(--t-neutral)); align-self: center; }
 .rlist .rland { grid-column: 3; grid-row: 1; font-family: var(--display); font-weight: 700; }
 .rlist .rthru, .rlist .rwhere { grid-column: 2 / -1; grid-row: 2; color: var(--muted); font-size: 0.95rem; }
+/* lands that are said together ("Czech"): the group's row, a swatch in its lands' colours, and the lands inside */
+.rlist .swg { display: flex; overflow: hidden; background: none; }
+.rlist .swg i { flex: 1 1 0; background: var(--rl, var(--t-neutral)); }
+.roots ul.rsub, .rootspage ul.rsub { grid-column: 1 / -1; grid-row: 2; list-style: none; margin: 6px 0 2px 0.7em; padding: 0 0 0 0.5em;
+  border-left: 2px solid var(--rule); display: grid; gap: 8px; }
+.rsub > li { display: grid; grid-template-columns: 4.2em 14px minmax(0, 1fr); gap: 2px 9px; align-items: baseline; }
+.rsub .rpct, .rsub .rland { font-weight: 600; }
 .rwhere summary { cursor: pointer; color: var(--link); width: fit-content; }
 .rlist .rwhere ul { list-style: none; margin: 6px 0 2px; padding: 0; display: grid; gap: 6px; }
 .rwhere li b { display: inline-block; min-width: 4.6em; font-variant-numeric: tabular-nums; color: var(--ink); }

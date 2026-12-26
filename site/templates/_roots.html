@@ -4,12 +4,25 @@
 {% macro why_words(why) -%}
 {% if why == 'na' %}born in North America, with a parent not on record{% elif why == 'noplace' %}no birthplace on record{% elif why == 'unplaced' %}a birthplace that names no country{% elif why == 'living' %}living, with a parent not on record{% endif %}
 {%- endmacro %}
-{% macro roots_figure(r, self_id=None) %}
-<div class="rbar" aria-hidden="true">{% for x in r.parts %}<span class="rl-{{ x.cls }}" style="width:{{ x.width }}%"></span>{% endfor %}{% if r.untraced %}<span class="rl-none" style="width:{{ r.untraced.width }}%"></span>{% endif %}</div>
-<ul class="rlist">
-  {% for x in r.parts %}
-  <li class="rl-{{ x.cls }}"><span class="sw" aria-hidden="true"></span><b class="rpct">{{ x.pct }}</b> <span class="rland">{{ x.land }}</span>
+{# one land: its share, its colour, its name and the people it comes through. label: what to call it when it stands
+   alone for its group, "Czech (Bohemia)" #}
+{% macro land_row(x, self_id=None, label=None) %}
+  <li class="rl-{{ x.cls }}"><span class="sw" aria-hidden="true"></span><b class="rpct">{{ x.pct }}</b> <span class="rland">{{ label or x.land }}</span>
     <span class="rthru">{% if x.ends|length == 1 and x.ends[0].id == self_id %}by birth{% else %}through {% for e in x.ends[:3] %}{% if e.id == self_id %}their own birth{% else %}{{ plink(site.person(e.id), years=False) }}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}{% if x.people > 3 %} and {{ x.people - 3 }} more{% endif %}{% endif %}</span></li>
+{% endmacro %}
+{% macro roots_figure(r, self_id=None) %}
+<div class="rbar" aria-hidden="true">{% for row in r.rows %}{% for x in (row.parts if row.group else [row]) %}<span class="rl-{{ x.cls }}" style="width:{{ x.width }}%"></span>{% endfor %}{% endfor %}{% if r.untraced %}<span class="rl-none" style="width:{{ r.untraced.width }}%"></span>{% endif %}</div>
+<ul class="rlist">
+  {% for row in r.rows %}
+  {% if row.group and row.parts|length > 1 %}
+  {# lands that are said together: the group and what it adds up to, with each land inside #}
+  <li class="rgroup"><span class="sw swg" aria-hidden="true">{% for x in row.parts %}<i class="rl-{{ x.cls }}"></i>{% endfor %}</span><b class="rpct">{{ row.pct }}</b> <span class="rland">{{ row.group }}</span>
+    <ul class="rsub">{% for x in row.parts %}{{ land_row(x, self_id) }}{% endfor %}</ul></li>
+  {% elif row.group %}
+  {{ land_row(row.parts[0], self_id, row.group ~ ' (' ~ row.parts[0].land ~ ')') }}
+  {% else %}
+  {{ land_row(row, self_id) }}
+  {% endif %}
   {% endfor %}
   {% if r.untraced %}
   <li class="rl-none"><span class="sw" aria-hidden="true"></span><b class="rpct">{{ r.untraced.pct }}</b> <span class="rland">Not traced yet</span>

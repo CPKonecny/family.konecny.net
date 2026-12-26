@@ -2004,7 +2004,8 @@ def test_roots_follow_birth_and_never_read_the_living(_work):
     assert data["people"][girl]["p"] == [["Sweden", "x1", 0.25, [[gran, 0.25, roots.BORN]], 0]], data["people"][girl]
     assert data["people"][girl]["u"][0] == 0.75 and home in t.B["families"]
     assert set(data["couples"]) == {adoptive, f}, "a couple is two people who may be named; a family with one parent, or a child for one, is not"
-    assert [x[0] for x in data["couples"][f]["p"]] == ["Denmark", "Norway"], "what their own children would inherit is half of each of them"
+    assert [(x["n"], x["s"], [y[0] for y in x["p"]]) for x in data["couples"][f]["p"]] == [("Scandinavian", 1.0, ["Denmark", "Norway"])], \
+        "what their own children would inherit is half of each of them, and Denmark with Norway is said together"
     text = json.dumps(data)
     assert "1925" not in text and "France" not in text and "Germany" not in text, "no date, and nothing of a living person's places"
     # what a person's own page prints, the living like the dead: the roots, when a line reaches a land. Nobody living
@@ -2025,6 +2026,70 @@ def test_roots_follow_birth_and_never_read_the_living(_work):
     assert roots.for_page(r) is r, "a quarter traced is something to print"
     r = R.of(ann)
     assert not r["parts"] and r["untraced"]["share"] == 1 and roots.for_page(r) is None, "nothing traced: her page prints nothing"
+
+
+def test_roots_put_lands_that_are_said_together_in_a_group(_work):
+    t, pl, born = _roots_tree()
+    vaclav, bozena = born("Vaclav Novak", "moravia", 1820), born("Bozena Kralova", "bohemia", 1822, "F")
+    jan = born("Jan Novak", "usa", 1850)
+    t.family(vaclav, bozena, [jan])
+    hilde = born("Hilde Braun", "germany", 1852, "F")
+    eva = born("Eva Novak", "usa", 1880, "F")
+    t.family(jan, hilde, [eva])
+    R = roots.Roots(t.B)
+    # Bohemia and Moravia are still told apart, and are added together as Czech, with the two inside
+    r = R.of(jan)
+    assert _lands(r) == {"Bohemia": _F(1, 2), "Moravia": _F(1, 2)}, "the lands themselves are not merged"
+    assert len(r["rows"]) == 1 and r["rows"][0]["group"] == "Czech" and r["rows"][0]["share"] == 1 and r["rows"][0]["pct"] == "100%"
+    assert [(x["land"], x["share"]) for x in r["rows"][0]["parts"]] == [("Bohemia", _F(1, 2)), ("Moravia", _F(1, 2))]
+    assert {e["id"] for x in r["rows"][0]["parts"] for e in x["ends"]} == {vaclav, bozena}, "each land keeps who it comes through"
+    r = R.of(eva)
+    assert [(x.get("group") or x["land"], x["share"]) for x in r["rows"]] == [("Czech", _F(1, 2)), ("Germany", _F(1, 2))]
+    assert "group" not in r["rows"][1] and r["rows"][1]["land"] == "Germany", "a land in no group is a row of its own, as before"
+    # a group stands where what it adds up to puts it, and its share is the exact sum, not the sum of the rounded parts
+    ends = [(_F(15, 128), "Bohemia", "A", roots.BORN, 3), (_F(1, 128), "Moravia", "B", roots.BORN, 7),
+            (_F(3, 32), "Germany", "C", roots.BORN, 4), (_F(25, 32), "", "D", roots.NA_BORN, 2)]
+    r = R._shape(None, ends)
+    assert [x.get("group") or x["land"] for x in r["rows"]] == ["Czech", "Germany"], "an eighth together comes before three thirty-seconds"
+    czech = r["rows"][0]
+    assert czech["share"] == _F(1, 8) and czech["pct"] == "12.5%" and czech["width"] == 12.5
+    assert [(x["land"], x["pct"]) for x in czech["parts"]] == [("Bohemia", "12%"), ("Moravia", "under 1%")], "largest first inside the group"
+    assert [x["land"] for x in r["parts"]] == ["Bohemia", "Germany", "Moravia"], "the plain list of lands is as it was"
+    # one land of the group on its own is still a row of the group: the pages say "Czech (Bohemia)"
+    r = R._shape(None, [(_F(1, 4), "Bohemia", "A", roots.BORN, 2), (_F(3, 4), "", "D", roots.NA_BORN, 1)])
+    assert len(r["rows"]) == 1 and r["rows"][0]["group"] == "Czech" and [x["land"] for x in r["rows"][0]["parts"]] == ["Bohemia"]
+    # a birthplace that says only "Austria" is Bohemia or Moravia, and belongs to the group too
+    r = R._shape(None, [(_F(1, 2), "Bohemia or Moravia", "A", roots.BORN, 1), (_F(1, 2), "Moravia", "B", roots.BORN, 1)])
+    assert [x.get("group") for x in r["rows"]] == ["Czech"] and [x["land"] for x in r["rows"][0]["parts"]] == ["Bohemia or Moravia", "Moravia"]
+    assert roots.GROUP_OF == {"Bohemia": "Czech", "Moravia": "Czech", "Bohemia or Moravia": "Czech", "Denmark": "Scandinavian", "Norway": "Scandinavian",
+                              "Sweden": "Scandinavian", "England": "British", "Scotland": "British"} and roots.GROUP_ALONE == {"Czech"}
+    # countries that are said together are a group only when two of them are there: Denmark alone is Denmark
+    A, Bn = roots.BORN, roots.NA_BORN
+    r = R._shape(None, [(_F(1, 4), "Denmark", "A", A, 1), (_F(3, 4), "", "D", Bn, 1)])
+    assert [x.get("group") or x["land"] for x in r["rows"]] == ["Denmark"] and "group" not in r["rows"][0]
+    r = R._shape(None, [(_F(1, 4), "Denmark", "A", A, 1), (_F(1, 8), "Sweden", "B", A, 2), (_F(1, 16), "Norway", "C", A, 3), (_F(9, 16), "", "D", Bn, 1)])
+    assert [(x["group"], x["pct"], [y["land"] for y in x["parts"]]) for x in r["rows"]] == [("Scandinavian", "44%", ["Denmark", "Sweden", "Norway"])]
+    r = R._shape(None, [(_F(1, 8), "England", "A", A, 1), (_F(1, 8), "Scotland", "B", A, 1), (_F(1, 4), "Ireland", "C", A, 1), (_F(1, 2), "", "D", Bn, 1)])
+    assert [(x.get("group") or x["land"], x["share"]) for x in r["rows"]] == [("British", _F(1, 4)), ("Ireland", _F(1, 4))], "Ireland is said on its own"
+    r = R._shape(None, [(_F(1, 8), "England", "A", A, 1), (_F(1, 4), "Germany", "B", A, 1), (_F(5, 8), "", "D", Bn, 1)])
+    assert [x.get("group") or x["land"] for x in r["rows"]] == ["Germany", "England"], "England alone is England"
+    # several groups at once, each where its sum puts it
+    r = R._shape(None, [(_F(1, 4), "Denmark", "A", A, 1), (_F(1, 8), "Norway", "B", A, 1), (_F(1, 8), "England", "C", A, 1), (_F(1, 4), "Bohemia", "E", A, 1), (_F(1, 4), "", "D", Bn, 1)])
+    assert [(x.get("group") or x["land"], x["pct"]) for x in r["rows"]] == [("Scandinavian", "37.5%"), ("Czech", "25%"), ("England", "12.5%")]
+    assert [x["land"] for x in r["rows"][1]["parts"]] == ["Bohemia"], "Czech stands for one of its lands alone"
+    # the Roots page is given the same rows: a land is a list, a group says its name, its sum and its lands
+    data = roots.data_file(R, R.everyone(), lambda p: p["name"]["display"])
+    assert data["people"][jan]["p"] == [{"n": "Czech", "s": 1.0, "p": [["Bohemia", "bohemia", 0.5, [[bozena, 0.5, roots.BORN]], 0],
+                                                                        ["Moravia", "moravia", 0.5, [[vaclav, 0.5, roots.BORN]], 0]]}]
+    assert data["people"][eva]["p"][0]["n"] == "Czech" and data["people"][eva]["p"][0]["s"] == 0.5
+    assert data["people"][eva]["p"][1] == ["Germany", "germany", 0.5, [[hilde, 0.5, roots.BORN]], 0]
+    couple = next(c for c in data["couples"].values() if {c["a"], c["b"]} == {vaclav, bozena})
+    assert couple["p"] == data["people"][jan]["p"], "what a couple's children inherit is grouped the same way"
+    # being born where all the lines come from is still judged by the land, not by the group
+    franz = born("Franz Novak", "moravia", 1851)
+    t.family(vaclav, bozena, [franz])
+    R = roots.Roots(t.B)
+    assert not R.of(franz)["trivial"] and roots.for_page(R.of(franz)), "born in Moravia, half Bohemian: there is something to tell"
 
 
 def test_roots_in_words(_work):
@@ -2081,6 +2146,22 @@ def test_roots_on_the_pages(work):
     B["people"]["I9005"] = dict(B["people"]["I9001"], id="I9005", handle="I9005", events=[], families=["F9002"], parents=[], birth=None,
                                 name=dict(a["name"], display="Old Reed", first="Old", surname="Reed", sort="Reed, Old"))
     B["families"]["F9002"] = dict(B["families"]["F9001"], id="F9002", handle="F9002", father="I9005", mother=None, children=[{"ref": "I9004"}])
+    # Karel, born in Bohemia, and Marta, born in Moravia, had Vera in New York; Karel and Solveig had Olga there
+    B["places"].update({"P9004": place("P9004", "Plzeň, Bohemia"), "P9005": place("P9005", "Brumov, Moravia")})
+    for pid, eid, first, sur, where, gender, fams, parents in (
+            ("I9007", "E9007", "Karel", "Novak", "P9004", "M", ["F9004", "F9005"], []), ("I9008", "E9008", "Marta", "Kralova", "P9005", "F", ["F9004"], []),
+            ("I9009", "E9009", "Vera", "Novak", "P9003", "F", ["F9006"], ["F9004"]), ("I9010", "E9010", "Olga", "Novak", "P9003", "F", [], ["F9005"]),
+            ("I9011", "E9011", "Nora", "Lindqvist", "P9003", "F", [], ["F9006"])):
+        B["events"][eid] = dict(B["events"]["E9001"], id=eid, handle=eid, place=where, participants=[{"person": pid, "role": "Primary"}])
+        B["people"][pid] = dict(B["people"]["I9001"], id=pid, handle=pid, gender=gender, events=[{"ref": eid, "role": "Primary"}], families=fams, parents=parents,
+                                name=dict(a["name"], display=f"{first} {sur}", first=first, surname=sur, sort=f"{sur}, {first}"),
+                                birth=dict(B["people"]["I9001"]["birth"], event=eid, place=where))
+    B["families"]["F9004"] = dict(B["families"]["F9001"], id="F9004", handle="F9004", father="I9007", mother="I9008", children=[{"ref": "I9009"}])
+    B["families"]["F9005"] = dict(B["families"]["F9001"], id="F9005", handle="F9005", father="I9007", mother="I9002", children=[{"ref": "I9010"}])
+    B["people"]["I9002"]["families"] = ["F9001", "F9005"]
+    # and Vera had Nora with Gustav, who was born in Sweden
+    B["families"]["F9006"] = dict(B["families"]["F9001"], id="F9006", handle="F9006", father="I9001", mother="I9009", children=[{"ref": "I9011"}])
+    B["people"]["I9001"]["families"] = ["F9001", "F9006"]
     # Ruth, Amos's daughter, is living: every line of hers stops in America
     B["people"]["I9006"] = dict(B["people"][erik], id="I9006", handle="I9006", families=[], parents=["F9003"],
                                 name=dict(B["people"][erik]["name"], display="Ruth Reed", first="Ruth", surname="Reed", sort="Reed, Ruth"))
@@ -2111,7 +2192,8 @@ def test_roots_on_the_pages(work):
     block = html[html.index('<section class="roots" id="roots">'):]
     block = block[:block.index("</section>")]
     said = words(block)
-    assert "50% Norway through Solveig Dahl" in said and "50% Sweden through Gustav Lindqvist" in said, said
+    assert "100% Scandinavian 50% Norway through Solveig Dahl 50% Sweden through Gustav Lindqvist" in said, said
+    assert block.count('class="rgroup"') == 1, "Norway and Sweden are said together"
     assert "not DNA" in said and f'href="/roots/#{anton}"' in block and 'href="/person/I9001/"' in block
     assert "Not traced yet" not in said, "both lines reach the old country"
     assert html.index('id="family"') < html.index('id="roots"') < html.index('id="life"'), "the story, the family, the roots, then the evidence"
@@ -2132,7 +2214,7 @@ def test_roots_on_the_pages(work):
     living = page(f"person/{erik}/index.html")
     block = roots_block(living)
     said = words(block)
-    assert "75% Sweden through" in said and "25% Norway through Solveig Dahl" in said and "Not traced yet" not in said, said
+    assert said.index("100% Scandinavian") < said.index("75% Sweden through") < said.index("25% Norway through Solveig Dahl") and "Not traced yet" not in said, said
     assert f'href="/person/{ebba}/"' in block and 'href="/person/I9001/"' in block and 'href="/person/I9002/"' in block
     assert "Nothing here is read from Erik’s own record" in said and "by birth" not in said and "their own birth" not in said, said
     assert "Lillby" not in living and "Bergen" not in living and not re.search(r"\b(1[5-9]|20)\d\d\b", said), "no town, no date"
@@ -2143,7 +2225,7 @@ def test_roots_on_the_pages(work):
     # half is not traced, and the page names Maja as where the line stops without a word of where she was born.
     block = roots_block(page(f"person/{saga}/index.html"))
     said = words(block)
-    assert "37.5% Sweden through" in said and "12.5% Norway through Solveig Dahl" in said and "50% Not traced yet" in said, said
+    assert said.index("50% Scandinavian") < said.index("37.5% Sweden through") < said.index("12.5% Norway through Solveig Dahl") < said.index("50% Not traced yet"), said
     assert "Where the line stops" in said and "living, with a parent not on record" in said and f'href="/person/{maja}/"' in block, said
     # no parent on record: nothing to print and nothing to link to, and the note at the top stays as it was
     lone = page(f"person/{maja}/index.html")
@@ -2167,30 +2249,55 @@ def test_roots_on_the_pages(work):
         if has:
             with_block.add(pid)
             assert not any(f"/person/{child}/" in roots_block(html) for child in children) and "Living child" not in roots_block(html), pid
-    assert with_block == {anton, erik, saga}, with_block
+    assert with_block == {anton, erik, saga, "I9009", "I9010", "I9011"}, with_block
+    # lands that are said together: Vera is all Czech, and the page says so with Bohemia and Moravia inside
+    block = roots_block(page("person/I9009/index.html"))
+    said = words(block)
+    assert "100% Czech 50% Bohemia through Karel Novak 50% Moravia through Marta Kralova" in said, said
+    assert block.count('class="rgroup"') == 1 and block.count('<ul class="rsub">') == 1 and block.count('<i class="rl-') == 2, "one group, its two lands inside, a swatch in both colours"
+    assert block.index('class="rgroup"') < block.index('<ul class="rsub">') < block.index("Bohemia") < block.index("Moravia") < block.index("</ul></li>")
+    assert block.count('style="width:50.0%"') == 2 and "Not traced yet" not in said, "the bar still draws each land"
+    # Olga has one land of the group: one row, which says both
+    block = roots_block(page("person/I9010/index.html"))
+    said = words(block)
+    assert "50% Czech (Bohemia) through Karel Novak" in said and "50% Norway through Solveig Dahl" in said, said
+    assert 'class="rgroup"' not in block and 'class="rsub"' not in block and said.index("Czech (Bohemia)") < said.index("Norway")
+    # Nora is half Czech and half Swedish: the group stands where its half puts it, and the bar keeps its two lands side by side
+    block = roots_block(page("person/I9011/index.html"))
+    said = words(block)
+    assert "50% Czech 25% Bohemia through Karel Novak 25% Moravia through Marta Kralova 50% Sweden through Gustav Lindqvist" in said, said
+    assert re.findall(r'<span class="rl-(\w+)" style="width:([\d.]+)%"', block) == [("bohemia", "25.0"), ("moravia", "25.0"), ("x1", "50.0")], "the bar, in the order of the rows"
     # the Roots page and its data: lands and names, the living by name, no child, no date
     assert os.path.exists(os.path.join(site, "roots", "index.html")) and "/roots/</loc>" in page("sitemap.xml")
     rp = page("roots/index.html")
-    assert f'data-root="{erik}"' in rp and "Sweden" not in rp and "Norway" not in rp, "the page itself prints nobody's roots"
+    assert f'data-root="{erik}"' in rp and "Lindqvist" not in rp and "Dahl" not in rp and not re.search(r"\d% (Sweden|Norway|Scandinavian)", words(rp)), \
+        "the page itself prints nobody's roots"
     assert "not DNA" in words(rp) and "Birth parents only" in words(rp) and 'src="/static/roots.js?v=' in rp
+    assert "Czech is Bohemia and Moravia" in words(rp) and "together as Scandinavian" in words(rp) and "as British" in words(rp), "the page says what the groups are"
     data = json.loads(page("data/roots.json"))
-    assert set(data["people"]) == {anton, erik, saga, "I9004", "I9006"} and not children & (set(data["people"]) | set(data["names"]))
+    assert set(data["people"]) == {anton, erik, saga, "I9004", "I9006", "I9009", "I9010", "I9011"} and not children & (set(data["people"]) | set(data["names"]))
+    assert [x["n"] if isinstance(x, dict) else x[0] for x in data["people"]["I9011"]["p"]] == ["Czech", "Sweden"]
+    assert data["people"]["I9009"]["p"] == [{"n": "Czech", "s": 1.0, "p": [["Bohemia", "bohemia", 0.5, [["I9007", 0.5, "born"]], 0],
+                                                                            ["Moravia", "moravia", 0.5, [["I9008", 0.5, "born"]], 0]]}]
+    assert data["people"]["I9010"]["p"][0] == {"n": "Czech", "s": 0.5, "p": [["Bohemia", "bohemia", 0.5, [["I9007", 0.5, "born"]], 0]]}
     # nothing traced: the person's own page says nothing; the Roots page has the lines and where they stop
     assert 'id="roots"' not in page("person/I9004/index.html") and "Not traced yet" not in page("person/I9004/index.html")
     assert data["people"]["I9004"] == {"p": [], "g": 1, "u": [1.0, [["I9004", 0.5, "na"], ["I9005", 0.5, "noplace"]], 0]}, data["people"]["I9004"]
     # Ingrid was adopted by Erik and Maja: this follows birth, her birth parents are not on record, so it says nothing of her
     assert ingrid not in data["people"] and '/roots/#' not in page(f"person/{ingrid}/index.html") and 'id="roots"' not in page(f"person/{ingrid}/index.html")
     assert data["people"]["I9006"]["p"] == [] and data["people"]["I9006"]["u"][0] == 1.0 and data["people"]["I9006"]["u"][1][0] == ["I9006", 0.5, "living"]
-    assert [x[:3] for x in data["people"][saga]["p"]] == [["Sweden", "x1", 0.375], ["Norway", "x2", 0.125]] and data["people"][saga]["u"][0] == 0.5
-    assert data["people"][erik]["p"] == [["Sweden", "x1", 0.75, [[ebba, 0.5, "born"], ["I9001", 0.25, "born"]], 0],
-                                         ["Norway", "x2", 0.25, [["I9002", 0.25, "born"]], 0]], data["people"][erik]
+    assert [(x["n"], x["s"], [y[:3] for y in x["p"]]) for x in data["people"][saga]["p"]] == [("Scandinavian", 0.5, [["Sweden", "x1", 0.375], ["Norway", "x2", 0.125]])]
+    assert data["people"][saga]["u"][0] == 0.5
+    assert data["people"][erik]["p"] == [{"n": "Scandinavian", "s": 1.0, "p": [["Sweden", "x1", 0.75, [[ebba, 0.5, "born"], ["I9001", 0.25, "born"]], 0],
+                                                                                 ["Norway", "x2", 0.25, [["I9002", 0.25, "born"]], 0]]}], data["people"][erik]
     assert "u" not in data["people"][erik] and data["names"][erik] == ["Erik Lindqvist", 1] and data["names"][ebba][1] == 0
     fam = next(fid for fid, f in B["families"].items() if f.get("father") == erik and f.get("mother") == maja)
     couple = data["couples"][fam]
-    assert [x[:3] for x in couple["p"]] == [["Sweden", "x1", 0.375], ["Norway", "x2", 0.125]] and couple["u"][0] == 0.5
+    assert [(x["n"], x["s"], [y[:3] for y in x["p"]]) for x in couple["p"]] == [("Scandinavian", 0.5, [["Sweden", "x1", 0.375], ["Norway", "x2", 0.125]])]
+    assert couple["u"][0] == 0.5
     assert couple["u"][1] == [[maja, 0.5, "living"]], "her half is not traced: no parent on record, and her own birthplace is never read"
     text = json.dumps(data)
-    assert not re.search(r"\b(18|19|20)\d\d\b", text) and "Lillby" not in text and "Bergen" not in text, "no date and no town in the data file"
+    assert not re.search(r"\b(18|19|20)\d\d\b", text) and "Lillby" not in text and "Bergen" not in text and "Plzeň" not in text and "Brumov" not in text, "no date and no town in the data file"
     for child in children:
         assert child not in text
     fam_page = page(f"family/{fam}/index.html")
@@ -2203,6 +2310,7 @@ def test_roots_on_the_pages(work):
     # the script puts names in as text, and says the shares in the same words as the build
     js = open(ROOT / "site" / "static" / "roots.js", encoding="utf-8").read()
     assert "innerHTML" not in js and "'under 1%'" in js and "'over 99%'" in js and "localStorage.getItem('tx-me')" in js
+    assert "pct(row.s)" in js and "row.n + ' (' + row.p[0][0] + ')'" in js, "a group's share comes from the build, and one land alone says both names"
 
 
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]

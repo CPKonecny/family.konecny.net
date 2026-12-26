@@ -39,29 +39,55 @@
     return s.toLowerCase();
   }
 
+  /* one land: its colour, its share, its name and the people it comes through. label: what to call it when it
+     stands alone for its group, "Czech (Bohemia)" */
+  function landRow(x, selfId, label) {
+    var li = el('li', 'rl-' + x[1]), sw = el('span', 'sw'), thru = el('span', 'rthru');
+    sw.setAttribute('aria-hidden', 'true');
+    li.appendChild(sw); li.appendChild(el('b', 'rpct', pct(x[2]))); li.appendChild(document.createTextNode(' '));
+    li.appendChild(el('span', 'rland', label || x[0])); li.appendChild(document.createTextNode(' '));
+    var rows = x[3], total = rows.length + (x[4] || 0);
+    if (rows.length === 1 && rows[0][0] === selfId) {
+      thru.textContent = 'by birth';
+    } else {
+      thru.appendChild(document.createTextNode('through '));
+      rows.slice(0, 3).forEach(function (r, i) {
+        if (i) thru.appendChild(document.createTextNode(', '));
+        thru.appendChild(r[0] === selfId ? document.createTextNode('their own birth') : plink(r[0]));
+      });
+      if (total > 3) thru.appendChild(document.createTextNode(' and ' + (total - 3) + ' more'));
+    }
+    li.appendChild(thru);
+    return li;
+  }
+
   function figure(entry, selfId) {
     var frag = document.createDocumentFragment(), bar = el('div', 'rbar'), ul = el('ul', 'rlist');
     bar.setAttribute('aria-hidden', 'true');
-    (entry.p || []).forEach(function (x) {
+    function segment(x) {
       var seg = el('span', 'rl-' + x[1]);
       seg.style.width = (x[2] * 100).toFixed(3) + '%';
       bar.appendChild(seg);
-      var li = el('li', 'rl-' + x[1]), sw = el('span', 'sw'), thru = el('span', 'rthru');
-      sw.setAttribute('aria-hidden', 'true');
-      li.appendChild(sw); li.appendChild(el('b', 'rpct', pct(x[2]))); li.appendChild(document.createTextNode(' '));
-      li.appendChild(el('span', 'rland', x[0])); li.appendChild(document.createTextNode(' '));
-      var rows = x[3], total = rows.length + (x[4] || 0);
-      if (rows.length === 1 && rows[0][0] === selfId) {
-        thru.textContent = 'by birth';
-      } else {
-        thru.appendChild(document.createTextNode('through '));
-        rows.slice(0, 3).forEach(function (r, i) {
-          if (i) thru.appendChild(document.createTextNode(', '));
-          thru.appendChild(r[0] === selfId ? document.createTextNode('their own birth') : plink(r[0]));
-        });
-        if (total > 3) thru.appendChild(document.createTextNode(' and ' + (total - 3) + ' more'));
+    }
+    (entry.p || []).forEach(function (row) {
+      if (Array.isArray(row)) {                       /* a land on its own */
+        segment(row);
+        ul.appendChild(landRow(row, selfId));
+        return;
       }
-      li.appendChild(thru);
+      /* lands that are said together: {n: "Czech", s: what they add up to, p: the lands}. The build did the sum. */
+      row.p.forEach(segment);
+      if (row.p.length === 1) {
+        ul.appendChild(landRow(row.p[0], selfId, row.n + ' (' + row.p[0][0] + ')'));
+        return;
+      }
+      var li = el('li', 'rgroup'), sw = el('span', 'sw swg'), sub = el('ul', 'rsub');
+      sw.setAttribute('aria-hidden', 'true');
+      row.p.forEach(function (x) { sw.appendChild(el('i', 'rl-' + x[1])); });
+      li.appendChild(sw); li.appendChild(el('b', 'rpct', pct(row.s))); li.appendChild(document.createTextNode(' '));
+      li.appendChild(el('span', 'rland', row.n));
+      row.p.forEach(function (x) { sub.appendChild(landRow(x, selfId)); });
+      li.appendChild(sub);
       ul.appendChild(li);
     });
     if (entry.u) {

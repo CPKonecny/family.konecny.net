@@ -23,7 +23,9 @@ a living adult comes from ancestors shown in full. A child under 18 is never the
 nothing for one.
 
 Lands are the family's own words for where people came from: Bohemia and Moravia are told apart, the rest are the
-countries sitedata.country_of() reads from a place name. A birthplace whose name says no country is listed by the
+countries sitedata.country_of() reads from a place name. Lands that are said together are also added up (GROUPS):
+Bohemia and Moravia as "Czech", and, when a family has two of them, Denmark, Norway and Sweden as "Scandinavian" and
+England and Scotland as "British". The pages show the group with its lands inside. A birthplace whose name says no country is listed by the
 build so that the place can be put right, and counts as not traced until then.
 """
 from __future__ import annotations
@@ -51,6 +53,20 @@ _BOHEMIA = re.compile(r"bohemia|cechy|rokycan|radnice|mostist|plzen|pilsen|pragu
 # why a line stops where it does; the pages put these into words (templates/_roots.html, static/roots.js)
 BORN, LIVED_THERE, WITH_CHILD = "born", "lived", "child"                       # counted for a land
 NA_BORN, NO_PLACE, UNPLACED, LIVING = "na", "noplace", "unplaced", "living"     # not traced yet
+
+# Lands that people also say together. The pages show the group and what it adds up to, with its lands inside.
+# (name, its lands, whether the name stands even for one of them alone)
+#   Czech is one country of two historic lands, so one land alone still reads "Czech (Bohemia)".
+#   Scandinavian and British are countries said together: the name is used only when two of them are there, and
+#   Denmark alone stays "Denmark". Ireland is left on its own: its descendants say Irish, not British.
+# Another group is one line here.
+GROUPS = (
+    ("Czech", ("Bohemia", "Moravia", "Bohemia or Moravia"), True),
+    ("Scandinavian", ("Denmark", "Norway", "Sweden"), False),
+    ("British", ("England", "Scotland"), False),
+)
+GROUP_OF = {land: name for name, lands, _alone in GROUPS for land in lands}
+GROUP_ALONE = {name for name, _lands, alone in GROUPS if alone}
 
 # the colour a land is drawn in (static/pages.css: .rl-…); any other land takes the next of four spare ones
 LAND_CLASS = {"Moravia": "moravia", "Bohemia": "bohemia", "Bohemia or Moravia": "bohemia", "England": "england",
@@ -199,10 +215,15 @@ class Roots:
         by birth on record.
 
         {"id", "parts": [{"land", "cls", "share", "pct", "width", "ends": [{"id", "share", "pct", "why"}], "more"}],
-         "untraced": the same shape with land "" or None, "traced": share, "generations": n, "trivial": bool}
+         "rows": the same lands as the pages show them, "untraced": the same shape with land "" or None,
+         "traced": share, "generations": n, "trivial": bool}
         parts are largest first. A land's ends are the people it comes through: on each line the nearest ancestor
         who was born (or lived) there. The untraced part's ends are the people its lines stop at. Largest first,
-        the first six; "more" counts the rest."""
+        the first six; "more" counts the rest.
+        rows puts the lands of one group (GROUPS) together: a row is a land's part, or
+        {"group": "Czech", "share", "pct", "width", "parts": [its lands, largest first]}; rows are largest first by
+        what each adds up to. The group's share is the exact sum, not the sum of the rounded parts. A group of
+        countries (Scandinavian, British) is a row only when two of its lands are there; Czech always is."""
         p = self.people.get(pid)
         if not p or p.get("minor"):
             return None
@@ -239,8 +260,24 @@ class Roots:
             part["cls"] = "none" if not part["land"] else LAND_CLASS.get(part["land"]) or next(spare, "x4")
         untraced = next((x for x in parts if not x["land"]), None)
         lands = [x for x in parts if x["land"]]
+        rows, groups = [], {}
+        for part in lands:
+            g = GROUP_OF.get(part["land"])
+            if not g:
+                rows.append(part)
+                continue
+            if g not in groups:
+                groups[g] = {"group": g, "share": Fraction(0), "parts": []}
+                rows.append(groups[g])
+            groups[g]["share"] += part["share"]
+            groups[g]["parts"].append(part)
+        for row in groups.values():
+            row["pct"], row["width"] = pct(row["share"]), round(float(row["share"]) * 100, 3)
+        # a group of countries with only one of them there is just that country
+        rows = [x["parts"][0] if "group" in x and len(x["parts"]) == 1 and x["group"] not in GROUP_ALONE else x for x in rows]
+        rows.sort(key=lambda x: (-x["share"], x.get("group") or x["land"]))
         own_land, own_how = self.born(pid) if pid else ("", "")
-        return {"id": pid, "parts": lands, "untraced": untraced,
+        return {"id": pid, "parts": lands, "rows": rows, "untraced": untraced,
                 "traced": sum((x["share"] for x in lands), Fraction(0)),
                 "generations": max((g for *_x, g in ends), default=0),
                 # nothing to tell: everything is the land the person was born in themself
@@ -266,8 +303,9 @@ def for_page(r: dict | None) -> dict | None:
 
 
 def data_file(roots: Roots, results: dict, shown_name) -> dict:
-    """What /data/roots.json holds for the Roots page: for each person their parts and where each line stops, as
-    numbers; the names of everybody mentioned; and each couple, so the page can say what their children inherit.
+    """What /data/roots.json holds for the Roots page: for each person their lands, grouped as the pages show them,
+    and where each line stops, as numbers; the names of everybody mentioned; and each couple, so the page can say
+    what their children inherit.
     Nothing dated and no place: the lands are the only thing said, about the living as about the dead."""
     people = roots.people
     names: dict = {}
@@ -280,11 +318,18 @@ def data_file(roots: Roots, results: dict, shown_name) -> dict:
     def rows(part):
         return [[name(e["id"]), round(float(e["share"]), 6), e["why"]] for e in part["ends"]]
 
+    def land(x):
+        return [x["land"], x["cls"], round(float(x["share"]), 6), rows(x), x["more"]]
+
+    def shown(r):
+        """the lands as the page shows them: a land is a list, a group of lands {"n": name, "s": share, "p": [lands]}"""
+        return [{"n": x["group"], "s": round(float(x["share"]), 6), "p": [land(y) for y in x["parts"]]} if "group" in x else land(x)
+                for x in r["rows"]]
+
     out_people = {}
     for pid, r in results.items():
         name(pid)
-        entry = {"p": [[x["land"], x["cls"], round(float(x["share"]), 6), rows(x), x["more"]] for x in r["parts"]],
-                 "g": r["generations"]}
+        entry = {"p": shown(r), "g": r["generations"]}
         if r["untraced"]:
             u = r["untraced"]
             entry["u"] = [round(float(u["share"]), 6), rows(u), u["more"]]
@@ -295,8 +340,7 @@ def data_file(roots: Roots, results: dict, shown_name) -> dict:
         if a in people and b in people and not people[a].get("minor") and not people[b].get("minor"):
             r = roots.of_couple(a, b)
             if r and (r["parts"] or r["untraced"]):
-                entry = {"a": name(a), "b": name(b),
-                         "p": [[x["land"], x["cls"], round(float(x["share"]), 6), rows(x), x["more"]] for x in r["parts"]]}
+                entry = {"a": name(a), "b": name(b), "p": shown(r)}
                 if r["untraced"]:
                     u = r["untraced"]
                     entry["u"] = [round(float(u["share"]), 6), rows(u), u["more"]]
@@ -320,6 +364,9 @@ def main(argv=None) -> int:
         print(f"{pid} {p['name']['display']}")
         if not r:
             print("   no parent by birth on record (or a child under 18): nothing to say"); continue
+        for row in r["rows"]:
+            if "group" in row:
+                print(f"   {row['pct']:>9}  {row['group']}: " + ", ".join(f"{x['land']} {x['pct']}" for x in row["parts"]))
         for part in r["parts"] + ([r["untraced"]] if r["untraced"] else []):
             print(f"   {part['pct']:>9}  {part['land'] or 'not traced yet'}  ({part['people']} line end{'s' if part['people'] != 1 else ''})")
             for e in part["ends"]:
