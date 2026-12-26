@@ -486,3 +486,30 @@ details.ev summary { min-height: 34px; display: inline-flex; align-items: center
   .rwhere summary { display: flex; align-items: center; min-height: 44px; }
   .rlist .rthru a, .rwhere li a { padding-block: 4px; }
 }
+
+/* why a fact or a source needs a look, and what would settle it (flags.py) */
+.look { grid-column: 1 / -1; margin: 6px 0 2px; padding: 6px 0 6px 10px; border-left: 3px solid var(--stamp-needs); }
+@media (min-width: 640px) { .fact .look { grid-column: 2 / -1; } }
+.lkhead { margin: 0 0 2px; font: 0.78rem var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.lk { margin: 4px 0 0; font-size: 0.95rem; line-height: 1.5; overflow-wrap: anywhere; }
+.lk .lkk { font-family: var(--display); font-weight: 700; }
+.lk.k-ok, .lk.k-part { color: var(--muted); }
+.lk.k-ok .lkk, .lk.k-part .lkk { color: var(--ink); }
+.lk .lksrc { display: block; font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+.lk .lksrc.many a { display: block; }                       /* several sources: one to a line, nothing to separate them */
+.ladder .lk { flex-basis: 100%; border-left: 3px solid var(--stamp-needs); padding: 1px 0 1px 8px; }
+.note .look { margin: 8px 0 6px; }
+.lookcard { margin: 18px 0; padding: 4px 14px 10px; border: 1px solid var(--rule); border-left: 6px solid var(--stamp-needs); border-radius: 8px; background: var(--card); }
+.lookcard h2 { margin-top: 10px; }
+.lookcard .lk { font-size: 1rem; color: var(--ink); }
+.chk.wk { border-left-color: var(--t-neutral); }
+.chk.wk.k-open, .chk.wk.k-fix, .chk.wk.k-wrong { border-left-color: var(--stamp-needs); }
+.wklist { list-style: none; margin: 0 0 10px; padding: 0; }
+.wklist li { padding: 8px 0; border-top: 1px dotted var(--rule); display: grid; gap: 2px; }
+.wklist .wkwho { font-family: var(--display); font-weight: 600; }
+.wklist .wktext { color: var(--ink); max-width: 72ch; }
+.wklist .wksrc { display: flex; flex-wrap: wrap; gap: 0 6px; }
+@media (pointer: coarse) { .look .lksrc a { padding-block: 6px; } .look .lksrc:not(.many) a { display: inline-block; } }
+/* the largest text on the narrowest phone: a record's kind may take a second line, and a file's name may break */
+.doclist .yrs { white-space: normal; }
+figure.media figcaption { overflow-wrap: anywhere; }

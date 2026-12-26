@@ -1,4 +1,4 @@
-# The research board (`board.json`) and the edge of the tree (`frontier.json`)
+# The research board (`board.json`), the edge of the tree (`frontier.json`) and the flags (`flags.json`)
 
 What `/research/` shows. One entry per question or piece of work. Karel updates it by pull request as part of the daily routine; Chris edits it directly when he likes. Claude owns the page code.
 
@@ -104,3 +104,33 @@ Every card shows two dates, and neither is typed in by hand unless you want it t
 - An entry is dropped, and a pull request with it fails its check, when it names no person or one who is not on the site, gives a word that is not one of the seven, lists a person twice, or has a `note` that names a living person. The nightly build goes on without the entry.
 - Only people shown in full are ever listed on the page. An entry for a living ancestor is ignored: the site says nothing about the living beyond a name.
 - The same rules as the board for names: no living person's full name, and no child under 18 at all. A child's name anywhere in the file takes all the hand-kept states off the page until it is removed.
+
+## Why a source needs a look (`flags.json`)
+
+The checker stamps a source “needs a look” whenever it has a remark to make. Its note says what it saw; it does not say what would settle it, and often nothing needs settling (a married name, a census age a year out). `flags.json` holds one reading per flagged citation, and the pages print it under the fact, on the source's page and at `/research/health/#flagged`. Since site update 25l; the code is `site/flags.py`.
+
+```json
+{"read": "2026-12-26", "by": "claude",
+ "items": [
+  {"id": "C0133", "note": "2026-10-28", "kind": "ok", "why": ["m"]},
+  {"id": "C0147", "note": "2026-10-28", "kind": "open",
+   "settle": "The 1881 census has him born in Quebec; the tree says Vermont. A baptism, or the birthplace given in his other censuses and at his death, would decide."}
+ ]}
+```
+
+| field | meaning |
+|---|---|
+| `id` | the citation |
+| `note` | the date in the heading of the checker's note the reading was made from (`Validator (…, 2026-10-28): …`). When the checker looks again and leaves a newer note, the reading stops counting until it is read again |
+| `kind` | `ok` nothing more to find · `detail` a date, number or word in the citation, its transcription or a note to correct · `part` the source covers part of the fact, or is attached to a fact it says nothing about · `wrong` the image or entry is not the one cited, or is about someone else · `fix` the tree is wrong on a point and the record in hand shows how · `open` two records disagree, or nothing ties the record to the person, or a word needs a second reading |
+| `why` | for `ok` only, one or more of: `m` a married name the tree already has · `a` an age or year of birth within three years · `s` a spelling, an initial or a familiar form of the name · `p` a page number · `t` the record contradicts itself and the rest agrees with the tree · `l` the last home, or Bohemia said for Moravia |
+| `settle` | for every other kind: one or two plain sentences, what is wrong and what would put it right. If the family might know, say so |
+| `read`, `by` | when the file was last gone through, and by whom; shown on the checks page |
+
+Rules:
+
+- A reading clears nothing. The stamp goes when a person removes `needs-human` in the database; the reading then simply stops being used, and `python3 site/flags.py data/bundle.json content` lists it as no longer needed.
+- When a flag is dealt with (the tree corrected, the citation repaired, the image replaced), leave the reading until the flag itself is gone.
+- A new flag has no reading. The page then says only what the checker's verdict allows, and the list shows it as “not sorted yet”: add a reading when you work it.
+- No living person's full name and no child's name, as on the board: the build drops a reading that names a living person, and the export marks one that names a child.
+- A reading with a field missing or a `kind` or `why` that is not in the table is dropped, and the build log says which.

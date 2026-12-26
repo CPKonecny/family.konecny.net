@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import plink, rel, placelink, datetext, stamp, fact, ladder, notecard, mediacard, summarybar %}
+{% from "_macros.html" import plink, rel, placelink, datetext, stamp, fact, ladder, notecard, mediacard, summarybar, lookblock %}
 {% block description %}{{ p|shown }}{% if p.status == 'full' %}, {{ p|lifespan }}{% if p.birth and p.birth.place %}, born {{ site.place_name(p.birth.place) }}{% endif %}{% endif %}.{% endblock %}
 {% block body %}
 {% set full = p.status == 'full' %}
@@ -79,10 +79,12 @@
     <h2>Life, with the evidence</h2>
     {{ summarybar(summary) }}
     {% if name_citations %}
-    <details class="ev namecit"><summary>Name · {{ name_citations|length }} source{{ 's' if name_citations|length != 1 }}</summary>{{ ladder(name_citations) }}</details>
+    {% set nl = name_citations|selectattr('look')|list|length %}
+    <details class="ev namecit"><summary>Name · {{ name_citations|length }} source{{ 's' if name_citations|length != 1 }}{% if nl %} · {{ nl }} need{{ 's' if nl == 1 }} a look{% endif %}</summary>{{ ladder(name_citations) }}</details>
     {% endif %}
     {% if evidence %}
-    <details class="ev personcit"{% if evidence|selectattr('caveats')|list %} open{% endif %}><summary>This person · {{ evidence|length }} source{{ 's' if evidence|length != 1 }}</summary>{{ ladder(evidence) }}</details>
+    {% set el = evidence|selectattr('look')|list|length %}
+    <details class="ev personcit"{% if evidence|selectattr('caveats')|list %} open{% endif %}><summary>This person · {{ evidence|length }} source{{ 's' if evidence|length != 1 }}{% if el %} · {{ el }} need{{ 's' if el == 1 }} a look{% endif %}</summary>{{ ladder(evidence) }}</details>
     {% endif %}
     {% if facts %}
     <ol class="facts">
@@ -107,7 +109,8 @@
     <div class="note">
       <div class="notehead"><span class="ntype">research note</span> {{ stamp(n.event) }}</div>
       <p>{{ n.text|typo }}</p>
-      {% if n.citations %}<details class="ev"><summary>Evidence · {{ n.citations|length }} source{{ 's' if n.citations|length != 1 }}</summary>{{ ladder(n.citations) }}</details>{% endif %}
+      {% if n.look %}{{ lookblock(n.look, n.event.flags and 'needs-human' in n.event.flags) }}{% endif %}
+      {% if n.citations %}<details class="ev"><summary>Evidence · {{ n.citations|length }} source{{ 's' if n.citations|length != 1 }}</summary>{{ ladder(n.citations, say=False) }}</details>{% endif %}
     </div>
     {% endfor %}
     {% for n in notes %}{{ notecard(n) }}{% endfor %}

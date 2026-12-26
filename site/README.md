@@ -10,6 +10,7 @@ applier update before it (22) merge in either order; fold it into the README whe
 |---|---|
 | `site/sitedata.py` | the data behind search, On this day, the numbers page, places by town, the research cards, a life in a few sentences |
 | `site/checks.py` | the nightly consistency checks and the three worklists; what a citation counts as; the open ends of the direct line; also a command (`python3 site/checks.py`, `--csv`, `--level`, `--frontier`) |
+| `site/flags.py` | Why a source “needs a look” and what would settle it (update 25l): the readings in `content/research/flags.json`, the fallback by verdict, the list at `/research/health/#flagged`; described in the top-level README; also a command |
 | `site/roots.py` | Roots: where a person's ancestors were born, with lands that are said together grouped (updates 25i to 25k); described in the top-level README; also a command (`python3 site/roots.py I0141`) |
 | `site/gitlog.py` | what changed when, read from git: how many people each period added, and when each research card was last edited (update 24) |
 | `site/test_site.py` | tests for both, and for the privacy rules of the pages they feed (`python3 site/test_site.py`) |

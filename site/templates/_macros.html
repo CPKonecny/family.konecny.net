@@ -26,7 +26,24 @@
 <p class="caveat"><span class="cvlabel">Caveat</span> {{ c.text|typo }}{% if c.when %} <span class="cvwho">— {{ c.who|capitalize }}, {{ c.when }}</span>{% endif %}</p>
 {%- endmacro %}
 
-{% macro ladder(rows) -%}
+{% macro looksay(look) -%}
+<p class="lk k-{{ look.kind }}"><b class="lkk">{{ look.label }}.</b> {{ look.text|typo }}</p>
+{%- endmacro %}
+
+{# under a fact or a research note: why it needs a look, the same thing said once with its sources #}
+{% macro lookblock(groups, stamped=True) -%}
+{% if groups %}
+<div class="look">
+  <p class="lkhead">{% if stamped %}Why it needs a look{% else %}A source here needs a look{% endif %}</p>
+  {% for g in groups %}
+  <p class="lk k-{{ g.kind }}"><b class="lkk">{{ g.label }}.</b> {{ g.text|typo }}{% if g.rows %} <span class="lksrc{% if g.rows|length > 1 %} many{% endif %}"><span class="lkl">{{ 'Sources' if g.rows|length != 1 else 'Source' }}:</span> {% for r in g.rows %}<a href="/citation/{{ r.citation.id }}/#look">{% if r.source %}{{ r.source.title|typo }}{% else %}Citation {{ r.citation.id }}{% endif %}</a>{% endfor %}</span>{% endif %}</p>
+  {% endfor %}
+</div>
+{% endif %}
+{%- endmacro %}
+
+{# rows: an evidence ladder. say: print under a flagged source why it needs a look (a fact prints that itself) #}
+{% macro ladder(rows, say=True) -%}
 {% if rows %}
 <ol class="ladder">
   {% for r in rows %}
@@ -38,6 +55,7 @@
     {% if r.has_image %}<span class="img">{% if r.public_image %}image{% else %}image · family login{% endif %}</span>{% endif %}
     {% if r.notes %}<span class="hasnote">{{ r.notes|length }} note{{ 's' if r.notes|length != 1 }}</span>{% endif %}
     {% for c in r.caveats %}{{ caveat(c) }}{% endfor %}
+    {% if say and r.look %}{{ looksay(r.look) }}{% endif %}
   </li>
   {% endfor %}
 </ol>
@@ -61,10 +79,11 @@
   <div class="topsrc none">No source attached yet · not rated</div>
   {% endif %}
   {% if f.caveats %}<div class="caveats">{% for c in f.caveats %}{{ caveat(c) }}{% endfor %}</div>{% endif %}
+  {% if f.look %}{{ lookblock(f.look, f.review[0] == 'needs') }}{% endif %}
   {% if f.citations|length > 1 or f.notes or f.media or (f.citations and f.citations[0].notes) %}
   <details class="ev">
     <summary>All evidence · {{ f.citations|length }} source{{ 's' if f.citations|length != 1 }}{% if f.notes %} · {{ f.notes|length }} note{{ 's' if f.notes|length != 1 }}{% endif %}</summary>
-    {{ ladder(f.citations) }}
+    {{ ladder(f.citations, say=False) }}
     {% for n in f.notes %}{{ notecard(n) }}{% endfor %}
     {% if f.media %}<div class="mediarow">{% for m in f.media %}{{ mediacard(m) }}{% endfor %}</div>{% endif %}
   </details>

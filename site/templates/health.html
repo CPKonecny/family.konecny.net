@@ -43,9 +43,32 @@
 
   <section class="bsec" id="flagged">
     <h2 class="eyebrow">Flagged by the checker</h2>
-    {% if flagged %}
-    <p class="muted">{{ health.flagged }} facts on {{ flagged|length }} people carry a <span class="stamp needs">needs a look</span> stamp: the automated check found something that does not line up with the record. Some are a spelling or an age a year out; some are the wrong person. Each is cleared by a person. Open the person to see which facts.</p>
-    <ul class="flist">{% for r in flagged %}<li>{{ plink(r.person) }} <span class="muted">— {{ r.n }}: {{ r.facts|join(', ') }}</span></li>{% endfor %}</ul>
+    {% if work.total %}
+    <p class="muted">{{ work.total }} source{{ 's' if work.total != 1 }} carr{{ 'y' if work.total != 1 else 'ies' }} a <span class="stamp needs">needs a look</span> stamp, and they are about {{ work.people }} {{ 'people' if work.people != 1 else 'person' }}. The automated check marks a source whenever it has any remark to make, so many of these are not problems at all. {% if work.sorted == work.total %}Each has been read and sorted{% else %}{{ work.sorted }} of them have been read and sorted{% endif %} by what would settle it{% if readings.read %}, most recently on {{ readings.read|day }}{% endif %}. Sorting clears nothing: a stamp goes when a person removes it in the research database.</p>
+    {% for k in work.kinds %}
+    <details class="chk wk k-{{ k.kind }}" id="look-{{ k.kind }}">
+      <summary><span class="chkn">{{ k.n }}</span> <span class="chkt">{{ k.label }}</span></summary>
+      <p class="muted small">{{ k.what }}{% if k.lines|selectattr('direct')|list %} Those about the direct line of the site’s starting person come first, the nearest generation first.{% endif %}</p>
+      {% if k.lines %}
+      <ul class="wklist">
+        {% for l in k.lines %}
+        {% set who = [] %}
+        {% for r in l.rows %}{% for q in r.people %}{% if q not in who %}{% set _ = who.append(q) %}{% endif %}{% endfor %}{% endfor %}
+        <li><span class="wkwho">{% for q in who %}{{ plink(q, years=False) }}{% if not loop.last %}, {% endif %}{% endfor %}{% if not who %}<span class="chkx">No person shown</span>{% endif %}{% if l.direct %} <span class="chkl">direct line</span>{% endif %}</span>
+          <span class="wktext">{{ l.text|typo }}</span>
+          <span class="wksrc">{% for r in l.rows %}<a class="chkc" href="/citation/{{ r.citation.id }}/#look">{{ r.citation.id }}</a>{% endfor %}</span></li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <ul class="chklist">{% for r in k.people %}<li>{{ plink(r.person, years=False) }} <span class="chkx">{{ r.n }} source{{ 's' if r.n != 1 }}</span></li>{% endfor %}</ul>
+      {% endif %}
+    </details>
+    {% endfor %}
+    <details class="chk wk" id="look-people">
+      <summary><span class="chkn">{{ health.flagged }}</span> <span class="chkt">Facts with the stamp, by person</span></summary>
+      <p class="muted small">A source can stand behind a fact or behind a person’s name. These are the facts; open a person to see each one with the reason beside it.</p>
+      <ul class="flist">{% for r in flagged %}<li>{{ plink(r.person) }} <span class="muted">— {{ r.n }}: {{ r.facts|join(', ') }}</span></li>{% endfor %}</ul>
+    </details>
     {% else %}<p class="muted">Nothing is flagged at the moment.</p>{% endif %}
   </section>
 

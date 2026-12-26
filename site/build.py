@@ -41,6 +41,7 @@ if HERE not in sys.path:          # checks.py and sitedata.py sit beside this fi
     sys.path.insert(0, HERE)
 import artifacts                  # noqa: E402  the family archive: /artifacts/, /artifact/<id>/, the readings in content/artifacts/
 import checks                     # noqa: E402  the consistency checks shown at /research/health/
+import flags as flags_mod         # noqa: E402  why a source needs a look, and what would settle it
 import gitlog                     # noqa: E402  what changed when, from git: people added, each card's last edit
 import roots as roots_mod        # noqa: E402  where a person's ancestors were born
 import sitedata                   # noqa: E402  search, on this day, the numbers page, places by town, the board's cards
@@ -188,6 +189,14 @@ def review_label(obj: dict) -> tuple[str, str]:
     if rv == "ai":
         return "ai", "AI-checked"
     return "un", "unreviewed"
+
+
+def day_text(iso) -> str:
+    """2026-12-26 -> 26 December 2026; anything else as it stands."""
+    try:
+        return dt.date.fromisoformat(str(iso)).strftime("%-d %B %Y")
+    except ValueError:
+        return str(iso or "")
 
 
 def md(text: str) -> str:
@@ -378,6 +387,7 @@ class Site:
         self.media = bundle["media"]
         self.meta = bundle["meta"]
         self.warnings: list[str] = []
+        self.flag_readings = None      # content/research/flags.json, loaded by main(): see flags.py
         self.surname_line = {}
         for line in config.get("lines", []):
             for s in line.get("surnames", []):
@@ -611,7 +621,8 @@ class Site:
                 continue
             k = self.kind(e)
             if k == "note" and e.get("description"):
-                notes.append({"event": e, "text": e["description"], "citations": self.ladder(e.get("citations", []))})
+                rows = self.ladder(e.get("citations", []))
+                notes.append({"event": e, "text": e["description"], "citations": rows, "look": flags_mod.of_fact(e, rows)})
             elif k == "name" and e.get("description"):
                 names.append({"event": e, "text": e["description"], "citations": self.ladder(e.get("citations", []))})
         return {"notes": notes, "names": names}
@@ -655,6 +666,8 @@ class Site:
             "media": [self.media[m["ref"]] for m in e.get("media", []) if m["ref"] in self.media],
             "review": review_label(e), "spouse": spouse, "family": family, "role": role,
             "crossing": e["type"] in CROSSING_TYPES,
+            # stamped "needs a look": why, and what would settle it, the same thing said once
+            "look": flags_mod.of_fact(e, rows),
         }
 
     def ladder(self, cit_ids) -> list[dict]:
@@ -682,6 +695,7 @@ class Site:
                 "has_image": bool(c.get("media")), "public_image": any(self.media.get(m["ref"], {}).get("access") == "public" for m in c.get("media", [])),
                 "notes": [n for n in notes if not n.get("caveat")],
                 "caveats": [caveat_of(n) for n in notes if n.get("caveat")],
+                "look": flags_mod.reading(c, notes, self.flag_readings),
             })
         rows.sort(key=lambda r: (r["rank"], -int(r["confidence"] or 0) if r["rated"] else 1))
         return rows
@@ -1071,6 +1085,11 @@ def main(argv=None) -> int:
     with open(args.config, encoding="utf-8") as f:
         cfg = json.load(f)
     site = Site(bundle, cfg)
+    # the readings of the checker's remarks, kept by hand like the board; the living-name check is the board's
+    site.flag_readings = flags_mod.load(
+        os.path.join(args.content, "research", "flags.json"), warn=site.warnings.append,
+        names_living=lambda text: any(n in text.lower() for n in site.living_names),
+        names_child=lambda cid: site.names_child("research/flags.json") or site.names_child("research/flags.json", cid))
 
     env = Environment(loader=FileSystemLoader(os.path.join(HERE, "templates")),
                       autoescape=select_autoescape(["html"]), trim_blocks=True, lstrip_blocks=True)
@@ -1081,6 +1100,7 @@ def main(argv=None) -> int:
     env.filters["md"] = md
     env.filters["story"] = story_html
     env.filters["fold"] = fold
+    env.filters["day"] = day_text
     env.filters["shown"] = site.shown_name
     try:
         from zoneinfo import ZoneInfo
@@ -1266,7 +1286,8 @@ def main(argv=None) -> int:
             elif o["type"] == "media" and o["id"] in site.media:
                 used.append({"type": "media", "media": site.media[o["id"]]})
         row = site.ladder([c["id"]])[0]
-        write(f"citation/{c['id']}/index.html", "citation.html", c=c, src=src, used=used, row=row,
+        write(f"citation/{c['id']}/index.html", "citation.html", c=c, src=src, used=used, row=row, look=row["look"],
+              checker_note=flags_mod.checker_note([site.notes[n] for n in c.get("notes", []) if n in site.notes]),
               media=[site.media[m["ref"]] for m in c.get("media", []) if m["ref"] in site.media],
               notes=[site.notes[n] for n in c.get("notes", []) if n in site.notes and not site.notes[n].get("caveat")],
               artifact=archive["by_id"].get(archive["of_citation"].get(c["id"], "")),
@@ -1529,6 +1550,7 @@ def main(argv=None) -> int:
         write("research/frontier/index.html", "frontier.html", fr=fr, root_name=root_first.split(" ")[0],
               title="Parents still to find", nav="research")
     write("research/health/index.html", "health.html", groups=check_groups, health=health, flagged=flagged_rows,
+          work=flags_mod.worklist(site, EVENT_LABEL, root=root_id), readings=site.flag_readings,
           coverage=sitedata.coverage(site, lines), activity=activity, activity_cols=activity_cols, recent=recent,
           added_from=added_from, stats=stats, rs=rs, title="Checks on the data", nav="research")
     write("questions/index.html", "redirect.html", target="/research/", title="Research")

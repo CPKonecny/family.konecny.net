@@ -36,6 +36,12 @@ Every name here is invented. Covers:
     tree: the roots are printed on the page of somebody who has died, never on a living relative's, and the data
     file for the Roots page holds lands and names only.
 
+  * why a source needs a look (site/flags.py, site update 25l): a reading of the checker's note is checked before
+    it is used, counts only while that note is the checker's latest, and is never shown for a source a person has
+    reviewed; with no reading the page says only what the verdict allows. Built from the same invented tree: the
+    reason is printed under the fact, on the source's page and in the list on the health page, a reading that
+    names a living person or a child is left out, and nothing is printed on a living relative's page.
+
 The parts on the checks and the text need only the standard library; the pages need jinja2 and markdown
 (site/requirements.txt) and are skipped when they, or the export test's helpers, are missing. The parts that read git history make a small
 repository of their own in a temporary folder, and are skipped where there is no git.
@@ -59,6 +65,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(HERE))
 import artifacts     # noqa: E402
 import checks        # noqa: E402
+import flags         # noqa: E402
 import gitlog        # noqa: E402
 import roots         # noqa: E402
 import sitedata      # noqa: E402
@@ -2311,6 +2318,288 @@ def test_roots_on_the_pages(work):
     js = open(ROOT / "site" / "static" / "roots.js", encoding="utf-8").read()
     assert "innerHTML" not in js and "'under 1%'" in js and "'over 99%'" in js and "localStorage.getItem('tx-me')" in js
     assert "pct(row.s)" in js and "row.n + ' (' + row.p[0][0] + ')'" in js, "a group's share comes from the build, and one land alone says both names"
+
+
+# ---------------------------------------------------------------- why a source needs a look (flags.py)
+def _checker(nid, when, verdict, rest="The record is readable.\nFlags: something"):
+    return {"id": nid, "type": "Research", "text": f"Validator (claude-sonnet-5-5, {when}): {verdict}, confidence 2/4, tier record.\n{rest}"}
+
+
+def _cit(cid, flagged_=True, review="unreviewed"):
+    return {"id": cid, "flags": ["needs-human"] if flagged_ else [], "review": review, "notes": []}
+
+
+def test_a_reading_of_a_flag_is_checked_and_counts_only_for_the_note_it_read(work):
+    ok = {"id": "C1", "note": "2026-10-28", "kind": "ok", "why": ["m", "a"]}
+    opened = {"id": "C2", "note": "2026-10-28", "kind": "open", "settle": "The census says Quebec; the tree says Vermont. A baptism would decide."}
+    assert flags.problem(ok) is None and flags.problem(opened) is None
+    for bad, word in (({**ok, "why": []}, "why"), ({**ok, "why": ["m", "m"]}, "each once"), ({**ok, "why": ["z"]}, "why"),
+                      ({**ok, "settle": "Also this, which is quite long enough."}, "no settle"),
+                      ({**opened, "settle": "Too short."}, "settle"), ({**opened, "why": ["m"]}, "why belongs"),
+                      ({**opened, "kind": "unsorted"}, "kind"), ({**opened, "kind": "bad"}, "kind"),
+                      ({**opened, "note": "28 October"}, "note"), ({**opened, "id": ""}, "citation"), ("C2", "citation")):
+        assert word in (flags.problem(bad) or ""), (bad, flags.problem(bad))
+    # the file: what cannot be used is dropped and said; so is a reading that names the living, or a child
+    os.makedirs(work)
+    path = os.path.join(work, "flags.json")
+    json.dump({"read": "2026-12-26", "by": "claude", "items": [
+        ok, opened, {**opened}, {**opened, "id": "C3", "kind": "bad"},
+        {**opened, "id": "C4", "settle": "Maja Holm says the census is wrong, and she would know it."},
+        {**opened, "id": "C5", "settle": "A long enough sentence that the export marked for a child's name."}]}, open(path, "w"))
+    warned = []
+    R = flags.load(path, warn=warned.append, names_living=lambda t: "maja holm" in t.lower(), names_child=lambda cid: cid == "C5")
+    assert sorted(R["items"]) == ["C1", "C2"] and (R["read"], R["by"]) == ("2026-12-26", "claude")
+    assert [w.split(":")[0] for w in warned] == ["flags C2", "flags C3", "flags C4", "flags C5"], warned
+    assert "second reading" in warned[0] and "living person" in warned[2] and "child under 18" in warned[3]
+    assert "Maja" not in json.dumps(R) and "Holm" not in " ".join(warned), "the warning says where, never who"
+    assert flags.load(os.path.join(work, "none.json"))["items"] == {}
+    open(path, "w").write("{not json")
+    assert flags.load(path, warn=warned.append)["items"] == {} and "cannot be read" in warned[-1]
+    json.dump({"items": {"C1": ok}}, open(path, "w"))
+    assert flags.load(path, warn=warned.append)["items"] == {} and "no list of items" in warned[-1]
+    R = {"read": "2026-12-26", "by": "claude", "items": {"C1": {"note": "2026-10-28", "kind": "ok", "why": ["m", "a"], "settle": ""},
+                                                           "C2": {"note": "2026-10-28", "kind": "open", "why": [], "settle": opened["settle"]}}}
+
+    # not stamped: nothing to say. Stamped, and reviewed by a person since: nothing either
+    note = [_checker("N1", "2026-10-28", "consistent")]
+    assert flags.reading(_cit("C1", flagged_=False), note, R) is None
+    assert flags.reading(_cit("C1", review="human"), note, R) is None
+    assert flags.reading(_cit("C1", review="ai"), note, R)["kind"] == "ok", "AI-checked and flagged is still stamped needs a look"
+    # a reading counts while the note it read is the checker's latest
+    look = flags.reading(_cit("C1"), note, R)
+    assert (look["kind"], look["label"], look["sorted"], look["why"]) == ("ok", "Nothing more to find", True, ["m", "a"])
+    assert look["text"] == ("The record uses a married name that the tree already has, and gives an age or a year of birth within "
+                            "three years of the tree’s, as census ages often are. It stays marked until someone passes it.")
+    assert flags._sentence(["a", "m"]) == ("The record gives an age or a year of birth within three years of the tree’s, as census ages "
+                                           "often are; and it uses a married name that the tree already has. It stays marked until someone passes it.")
+    look = flags.reading(_cit("C2"), [_checker("N2", "2026-10-28", "contradicts")], R)
+    assert (look["kind"], look["text"], look["sorted"], look["verdict"]) == ("open", opened["settle"], True, "contradicts")
+    newer = note + [_checker("N3", "2026-12-22", "contradicts")]
+    look = flags.reading(_cit("C1"), newer, R)
+    assert (look["kind"], look["sorted"], look["when"]) == ("open", False, "2026-12-22") and "Nobody has yet sorted" in look["text"]
+    assert flags.reading(_cit("C1"), list(reversed(newer)), R)["when"] == "2026-12-22", "the latest note, wherever it stands in the list"
+    # no reading: only what the verdict allows
+    for verdict, kind in (("supports", "unsorted"), ("consistent", "unsorted"), ("partial", "part"), ("contradicts", "open"),
+                          ("irrelevant", "wrong"), ("unreadable", "wrong"), ("something-new", "unsorted")):
+        look = flags.reading(_cit("C9"), [_checker("N9", "2026-12-22", verdict)], R)
+        assert (look["kind"], look["sorted"]) == (kind, False), verdict
+        assert "married name" not in look["text"] or kind == "unsorted", "no reason is given that nobody has read"
+    look = flags.reading(_cit("C9"), [{"id": "N8", "type": "Research", "text": "2026-12-01 (karel): read the page."}], R)
+    assert look["kind"] == "unsorted" and "its note is not on the page" in look["text"] and look["when"] is None
+    assert flags.reading(_cit("C9"), [], None)["kind"] == "unsorted"
+    assert flags.checker_note([{"id": "N", "text": "A note that quotes it: Validator (x, 2026-10-28): supports"}]) is None
+
+    # the sentences for the ordinary reasons
+    assert flags._sentence(["m"]) == "The record uses a married name that the tree already has. It stays marked until someone passes it."
+    assert flags._sentence(["m", "s"]).startswith("The record uses a married name that the tree already has, and gives another spelling")
+    assert flags._sentence(["m", "s", "t"]).count(", ") >= 2 and "; " not in flags._sentence(["m", "s"])
+    assert set(flags.WHY) == set("maslpt") and all(not v.endswith(".") and v[0].islower() for v in flags.WHY.values())
+    assert list(flags.KINDS)[0] == "open" and list(flags.KINDS)[-1] == "ok", "what needs someone comes first, what needs nobody last"
+
+    # under a fact: the same thing said once, the open question first; a flagged fact with no flagged source says so
+    rows = [{"citation": _cit("C1"), "look": flags.reading(_cit("C1"), note, R)},
+            {"citation": _cit("C2"), "look": flags.reading(_cit("C2"), [_checker("N2", "2026-10-28", "contradicts")], R)},
+            {"citation": _cit("C6"), "look": flags.reading(_cit("C2"), [_checker("N2", "2026-10-28", "contradicts")], R)},
+            {"citation": _cit("C7", flagged_=False), "look": None}]
+    groups = flags.of_fact({"flags": ["needs-human"], "review": "unreviewed"}, rows)
+    assert [(g["kind"], [r["citation"]["id"] for r in g["rows"]]) for g in groups] == [("open", ["C2", "C6"]), ("ok", ["C1"])]
+    assert flags.of_fact({"flags": [], "review": "ai"}, rows[3:]) == []
+    lone = flags.of_fact({"flags": ["needs-human"], "review": "unreviewed"}, rows[3:])
+    assert [(g["kind"], g["rows"]) for g in lone] == [("unsorted", [])] and "none of the sources now attached" in lone[0]["text"]
+    assert flags.of_fact({"flags": ["needs-human"], "review": "human"}, rows[3:]) == [], "reviewed by a person: no longer stamped"
+
+
+def test_the_list_of_flagged_sources_names_only_people_shown_in_full(_work):
+    """Belt and braces: the export never ties a published citation to a living person or a child, and if it ever
+    did, the list would still not name them."""
+    def person(pid, name, status="full", minor=False):
+        return {"id": pid, "status": status, "minor": minor, "name": {"display": name, "sort": name}}
+    note = _checker("N1", "2026-10-28", "contradicts")
+    cits = {"C1": {**_cit("C1"), "cited_by": [{"type": "event", "id": "E1"}, {"type": "person", "id": "I2"}, {"type": "person", "id": "I3"},
+                                              {"type": "family", "id": "F1"}]},
+            "C2": {**_cit("C2", flagged_=False), "cited_by": [{"type": "person", "id": "I1"}]}}
+    site = types.SimpleNamespace(
+        citations=cits, people={"I1": person("I1", "Anton Lindqvist"), "I2": person("I2", "Erik Lindqvist", status="living"),
+                                "I3": person("I3", "Tove Lindqvist", minor=True), "I4": person("I4", "Ebba Berg"),
+                                "I5": person("I5", "Maja Holm", status="living")},
+        events={"E1": {"id": "E1", "type": "Birth", "date": {"text": "2 April 1900"}, "participants": [{"person": "I1"}, {"person": "I2"}],
+                       "families": [{"family": "F1"}]}},
+        families={"F1": {"id": "F1", "father": "I4", "mother": "I5"}})
+    site.ladder = lambda ids: [{"citation": cits[i], "source": None, "look": flags.reading(cits[i], [note], None)} for i in ids]
+    work_ = flags.worklist(site, {"Birth": "Born"})
+    assert (work_["total"], work_["sorted"], work_["people"]) == (1, 0, 2)
+    (kind,) = work_["kinds"]
+    row = kind["lines"][0]["rows"][0]
+    assert kind["kind"] == "open" and [p["id"] for p in row["people"]] == ["I1", "I4"], "the living and the child are not named"
+    assert row["what"] == ["Born 2 April 1900", "Name or identity", "Family"] and [r["person"]["id"] for r in kind["people"]] == ["I1", "I4"]
+    assert kind["lines"][0]["direct"] is None
+    # what is about a direct ancestor of the starting person comes first, the nearest generation first
+    site.people.update({"I6": person("I6", "Zelda Young"), "I7": person("I7", "Yngve Young"), "I8": person("I8", "Abel Other"), "I9": person("I9", "Me")})
+    site.people["I9"]["parents"] = ["F2"]
+    site.people["I6"]["parents"] = ["F3"]
+    site.families.update({"F2": {"id": "F2", "father": "I6", "mother": None}, "F3": {"id": "F3", "father": "I7", "mother": None}})
+    for cid, who_, verdict in (("C3", "I7", "irrelevant"), ("C4", "I6", "irrelevant"), ("C5", "I8", "irrelevant")):
+        cits[cid] = {**_cit(cid), "cited_by": [{"type": "person", "id": who_}]}
+    notes_of = {"C1": note, "C3": _checker("N3", "2026-10-28", "irrelevant"), "C4": _checker("N4", "2026-10-28", "unreadable"),
+                "C5": _checker("N5", "2026-10-28", "irrelevant")}
+    site.ladder = lambda ids: [{"citation": cits[i], "source": None, "look": flags.reading(cits[i], [notes_of.get(i, note)], None)} for i in ids]
+    wrong = next(k for k in flags.worklist(site, {"Birth": "Born"}, root="I9")["kinds"] if k["kind"] == "wrong")
+    order = [(sorted(p["id"] for r in l["rows"] for p in r["people"]), l["direct"]) for l in wrong["lines"]]
+    assert order == [(["I6"], 1), (["I7", "I8"], 2)], order      # her father before her grandfather, whose line a stranger shares
+    assert flags.worklist(site, {"Birth": "Born"})["kinds"][0]["lines"][0]["direct"] is None, "with no starting person nothing is marked"
+
+
+def test_why_a_source_needs_a_look_on_the_pages(work):
+    """Site update 25l, on the export test's invented tree: Anton's birth has four flagged sources and one that is
+    not; his wife's name has one; and the readings file holds a good reading, a stale one, one that names a living
+    relative and one that names a child."""
+    try:
+        import jinja2, markdown  # noqa: F401
+    except ImportError:
+        print("    (skipped: jinja2/markdown not installed)")
+        return
+    SETTLE = "The parish register says Lillby; the tree says Storvik. A second register, or the family, would decide."
+    try:
+        x = _export_helpers()
+        t, h = x.lindqvist()
+        person = lambda handle: next(p for p in t.t["people"] if p["handle"] == handle)      # noqa: E731
+        obj = lambda table, handle: next(o for o in t.t[table] if o["handle"] == handle)      # noqa: E731
+        a_birth = person(h["anton"])["event_ref_list"][0]["ref"]
+        a_death = person(h["anton"])["event_ref_list"][1]["ref"]
+
+        def cited(title, page_, when, verdict, on, flag=True, **kw):
+            note = t.note(f"Validator (claude-sonnet-5-5, {when}): {verdict}, confidence 2/4, tier record.\nThe page is readable.\nFlags: a remark")
+            c = t.citation(t.source(title), page_, notes=[note], on=on, **kw)
+            if flag:
+                obj("citations", c)["tag_list"].append(t.tag("needs-human"))
+            return c
+        c_ok = cited("Census of 1930", "sheet 4", "2026-10-28", "consistent", [a_birth], tier="record", confidence=3)
+        c_open = cited("Lillby parish registers", "births 1900, no. 12", "2026-10-28", "contradicts", [a_birth], tier="record", confidence=4)
+        c_open2 = cited("Lillby parish registers, copy", "births 1900", "2026-10-28", "contradicts", [a_birth], tier="index")
+        c_bare = cited("County death index", "1970", "2026-12-22", "partial", [a_birth], tier="index")
+        c_stale = cited("Passenger list", "line 9", "2026-12-22", "supports", [a_birth], tier="record")
+        c_living = cited("Farm ledger", "p. 3", "2026-10-28", "irrelevant", [a_birth], tier="record")
+        c_child = cited("School roll", "p. 8", "2026-10-28", "unreadable", [a_birth], tier="record")
+        c_fine = cited("Lake survey", "p. 1", "2026-10-28", "supports", [a_birth, a_death], flag=False, tier="record")
+        c_name = cited("Marriage register", "1925, no. 3", "2026-10-28", "consistent", [h["ebba"]], tier="record")
+        c_nm = cited("Census of 1940", "sheet 2", "2026-10-28", "consistent", [], tier="record")       # on her name itself
+        person(h["ebba"])["primary_name"]["citation_list"].append(c_nm)
+        obj("events", a_birth)["tag_list"].append(t.tag("needs-human"))
+        # a research note the import left as an event: its source is stamped, the note itself is not
+        note_ev = t.event("Research Note", desc="Anton b. 2 Apr 1900 at Lillby; farmed by the lake from 1931")
+        person(h["anton"])["event_ref_list"].append({"ref": note_ev, "role": "Primary", "private": False})
+        c_rn = cited("Parish book", "p. 40", "2026-10-28", "partial", [note_ev], tier="record")
+        ids = {k: None for k in ("ok", "open", "open2", "bare", "stale", "living", "child", "fine", "name")}
+        raw = {"ok": c_ok, "open": c_open, "open2": c_open2, "bare": c_bare, "stale": c_stale, "living": c_living, "child": c_child,
+               "fine": c_fine, "name": c_name, "nm": c_nm, "rn": c_rn}
+        ids = {k: t.gid(v) for k, v in raw.items()}
+        readings = {"read": "2026-12-26", "by": "claude", "items": [
+            {"id": ids["ok"], "note": "2026-10-28", "kind": "ok", "why": ["m"]},
+            {"id": ids["open"], "note": "2026-10-28", "kind": "open", "settle": SETTLE},
+            {"id": ids["open2"], "note": "2026-10-28", "kind": "open", "settle": SETTLE},
+            {"id": ids["stale"], "note": "2026-10-28", "kind": "fix", "settle": "An older reading, made before the checker looked again in December."},
+            {"id": ids["living"], "note": "2026-10-28", "kind": "detail", "settle": "Maja Holm keeps the ledger and says page 3 is the wrong page."},
+            {"id": ids["child"], "note": "2026-10-28", "kind": "detail", "settle": "The roll names Nils Lindqvist, so it is the wrong roll for Anton."},
+            {"id": ids["fine"], "note": "2026-10-28", "kind": "detail", "settle": "A reading of a source that carries no stamp, which is not shown."},
+            {"id": ids["name"], "note": "2026-10-28", "kind": "fix", "settle": "The register calls her Ebba Berg; the tree has the birth name right. Add the date."},
+            {"id": ids["nm"], "note": "2026-10-28", "kind": "ok", "why": ["s", "a"]},
+            {"id": ids["rn"], "note": "2026-10-28", "kind": "part", "settle": "The book shows the birth only. The farm needs a source of its own, such as the deed."}]}
+        rc, B, _text, report, err, out = x.run_export(t, work, extra={"research/flags.json": readings})
+    except (AttributeError, TypeError, ValueError, StopIteration, KeyError, IndexError) as e:
+        print(f"    (skipped: the export test's helpers have changed: {e!r})")
+        return
+    assert rc == 0, report[-2000:] + err
+    assert {"file": "content/research/flags.json", "id": ids["child"]} in B["meta"]["minor_text"], "the export marks the one reading, by citation"
+    anton, ebba, erik, maja = (t.gid(h[k]) for k in ("anton", "ebba", "erik", "maja"))
+    cfg = json.load(open(ROOT / "site" / "config.json", encoding="utf-8"))
+    cfg.update({"lines": [], "root_person": erik})
+    cfg_path = os.path.join(work, "config.json")
+    json.dump(cfg, open(cfg_path, "w", encoding="utf-8"))
+    site = os.path.join(work, "_site")
+    r = subprocess.run([sys.executable, str(ROOT / "site" / "build.py"), "--bundle", os.path.join(out, "data", "bundle.json"),
+                        "--media", os.path.join(out, "media"), "--config", cfg_path, "--content", os.path.join(out, "content"),
+                        "--out", site, "--today", "2026-12-27"], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    log = r.stdout + r.stderr
+    assert f"flags {ids['living']}: dropped — names a living person" in log and f"flags {ids['child']}: dropped — names a child under 18" in log
+
+    def page(rel):
+        return open(os.path.join(site, rel), encoding="utf-8").read()
+
+    def words(html):
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
+
+    # under the fact: what needs someone first, the same thing said once with both its sources, the rest by verdict
+    ap = page(f"person/{anton}/index.html")
+    fact = next(li for li in ap.split('<li class="fact">')[1:] if "Born" in words(li)[:60])
+    block = fact[fact.index('<div class="look">'):fact.index("</div>", fact.index('<div class="look">'))]
+    said = [(m.group(1), words(m.group(2))) for m in re.finditer(r'<p class="lk k-([a-z]+)">(.*?)</p>', block, re.S)]
+    assert [k for k, _ in said] == ["open", "wrong", "wrong", "part", "unsorted", "ok"], said
+    assert "Why it needs a look" in words(block)
+    assert said[0][1].startswith("An open question. " + SETTLE) and said[0][1].endswith("Sources: Lillby parish registers Lillby parish registers, copy"), said[0]
+    assert block.count(f'href="/citation/{ids["open"]}/#look"') == 1 and block.count(f'href="/citation/{ids["open2"]}/#look"') == 1
+    assert "The wrong record is attached. The record attached does not seem to show this person" in said[1][1] and "Farm ledger" in said[1][1]
+    assert "The image could not be read" in said[2][1] and "School roll" in said[2][1]
+    assert "The source covers only part. The record supports part of this fact." in said[3][1]
+    assert said[4][1].startswith("Not sorted yet. The record agrees with the fact") and "Passenger list" in said[4][1], "a newer note retires the reading"
+    assert said[5][1].startswith("Nothing more to find. The record uses a married name that the tree already has. It stays marked")
+    assert "Lake survey" not in words(block), "a source with no stamp is not in the block"
+    # the evidence ladder inside the fact does not say it all again; a ladder that stands alone does
+    ladder_part = fact[fact.index('<details class="ev">'):fact.index("</details>")]
+    assert block.count('<p class="lk ') == 6 and 'class="lk ' not in ladder_part and "Census of 1930" in ladder_part and "An older reading" not in ap
+    # a research note with a stamped source: the reason under the note, once, and not as if the note were stamped
+    rn = next(d for d in ap.split('<div class="note">')[1:] if "farmed by the lake from 1931" in d)
+    rn = rn[:rn.index("</details>")]
+    assert "A source here needs a look" in words(rn) and "Why it needs a look" not in words(rn)
+    assert "The source covers only part. The book shows the birth only. The farm needs a source of its own, such as the deed. Source: Parish book" in words(rn)
+    assert ap.count("The book shows the birth only.") == 1 and f'href="/citation/{ids["rn"]}/#look"' in rn
+    ep = page(f"person/{ebba}/index.html")
+    other = next(li for li in ep.split('<li class="fact">')[1:] if "Born" in words(li)[:60])
+    assert 'class="look"' not in other and 'class="lk ' not in other, "a fact with nothing stamped says nothing"
+    assert "This person · 1 source · 1 needs a look" in words(ep) and "Name · 1 source · 1 needs a look" in words(ep)
+    assert "The record gives another spelling, initial or familiar form of the name; and it gives an age" in words(ep)
+    assert re.search(r'<p class="lk k-fix"><b class="lkk">The tree needs correcting\.</b> The register calls her Ebba Berg', ep)
+    # nothing a dropped reading said is anywhere on the site, and no child's name
+    whole = ""
+    for dirpath, _dirs, files in os.walk(site):
+        for fn in files:
+            if fn.endswith((".html", ".json", ".xml", ".txt", ".js")):
+                whole += open(os.path.join(dirpath, fn), encoding="utf-8").read()
+    for gone in ("keeps the ledger", "wrong roll for Anton", "Nils Lindqvist", "carries no stamp", "An older reading"):
+        assert gone not in whole, gone
+    # the living: no block, on any of their pages
+    for k in ("erik", "maja", "ingrid", "sara", "saga"):
+        lp = page(f"person/{t.gid(h[k])}/index.html")
+        assert 'class="look"' not in lp and 'class="lk ' not in lp and "needs a look" not in words(lp), k
+
+    # the source's own page
+    cp = page(f"citation/{ids['open']}/index.html")
+    sec = cp[cp.index('<section class="lookcard" id="look">'):].split("</section>")[0]
+    assert "Why it needs a look" in sec and SETTLE in words(sec) and "This sorts what the checker wrote on 28 October 2026" in words(sec)
+    assert 'href="#reasoning"' in sec and 'id="reasoning"' in cp and "The stamp stays until a person clears it" in words(sec)
+    sp = page(f"citation/{ids['stale']}/index.html")
+    assert "Nobody has sorted the checker’s remark yet" in words(sp) and "An older reading" not in sp
+    assert 'id="look"' not in page(f"citation/{ids['fine']}/index.html")
+
+    # the list on the health page: every stamped source once, by what would settle it
+    hp = page("research/health/index.html")
+    sec = hp[hp.index('id="flagged"'):hp.index('id="coverage"')]
+    assert "10 sources carry a needs a look stamp, and they are about 2 people." in words(sec) and "6 of them have been read and sorted" in words(sec)
+    assert "most recently on 26 December 2026" in words(sec) and "Sorting clears nothing" in words(sec)
+    got = [(m.group(1), int(m.group(2)), m.group(3)) for m in re.finditer(r'<details class="chk wk k-([a-z]+)" id="look-[a-z]+">\s*<summary><span class="chkn">(\d+)</span> <span class="chkt">([^<]+)</span>', sec)]
+    assert got == [("open", 2, "An open question"), ("fix", 1, "The tree needs correcting"), ("wrong", 2, "The wrong record is attached"),
+                   ("part", 2, "The source covers only part"), ("unsorted", 1, "Not sorted yet"), ("ok", 2, "Nothing more to find")], got
+    opened = sec[sec.index('id="look-open"'):].split("</details>")[0]
+    assert opened.count("<li>") == 1 and SETTLE in words(opened), "two sources with the same thing to settle are one line"
+    assert f'href="/citation/{ids["open"]}/#look"' in opened and f'href="/citation/{ids["open2"]}/#look"' in opened
+    assert f'href="/person/{anton}/"' in opened and f'href="/person/{erik}/"' not in sec and f'href="/person/{maja}/"' not in sec
+    assert '<span class="chkl">direct line</span>' in opened and "come first, the nearest generation first" in words(opened), "Anton is the starting person's father"
+    fixed = sec[sec.index('id="look-fix"'):].split("</details>")[0]
+    assert f'href="/person/{ebba}/"' in fixed and "Ebba Berg" in words(fixed)
+    passed = sec[sec.index('id="look-ok"'):].split("</details>")[0]
+    assert f'href="/person/{anton}/"' in passed and f'href="/person/{ebba}/"' in passed and words(passed).count("1 source") == 2
+    assert "married name" not in words(passed).replace("a married name, a census age", ""), "who they are about, not line by line"
+    assert 'id="look-people"' in sec
 
 
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]

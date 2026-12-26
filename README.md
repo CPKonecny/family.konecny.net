@@ -114,6 +114,16 @@ The long view always grows upward, and it can be turned round on anyone. Looking
 - The page is plain HTML in date order. `archive.js` shows the first decades (about 120 rows, 40 on a phone) with “Show more” under them; a century button or a link to a decade further down brings everything up to it. It adds: all events or the stories only, a line, a kind of event, only facts someone or something has checked, newest first. The choice is kept in the address (`/timeline/?line=wood&kind=x`).
 - Each decade links to its year on the map (`/map/#map-1913`); each event to its people, its place and its best citation.
 
+## Why a source needs a look
+
+The checker (`export/validator.py`) marks a citation `needs-human` whenever its verdict is not a clean “supports” or “consistent”, and also whenever it has any remark at all. Its note says what it saw, not what would settle it, and for many remarks the answer is “nothing”: a woman listed under her married name, a census age a year out. Since site update 25l the page says which it is (`site/flags.py`).
+
+- **Readings.** `content/research/flags.json` holds one reading for each flagged citation: `kind` (`ok` nothing more to find, `detail`, `part`, `wrong`, `fix`, `open`), and either `why` (for `ok`: `m` married name, `a` age, `s` spelling, `p` page number, `t` the record contradicts itself, `l` last home or Bohemia for Moravia) or `settle`, one or two plain sentences. `note` is the date of the checker's note the reading was made from: when the checker looks again and leaves a newer note, the reading stops counting. The first 229 were read by Claude on 26 Dec 2026 from the export of that day; the file is content, kept by hand like the board.
+- **With no reading** the page says only what the verdict allows: “the record says something different”, “covers part”, “not sorted yet”. It never gives a reason nobody has read.
+- **Where.** Under a flagged fact on a person's or a family's page (“Why it needs a look”), under a flagged source in any evidence list, on the source's own page (`/citation/C…/#look`), and by kind at `/research/health/#flagged`.
+- **What it does not do.** It clears nothing and changes no stamp: `needs-human` goes when a person removes it in Gramps. A reading that names a living person is dropped at build time, as a research card is; one that names a child is marked by the export (`minor_text`) and dropped too.
+- `python3 site/flags.py data/bundle.json content` prints the count by kind, the flagged citations with no reading, and the readings whose flag has gone.
+
 ## Roots
 
 “A quarter Czech, an eighth German”: where a person's ancestors were born, worked out from the tree (`site/roots.py`, site updates 25i, 25j and 25k). It is the paper trail, not DNA and not citizenship, and it always shows the part the tree cannot answer yet.
@@ -143,6 +153,7 @@ The search box in the header is also the way around the site: **⌘K** (Ctrl K) 
 - **Easier to read and to tap** (24 Dec 2026, site update 25e): Menu on narrow screens and plainer names (Documents, Sources, Family lines); 17px type with nothing under 13px, and Larger text; 44px controls; the story first on a person's page and “Start here” first on the home page; Father, Mother and Children buttons on the tree, with the lesser controls behind Options; Show more on the archive and the timeline.
 - **Research mechanics** (24 Dec 2026, site update 25f): three worklists on the checks page (a parent link resting only on a tree or Find a Grave; a direct ancestor with no original record; an index or a memorial cited beside the record); negative findings and the deciding record on a research card; `/research/frontier/`, the parents still to find, nearest generation first. See `site/README.md`.
 - **Roots** (26 Dec 2026, site updates 25i to 25k): where each person's ancestors were born, by the paper trail, with what is not traced always shown; on a person's own page, for the dead and for living adults (25j), and at `/roots/` for anyone and for a couple's children. Lands that are said together are grouped (25k): Czech, with Bohemia and Moravia inside.
+- **Why a source needs a look** (26 Dec 2026, site update 25l): each flagged fact says which kind of remark the checker made and what would settle it, from readings kept in `content/research/flags.json`; all of them by kind on the checks page.
 - **Next:** a page “How to use this site” with a narrated tour; then the explorer: a person drawer with tabs, every path between two people, fan depth and a fan rooted on a family, the map for all years with towns clustered, journeys. The printable family book that stood here was taken off the list on 26 Dec 2026.
 - **Later**: the tree's year and the map's year linked both ways; story chapters that fly a line with its story alongside.
 - **v2**: name and place evolution, period map overlays.

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import plink, placelink, datetext, stamp, notecard, mediacard %}
+{% from "_macros.html" import plink, placelink, datetext, stamp, notecard, mediacard, looksay %}
 {% block body %}
 <article class="citation">
   <header class="phead">
@@ -24,6 +24,14 @@
     </dl>
   </section>
 
+  {% if look %}
+  <section class="lookcard" id="look">
+    <h2>Why it needs a look</h2>
+    {{ looksay(look) }}
+    <p class="muted small">{% if look.sorted %}This sorts what the checker wrote on {{ checker_note.when|day }}; its own note is {% if notes %}<a href="#reasoning">below</a>{% else %}in the research database{% endif %}.{% else %}Nobody has sorted the checker’s remark yet; its own note is {% if notes %}<a href="#reasoning">below</a>{% else %}in the research database{% endif %}.{% endif %} The stamp stays until a person clears it in the research database.</p>
+  </section>
+
+  {% endif %}
   {% if row.caveats %}
   <section class="caveats" id="caveats">
     <h2>Caveats</h2>
@@ -44,7 +52,7 @@
   {% endif %}
 
   {% if notes %}
-  <section class="notes">
+  <section class="notes"{% if look %} id="reasoning"{% endif %}>
     <h2>Transcription and reasoning</h2>
     {% for n in notes %}{{ notecard(n) }}{% endfor %}
   </section>
