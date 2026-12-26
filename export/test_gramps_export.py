@@ -338,6 +338,22 @@ def test_a_living_adult_carries_her_married_name_and_nothing_more(work):
         assert "alt_names" not in B["people"][t.gid(h[key])]
 
 
+def test_a_local_id_is_a_cross_reference_not_a_detail(work):
+    """Someone filed without the Ancestry tree carries the attribute "Local ID" (applier 0.6.0). For a person shown in
+    full it goes with the other cross-references, not among their details; for the living it goes nowhere."""
+    t, h = lindqvist()
+    for key, value in (("anton", "LQ-0001"), ("erik", "LQ-0002")):
+        person = next(p for p in t.t["people"] if p["handle"] == h[key])
+        person["attribute_list"] = person.get("attribute_list", []) + [{"type": "Local ID", "value": value, "private": False},
+                                                                      {"type": "Occupation", "value": "farmer", "private": False}]
+    rc, B, text, report, err, _out = run_export(t, work)
+    assert rc == 0, report[-3000:] + err
+    anton, erik = B["people"][t.gid(h["anton"])], B["people"][t.gid(h["erik"])]
+    assert anton["xref"] == {"local": "LQ-0001"}, anton["xref"]
+    assert [(a["type"], a["value"]) for a in anton["attributes"]] == [("Occupation", "farmer")], anton["attributes"]
+    assert erik["status"] == "living" and not erik.get("xref") and not erik.get("attributes") and "LQ-0002" not in text
+
+
 def test_adopted_is_a_relationship_but_not_for_a_child(work):
     t, h = lindqvist()
     rc, B, _text, report, err, _out = run_export(t, work)

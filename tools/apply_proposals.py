@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""apply_proposals.py  v0.5.0  (2026-12-25)
+"""apply_proposals.py  v0.6.0  (2026-12-26)
 
 Promotes Karel's proposal files into the Gramps master, and applies validator verdicts.
 
@@ -15,6 +15,7 @@ Promotes Karel's proposal files into the Gramps master, and applies validator ve
   python3 apply_proposals.py --verdicts      # apply validation/*.json (tag swap + confidence)
   python3 apply_proposals.py --repair-links  # drop family_list/parent_family_list entries that aren't families
   python3 apply_proposals.py --minors        # who counts as under 18, children it can't judge, what the next run tags (changes nothing)
+  python3 apply_proposals.py --no-ancestry   # who is in the tree but not in the Ancestry tree, and which files said so (changes nothing)
 
 Login: GRAMPS_USER / GRAMPS_PASS from the environment (cron), else from .applier.env beside this file,
 else prompted (never stored here). The proposal format is described in tools/PROPOSALS.md.
@@ -29,6 +30,17 @@ Every claim (add_person, add_family, add_event, update_person, update_family, up
 a confidence, 0-4, on the file or its citation, and may carry caveats. What goes in is written to Gramps with
 its citation, its rating, the reasoning and the caveats (a public note beginning "Caveat"). A claim filed
 with no citation is cited to the Ancestry tree (tier "tree") and so is rated 1 at most.
+
+Ancestry: "ancestry_attached": true says that the Ancestry tree shows what the file asks for. A file may say
+false when it stands on a citation of its own: not the Ancestry tree, and not a record found on Ancestry, which
+is attached there first (ANCESTRY_FIRST). Nothing then has to be on Ancestry. A person who is not in the
+Ancestry tree is filed with a "local_id" in place of the Ancestry ID; it is kept on the person as the attribute
+"Local ID" and does the same work (the same person is not added twice, and files in one batch can name each
+other). Anyone can be named by Ancestry ID, local ID or Gramps ID. A new person who looks like someone
+already in the tree (the same name and nothing to tell them apart) is rejected until the file either names
+that person instead or says who the new one is not ("not_same_as"). A claim with no citation about someone
+who is not in the Ancestry tree is rejected: the Ancestry tree cannot be its source. update_person with
+set.ancestry_id records that such a person has since been added to the Ancestry tree.
 
 What is never applied without Chris's approval (it goes to held/ and waits):
   * living people: anything about a private person, or someone who may be living (no death, burial or
@@ -49,7 +61,8 @@ in the same batch find their subject. A new person may name a spouse or parents 
 the same batch: parents are created first (multi-pass), a spouse is linked when the second of the
 pair is created. A new person must be linked to someone (parents, a spouse, or a family proposal in
 the same batch). add_person: 'surname' is the birth surname (may be empty if unknown); optional
-'married_surname' becomes an alternate name of type Married Name. An event of the same type and date
+'married_surname' becomes an alternate name of type Married Name; when no source gives either, "surname_unknown":
+true files the first name alone (a surname is never guessed). An event of the same type and date
 that the person or family already has is reused (the citation is added to it) rather than duplicated;
 for birth, death, burial and baptism an empty placeholder or a year-only event of the same year is
 filled in instead of adding a second one.
@@ -79,13 +92,14 @@ import re
 import shutil
 import sys
 import time
+import unicodedata
 import uuid
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import requests
 
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 BASE = os.environ.get("GRAMPS_API", "http://127.0.0.1:5055/api")
 HERE = Path(__file__).resolve().parent
 APPROVALS = Path(os.environ.get("APPLIER_APPROVALS", os.path.expanduser("~/.config/family-site/approved-proposals.txt")))
@@ -98,6 +112,11 @@ LOW_CONFIDENCE = 1          # a claim rated this or lower (0 very low, 1 low) wa
 CONF_WORD = ("very low", "low", "normal", "high", "very high")
 DIRECT_ROOT = os.environ.get("APPLIER_ROOT", "I0141")       # Chris (site/config.json root_person): his ancestors are "the direct line"
 TREE_SOURCE = "Konecny Family Tree (Ancestry)"             # what a claim filed with no record stands on
+ANCESTRY_FIRST = True       # a record found on Ancestry is attached there before it is filed here (False once the subscription ends)
+LOCAL_ID = re.compile(r"[A-Z][A-Z0-9]{0,11}(?:-[A-Z0-9]{1,12}){1,3}")      # CZ-0014: the key of a person who is not in the Ancestry tree
+GRAMPS_PERSON = re.compile(r"I\d{4,}")                      # a person's Gramps ID
+ID_KINDS = ("ancestry_id", "local_id", "gramps_id")        # the three ways a person is named
+ANCESTRY_URL = re.compile(r"(?i)^https?://([a-z0-9-]+\.)*ancestry(library|institution)?(\.[a-z]{2,3}){1,2}(/|$)")
 CAVEAT = "Caveat"                                          # caveat notes begin "Caveat (karel, 2026-12-13): ..."; the export shows them
 MAX_RATINGS = 100
 
@@ -110,6 +129,7 @@ TAG_COLORS = {"minor": "#607d8b", "agent-karel": "#3f51b5", "agent-proposed": "#
 ADDS = {"add_person", "add_family", "add_event", "add_citation", "add_note", "add_media"}
 CHANGES = {"update_person", "update_family", "update_event", "move_child", "merge_family", "merge_event", "set_private", "rate"}
 CLAIMS = {"add_person", "add_family", "add_event", "update_person", "update_family", "update_event", "move_child"}   # need a rating
+CITED = CLAIMS | {"add_citation", "add_media"}              # the actions that carry a citation
 MERGES = {"merge_family", "merge_event"}
 SUPPORTED = ADDS | CHANGES
 # names an agent might reach for, and what the thing is called here (used only to make a rejection helpful)
@@ -141,7 +161,7 @@ GENDER_WORD = {0: "female", 1: "male", 2: "sex unknown"}
 CHILD_REL = {"Birth", "Adopted", "Stepchild", "Sponsored", "Foster", "Unknown"}
 FAMILY_TYPES = {"Married", "Unmarried", "Civil Union", "Unknown"}
 PERSON_SET = {"first_name", "surname", "suffix", "call_name", "nickname", "married_surname", "also_known_as",
-              "gender", "private", "prefer_event"}
+              "gender", "private", "prefer_event", "ancestry_id"}
 FAMILY_SET = {"father", "mother", "private", "type"}
 EVENT_SET = {"date", "date_quality", "place", "description", "private"}
 SHARED = {"sources", "repositories", "places", "tags"}      # found by name and used again by later proposals
@@ -363,7 +383,7 @@ class Tree:
         api.tree = self
         self.tags = {t["name"]: t["handle"] for t in api.all("tags")}
         self.people = api.all("people")
-        self.people_h, self.by_anc, self.by_gid = {}, {}, {}
+        self.people_h, self.by_anc, self.by_gid, self.by_local = {}, {}, {}, {}
         for p in self.people:
             self.people_h[p["handle"]] = p
             self.index_person(p)
@@ -382,9 +402,9 @@ class Tree:
         self.families = api.all("families")
         self.fam_h = {f["handle"]: f for f in self.families}
         self.notes = {}             # Gramps ID -> note, read from Gramps when a proposal first names it
-        self.pending = set()        # Ancestry IDs of people whose own add_person is waiting for approval
-        self.deferred = {}          # spouse's Ancestry ID -> people already added who named that spouse
-        self.batch_names = {}       # Ancestry ID -> name, for the new people of this batch (to describe proposals)
+        self.pending = set()        # keys (Ancestry or local ID) of people whose own add_person is waiting for approval
+        self.deferred = {}          # spouse's key -> people already added who named that spouse
+        self.batch_names = {}       # key -> name, for the new people of this batch (to describe proposals)
         self.made = set()           # handles of what this run created: a family one proposal made is new to the next
         self._citations = None      # Gramps ID -> citation, read when a rate proposal first needs them
         self._direct = None         # handles of Chris and his ancestors, worked out when first needed
@@ -395,6 +415,8 @@ class Tree:
         for a in p.get("attribute_list", []):
             if tname(a) == "Ancestry ID":
                 self.by_anc[str(a["value"])] = p
+            elif tname(a) == "Local ID":
+                self.by_local[str(a["value"])] = p
 
     def cached(self, endpoint, handle):
         return {"people": self.people_h, "families": self.fam_h, "events": self.events_h}.get(endpoint, {}).get(handle)
@@ -446,12 +468,17 @@ class Tree:
 
     # ----- finding things -----
     def find(self, ref):
-        """ref = {'ancestry_id': ..} or {'gramps_id': ..} or a bare ancestry id string."""
+        """ref = {'ancestry_id': ..}, {'local_id': ..} or {'gramps_id': ..}, or a bare string: an Ancestry ID, a
+        local ID or a person's Gramps ID (the three never look alike)."""
         if isinstance(ref, str):
-            return self.by_anc.get(ref) if ref else None
+            if not ref:
+                return None
+            return self.by_anc.get(ref) or self.by_local.get(ref) or \
+                (self.by_gid.get(ref) if GRAMPS_PERSON.fullmatch(ref) else None)
         if not ref:
             return None
-        return self.by_anc.get(str(ref.get("ancestry_id", ""))) or self.by_gid.get(ref.get("gramps_id", ""))
+        return self.by_anc.get(str(ref.get("ancestry_id", ""))) or self.by_local.get(str(ref.get("local_id", ""))) \
+            or self.by_gid.get(ref.get("gramps_id", ""))
 
     def find_family(self, ref):
         """ref = 'F0183', {'gramps_id': 'F0183'}, or {'father': person ref, 'mother': person ref} (either may be left
@@ -987,14 +1014,75 @@ def family_label(f, tree):
     who = [person_label(tree.people_h[h]) if h in tree.people_h else "—" for h in (f.get("father_handle"), f.get("mother_handle"))]
     return f"{f.get('gramps_id')} ({who[0]} × {who[1]})"
 
+def key_text(key):
+    """A person's key in words: a Gramps ID as it is, otherwise which kind of ID it is."""
+    key = str(key)
+    if GRAMPS_PERSON.fullmatch(key):
+        return key
+    return f"local ID {key}" if LOCAL_ID.fullmatch(key) else f"Ancestry {key}"
+
 def ref_text(ref):
     if isinstance(ref, dict):
-        return ref.get("gramps_id") or f"Ancestry {ref.get('ancestry_id')}"
-    return f"Ancestry {ref}"
+        return ref.get("gramps_id") or (f"local ID {ref['local_id']}" if ref.get("local_id") else f"Ancestry {ref.get('ancestry_id')}")
+    return key_text(ref)
 
-def ref_anc(ref):
-    """The Ancestry ID a person ref names, if it names one."""
-    return str(ref) if isinstance(ref, str) else str((ref or {}).get("ancestry_id") or "")
+def ref_key(ref):
+    """The key a person ref names when it is not a Gramps ID: an Ancestry ID or a local ID, which is all that
+    somebody who is not in the tree yet can be known by."""
+    return str(ref) if isinstance(ref, str) else str((ref or {}).get("ancestry_id") or (ref or {}).get("local_id") or "")
+
+def new_key(pe):
+    """What a person being added is known by until Gramps numbers them: the Ancestry ID, or the local ID."""
+    pe = pe if isinstance(pe, dict) else {}
+    return str(pe.get("ancestry_id") or pe.get("local_id") or "")
+
+def slot_field(d, who):
+    """In 'relations' or 'family': how the father, mother or spouse is named, as (field, value). The field is
+    <who>_ancestry_id, <who>_local_id or <who>_gramps_id; ('', '') when nobody is named."""
+    d = d if isinstance(d, dict) else {}
+    for kind in ID_KINDS:
+        if d.get(f"{who}_{kind}"):
+            return f"{who}_{kind}", str(d[f"{who}_{kind}"])
+    return "", ""
+
+def slot_key(d, who):
+    """The key of the father, mother or spouse that 'relations' or 'family' names, or ''."""
+    return slot_field(d, who)[1]
+
+def children_named(fam):
+    """The children an add_family names, by any of the three kinds of ID, as (field, value) pairs."""
+    fam = fam if isinstance(fam, dict) else {}
+    return [(f"children_{kind}s", str(c)) for kind in ID_KINDS for c in (fam.get(f"children_{kind}s") or [])]
+
+def wrong_kind(field, value):
+    """Why a value does not belong in a field that names a person (father_local_id, children_gramps_ids ...), or None."""
+    kind = next(k for k in ID_KINDS if field.endswith(k) or field.endswith(k + "s"))
+    is_local, is_gid = bool(LOCAL_ID.fullmatch(value)), bool(GRAMPS_PERSON.fullmatch(value))
+    if kind == "ancestry_id" and (is_local or is_gid):
+        return f"{value} is a {'local ID' if is_local else 'Gramps ID'}: it goes in " \
+               f"{field.replace('ancestry_id', 'local_id' if is_local else 'gramps_id')}"
+    if kind == "local_id" and not is_local:
+        return f"{value} is not a local ID (one looks like CZ-0014: capital letters and digits in groups joined by hyphens, a letter first)"
+    if kind == "gramps_id" and not is_gid:
+        return f"{value} is not a person's Gramps ID (I0123)"
+    return None
+
+def id_shape_problems(d, where, roles):
+    """A father, mother or spouse named twice, or by the wrong kind of ID for the field."""
+    d, errs = d if isinstance(d, dict) else {}, []
+    for who in roles:
+        given = [f"{who}_{k}" for k in ID_KINDS if d.get(f"{who}_{k}")]
+        if len(given) > 1:
+            errs.append(f"{where}: name the {who} once ({' and '.join(given)} are both given)")
+        errs += [f"{where}.{f} {bad}" for f in given for bad in [wrong_kind(f, str(d[f]))] if bad]
+    return errs
+
+def anc_of(person):
+    """A person's Ancestry ID, or '' if they are not in the Ancestry tree."""
+    return next((str(a.get("value") or "") for a in (person or {}).get("attribute_list", []) if tname(a) == "Ancestry ID"), "")
+
+def local_of(person):
+    return next((str(a.get("value") or "") for a in (person or {}).get("attribute_list", []) if tname(a) == "Local ID"), "")
 
 def split_name(aka):
     """'Annie Wacek' or {'first_name': .., 'surname': ..} -> (first, surname)."""
@@ -1118,13 +1206,25 @@ def caveat_text(p):
     return " ".join(str(c or "").split())
 
 
+def id_only(p):
+    """An update_person that only records the person's Ancestry ID: it says where else the person is listed, and
+    nothing about their life, so it is neither rated nor cited."""
+    s = p.get("set")
+    return p.get("action") == "update_person" and isinstance(s, dict) and set(s) == {"ancestry_id"}
+
+
+def is_claim(p):
+    """Whether the file states something about a person or a family, which has to be rated and has to have a source."""
+    return p.get("action") in CLAIMS and not id_only(p)
+
+
 def rating(p):
     """A proposal's confidence, 0-4: its own, else its citation's; None if it has neither. A claim with no
     citation stands on the Ancestry tree, so it counts as 1 at most."""
     conf = next((v for v in (p.get("confidence"), (p.get("citation") or {}).get("confidence")) if v is not None), None)
     if conf is None or isinstance(conf, bool) or not isinstance(conf, int) or not 0 <= conf <= 4:
         return None
-    return conf if p.get("citation") or p.get("action") not in CLAIMS else min(conf, TIER_MAX_CONF["tree"])
+    return conf if p.get("citation") or not is_claim(p) else min(conf, TIER_MAX_CONF["tree"])
 
 
 def check_rating(p, errs):
@@ -1138,7 +1238,7 @@ def check_rating(p, errs):
             c["confidence"] = conf
         elif conf is not None and c.get("confidence") != conf:
             errs.append(f"two ratings: confidence {conf} and citation.confidence {c.get('confidence')}; give one")
-    if p.get("action") in CLAIMS and conf is None and not (isinstance(c, dict) and c.get("confidence") is not None):
+    if is_claim(p) and conf is None and not (isinstance(c, dict) and c.get("confidence") is not None):
         errs.append("confidence missing: rate the claim 0-4 (0 very low, 1 low, 2 normal, 3 high, 4 very high)")
     if "caveats" in p and not isinstance(p["caveats"], (str, list)):
         errs.append("caveats must be text (or a list of texts)")
@@ -1215,28 +1315,188 @@ def research_note_only(p):
     return (p.get("tier") or n.get("tier")) == "ai-draft" and str(n.get("type") or "Research").lower().startswith("research")
 
 
+def found_on_ancestry(c):
+    """How a citation shows that its record was found on Ancestry, in words, or ''."""
+    c = c if isinstance(c, dict) else {}
+    if str(c.get("ancestry_record_id") or "").strip():
+        return "it has an ancestry_record_id"
+    if ANCESTRY_URL.search(str(c.get("url") or "").strip()):
+        return "its url is on Ancestry"
+    if re.match(r"(?i)\s*ancestry\b", str(c.get("repository") or "")):
+        return "its repository is Ancestry"
+    return ""
+
+
+def off_ancestry_problems(p):
+    """Why a file that says "ancestry_attached": false cannot stand without Ancestry; [] if it can. (Whether the
+    people it names are in the Ancestry tree is looked at once they are found: ancestry_checks.)"""
+    act, c = p.get("action"), p.get("citation")
+    if act == "add_note" or id_only(p):
+        return []                                       # judged where the rest of that action is checked
+    if act not in CITED:
+        return [f"ancestry_attached must be true for {act}: it changes Gramps only, and true says that Ancestry needs no change"]
+    if not (isinstance(c, dict) and c):
+        return ["ancestry_attached is false and there is no citation: what is not on Ancestry needs a source of its "
+                "own (with none it would be cited to the Ancestry tree)"] if is_claim(p) else []
+    out = []
+    if str(c.get("source_title") or "").strip().lower() == TREE_SOURCE.lower():
+        out.append("ancestry_attached is false, but the citation is the Ancestry tree itself")
+    how = found_on_ancestry(c) if ANCESTRY_FIRST else ""
+    if how:
+        out.append(f"the record cited was found on Ancestry ({how}): attach it there first, then file with ancestry_attached true")
+    return out
+
+
+def fold_name(text):
+    """A name with case, accents and punctuation set aside: 'Jonáková-Machová' -> 'jonakova machova'."""
+    plain = "".join(ch for ch in unicodedata.normalize("NFKD", str(text or "")) if not unicodedata.combining(ch))
+    return " ".join(re.findall(r"[a-z0-9]+", plain.lower()))
+
+
+def names_of(person):
+    """The (first name, surname) pairs a person goes by, folded: the main name and every alternate one."""
+    out = set()
+    for name in [person.get("primary_name") or {}] + list(person.get("alternate_names") or []):
+        first = fold_name(name.get("first_name"))
+        for s in name.get("surname_list") or []:
+            if first and fold_name(s.get("surname")):
+                out.add((first, fold_name(s.get("surname"))))
+    return out
+
+
+def same_first(a, b):
+    """Two folded first names that may be one person's: the same, or one is only the other's first word."""
+    short, full = sorted((a, b), key=len)
+    return a == b or (" " not in short and full.split(" ")[0] == short)
+
+
+def lookalikes(pe, tree, skip=frozenset()):
+    """People already in the tree who may be the person a new add_person describes: the same name (case and
+    accents aside) and nothing on record that tells them apart (the sex, or a year of birth or of death more than
+    two years off). Somebody new with an Ancestry ID is compared only with people who are not in the Ancestry
+    tree: among those who are, the Ancestry ID is what tells two people apart, as it always was."""
+    first = fold_name(pe.get("first_name"))
+    surnames = {fold_name(pe.get(k)) for k in ("surname", "married_surname")} - {""}
+    if not first or not surnames:
+        return []
+    year = lambda block: (date_key((pe.get(block) or {}).get("date")) or (0,))[0]
+    born, died = year("birth"), year("death")
+    apart = lambda mine, theirs: bool(mine and theirs) and min(abs(mine - y) for y in theirs) > 2
+    sex = GENDER.get(pe.get("gender"))
+    out = []
+    for other in tree.people:
+        if other["handle"] in skip or (pe.get("ancestry_id") and anc_of(other)):
+            continue
+        if not any(s in surnames and same_first(first, f) for f, s in names_of(other)):
+            continue
+        if sex in (0, 1) and other.get("gender") in (0, 1) and other.get("gender") != sex:
+            continue
+        if apart(born, tree.years(other, BIRTHLIKE)) or apart(died, tree.years(other, DEATHLIKE)):
+            continue
+        out.append(other)
+    return out
+
+
+def lookalike_problems(pe, tree, batch=()):
+    """Why a new person cannot go in as filed: 'not_same_as' is not in order, or somebody in the tree may be them.
+    batch: the keys of the new people of this batch, who may be named in 'not_same_as' before they are in the tree."""
+    said = pe.get("not_same_as")
+    if said is None:
+        said = []
+    if not isinstance(said, list) or not all(isinstance(x, str) and x for x in said):
+        return ["person.not_same_as must be a list of people: Gramps IDs like [\"I0123\"], or the local or Ancestry ID of "
+                "someone new in the same batch"]
+    missing = [x for x in said if not tree.find(x) and x not in batch and x not in tree.pending]
+    if missing:
+        return [f"person.not_same_as: {', '.join(missing)} not found in Gramps (and not an add_person in this batch)"]
+    twins = lookalikes(pe, tree, {tree.find(x)["handle"] for x in said if tree.find(x)})
+    if not twins:
+        return []
+    shown = ", ".join(tree.person_text(x) for x in twins[:3]) + (f" and {len(twins) - 3} more" if len(twins) > 3 else "")
+    ids = "[" + ", ".join(json.dumps(x["gramps_id"]) for x in twins) + "]"
+    if pe.get("ancestry_id"):
+        return [f"looks like {shown}, in the tree without an Ancestry ID: if this is the same person, file update_person "
+                f"with set.ancestry_id for them instead of adding them again; if not, add \"not_same_as\": {ids} to person"]
+    return [f"looks like {shown}, already in the tree: if this is the same person, do not add them again (name them by "
+            f"Gramps ID in add_event, update_person and the rest); if not, add \"not_same_as\": {ids} to person"]
+
+
 def links_named(p):
-    """Ancestry IDs of the people a proposal ties to somebody (used to see that a new person is not left alone)."""
+    """Keys (Ancestry, local or Gramps IDs) of the people a proposal ties to somebody (used to see that a new person
+    is not left alone)."""
     act, out = p.get("action"), []
     if act == "add_person":
-        rel = p.get("relations") or {}
-        out += [rel.get(k) for k in ("father_ancestry_id", "mother_ancestry_id", "spouse_ancestry_id")]
+        out += [slot_key(p.get("relations"), role) for role in ("father", "mother", "spouse")]
     elif act == "add_family":
         fam = p.get("family") or {}
-        out += [fam.get("father_ancestry_id"), fam.get("mother_ancestry_id")] + list(fam.get("children_ancestry_ids") or [])
+        out += [slot_key(fam, "father"), slot_key(fam, "mother")] + [c for _, c in children_named(fam)]
     elif act == "update_family":
         s = p.get("set") or {}
-        out += [ref_anc(s.get("father")), ref_anc(s.get("mother"))] + [ref_anc(c) for c in p.get("add_children") or []]
+        out += [ref_key(s.get("father")), ref_key(s.get("mother"))] + [ref_key(c) for c in p.get("add_children") or []]
     elif act == "move_child":
         to = p.get("to") if isinstance(p.get("to"), dict) else {}
-        out += [ref_anc(to.get("father")), ref_anc(to.get("mother"))]
+        out += [ref_key(to.get("father")), ref_key(to.get("mother"))]
     return {str(x) for x in out if x}
 
 
 def validate(p, tree, batch_ids=None, batch_links=frozenset()):
-    """Returns (errors, waits). Errors reject the proposal. Waits are the Ancestry IDs of people it needs whose
-    own add_person is held for approval: such a proposal is held too, and applied once they are in.
-    batch_ids: the new people of this batch, as {their Ancestry ID: the spouse's Ancestry ID they name, or ""}."""
+    """Returns (errors, waits). Errors reject the proposal. Waits are the keys (Ancestry or local IDs) of people it
+    needs whose own add_person is held for approval: such a proposal is held too, and applied once they are in.
+    batch_ids: the new people of this batch, as {their key: the key of the spouse they name, or ""}."""
+    errs, waits = check_file(p, tree, batch_ids, batch_links)
+    if not (errs or waits):
+        errs = ancestry_checks(p, tree)
+    return errs, waits
+
+
+def ancestry_checks(p, tree):
+    """What can only be said once the people a file names are found: whether the Ancestry tree can be the source
+    it would otherwise be given, and whether a note may skip Ancestry."""
+    act = p.get("action")
+    if act == "rate" or act not in SUPPORTED:
+        return []
+    outside = [x for x in people_claimed(p, tree) if not anc_of(x)] if is_claim(p) and not p.get("citation") else []
+    if outside:
+        return [f"{person_label(outside[0])} is not in the Ancestry tree, so the Ancestry tree cannot be the source of a "
+                f"claim about them: give a citation"]
+    if act == "add_note" and p.get("ancestry_attached") is False and not research_note_only(p):
+        subject = tree.find(p.get("subject"))
+        if subject and anc_of(subject):
+            return ["ancestry_attached may be false for a note only when its subject is not in the Ancestry tree (or the "
+                    "note is an AI-draft research note): attach it on Ancestry first"]
+    return []
+
+
+def people_claimed(p, tree):
+    """The people already in the tree whom a claim is about: its subject or the child it moves, whoever a new person
+    or family is tied to, and for a family its partners and anyone the file adds (not the children already there)."""
+    act, out = p.get("action"), []
+    partners = lambda fam: [tree.people_h.get(h) for h in ((fam or {}).get("father_handle"), (fam or {}).get("mother_handle")) if h]
+    if act == "add_person":
+        out += [tree.find(slot_key(p.get("relations"), role)) for role in ("father", "mother", "spouse")]
+    elif act == "add_family":
+        fam = p.get("family")
+        out += [tree.find(slot_key(fam, "father")), tree.find(slot_key(fam, "mother"))] + [tree.find(c) for _, c in children_named(fam)]
+    elif act == "update_family":
+        s = p.get("set") or {}
+        out += partners(tree.find_family(p.get("family"))[0]) + [tree.find(s.get("father")), tree.find(s.get("mother"))]
+        out += [tree.find(c) for c in p.get("add_children") or []]
+    elif act == "move_child":
+        to = p.get("to")
+        out.append(tree.find(p.get("child")))
+        if isinstance(to, dict) and not to.get("gramps_id"):
+            out += [tree.find(to.get("father")), tree.find(to.get("mother"))]
+        elif to not in (None, "", {}):
+            out += partners(tree.find_family(to)[0])
+    elif p.get("family") and act in ("update_event", "add_event"):
+        out += partners(tree.find_family(p["family"])[0])
+    else:
+        out += [tree.find(p.get("subject")), tree.find(p.get("spouse"))]
+    return [x for x in out if x]
+
+
+def check_file(p, tree, batch_ids=None, batch_links=frozenset()):
+    """The checks on one file: (errors, waits), as validate returns them."""
     errs, waits = [], []
     batch_ids = batch_ids or {}
 
@@ -1247,8 +1507,8 @@ def validate(p, tree, batch_ids=None, batch_links=frozenset()):
             return None
         found = tree.find(ref)
         if not found:
-            if ref_anc(ref) and ref_anc(ref) in tree.pending:
-                waits.append(ref_anc(ref))
+            if ref_key(ref) and ref_key(ref) in tree.pending:
+                waits.append(ref_key(ref))
             else:
                 errs.append(f"{what} not found in Gramps ({ref_text(ref)})")
         return found
@@ -1259,11 +1519,14 @@ def validate(p, tree, batch_ids=None, batch_links=frozenset()):
     if act not in SUPPORTED:
         errs.append(f"action {act} not supported" + (f": use {OTHER_NAMES[act]} (see tools/PROPOSALS.md)" if act in OTHER_NAMES else ""))
     if not p.get("reasoning"): errs.append("reasoning missing")
-    if p.get("ancestry_attached") is not True and not research_note_only(p) and act != "rate":
-        errs.append("ancestry_attached must be true (attach on Ancestry first)")
+    if act != "rate" and not research_note_only(p):
+        if p.get("ancestry_attached") is False:
+            errs += off_ancestry_problems(p)
+        elif p.get("ancestry_attached") is not True:
+            errs.append("ancestry_attached must be true (attach on Ancestry first), or false for what stands on a citation "
+                        "of its own (tools/PROPOSALS.md, \"Not on Ancestry\")")
     check_rating(p, errs)
-    if p.get("citation") and act in {"add_person", "add_family", "add_event", "add_citation", "add_media",
-                                     "update_person", "update_family", "update_event", "move_child"}:
+    if p.get("citation") and act in CITED:
         check_citation(p["citation"], errs)
     if act == "rate":
         check_ratings(p, tree, errs)
@@ -1271,20 +1534,46 @@ def validate(p, tree, batch_ids=None, batch_links=frozenset()):
 
     if act == "add_person":
         pe = p.get("person") or {}
-        for k in ("ancestry_id", "first_name", "gender"):
+        rel = p.get("relations") or {}
+        me = new_key(pe)
+        if pe.get("ancestry_id") and pe.get("local_id"):
+            errs.append("person: give ancestry_id, or local_id for someone who is not in the Ancestry tree, not both")
+        elif pe.get("local_id"):
+            bad = wrong_kind("local_id", str(pe["local_id"]))
+            if bad: errs.append(f"person.local_id {bad}")
+            if p.get("ancestry_attached") is not False:
+                errs.append("person.local_id says that they are not in the Ancestry tree: ancestry_attached must be false")
+        elif not pe.get("ancestry_id"):
+            errs.append("person.ancestry_id missing (or person.local_id, for someone who is not in the Ancestry tree)")
+        elif GRAMPS_PERSON.fullmatch(str(pe["ancestry_id"])):
+            errs.append(f"person.ancestry_id {pe['ancestry_id']} is a Gramps ID: someone who has one is already in the tree")
+        elif LOCAL_ID.fullmatch(str(pe["ancestry_id"])):
+            errs.append(f"person.ancestry_id {pe['ancestry_id']} is a local ID: it goes in local_id")
+        for k in ("first_name", "gender"):
             if not pe.get(k): errs.append(f"person.{k} missing")
-        if not (pe.get("surname") or pe.get("married_surname")): errs.append("person needs surname or married_surname")
+        unknown = pe.get("surname_unknown")
+        if "surname_unknown" in pe and not isinstance(unknown, bool):
+            errs.append("person.surname_unknown must be true or false")
+        elif unknown and (pe.get("surname") or pe.get("married_surname")):
+            errs.append("person.surname_unknown is true, but a surname is given")
+        if not (pe.get("surname") or pe.get("married_surname")) and unknown is not True:
+            errs.append("person needs surname or married_surname (if no source gives either, say \"surname_unknown\": true; "
+                        "never guess one)")
         if pe.get("gender") not in GENDER: errs.append("person.gender must be M, F or U")
         if "private" in pe and not isinstance(pe["private"], bool): errs.append("person.private must be true or false")
-        if tree.find(str(pe.get("ancestry_id", ""))): errs.append("person already exists in Gramps (use add_event/add_citation)")
-        rel = p.get("relations") or {}
-        for k in ("father_ancestry_id", "mother_ancestry_id", "spouse_ancestry_id"):
-            rid = str(rel.get(k) or "")
+        there = tree.find(me) if me else None
+        if there:
+            errs.append("person already exists in Gramps (use add_event/add_citation)" +
+                        (f": local_id {me} is {person_label(there)}; another person needs a local_id of their own"
+                         if pe.get("local_id") and not pe.get("ancestry_id") else ""))
+        errs += id_shape_problems(rel, "relations", ("father", "mother", "spouse"))
+        for role in ("father", "mother", "spouse"):
+            k, rid = slot_field(rel, role)
             if not rid or tree.find(rid):
                 continue
             if rid in tree.pending:
                 waits.append(rid)
-            elif k == "spouse_ancestry_id" and batch_ids.get(rid) == str(pe.get("ancestry_id", "")):
+            elif role == "spouse" and batch_ids.get(rid) == me:
                 pass                                    # the two name each other: the second one added links them
             else:
                 errs.append(f"relations.{k} {rid} not in Gramps" +
@@ -1293,30 +1582,37 @@ def validate(p, tree, batch_ids=None, batch_links=frozenset()):
         for k in ("father_rel", "mother_rel"):
             if rel.get(k) and rel[k] not in CHILD_REL:
                 errs.append(f"relations.{k} must be one of {', '.join(sorted(CHILD_REL))}")
-        if not any(rel.get(k) for k in ("father_ancestry_id", "mother_ancestry_id", "spouse_ancestry_id")) \
-                and str(pe.get("ancestry_id", "")) not in batch_links:
+        if not any(slot_key(rel, role) for role in ("father", "mother", "spouse")) and me not in batch_links:
             errs.append("person is not linked to anyone: give relations (father, mother or spouse), or file an "
                         "add_family or update_family in the same batch that places this person")
         for which in ("birth", "death"):
             if (pe.get(which) or {}).get("date_quality") == "between": errs.append(f"'between' dates not supported ({which})")
+        if not errs:
+            errs += lookalike_problems(pe, tree, batch_ids)
         return errs, waits
 
     if act == "add_family":
         fam = p.get("family") or {}
-        fa = person(str(fam.get("father_ancestry_id") or ""), "family.father_ancestry_id", required=False)
-        mo = person(str(fam.get("mother_ancestry_id") or ""), "family.mother_ancestry_id", required=False)
-        if not (fam.get("father_ancestry_id") or fam.get("mother_ancestry_id")):
+        errs += id_shape_problems(fam, "family", ("father", "mother"))
+        (ffield, fid), (mfield, mid) = slot_field(fam, "father"), slot_field(fam, "mother")
+        fa = person(fid, f"family.{ffield or 'father_ancestry_id'}", required=False)
+        mo = person(mid, f"family.{mfield or 'mother_ancestry_id'}", required=False)
+        if not (fid or mid):
             errs.append("family needs at least one parent in Gramps")
         if "private" in fam and not isinstance(fam["private"], bool): errs.append("family.private must be true or false")
         mar = fam.get("marriage")
         if mar is not None:
             if not (mar.get("date") or mar.get("place")): errs.append("family.marriage needs a date or a place")
-            if not (fam.get("father_ancestry_id") and fam.get("mother_ancestry_id")): errs.append("family.marriage needs both partners")
+            if not (fid and mid): errs.append("family.marriage needs both partners")
             if not p.get("citation"): errs.append("citation missing (the marriage needs its source)")
             if "private" in mar and not isinstance(mar["private"], bool): errs.append("family.marriage.private must be true or false")
         target = (tree.family_with(fa, mo) or [None])[0] if not (errs or waits) else None
-        for c in fam.get("children_ancestry_ids", []):
-            child = person(str(c), f"child {c}")
+        for field, c in children_named(fam):
+            bad = wrong_kind(field, c)
+            if bad:
+                errs.append(f"family.{field}: {bad}")
+                continue
+            child = person(c, f"child {c}")
             if child and not (errs or waits):
                 if child["handle"] in ((fa or {}).get("handle"), (mo or {}).get("handle")):
                     errs.append(f"child {c} is also named as a parent of the family")
@@ -1348,7 +1644,7 @@ def validate(p, tree, batch_ids=None, batch_links=frozenset()):
             children.append((child, c))
         if not fam:
             named = p.get("family") if isinstance(p.get("family"), dict) else {}
-            anc = [a for a in (ref_anc(named.get("father")), ref_anc(named.get("mother"))) if a and a in tree.pending]
+            anc = [a for a in (ref_key(named.get("father")), ref_key(named.get("mother"))) if a and a in tree.pending]
             if anc: waits += anc
             else: errs.append(why)
         if errs or waits:
@@ -1479,7 +1775,7 @@ def validate(p, tree, batch_ids=None, batch_links=frozenset()):
             _, obj, why = tree.record(ref)
             if obj:
                 continue
-            if isinstance(ref, dict) and ref_anc(ref) in tree.pending: waits.append(ref_anc(ref))
+            if isinstance(ref, dict) and ref_key(ref) in tree.pending: waits.append(ref_key(ref))
             else: errs.append(why)
         return errs, waits
 
@@ -1506,6 +1802,20 @@ def validate(p, tree, batch_ids=None, batch_links=frozenset()):
             if not ev: errs.append(f"set.prefer_event: event {s['prefer_event']} not found")
             elif who and ev["handle"] not in {r["ref"] for r in who.get("event_ref_list", [])}:
                 errs.append(f"set.prefer_event: {ev['gramps_id']} is not an event of {who['gramps_id']}")
+        if "ancestry_id" in s:
+            aid = s["ancestry_id"]
+            if not (isinstance(aid, str) and re.fullmatch(r"\d{6,}", aid)):
+                errs.append("set.ancestry_id must be the person's Ancestry ID, in quotes: digits only")
+            elif who:
+                has, other = anc_of(who), tree.by_anc.get(aid)
+                if has and has != aid:
+                    errs.append(f"{person_label(who)} already has Ancestry ID {has}: an Ancestry ID is not replaced by a "
+                                f"proposal (ask Chris)")
+                elif other and other["handle"] != who["handle"]:
+                    errs.append(f"Ancestry ID {aid} is already {person_label(other)}: if the two records are one person, "
+                                f"that is a merge of people, which Chris does in Gramps")
+            if p.get("ancestry_attached") is not True:
+                errs.append("set.ancestry_id says that the person is in the Ancestry tree: ancestry_attached must be true")
         return errs, waits
 
     if act in {"add_event", "add_citation"} and not p.get("citation"):
@@ -1543,8 +1853,8 @@ def new_person_recent(p, tree):
     if born:
         return f"may be living ({name}, born {born})" if born >= cutoff else None
     limits = []
-    for k, add in (("father_ancestry_id", 70), ("mother_ancestry_id", 70), ("spouse_ancestry_id", 40)):
-        other = tree.find(str(rel.get(k) or ""))
+    for role, add in (("father", 70), ("mother", 70), ("spouse", 40)):
+        other = tree.find(slot_key(rel, role))
         if other:
             latest = tree.latest_birth(other)
             limits += [latest + add] if latest else []
@@ -1580,14 +1890,14 @@ def people_touched(p, tree):
     if act == "add_person":
         pe, rel = p.get("person") or {}, p.get("relations") or {}
         year = (date_key((pe.get("birth") or {}).get("date")) or (0,))[0]
-        for k, gap in (("father_ancestry_id", -12), ("mother_ancestry_id", -12), ("spouse_ancestry_id", 40)):
-            person = tree.find(str(rel.get(k) or ""))
+        for role, gap in (("father", -12), ("mother", -12), ("spouse", 40)):
+            person = tree.find(slot_key(rel, role))
             if person:
                 out.append((person, [year + gap] if year else []))
     elif act == "add_family":
         fam = p.get("family") or {}
-        parents = [x for x in (tree.find(str(fam.get(k) or "")) for k in ("father_ancestry_id", "mother_ancestry_id")) if x]
-        kids = [x for x in (tree.find(str(c)) for c in fam.get("children_ancestry_ids") or []) if x]
+        parents = [x for x in (tree.find(slot_key(fam, role)) for role in ("father", "mother")) if x]
+        kids = [x for x in (tree.find(c) for _, c in children_named(fam)) if x]
         wed = (date_key((fam.get("marriage") or {}).get("date")) or (0,))[0]
         for person in parents:
             out.append((person, [y - 12 for k in kids for y in born(k)] + ([wed - 12] if wed else []) +
@@ -1630,7 +1940,7 @@ def direct_line_change(p, tree):
             return f"changes {fam.get('gramps_id')}, a family on your direct line"
         kids = [tree.find(c) for c in p.get("add_children") or []]
     elif act == "add_family":
-        kids = [tree.find(str(c)) for c in (p.get("family") or {}).get("children_ancestry_ids") or []]
+        kids = [tree.find(c) for _, c in children_named(p.get("family"))]
     for k in kids:
         if on(k):
             return f"gives {person_label(k)}, on your direct line, new parents"
@@ -1669,7 +1979,7 @@ def needs_approval(p, tree):
         why = new_person_recent(p, tree)
         if why:
             return f"adds someone who {why}"
-    if act in CLAIMS:
+    if is_claim(p):
         conf = rating(p)
         if not p.get("citation"):
             return f"has no citation, so it stands on the Ancestry tree and is rated {conf} ({CONF_WORD[conf]}) at most"
@@ -1715,7 +2025,7 @@ def describe(p, tree):
     def who(ref):
         if tree.find(ref):
             return tree.person_text(tree.find(ref))
-        name = tree.batch_names.get(ref_anc(ref))
+        name = tree.batch_names.get(ref_key(ref))
         return f"{name} (also new, in this batch)" if name else f"someone not in the tree yet ({ref_text(ref)})"
     if act == "add_person":
         pe, rel = p.get("person") or {}, p.get("relations") or {}
@@ -1727,26 +2037,32 @@ def describe(p, tree):
             e = pe.get(which) or {}
             if e.get("date") or e.get("place"):
                 facts.append(" ".join(x for x in (word, proposal_date(e), ("in " + e["place"]) if e.get("place") else "") if x))
+        if pe.get("surname_unknown"):
+            name += " (no surname known)"
         lines.append(f"ADD PERSON  {name}: {'; '.join(facts)}" + ("  [private]" if pe.get("private") else ""))
-        fa, mo = rel.get("father_ancestry_id"), rel.get("mother_ancestry_id")
+        if pe.get("local_id") and not pe.get("ancestry_id"):
+            lines.append(f"    not in the Ancestry tree; known here as {pe['local_id']}")
+        for gid in pe.get("not_same_as") or []:
+            lines.append(f"    said not to be {who(str(gid))}")
+        fa, mo = slot_key(rel, "father"), slot_key(rel, "mother")
         if fa or mo:
             how = {("Birth", "Birth"): "by birth", ("Adopted", "Adopted"): "adopted by both"}.get(
                 (rel.get("father_rel", "Birth"), rel.get("mother_rel", "Birth")),
                 f"father: {rel.get('father_rel', 'Birth').lower()}, mother: {rel.get('mother_rel', 'Birth').lower()}")
             lines.append(f"    child of {who(str(fa)) if fa else '—'} × {who(str(mo)) if mo else '—'}  ({how})")
-        if rel.get("spouse_ancestry_id"):
-            lines.append(f"    spouse of {who(str(rel['spouse_ancestry_id']))}")
+        if slot_key(rel, "spouse"):
+            lines.append(f"    spouse of {who(slot_key(rel, 'spouse'))}")
     elif act == "add_family":
         fam = p.get("family") or {}
-        fa, mo = fam.get("father_ancestry_id"), fam.get("mother_ancestry_id")
+        fa, mo = slot_key(fam, "father"), slot_key(fam, "mother")
         lines.append(f"LINK FAMILY  {who(str(fa)) if fa else '—'} × {who(str(mo)) if mo else '—'}" +
                      ("  [private]" if fam.get("private") else ""))
         mar = fam.get("marriage") or {}
         if mar:
             lines.append("    married " + " ".join(x for x in (proposal_date(mar), ("in " + mar["place"]) if mar.get("place") else "") if x) +
                          ("  [private]" if mar.get("private") else ""))
-        for c in fam.get("children_ancestry_ids") or []:
-            lines.append(f"    child (by birth): {who(str(c))}")
+        for _, c in children_named(fam):
+            lines.append(f"    child (by birth): {who(c)}")
     elif act == "update_person":
         s = p.get("set") or {}
         lines.append(f"CHANGE PERSON  {who(p.get('subject'))}")
@@ -1765,6 +2081,8 @@ def describe(p, tree):
         if "private" in s: lines.append(f"    private: {'yes' if person.get('private') else 'no'}  →  {'yes' if s['private'] else 'no'}")
         if "prefer_event" in s and tree.event(s["prefer_event"]):
             lines.append(f"    shows {event_text(tree.event(s['prefer_event']), tree)} as the main one of its kind")
+        if "ancestry_id" in s:
+            lines.append(f"    now in the Ancestry tree: Ancestry ID {anc_of(person) or '(none)'}  →  {s['ancestry_id']}")
     elif act == "update_family":
         fam, _ = tree.find_family(p.get("family"))
         s = p.get("set") or {}
@@ -1913,9 +2231,11 @@ def describe(p, tree):
     c = p.get("citation") or {}
     if c:
         lines.append(f"    source: {c.get('source_title', '?')}, {c.get('page', '')}".rstrip(", ") + f"  [tier {c.get('tier', '?')}]")
+    if p.get("ancestry_attached") is False and act != "rate" and not research_note_only(p):
+        lines.append("    not on Ancestry" + (": it stands on this source alone" if c else ""))
     conf = rating(p)
     if conf is not None and act != "rate":
-        lines.append(f"    rated {conf} ({CONF_WORD[conf]})" + ("" if c or act not in CLAIMS else ": no citation, so the Ancestry tree is its source"))
+        lines.append(f"    rated {conf} ({CONF_WORD[conf]})" + ("" if c or not is_claim(p) else ": no citation, so the Ancestry tree is its source"))
     if caveat_text(p):
         lines.append(f"    caveats: {caveat_text(p)[:300]}")
     if p.get("reasoning"):
@@ -2101,7 +2421,7 @@ def apply(p, tree, api, fname):
     tags = [tree.tag(t) for t in AGENT_TAGS[p["agent"]]]
     handles = {}
     act = p["action"]
-    if act in CLAIMS and not p.get("citation"):        # approved with no record: it stands on the Ancestry tree
+    if is_claim(p) and not p.get("citation"):          # approved with no record: it stands on the Ancestry tree
         p = dict(p, citation={"source_title": TREE_SOURCE, "page": f"as shown on Ancestry, {date.today():%d %b %Y}",
                               "tier": "tree", "confidence": rating(p), "repository": "Ancestry.com"})
     if act == "rate":
@@ -2127,7 +2447,8 @@ def apply(p, tree, api, fname):
                   "tag_list": list(tags) + ([tree.tag(MINOR_TAG)] if minor_now else []),
                   "primary_name": primary,
                   "alternate_names": [name_obj(pe["first_name"], pe["married_surname"], "Married Name")] if pe.get("married_surname") else [],
-                  "attribute_list": [attr("Ancestry ID", pe["ancestry_id"])],
+                  "attribute_list": [attr("Ancestry ID", pe["ancestry_id"]) if pe.get("ancestry_id") else
+                                     attr("Local ID", pe["local_id"])],
                   "citation_list": [cit_h] if cit_h else [], "event_ref_list": [],
                   "birth_ref_index": -1, "death_ref_index": -1}
         for which in ("Birth", "Death"):
@@ -2139,19 +2460,19 @@ def apply(p, tree, api, fname):
                 person[f"{which.lower()}_ref_index"] = len(person["event_ref_list"]) - 1
                 handles[f"{which.lower()}(new)"] = ev_h
         created = tree.create("people", person); handles["person(new)"] = created["handle"]
-        fa, mo = tree.find(str(rel.get("father_ancestry_id", ""))), tree.find(str(rel.get("mother_ancestry_id", "")))
+        fa, mo = tree.find(slot_key(rel, "father")), tree.find(slot_key(rel, "mother"))
         if fa or mo:
             fam = ensure_family(fa, mo, tree, api, tags, handles)
             add_child(fam, created, tree, api, tags, rel.get("father_rel", "Birth"), rel.get("mother_rel", "Birth"))
             handles["parents"] = fam.get("gramps_id")
-        sp = tree.find(str(rel.get("spouse_ancestry_id", "")))
+        sp = tree.find(slot_key(rel, "spouse"))
         if sp:
             father, mother = (created, sp) if pe["gender"] == "M" else (sp, created)
             fam = ensure_family(father, mother, tree, api, tags, handles); handles["spouse"] = fam.get("gramps_id")
-        elif rel.get("spouse_ancestry_id"):
-            tree.deferred.setdefault(str(rel["spouse_ancestry_id"]), []).append(created)
+        elif slot_key(rel, "spouse"):
+            tree.deferred.setdefault(slot_key(rel, "spouse"), []).append(created)
             handles["spouse"] = "deferred (spouse is added later in this batch)"
-        for waiting in tree.deferred.pop(str(pe["ancestry_id"]), []):     # someone added earlier named this person as spouse
+        for waiting in tree.deferred.pop(new_key(pe), []):               # someone added earlier named this person as spouse
             father, mother = couple(created, waiting)
             ensure_family(father, mother, tree, api, tags, handles)
             handles.setdefault("spouse", person_label(waiting))
@@ -2159,15 +2480,15 @@ def apply(p, tree, api, fname):
 
     if act == "add_family":
         f = p["family"]
-        fa, mo = tree.find(str(f.get("father_ancestry_id", ""))), tree.find(str(f.get("mother_ancestry_id", "")))
+        fa, mo = tree.find(slot_key(f, "father")), tree.find(slot_key(f, "mother"))
         cit_h = build_citation(p, tree, api, tags, fname, handles)
         fam = ensure_family(fa, mo, tree, api, tags, handles, f.get("private"))
         if f.get("private") and not fam.get("private"):
             raise Refused(f"{family_label(fam, tree)} was in the tree before this batch and is public; \"private\": true is "
                           f"not applied to an existing family here: file set_private for it")
         if cit_h: api.add_ref("families", fam["handle"], "citation_list", cit_h, tags)
-        for c in f.get("children_ancestry_ids", []):
-            child = tree.find(str(c))
+        for _, c in children_named(f):
+            child = tree.find(c)
             if child["handle"] not in [r["ref"] for r in fam.get("child_ref_list", [])]:
                 add_child(fam, child, tree, api, tags)
         if f.get("marriage"):
@@ -2475,6 +2796,9 @@ def apply(p, tree, api, fname):
                 at = next((i for i, r in enumerate(refs) if r["ref"] == h), None)
                 if at:                                   # not there, or already first: nothing to move
                     refs.insert(0, refs.pop(at)); done.append(f"prefer {s['prefer_event']}")
+            if "ancestry_id" in s and not anc_of(o):
+                o.setdefault("attribute_list", []).append(attr("Ancestry ID", s["ancestry_id"]))
+                done.append(f"Ancestry ID {s['ancestry_id']}")
             if cit_h and cit_h not in o.get("citation_list", []): o["citation_list"] = o.get("citation_list", []) + [cit_h]
             if done or cit_h: add_tags(o, tags)
         person = api.modify("people", person["handle"], fn)
@@ -2580,8 +2904,9 @@ def shape_problem(p):
         if isinstance(p.get("family"), dict):
             if p["family"].get("marriage") is not None and not isinstance(p["family"]["marriage"], dict):
                 return "'family.marriage' must be an object"
-            if not isinstance(p["family"].get("children_ancestry_ids") or [], list):
-                return "'family.children_ancestry_ids' must be a list"
+            for kind in ID_KINDS:
+                if not isinstance(p["family"].get(f"children_{kind}s") or [], list):
+                    return f"'family.children_{kind}s' must be a list"
         return None
     if wrong():
         return f"malformed proposal: {wrong()}"
@@ -2621,15 +2946,16 @@ def load_queue(say=print):
 def order_people(persons, tree):
     """add_person proposals ordered so that anyone whose parents are new in this batch comes after those parents,
     and anyone who names a new spouse comes after that spouse (unless the two name each other: then the second
-    one added links them). Also returns {Ancestry ID: the spouse's Ancestry ID that person names, or ""}."""
-    me = lambda fp: str((fp[1].get("person") or {}).get("ancestry_id", ""))
-    batch_ids = {me(fp): str((fp[1].get("relations") or {}).get("spouse_ancestry_id") or "") for fp in persons}
+    one added links them). Also returns {key: the key of the spouse that person names, or ""}; a new person's
+    key is their Ancestry ID, or their local ID if they are not in the Ancestry tree."""
+    me = lambda fp: new_key(fp[1].get("person"))
+    batch_ids = {me(fp): slot_key(fp[1].get("relations"), "spouse") for fp in persons}
     ordered, pending = [], list(persons)
     while pending:
         progress = False
         for fp in list(pending):
             rel = fp[1].get("relations") or {}
-            first = [str(rel.get(k, "")) for k in ("father_ancestry_id", "mother_ancestry_id") if rel.get(k)]
+            first = [x for x in (slot_key(rel, "father"), slot_key(rel, "mother")) if x]
             spouse = batch_ids[me(fp)]
             if spouse and batch_ids.get(spouse) != me(fp):
                 first.append(spouse)
@@ -2650,13 +2976,13 @@ def mark_pending(persons, tree, approved):
         except Exception:
             need = None                     # the main pass rejects it as malformed
         if need and not is_approved(f, approved):
-            held.add(str((p.get("person") or {}).get("ancestry_id", "")))
+            held.add(new_key(p.get("person")))
     grew = True
     while grew:
         grew = False
         for f, p in persons:
-            me, rel = str((p.get("person") or {}).get("ancestry_id", "")), p.get("relations") or {}
-            needs = [str(rel.get(k) or "") for k in ("father_ancestry_id", "mother_ancestry_id", "spouse_ancestry_id")]
+            me, rel = new_key(p.get("person")), p.get("relations") or {}
+            needs = [slot_key(rel, role) for role in ("father", "mother", "spouse")]
             if me not in held and any(n and n in held and not tree.find(n) for n in needs):
                 held.add(me); grew = True
     tree.pending = held - {""}
@@ -2739,11 +3065,40 @@ def waiting_report(held, tree):
     return "\n".join(out)
 
 
+def tree_line(tree):
+    return (f"tree: {len(tree.people)} people, {len(tree.by_anc)} with Ancestry ID, " +
+            (f"{len(tree.by_local)} with a local ID, " if tree.by_local else "") +
+            f"{len(tree.sources)} sources, {len(tree.places)} place names")
+
+
+def no_ancestry_report():
+    """--no-ancestry: who is in the tree and not in the Ancestry tree, and which applied files said that what they
+    add is not on Ancestry: the list for bringing the Ancestry tree up to date later. Writes nothing."""
+    api = Api(); tree = Tree(api)
+    out = sorted((p for p in tree.people if not anc_of(p)), key=lambda p: p.get("gramps_id") or "")
+    print(f"{len(out)} of {len(tree.people)} people are in the tree and not in the Ancestry tree" + (":" if out else "."))
+    for p in out:
+        print(f"  {tree.person_text(p)}  " + (f"local ID {local_of(p)}" if local_of(p) else "(no local ID)"))
+    said = []
+    for f in sorted(APPLIED.glob("*.json")):
+        try:
+            p = json.loads(f.read_text(encoding="utf-8-sig"))
+        except Exception:
+            continue
+        if isinstance(p, dict) and p.get("ancestry_attached") is False and p.get("action") != "rate" and not research_note_only(p):
+            said.append(f"  {f.stem}  ({p.get('action')})")
+    print(f"\n{len(said)} applied file(s) said that what they add is not on Ancestry" + (":" if said else "."))
+    print("\n".join(said)) if said else None
+    if out:
+        print("\nWhen one of these people has been added to the Ancestry tree, file update_person with set.ancestry_id "
+              "for them: that takes them off this list.")
+
+
 def run():
     """One pass over the queue. Returns a summary dict (for --held and the tests)."""
     for d in (INBOX, APPLIED, REJECTED, VALID, HELD, UNDO): d.mkdir(parents=True, exist_ok=True)
     api = Api(); tree = Tree(api)
-    print(f"tree: {len(tree.people)} people, {len(tree.by_anc)} with Ancestry ID, {len(tree.sources)} sources, {len(tree.places)} place names")
+    print(tree_line(tree))
     loaded, persons = load_queue()
     approved = approvals()
     ordered, batch_ids = order_people(persons, tree)
@@ -2756,7 +3111,7 @@ def run():
     for f, p in persons:
         pe = p.get("person") or {}
         year = (date_key((pe.get("birth") or {}).get("date")) or (0,))[0]
-        tree.batch_names[str(pe.get("ancestry_id", ""))] = " ".join(
+        tree.batch_names[new_key(pe)] = " ".join(
             str(x) for x in (pe.get("first_name"), pe.get("surname") or pe.get("married_surname"), pe.get("suffix")) if x) + \
             (f", born {year}" if year else "")
     print(f"{sum(1 for f, _ in loaded if f.parent == INBOX)} proposal(s) in inbox" +
@@ -2764,7 +3119,7 @@ def run():
     applied = rejected = 0
     held, stopped = [], False
     for f, p in loaded:
-        me = str((p.get("person") or {}).get("ancestry_id", "")) if p.get("action") == "add_person" else ""
+        me = new_key(p.get("person")) if p.get("action") == "add_person" else ""
         others = {anc for anc, names in batch_links.items() if names - {f.name}}
         need = None
         try:
@@ -2782,7 +3137,7 @@ def run():
             continue
         why = None
         if waits:
-            why = "waits for " + ", ".join(tree.batch_names.get(a) or f"Ancestry {a}" for a in sorted(set(waits))) + \
+            why = "waits for " + ", ".join(tree.batch_names.get(a) or key_text(a) for a in sorted(set(waits))) + \
                   ", who is not approved yet"
         elif need and not is_approved(f, approved):
             why = need
@@ -2834,7 +3189,7 @@ def run():
             if ONE: print("stopped after one; check it in Gramps Web"); stopped = True; break
     for anc, people in tree.deferred.items():
         for person in people:
-            print(f"WARNING {person_label(person)} was added, but the spouse named for them (Ancestry {anc}) was not: "
+            print(f"WARNING {person_label(person)} was added, but the spouse named for them ({key_text(anc)}) was not: "
                   "link the two with an add_family proposal once that person is in")
     if not stopped:
         try:
@@ -2990,7 +3345,7 @@ def main(argv=None):
     global DRY, ONE
     argv = list(sys.argv[1:] if argv is None else argv)
     known = {"--dry-run", "--one", "--resubmit", "--verdicts", "--repair-links", "--held", "--approve", "--reject",
-             "--reason", "--undo", "--force", "--version", "--minors"}
+             "--reason", "--undo", "--force", "--version", "--minors", "--no-ancestry"}
     flags = [a for a in argv if a.startswith("--")]
     if set(flags) - known:
         sys.exit(f"unknown option {sorted(set(flags) - known)[0]}; see the top of this file")
@@ -3010,6 +3365,8 @@ def main(argv=None):
         show_held(); return 0
     if "--minors" in argv:
         minors_report(); return 0
+    if "--no-ancestry" in argv:
+        no_ancestry_report(); return 0
     lock = None if DRY else take_lock()
     if not DRY and lock is None:
         print("another applier run is still going; nothing done this time")
@@ -3034,7 +3391,7 @@ def main(argv=None):
         print(f"resubmitted {n} file(s) from rejected/")
     if "--repair-links" in argv or "--verdicts" in argv:
         api = Api(); tree = Tree(api)
-        print(f"tree: {len(tree.people)} people, {len(tree.by_anc)} with Ancestry ID, {len(tree.sources)} sources, {len(tree.places)} place names")
+        print(tree_line(tree))
         if "--repair-links" in argv: repair_links(api, tree)
         else: apply_verdicts(api, tree)
         return 0

@@ -417,6 +417,12 @@ class World:
                 return p
         return None
 
+    def by_local(self, local_id):
+        for p in self.send("GET", "people/", params={"page": 1, "pagesize": 5000}):
+            if any(a.get("type") == "Local ID" and str(a.get("value")) == str(local_id) for a in p.get("attribute_list", [])):
+                return p
+        return None
+
 
 class Box:
     """A proposals folder of its own for one test, and the applier pointed at it."""
@@ -1635,6 +1641,382 @@ def test_move_child_to_a_parent_filed_in_the_same_batch(w, b):
         fams = w.families_of(w.by_anc(anc)["handle"])
         eq(len(fams), 1); eq(w.get("people", child)["parent_family_list"], [fams[0]["handle"]])
     eq(w.get("families", wrong)["child_ref_list"], [])
+
+
+# ---------------------------------------------------------------- not on Ancestry (0.6.0)
+PAPER = dict(tier="compiled", confidence=3, source_title="Chart of the Paper family, drawn by a cousin, 2011", page="left branch",
+             author="A cousin")
+
+
+def local(lid, first, surname, gender="M", born=None, died=None, **kw):
+    """The 'person' of an add_person for someone who is not in the Ancestry tree."""
+    pe = {"local_id": lid, "first_name": first, "surname": surname, "gender": gender, **kw}
+    if born: pe["birth"] = {"date": str(born)}
+    if died: pe["death"] = {"date": str(died)}
+    return pe
+
+
+def test_a_person_who_is_not_in_the_ancestry_tree(w, b):
+    """A relative known from a family paper goes in on that paper alone: no Ancestry ID, a local ID in its place."""
+    mo, mo_anc = w.person("Marta", "Paper", "F", born=1890, died=1960)
+    before = len(w.send("GET", "people/", params={"page": 1, "pagesize": 5000}))
+    son = b.file("add_person", ancestry_attached=False, citation=cit(**PAPER),
+                 person=local("CZ-0001", "Rudolf", "Paper", born="1915-05-17", died="1975-03-01"),
+                 relations={"mother_gramps_id": w.gid("people", mo)})
+    out = b.run()
+    eq(b.where(son), "applied", out); lacks(out, "HOLD")
+    p = w.by_local("CZ-0001")
+    eq({a["type"]: a["value"] for a in p["attribute_list"]}, {"Local ID": "CZ-0001"}, "a local ID and no Ancestry ID")
+    fam = w.families_of(mo)
+    eq(len(fam), 1); eq([c["ref"] for c in fam[0]["child_ref_list"]], [p["handle"]])
+    c = w.get("citations", p["citation_list"][0])
+    eq(w.get("sources", c["source_handle"])["title"], PAPER["source_title"], "cited to the paper, not to the Ancestry tree")
+    eq(c["confidence"], 3)
+    # from here on he is named by local ID or by Gramps ID, and may be the parent of someone new
+    ev = b.file("add_event", ancestry_attached=False, subject={"local_id": "CZ-0001"}, citation=cit(**PAPER),
+                event={"type": "Residence", "date": "1950", "place": "Testov"})
+    ev2 = b.file("add_event", ancestry_attached=False, subject={"gramps_id": p["gramps_id"]}, citation=cit(**PAPER),
+                 event={"type": "Occupation", "date": "1951", "description": "miller"})
+    kid = b.file("add_person", ancestry_attached=False, citation=cit(**PAPER),
+                 person=local("CZ-0002", "Dana", "Paper", "F", born=1940, died=2001), relations={"father_local_id": "CZ-0001"})
+    out = b.run()
+    has(out, "1 with a local ID")
+    for name in (ev, ev2, kid):
+        eq(b.where(name), "applied", out)
+    eq(len(w.events_of(p["handle"])), 4, "birth, death and the two events")
+    d = w.by_local("CZ-0002")
+    eq(w.get("families", d["parent_family_list"][0])["father_handle"], p["handle"])
+    # the same local ID again is the same person: never a second one
+    again = b.file("add_person", ancestry_attached=False, citation=cit(**PAPER),
+                   person=local("CZ-0001", "Somebody", "Else", died=1900), relations={"mother_gramps_id": w.gid("people", mo)})
+    b.run()
+    eq(b.where(again), "rejected"); has(b.reason(again), "already exists in Gramps"); has(b.reason(again), "local_id CZ-0001 is")
+    has(b.reason(again), "Rudolf Paper")
+    eq(len(w.send("GET", "people/", params={"page": 1, "pagesize": 5000})), before + 2)
+
+
+def test_new_people_with_local_ids_in_one_batch(w, b):
+    """New people who name each other by local ID: parents before children, a couple linked once, and whoever
+    depends on someone waiting for Chris waits too."""
+    kin, kin_anc = w.person("Old", "Batch", "M", born=1870, died=1940)
+    own = cit(**PAPER)
+    b.file("add_person", "003-child", ancestry_attached=False, citation=own,
+           person=local("K-3", "Child", "Batch", "F", born=1930, died=1999), relations={"father_local_id": "K-1", "mother_local_id": "K-2"})
+    b.file("add_person", "001-father", ancestry_attached=False, citation=own,
+           person=local("K-1", "Father", "Batch", born=1900, died=1970),
+           relations={"spouse_local_id": "K-2", "father_ancestry_id": kin_anc})
+    b.file("add_person", "002-mother", ancestry_attached=False, citation=own,
+           person=local("K-2", "Mother", "Batch", "F", born=1902, died=1980), relations={"spouse_local_id": "K-1"})
+    b.file("add_family", "004-family", ancestry_attached=False, citation=own,
+           family={"father_local_id": "K-1", "mother_local_id": "K-2", "children_local_ids": ["K-3"],
+                   "marriage": {"date": "1928-06-02", "place": "Testov"}})
+    out = b.run()
+    eq(out.count("APPLIED"), 4, out); lacks(out, "WARNING")
+    fa, mo, kid = (w.by_local(k) for k in ("K-1", "K-2", "K-3"))
+    fams = w.families_of(fa["handle"])
+    eq(len(fams), 1, "one family for the couple"); eq(fams[0]["mother_handle"], mo["handle"])
+    eq([c["ref"] for c in fams[0]["child_ref_list"]], [kid["handle"]]); eq(len(fams[0]["event_ref_list"]), 1, "the marriage")
+    eq(w.get("families", fa["parent_family_list"][0])["father_handle"], kin, "a parent in the Ancestry tree, a child who is not")
+    # a living relative waits for Chris; so does everything that needs them
+    b.file("add_person", "010-living", ancestry_attached=False, citation=own,
+           person=local("K-10", "Living", "Batch", born=1960), relations={"father_local_id": "K-1", "mother_local_id": "K-2"})
+    b.file("add_person", "011-grandchild", ancestry_attached=False, citation=own,
+           person=local("K-11", "Grand", "Batch", "F", born=1985), relations={"father_local_id": "K-10"})
+    b.file("add_event", "012-event", ancestry_attached=False, subject={"local_id": "K-10"}, citation=own,
+           event={"type": "Residence", "date": "2011", "place": "Testov"})
+    out = b.run()
+    for name in ("010-living", "011-grandchild", "012-event"):
+        eq(b.where(name), "held", out)
+    has(out, "HOLD 010-living.json: adds someone who may be living"); has(out, "HOLD 012-event.json: waits for Living Batch, born 1960")
+    listing = b.run("--held")
+    has(listing, "not in the Ancestry tree; known here as K-10"); has(listing, "not on Ancestry: it stands on this source alone")
+    has(listing, "Living Batch, born 1960 (also new, in this batch)")
+    out = b.approve_all()
+    eq(out.count("APPLIED"), 3, out)
+    eq(w.get("families", w.by_local("K-11")["parent_family_list"][0])["father_handle"], w.by_local("K-10")["handle"])
+
+
+def test_skipping_ancestry_has_its_rules(w, b):
+    """What a file may not do when it says the Ancestry tree does not show it."""
+    fa, fa_anc = w.person("Rule", "Father", "M", born=1850, died=1920)
+    fgid = w.gid("people", fa)
+    own = cit(**PAPER)
+    people = lambda: len(w.send("GET", "people/", params={"page": 1, "pagesize": 5000}))
+    count = people()
+    kid = lambda lid="R-1", **kw: local(lid, "Rule", "Child", born=1880, died=1950, **kw)
+    rel = {"father_gramps_id": fgid}
+    cases = {
+        b.file("add_person", citation=own, person=kid(), relations=rel): "ancestry_attached must be false",
+        b.file("add_person", ancestry_attached=False, citation=None, confidence=2, person=kid(), relations=rel): "there is no citation",
+        b.file("add_person", ancestry_attached=False, citation=cit(tier="tree", confidence=1, source_title=ap.TREE_SOURCE),
+               person=kid(), relations=rel): "the citation is the Ancestry tree itself",
+        b.file("add_person", ancestry_attached=False, citation=cit(ancestry_record_id="1234:5678"), person=kid(), relations=rel):
+            "found on Ancestry (it has an ancestry_record_id)",
+        b.file("add_person", ancestry_attached=False, citation=cit(url="https://www.ancestry.com/discoveryui-content/view/1:2"),
+               person=kid(), relations=rel): "its url is on Ancestry",
+        b.file("add_person", ancestry_attached=False, citation=cit(repository="Ancestry.com"), person=kid(), relations=rel):
+            "its repository is Ancestry",
+        b.file("add_person", ancestry_attached=False, citation=own, person=kid("r-1"), relations=rel): "r-1 is not a local ID",
+        b.file("add_person", ancestry_attached=False, citation=own, person=kid("R0001"), relations=rel): "R0001 is not a local ID",
+        b.file("add_person", ancestry_attached=False, citation=own, person=kid(ancestry_id=anc_id()), relations=rel): "not both",
+        b.file("add_person", ancestry_attached=False, citation=own, person={"first_name": "No", "surname": "Key", "gender": "M"},
+               relations=rel): "person.ancestry_id missing (or person.local_id",
+        b.file("add_person", person=new_person("R-9", "Rule", "Child", death={"date": "1950"}), relations=rel):
+            "R-9 is a local ID: it goes in local_id",
+        b.file("add_person", person=new_person(fgid, "Rule", "Child", death={"date": "1950"}), relations=rel): "is a Gramps ID",
+        b.file("add_person", ancestry_attached=False, citation=own, person=kid(),
+               relations={"father_gramps_id": fgid, "father_ancestry_id": fa_anc}): "name the father once",
+        b.file("add_person", ancestry_attached=False, citation=own, person=kid(), relations={"father_ancestry_id": fgid}):
+            f"{fgid} is a Gramps ID: it goes in father_gramps_id",
+        b.file("add_person", ancestry_attached=False, citation=own, person=kid(), relations={"father_local_id": fa_anc}):
+            "is not a local ID",
+        b.file("add_person", ancestry_attached=False, citation=own, person=kid(), relations={"mother_gramps_id": "F0001"}):
+            "is not a person's Gramps ID",
+        b.file("add_person", ancestry_attached=False, citation=own, person=kid(), relations={"father_local_id": "ZZ-9"}):
+            "relations.father_local_id ZZ-9 not in Gramps",
+        b.file("add_person", ancestry_attached=False, citation=own, person=kid(not_same_as="I0001"), relations=rel):
+            "not_same_as must be a list",
+        b.file("add_person", ancestry_attached=False, citation=own, person=kid(not_same_as=["I9999"]), relations=rel):
+            "I9999 not found in Gramps",
+        b.file("add_family", ancestry_attached=False, citation=own, family={"father_gramps_id": fgid, "children_gramps_ids": ["nobody"]}):
+            "nobody is not a person's Gramps ID",
+        b.file("add_family", ancestry_attached=False, citation=own, family={"father_gramps_id": fgid, "father_ancestry_id": fa_anc}):
+            "name the father once",
+        b.file("add_family", ancestry_attached=False, citation=own, family={"father_gramps_id": fgid, "children_local_ids": "R-1"}):
+            "'family.children_local_ids' must be a list",
+        b.file("set_private", ancestry_attached=False, records=[fgid], private=True): "ancestry_attached must be true for set_private",
+        b.file("set_private", ancestry_attached=False, records=[fgid], private=True, citation=own): "ancestry_attached must be true for set_private",
+        b.file("add_event", ancestry_attached=None, subject={"gramps_id": fgid}, event={"type": "Residence", "date": "1900"}):
+            "ancestry_attached must be true",
+        b.file("add_event", ancestry_attached="false", subject={"gramps_id": fgid}, event={"type": "Residence", "date": "1900"}):
+            "ancestry_attached must be true",
+        b.file("add_event", ancestry_attached=False, citation=None, confidence=2, subject={"gramps_id": fgid},
+               event={"type": "Residence", "date": "1900"}): "there is no citation",
+    }
+    out = b.run()
+    for name, why in cases.items():
+        eq(b.where(name), "rejected", f"{name} ({why})\n{out}")
+        has(b.reason(name), why)
+    eq(people(), count, "nobody was added")
+    # the rule about records found on Ancestry is a switch: off, such a record may be filed without Ancestry
+    ap.ANCESTRY_FIRST = False
+    try:
+        late = b.file("add_person", ancestry_attached=False, citation=cit(ancestry_record_id="1234:5678"), person=kid(), relations=rel)
+        b.run()
+        eq(b.where(late), "applied")
+    finally:
+        ap.ANCESTRY_FIRST = True
+
+
+def test_a_new_person_who_looks_like_one_in_the_tree(w, b):
+    """Without the Ancestry tree to say who is who, a new person with the name of someone already there is not
+    added until the file says they are someone else."""
+    pa, pa_anc = w.person("Parent", "Dvořák", "M", born=1870, died=1940)
+    rel = {"father_ancestry_id": pa_anc}
+    own = cit(**PAPER)
+    first = b.file("add_person", ancestry_attached=False, citation=own, relations=rel,
+                   person=local("D-1", "Jan", "Dvořák", born=1900, died=1970, married_surname=None))
+    wife = b.file("add_person", ancestry_attached=False, citation=own, relations={"spouse_local_id": "D-1"},
+                  person=local("D-2", "Marie", "Nováková", "F", born=1902, died=1975, married_surname="Dvořáková"))
+    full = b.file("add_person", ancestry_attached=False, citation=own, relations=rel,
+                  person=local("D-3", "Rudolf Jan", "Dvořák", born=1904, died=1960))
+    out = b.run()
+    for name in (first, wife, full):
+        eq(b.where(name), "applied", out)
+    jan = w.by_local("D-1")
+    same = {
+        "plain": local("D-10", "Jan", "Dvořák"),
+        "no accents, other case": local("D-11", "JAN", "dvorak"),
+        "a year off": local("D-12", "Jan", "Dvořák", born=1901),
+        "by her married name": local("D-13", "Marie", "Dvořáková", "F"),
+        "by his first name alone": local("D-14", "Rudolf", "Dvořák", died=1961),
+    }
+    apart = {
+        "born a generation later": local("D-20", "Jan", "Dvořák", born=1930, died=1990),
+        "died long before": local("D-21", "Jan", "Dvořák", died=1890),
+        "a woman": local("D-22", "Jan", "Dvořák", "F", died=1970),
+        "another second name": local("D-23", "Rudolf Karel", "Dvořák", died=1962),
+        "another surname": local("D-24", "Jan", "Dvořáček", died=1970),
+    }
+    names = {k: b.file("add_person", ancestry_attached=False, citation=own, relations=rel, person=pe) for k, pe in {**same, **apart}.items()}
+    out = b.run()
+    for k in same:
+        eq(b.where(names[k]), "rejected", f"{k}\n{out}"); has(b.reason(names[k]), "looks like "); has(b.reason(names[k]), "already in the tree")
+    has(b.reason(names["plain"]), f"{jan['gramps_id']} Jan Dvořák (1900–1970)")
+    has(b.reason(names["plain"]), f'"not_same_as": ["{jan["gramps_id"]}"]')
+    for k in apart:
+        eq(b.where(names[k]), "applied", f"{k}\n{out}")
+    # the file may say that they are two people; Chris sees that it says so
+    twin = b.file("add_person", ancestry_attached=False, citation=own, relations=rel,
+                  person=local("D-30", "Jan", "Dvořák", born=1899, not_same_as=[jan["gramps_id"], w.by_local("D-20")["gramps_id"],
+                                                                                 w.by_local("D-21")["gramps_id"]]))
+    out = b.run()
+    eq(b.where(twin), "applied", out)
+    living = b.file("add_person", ancestry_attached=False, citation=own, relations={"father_local_id": "D-1"},
+                    person=local("D-31", "Marie", "Dvořáková", "F", born=1965, not_same_as=[w.by_local("D-2")["gramps_id"]]))
+    out = b.run()
+    eq(b.where(living), "held", out)
+    has(b.run("--held"), f"said not to be {w.by_local('D-2')['gramps_id']} Marie Nováková (1902–1975)")
+    # a father and son of one name, new in one batch: each is named in the other's file by the key it is filed under
+    b.file("add_person", "200-senior", ancestry_attached=False, citation=own, relations=rel,
+           person=local("D-40", "Karel", "Dvořák", died=1950, not_same_as=["D-41"]))
+    b.file("add_person", "201-junior", ancestry_attached=False, citation=own, relations={"father_local_id": "D-40"},
+           person=local("D-41", "Karel", "Dvořák", died=1990, not_same_as=["D-40"]))
+    b.file("add_person", "202-third", ancestry_attached=False, citation=own, relations={"father_local_id": "D-40"},
+           person=local("D-42", "Karel", "Dvořák", died=1991, not_same_as=["D-40", "D-99"]))
+    out = b.run()
+    eq(b.where("200-senior"), "applied", out); eq(b.where("201-junior"), "applied", out)
+    eq(b.where("202-third"), "rejected"); has(b.reason("202-third"), "D-99 not found in Gramps")
+    # with an Ancestry ID the old rule holds: namesakes in the Ancestry tree are told apart by their IDs ...
+    namesake = b.file("add_person", person=new_person(anc_id(), "Parent", "Dvořák", death={"date": "1941"}), relations=rel)
+    # ... but someone who is in the tree without one may be this very person, now added to Ancestry
+    back = b.file("add_person", person=new_person(anc_id(), "Jan", "Dvořák", birth={"date": "1900"}, death={"date": "1970"}), relations=rel)
+    out = b.run()
+    eq(b.where(namesake), "applied", out); eq(b.where(back), "rejected", out)
+    has(b.reason(back), "in the tree without an Ancestry ID"); has(b.reason(back), "set.ancestry_id")
+
+
+def test_what_is_in_the_tree_may_skip_ancestry_too(w, b):
+    """A fact about someone who is in the Ancestry tree may stand on a paper alone; a claim with no source about
+    someone who is not there cannot stand on the Ancestry tree."""
+    per, anc = w.person("Both", "Trees", "F", born=1880, died=1950)
+    own = cit(**PAPER)
+    ev = b.file("add_event", ancestry_attached=False, subject={"ancestry_id": anc}, citation=own,
+                event={"type": "Residence", "date": "1930", "place": "Testov"})
+    out = b.run()
+    eq(b.where(ev), "applied", out); eq(len(w.events_of(per)), 3)
+    kid = b.file("add_person", ancestry_attached=False, citation=own, person=local("T-1", "Only", "Here", born=1905, died=1980),
+                 relations={"mother_ancestry_id": anc})
+    b.run()
+    eq(b.where(kid), "applied")
+    here = w.by_local("T-1")
+    ref = {"gramps_id": here["gramps_id"]}
+    aunt, aunt_anc = w.person("Aunt", "Trees", "F", born=1878, died=1955)
+    bare = b.file("update_person", citation=None, confidence=2, subject=ref, set={"nickname": "Onny"})
+    sib = b.file("add_person", citation=None, confidence=2, person=new_person(anc_id(), "Sib", "Trees", death={"date": "1970"}),
+                 relations={"spouse_gramps_id": here["gramps_id"]})
+    cousin, cousin_anc = w.person("Cousin", "Trees", "F", born=1907, died=1990)
+    was_in = w.family(None, aunt, [cousin])
+    moved = b.file("move_child", citation=None, confidence=2, child=ref, to={"mother": {"ancestry_id": aunt_anc}},
+                   **{"from": {"mother": {"ancestry_id": anc}}})
+    link = b.file("update_family", citation=None, confidence=2, family={"mother": {"ancestry_id": aunt_anc}},
+                  add_children=[dict(ref, rel="Foster")])
+    into = b.file("move_child", citation=None, confidence=2, child={"ancestry_id": cousin_anc}, to={"father": ref},
+                  **{"from": w.gid("families", was_in)})
+    there = b.file("update_person", citation=None, confidence=2, subject={"ancestry_id": anc}, set={"nickname": "Bo"})
+    note1 = b.file("add_note", ancestry_attached=False, subject=ref, note="a plain note about someone who is not on Ancestry")
+    note2 = b.file("add_note", ancestry_attached=False, subject={"ancestry_id": anc}, note="a plain note about someone who is")
+    cited = b.file("add_event", subject=ref, citation=own, event={"type": "Occupation", "date": "1935", "description": "smith"})
+    out = b.run()
+    for name in (bare, sib, moved, link, into):
+        eq(b.where(name), "rejected", f"{name}\n{out}"); has(b.reason(name), "Only Here is not in the Ancestry tree"); has(b.reason(name), "give a citation")
+    eq(b.where(there), "held", "as before: with no citation it stands on the Ancestry tree and waits for Chris")
+    eq(b.where(note1), "applied", out); eq(b.where(note2), "rejected"); has(b.reason(note2), "only when its subject is not in the Ancestry tree")
+    eq(b.where(cited), "applied", "what has its own source needs nothing from Ancestry, whatever the flag says")
+    # the list for bringing Ancestry up to date
+    report = b.run("--no-ancestry")
+    has(report, "1 of 4 people are in the tree and not in the Ancestry tree")
+    has(report, f"{here['gramps_id']} Only Here (1905–1980)  local ID T-1")
+    has(report, "3 applied file(s) said that what they add is not on Ancestry")
+    for name in (ev, kid, note1):
+        has(report, name)
+    lacks(report, cited)
+
+
+def test_the_ancestry_id_of_someone_filed_without_one(w, b):
+    """When a person who was filed without Ancestry is added to the Ancestry tree later, update_person records the
+    ID: no rating, no citation, undoable; and they can then be named by it."""
+    mo, mo_anc = w.person("Elder", "Sync", "F", born=1880, died=1950)
+    other, other_anc = w.person("Taken", "Sync", "M", born=1882, died=1951)
+    own = cit(**PAPER)
+    b.file("add_person", ancestry_attached=False, citation=own, person=local("S-1", "Late", "Sync", born=1905, died=1980),
+           relations={"mother_ancestry_id": mo_anc})
+    b.file("add_person", ancestry_attached=False, citation=own, person=local("S-2", "Young", "Sync", born=1970),
+           relations={"father_local_id": "S-1"})
+    b.run(); b.approve_all()
+    late, young = w.by_local("S-1"), w.by_local("S-2")
+    new_id = anc_id()
+    bad = {
+        b.file("update_person", ancestry_attached=False, subject={"local_id": "S-1"}, set={"ancestry_id": new_id}):
+            "ancestry_attached must be true",
+        b.file("update_person", subject={"local_id": "S-1"}, set={"ancestry_id": "S-1"}): "digits only",
+        b.file("update_person", subject={"local_id": "S-1"}, set={"ancestry_id": int(new_id)}): "digits only",
+        b.file("update_person", subject={"local_id": "S-1"}, set={"ancestry_id": other_anc}): "is already",
+        b.file("update_person", subject={"ancestry_id": mo_anc}, set={"ancestry_id": new_id}): "already has Ancestry ID",
+        b.file("update_person", citation=None, subject={"local_id": "S-1"}, set={"ancestry_id": new_id, "nickname": "Latey"}):
+            "confidence missing",
+    }
+    out = b.run()
+    for name, why in bad.items():
+        eq(b.where(name), "rejected", f"{name} ({why})\n{out}"); has(b.reason(name), why)
+    has(b.reason(next(iter(list(bad)[3:4]))), "Taken Sync")
+    good = b.file("update_person", "100-sync", citation=None, subject={"local_id": "S-1"}, set={"ancestry_id": new_id})
+    kid = b.file("update_person", "101-sync-living", citation=None, subject={"gramps_id": young["gramps_id"]}, set={"ancestry_id": anc_id()})
+    out = b.run()
+    eq(b.where(good), "applied", out); has(out, f"Ancestry ID {new_id}")
+    eq(b.where(kid), "held", out); has(out, "HOLD 101-sync-living.json: about someone who may be living")
+    has(b.run("--held"), "now in the Ancestry tree: Ancestry ID (none)  →  ")
+    p = w.get("people", late["handle"])
+    eq({a["type"]: a["value"] for a in p["attribute_list"]}, {"Local ID": "S-1", "Ancestry ID": new_id}, "both kept")
+    eq(len(p["citation_list"]), len(late["citation_list"]), "no citation to the Ancestry tree was made for it")
+    eq(w.by_anc(new_id)["handle"], late["handle"])
+    out = b.run("--undo", "100-sync")
+    eq({a["type"] for a in w.get("people", late["handle"])["attribute_list"]}, {"Local ID"}, out)
+    has(b.run("--no-ancestry"), "Late Sync")
+    b.file("update_person", "102-sync-again", citation=None, subject={"local_id": "S-1"}, set={"ancestry_id": new_id})
+    b.run()
+    by_anc = b.file("add_event", subject={"ancestry_id": new_id}, event={"type": "Residence", "date": "1960"})
+    again = b.file("update_person", citation=None, subject={"ancestry_id": new_id}, set={"ancestry_id": new_id})
+    out = b.run()
+    eq(b.where(by_anc), "applied", out); eq(b.where(again), "applied"); has(out, "nothing (already so)")
+    lacks(b.run("--no-ancestry"), "Late Sync")
+
+
+def test_a_first_name_alone(w, b):
+    """Someone whose surname no source gives is filed by first name, said in so many words; a surname is never guessed."""
+    hu, hu_anc = w.person("Dustin", "Stone", "M", born=1890, died=1960)
+    plain = b.file("add_person", person={"ancestry_id": anc_id(), "first_name": "Ivy", "gender": "F", "death": {"date": "1970"}},
+                   relations={"spouse_ancestry_id": hu_anc})
+    both = b.file("add_person", person=new_person(anc_id(), "Ivy", "Stone", "F", surname_unknown=True, death={"date": "1970"}),
+                  relations={"spouse_ancestry_id": hu_anc})
+    word = b.file("add_person", person={"ancestry_id": anc_id(), "first_name": "Ivy", "gender": "F", "surname_unknown": "yes"},
+                  relations={"spouse_ancestry_id": hu_anc})
+    aid = anc_id()
+    good = b.file("add_person", person={"ancestry_id": aid, "first_name": "Ivy", "gender": "F", "surname_unknown": True,
+                                        "death": {"date": "1970"}}, relations={"spouse_ancestry_id": hu_anc})
+    here = b.file("add_person", ancestry_attached=False, citation=cit(**PAPER), relations={"father_ancestry_id": hu_anc},
+                  person={"local_id": "ST-1", "first_name": "Kristy", "gender": "F", "surname_unknown": True, "birth": {"date": "1990"}})
+    out = b.run()
+    eq(b.where(plain), "rejected", out); has(b.reason(plain), "person needs surname or married_surname"); has(b.reason(plain), "surname_unknown")
+    eq(b.where(both), "rejected"); has(b.reason(both), "but a surname is given")
+    eq(b.where(word), "rejected"); has(b.reason(word), "surname_unknown must be true or false")
+    eq(b.where(good), "applied", out)
+    p = w.by_anc(aid)
+    eq(p["primary_name"]["first_name"], "Ivy"); eq(ap.name_text(p["primary_name"]), "Ivy")
+    eq(w.families_of(hu)[0]["mother_handle"], p["handle"])
+    eq(b.where(here), "held", out)
+    has(b.run("--held"), "ADD PERSON  Kristy (no surname known): female; born 1990")
+
+
+def test_local_ids_in_a_dry_run(w, b):
+    """A dry run goes through a batch of people who are not in the Ancestry tree and writes nothing."""
+    kin, kin_anc = w.person("Dry", "Elder", "M", born=1870, died=1940)
+    own = cit(**PAPER)
+    b.file("add_person", "001", ancestry_attached=False, citation=own, person=local("DR-1", "Dry", "One", born=1900, died=1970),
+           relations={"father_ancestry_id": kin_anc})
+    b.file("add_person", "002", ancestry_attached=False, citation=own, person=local("DR-2", "Dry", "Two", "F", born=1925, died=1990),
+           relations={"father_local_id": "DR-1"})
+    b.file("add_event", "003", ancestry_attached=False, citation=own, subject={"local_id": "DR-2"},
+           event={"type": "Residence", "date": "1950"})
+    count = lambda: [len(w.send("GET", f"{ep}/", params={"page": 1, "pagesize": 5000})) for ep in ("people", "families", "events", "citations")]
+    before, was = count(), snapshot(w, [kin])
+    out = b.run("--dry-run")
+    eq(out.count("WOULD APPLY"), 3, out); has(out, "planned")
+    eq(count(), before, "nothing written"); eq(snapshot(w, [kin]), was)
+    for name in ("001", "002", "003"):
+        eq(b.where(name), "inbox")
+    out = b.run()
+    eq(out.count("APPLIED"), 3, out)
 
 
 def test_merge_family(w, b):

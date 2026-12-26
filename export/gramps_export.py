@@ -54,7 +54,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-VERSION = "0.5.0"
+VERSION = "0.5.1"
 SCHEMA_VERSION = "0.5"
 CAVEAT_RE = re.compile(r"^Caveat \(")      # the applier's caveat notes (applier 0.4.0): shown beside the fact
 
@@ -90,7 +90,9 @@ CITATION_ATTRS = {
     "Evidence": "evidence", "URL": "url", "Ancestry record ID": "ancestry_record_id",
     "Proposal file": "proposal_file",
 }
-PERSON_XREF_ATTRS = {"Ancestry ID": "ancestry", "RM RIN": "rm_rin"}
+# a person's keys elsewhere: on Ancestry, in the RootsMagic snapshot, and the "Local ID" the applier gives someone who
+# is not in the Ancestry tree (applier 0.6.0). They go in xref, not among the person's details.
+PERSON_XREF_ATTRS = {"Ancestry ID": "ancestry", "RM RIN": "rm_rin", "Local ID": "local"}
 # notes that are tool output, not research: never published
 HIDDEN_NOTE_TYPES = {"gedcom import", "gramps import", "import"}
 IMPORT_LOG_START = ("records not imported into", "gedcom import report")
