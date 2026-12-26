@@ -1127,8 +1127,10 @@ def main(argv=None) -> int:
             f.write(tpl.render(**ctx))
 
     env.globals["brief"] = lambda person: sitedata.brief(site, person)     # templates/_brief.html
-    # Roots: where each person's ancestors were born. Printed on the pages of people shown in full; for the living
-    # the Roots page looks theirs up in /data/roots.json, and a couple's entry there says what their children inherit.
+    # Roots: where each person's ancestors were born. Printed on a person's own page, for the dead and for living
+    # adults alike, when a line reaches a land: a living person's roots are read from ancestors shown in full, never
+    # from their own record. A child under 18 has no page and no roots; a couple's entry in /data/roots.json says
+    # what their children inherit, and the Roots page looks anyone up there.
     rts = roots_mod.Roots(bundle)
     roots_all = rts.everyone()
     roots_file = roots_mod.data_file(rts, roots_all, site.shown_name)
@@ -1212,6 +1214,7 @@ def main(argv=None) -> int:
         parent_fams = [site.families[fid] for fid in p.get("parents", []) if fid in site.families]
         siblings = site.siblings_of(p)
         kids_note = any(q.get("minor") for q in siblings) or any(c["person"].get("minor") for fm in fams for c in fm["children"])
+        own_roots = roots_mod.for_page(roots_all.get(p["id"]))
         write(f"person/{p['id']}/index.html", "person.html", p=p, facts=facts, extras=site.extras_of(p) if p["status"] == "full" else {"notes": [], "names": []}, families=fams, parent_families=parent_fams,
               parents=site.parents_of(p), parent_groups=site.parent_groups(p), siblings=siblings, kids_note=kids_note,
               summary=site.review_summary(facts),
@@ -1221,8 +1224,9 @@ def main(argv=None) -> int:
               name_citations=site.ladder(p.get("name", {}).get("citations", [])),
               docs=[archive["by_id"][i] for i in archive["of_person"].get(p["id"], [])] if p["status"] == "full" else [],
               evidence=site.ladder(p.get("citations", [])) if p["status"] == "full" else [],
-              roots=roots_mod.for_page(roots_all.get(p["id"])) if p["status"] == "full" else None,
-              roots_link=p["status"] != "full" and p["id"] in roots_file["people"], nav="people")
+              roots=own_roots,
+              # a living relative with nothing traced yet: the Roots page says where their lines stop
+              roots_link=not own_roots and p["status"] != "full" and p["id"] in roots_file["people"], nav="people")
 
     # families
     for f in site.families.values():

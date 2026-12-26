@@ -1,4 +1,5 @@
-{# Roots: where a person's ancestors were born (site/roots.py). The bar is decoration; the list says everything. #}
+{# Roots: where a person's ancestors were born (site/roots.py). The bar is decoration; the list says everything.
+   Printed for the dead and for living adults alike: a living person's roots are read from ancestors shown in full. #}
 {% from "_macros.html" import plink %}
 {% macro why_words(why) -%}
 {% if why == 'na' %}born in North America, with a parent not on record{% elif why == 'noplace' %}no birthplace on record{% elif why == 'unplaced' %}a birthplace that names no country{% elif why == 'living' %}living, with a parent not on record{% endif %}
@@ -22,7 +23,8 @@
 {% if roots %}
 <section class="roots" id="roots">
   <h2>Roots</h2>
-  <p class="muted small">Where {{ p.name.call or (p.name.first or p.name.display).split(' ')[0] }}’s ancestors were born, as far as the tree goes. It is the paper trail, not DNA. <a href="/roots/#{{ p.id }}">How this is worked out</a></p>
+  {% set call = p.name.call or (p.name.first or p.name.display).split(' ')[0] %}
+  <p class="muted small">Where {{ call }}’s ancestors were born, as far as the tree goes. It is the paper trail, not DNA.{% if p.status != 'full' %} Nothing here is read from {{ call }}’s own record.{% endif %} <a href="/roots/#{{ p.id }}">How this is worked out</a></p>
   {{ roots_figure(roots, p.id) }}
 </section>
 {% endif %}

@@ -15,7 +15,7 @@
       {% if p.death %} · died {% if p.death.date %}{{ p.death.date.text }}{% endif %}{% if p.death.place %} {{ placelink(site.place(p.death.place)) }}{% endif %}{% endif %}
     </p>
     {% else %}
-    <p class="living-note">A living member of the family. This site shows only the name and the family links; nothing else is published for living people. Family members with the login can see more in the research database (link at the foot of the page).</p>
+    <p class="living-note">A living member of the family. This site shows only the name and the family links{% if roots %}, and Roots, which is worked out from ancestors who have died{% endif %}; nothing else is published for living people. Family members with the login can see more in the research database (link at the foot of the page).</p>
     {% endif %}
   </header>
 

@@ -2007,6 +2007,24 @@ def test_roots_follow_birth_and_never_read_the_living(_work):
     assert [x[0] for x in data["couples"][f]["p"]] == ["Denmark", "Norway"], "what their own children would inherit is half of each of them"
     text = json.dumps(data)
     assert "1925" not in text and "France" not in text and "Germany" not in text, "no date, and nothing of a living person's places"
+    # what a person's own page prints, the living like the dead: the roots, when a line reaches a land. Nobody living
+    # is "born in the one land all their lines come from", because their own birthplace is not read: their page gets
+    # the sum, through their parents. Somebody who has died and was born there needs none.
+    per = t.person("Per Holm", status="living")
+    tor = born("Tor Holm", "sweden", 1931)
+    t.family(a1, a2, [per, tor])
+    ann = t.person("Ann Holm", "F", status="living")
+    t.family(kai, None, [ann])
+    R = roots.Roots(t.B)
+    r = R.of(per)
+    assert _lands(r) == {"Sweden": _F(1)} and not r["trivial"] and roots.for_page(r) is r
+    assert {e["id"] for e in r["parts"][0]["ends"]} == {a1, a2}, "through his parents, never his own birth"
+    r = R.of(tor)
+    assert _lands(r) == {"Sweden": _F(1)} and r["trivial"] and roots.for_page(r) is None
+    r = R.of(girl)
+    assert roots.for_page(r) is r, "a quarter traced is something to print"
+    r = R.of(ann)
+    assert not r["parts"] and r["untraced"]["share"] == 1 and roots.for_page(r) is None, "nothing traced: her page prints nothing"
 
 
 def test_roots_in_words(_work):
@@ -2063,6 +2081,11 @@ def test_roots_on_the_pages(work):
     B["people"]["I9005"] = dict(B["people"]["I9001"], id="I9005", handle="I9005", events=[], families=["F9002"], parents=[], birth=None,
                                 name=dict(a["name"], display="Old Reed", first="Old", surname="Reed", sort="Reed, Old"))
     B["families"]["F9002"] = dict(B["families"]["F9001"], id="F9002", handle="F9002", father="I9005", mother=None, children=[{"ref": "I9004"}])
+    # Ruth, Amos's daughter, is living: every line of hers stops in America
+    B["people"]["I9006"] = dict(B["people"][erik], id="I9006", handle="I9006", families=[], parents=["F9003"],
+                                name=dict(B["people"][erik]["name"], display="Ruth Reed", first="Ruth", surname="Reed", sort="Reed, Ruth"))
+    B["families"]["F9003"] = dict(B["families"]["F9002"], id="F9003", handle="F9003", father="I9004", mother=None, children=[{"ref": "I9006"}])
+    B["people"]["I9004"]["families"] = ["F9003"]
     e = B["people"][ebba]
     e["birth"] = dict(e["birth"], place="P9001")
     B["events"][e["birth"]["event"]]["place"] = "P9001"
@@ -2095,24 +2118,69 @@ def test_roots_on_the_pages(work):
     assert '<a href="#roots">Roots</a>' in html
     # born in Sweden with no parents on record: nothing to say, so nothing is printed
     assert 'id="roots"' not in page("person/I9001/index.html") and 'id="roots"' not in page(f"person/{ebba}/index.html")
-    # a living relative: nothing is printed on the page, which only links to the Roots page
+    # a living adult: the roots are printed on their own page too, read from ancestors who have died and never from
+    # their own record. The page says so, and gives no date, no town and nothing of where the living person was born.
+    def roots_block(html):
+        cut = html[html.index('<section class="roots" id="roots">'):]
+        return cut[:cut.index("</section>")]
+
+    def living_note(html):
+        at = html.index('<p class="living-note">')
+        return words(html[at:html.index("</p>", at)])
+
+    side_link = re.compile(r'class="linetag[^"]*" href="/roots/#')
     living = page(f"person/{erik}/index.html")
-    assert 'id="roots"' not in living and "Sweden" not in living and "Norway" not in living and "rbar" not in living
-    assert f'href="/roots/#{erik}"' in living
-    assert f'href="/roots/#' not in page(f"person/{maja}/index.html"), "no parent on record: nothing to link to"
+    block = roots_block(living)
+    said = words(block)
+    assert "75% Sweden through" in said and "25% Norway through Solveig Dahl" in said and "Not traced yet" not in said, said
+    assert f'href="/person/{ebba}/"' in block and 'href="/person/I9001/"' in block and 'href="/person/I9002/"' in block
+    assert "Nothing here is read from Erik’s own record" in said and "by birth" not in said and "their own birth" not in said, said
+    assert "Lillby" not in living and "Bergen" not in living and not re.search(r"\b(1[5-9]|20)\d\d\b", said), "no town, no date"
+    assert "and Roots, which is worked out from ancestors who have died" in living_note(living), living_note(living)
+    assert not side_link.search(living) and 'name="robots" content="noindex' in living, "the block stands in for the link"
+    assert living.index('id="family"') < living.index('id="roots"') and 'id="life"' not in living
+    # Saga, living, is Erik and Maja's daughter by birth. Maja's parents are not on record and Maja is living, so that
+    # half is not traced, and the page names Maja as where the line stops without a word of where she was born.
+    block = roots_block(page(f"person/{saga}/index.html"))
+    said = words(block)
+    assert "37.5% Sweden through" in said and "12.5% Norway through Solveig Dahl" in said and "50% Not traced yet" in said, said
+    assert "Where the line stops" in said and "living, with a parent not on record" in said and f'href="/person/{maja}/"' in block, said
+    # no parent on record: nothing to print and nothing to link to, and the note at the top stays as it was
+    lone = page(f"person/{maja}/index.html")
+    assert 'id="roots"' not in lone and '/roots/#' not in lone and "Roots" not in living_note(lone)
+    # Ruth is living and nothing of hers is traced: no block; the page links to the Roots page, which says where her lines stop
+    ruth = page("person/I9006/index.html")
+    assert 'id="roots"' not in ruth and "rbar" not in ruth and "Not traced yet" not in ruth and "Roots" not in living_note(ruth)
+    assert side_link.search(ruth) and 'href="/roots/#I9006"' in ruth
+    # everybody: the block is on a page exactly when a line reaches a land, the living and the dead alike; a living
+    # page has the block or the link, never both; and no block anywhere names a child
+    everyone = roots.Roots(B).everyone()
+    with_block = set()
+    for pid, q in B["people"].items():
+        if q.get("minor"):
+            assert not os.path.exists(os.path.join(site, "person", pid, "index.html")), "a child under 18 has no page"
+            continue
+        html = page(f"person/{pid}/index.html")
+        has = 'id="roots"' in html
+        assert has == bool(roots.for_page(everyone.get(pid))), pid
+        assert not (has and side_link.search(html)), pid
+        if has:
+            with_block.add(pid)
+            assert not any(f"/person/{child}/" in roots_block(html) for child in children) and "Living child" not in roots_block(html), pid
+    assert with_block == {anton, erik, saga}, with_block
     # the Roots page and its data: lands and names, the living by name, no child, no date
     assert os.path.exists(os.path.join(site, "roots", "index.html")) and "/roots/</loc>" in page("sitemap.xml")
     rp = page("roots/index.html")
     assert f'data-root="{erik}"' in rp and "Sweden" not in rp and "Norway" not in rp, "the page itself prints nobody's roots"
     assert "not DNA" in words(rp) and "Birth parents only" in words(rp) and 'src="/static/roots.js?v=' in rp
     data = json.loads(page("data/roots.json"))
-    assert set(data["people"]) == {anton, erik, saga, "I9004"} and not children & (set(data["people"]) | set(data["names"]))
+    assert set(data["people"]) == {anton, erik, saga, "I9004", "I9006"} and not children & (set(data["people"]) | set(data["names"]))
     # nothing traced: the person's own page says nothing; the Roots page has the lines and where they stop
     assert 'id="roots"' not in page("person/I9004/index.html") and "Not traced yet" not in page("person/I9004/index.html")
     assert data["people"]["I9004"] == {"p": [], "g": 1, "u": [1.0, [["I9004", 0.5, "na"], ["I9005", 0.5, "noplace"]], 0]}, data["people"]["I9004"]
     # Ingrid was adopted by Erik and Maja: this follows birth, her birth parents are not on record, so it says nothing of her
-    assert ingrid not in data["people"] and '/roots/#' not in page(f"person/{ingrid}/index.html")
-    assert f'href="/roots/#{saga}"' in page(f"person/{saga}/index.html")
+    assert ingrid not in data["people"] and '/roots/#' not in page(f"person/{ingrid}/index.html") and 'id="roots"' not in page(f"person/{ingrid}/index.html")
+    assert data["people"]["I9006"]["p"] == [] and data["people"]["I9006"]["u"][0] == 1.0 and data["people"]["I9006"]["u"][1][0] == ["I9006", 0.5, "living"]
     assert [x[:3] for x in data["people"][saga]["p"]] == [["Sweden", "x1", 0.375], ["Norway", "x2", 0.125]] and data["people"][saga]["u"][0] == 0.5
     assert data["people"][erik]["p"] == [["Sweden", "x1", 0.75, [[ebba, 0.5, "born"], ["I9001", 0.25, "born"]], 0],
                                          ["Norway", "x2", 0.25, [["I9002", 0.25, "born"]], 0]], data["people"][erik]
@@ -2128,6 +2196,10 @@ def test_roots_on_the_pages(work):
     fam_page = page(f"family/{fam}/index.html")
     assert f'href="/roots/#{fam}"' in fam_page and "Sweden" not in fam_page
     assert 'href="/roots/"' in page("index.html") and "Roots: where we come from" in open(ROOT / "site" / "static" / "search.js", encoding="utf-8").read()
+    # what the site says it shows for the living stays true: the About text and the Czech page name Roots
+    assert "kořeny" in page("cs/index.html") and "nikdy z údajů o žijící osobě" in page("cs/index.html")
+    about = open(ROOT / "content" / "about.md", encoding="utf-8").read()
+    assert "A living adult’s page also shows [Roots](/roots/)" in about and "never from the living person’s own record" in about
     # the script puts names in as text, and says the shares in the same words as the build
     js = open(ROOT / "site" / "static" / "roots.js", encoding="utf-8").read()
     assert "innerHTML" not in js and "'under 1%'" in js and "'over 99%'" in js and "localStorage.getItem('tx-me')" in js

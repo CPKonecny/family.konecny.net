@@ -10,7 +10,7 @@ applier update before it (22) merge in either order; fold it into the README whe
 |---|---|
 | `site/sitedata.py` | the data behind search, On this day, the numbers page, places by town, the research cards, a life in a few sentences |
 | `site/checks.py` | the nightly consistency checks and the three worklists; what a citation counts as; the open ends of the direct line; also a command (`python3 site/checks.py`, `--csv`, `--level`, `--frontier`) |
-| `site/roots.py` | Roots: where a person's ancestors were born (update 25i); described in the top-level README; also a command (`python3 site/roots.py I0141`) |
+| `site/roots.py` | Roots: where a person's ancestors were born (updates 25i, 25j); described in the top-level README; also a command (`python3 site/roots.py I0141`) |
 | `site/gitlog.py` | what changed when, read from git: how many people each period added, and when each research card was last edited (update 24) |
 | `site/test_site.py` | tests for both, and for the privacy rules of the pages they feed (`python3 site/test_site.py`) |
 | `site/static/search.js`, `pages.js`, `pages.css` | search in the browser; the research filters, sort and staleness labels, and On this day; the styles for all of it |

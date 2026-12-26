@@ -18,8 +18,9 @@ because the oldest generations often have no birthplace of their own:
     from), counts as from there;
   * a person with no birthplace at all whose child was born outside North America counts with that child.
 
-A living person is passed through: their own birthplace is not in the export and is never used. A child under 18 is
-never the subject, and the build writes nothing for one.
+A living person is passed through: their own birthplace is not in the export and is never used, so what is said of
+a living adult comes from ancestors shown in full. A child under 18 is never the subject, and the build writes
+nothing for one.
 
 Lands are the family's own words for where people came from: Bohemia and Moravia are told apart, the rest are the
 countries sitedata.country_of() reads from a place name. A birthplace whose name says no country is listed by the
@@ -257,9 +258,10 @@ class Roots:
 
 
 def for_page(r: dict | None) -> dict | None:
-    """What a person's own page prints: their roots when at least one line reaches a land and there is something to
-    tell. With nothing traced the page says nothing (the Roots page explains, and lists where the lines stop); and
-    somebody born in the one land all their lines come from needs no sum."""
+    """What a person's own page prints, a living adult's like the page of somebody who has died: their roots when at
+    least one line reaches a land and there is something to tell. With nothing traced the page says nothing (the
+    Roots page explains, and lists where the lines stop); and somebody born in the one land all their lines come
+    from needs no sum. Nobody living is that: their own birthplace is never read, so their sum is always printed."""
     return r if r and r["parts"] and not r["trivial"] else None
 
 
