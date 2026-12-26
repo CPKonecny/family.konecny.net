@@ -67465,6 +67465,323 @@
    ],
    "tier": "record",
    "url": "https://www.ancestry.com/search/collections/61441/records/301576"
+  },
+  "C1939": {
+   "ancestry_record_id": "",
+   "change": 1798300545,
+   "cited_by": [
+    {
+     "id": "F0238",
+     "type": "family"
+    }
+   ],
+   "confidence": 3,
+   "date": null,
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105afea6f6b23c181e4ca60a15d6",
+   "id": "C1939",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N3832",
+    "N3833"
+   ],
+   "page": "the branch of Marie Karlíčková, born Lukášová",
+   "proposal_file": "2026-12-26-czech-jaruska-I0160-move-child.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0386",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C1940": {
+   "ancestry_record_id": "",
+   "change": 1798302603,
+   "cited_by": [
+    {
+     "id": "I0541",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": null,
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105affe0e6a739af3b547600fd95",
+   "id": "C1940",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N3835",
+    "N3836"
+   ],
+   "page": "family notes, father of I0377, surname",
+   "proposal_file": "2026-12-26-hansen-I0541-hans-nelson-caveat.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0389",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C1941": {
+   "ancestry_record_id": "",
+   "change": 1798302603,
+   "cited_by": [
+    {
+     "id": "I0542",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": null,
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105affe0f6144ee1b51ce8bbc8c",
+   "id": "C1941",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N3837",
+    "N3838"
+   ],
+   "page": "family notes, heading for the wife of Hans Hansen and mother of Charles C. Hansen",
+   "proposal_file": "2026-12-26-hansen-I0542-bertha-marie-update.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0389",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C1971": {
+   "ancestry_record_id": "",
+   "change": 1798309017,
+   "cited_by": [
+    {
+     "id": "E1841",
+     "type": "event"
+    },
+    {
+     "id": "E1842",
+     "type": "event"
+    },
+    {
+     "id": "I0577",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": null,
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b03b3b6db751df6399510979f",
+   "id": "C1971",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N3896",
+    "N3897"
+   ],
+   "page": "chart, children of Marie Lukášová (I0159), the eldest",
+   "proposal_file": "2026-12-25-czech-chunk1-14-rudolf-svoboda-add.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0386",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C1988": {
+   "ancestry_record_id": "",
+   "change": 1798309033,
+   "cited_by": [
+    {
+     "id": "F0237",
+     "type": "family"
+    }
+   ],
+   "confidence": 3,
+   "date": null,
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b03b61fe156431d204fc29456",
+   "id": "C1988",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N3930",
+    "N3931"
+   ],
+   "page": "family notes, parents of I0377, list of their children",
+   "proposal_file": "2026-12-25-chunk2b2-13b-hans-bertha-parents-of-I0377-family.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0389",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C1990": {
+   "ancestry_record_id": "",
+   "change": 1798309035,
+   "cited_by": [
+    {
+     "id": "I0248",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": null,
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b03b656d51b5f3097e35a200b",
+   "id": "C1990",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N3934"
+   ],
+   "page": "chart, Anna Lukášová (I0248), name and married surname",
+   "proposal_file": "2026-12-25-czech-chunk1-04-anna-I0248-married-surname.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0386",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C1991": {
+   "ancestry_record_id": "",
+   "change": 1798309035,
+   "cited_by": [
+    {
+     "id": "E1848",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": null,
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b03b66c52b5c62aa93a543a0",
+   "id": "C1991",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N3935"
+   ],
+   "page": "chart, Anna Lukášová (I0248), birth date",
+   "proposal_file": "2026-12-25-czech-chunk1-05-anna-I0248-birth.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0386",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C1992": {
+   "ancestry_record_id": "",
+   "change": 1798309036,
+   "cited_by": [
+    {
+     "id": "E1849",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": null,
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b03b684324118b2f6aa496c59",
+   "id": "C1992",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N3936"
+   ],
+   "page": "chart, Anna Lukášová (I0248), death date",
+   "proposal_file": "2026-12-25-czech-chunk1-06-anna-I0248-death.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0386",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
   }
  },
  "events": {
@@ -102072,6 +102389,102 @@
    ],
    "type": "Death"
   },
+  "E1041": {
+   "attributes": [],
+   "change": 1793041086,
+   "citations": [],
+   "date": null,
+   "description": "212806422503:1030:208290233",
+   "families": [],
+   "flags": [],
+   "handle": "104ebd54c14e1a8b43c09c14278d",
+   "id": "E1041",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0248",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "import-ancestry-2026-10-25"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "import-ancestry-2026-10-25",
+    "unreviewed"
+   ],
+   "type": "_AMTID"
+  },
+  "E1042": {
+   "attributes": [],
+   "change": 1793041086,
+   "citations": [],
+   "date": {
+    "day": 18,
+    "iso": "1931-12-18",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2426694,
+    "text": "18 December 1931",
+    "year": 1931
+   },
+   "description": "",
+   "families": [],
+   "flags": [],
+   "handle": "104ebd54c1524c64ec3cfeb151c4",
+   "id": "E1042",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0248",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "import-ancestry-2026-10-25"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "import-ancestry-2026-10-25",
+    "unreviewed"
+   ],
+   "type": "Birth"
+  },
+  "E1043": {
+   "attributes": [],
+   "change": 1793041086,
+   "citations": [],
+   "date": null,
+   "description": "TO CONFIRM: no death record; treated as living. Dates from the family abstract, 4 Oct 2026 only. (Review pack X20, 9 Oct 2026)",
+   "families": [],
+   "flags": [],
+   "handle": "104ebd54c154621504a8b7ac746",
+   "id": "E1043",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0248",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "import-ancestry-2026-10-25"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "import-ancestry-2026-10-25",
+    "unreviewed"
+   ],
+   "type": "Research Note"
+  },
   "E1044": {
    "attributes": [],
    "change": 1793041087,
@@ -126017,6 +126430,178 @@
     "agent-proposed"
    ],
    "type": "Baptism"
+  },
+  "E1841": {
+   "attributes": [],
+   "change": 1798309017,
+   "citations": [
+    "C1971"
+   ],
+   "date": {
+    "day": 19,
+    "iso": "1943-05-19",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2430864,
+    "text": "19 May 1943",
+    "year": 1943
+   },
+   "description": "",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b03b3bc2651eaa85c854cf4d2",
+   "id": "E1841",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0577",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Birth"
+  },
+  "E1842": {
+   "attributes": [],
+   "change": 1798309018,
+   "citations": [
+    "C1971"
+   ],
+   "date": {
+    "day": 1,
+    "iso": "1985-03-01",
+    "modifier": null,
+    "month": 3,
+    "quality": null,
+    "sort": 2446126,
+    "text": "1 March 1985",
+    "year": 1985
+   },
+   "description": "",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b03b3c609772a2883e2792dce",
+   "id": "E1842",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0577",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
+  },
+  "E1848": {
+   "attributes": [],
+   "change": 1798309035,
+   "citations": [
+    "C1991"
+   ],
+   "date": {
+    "day": 18,
+    "iso": "1932-12-18",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2427060,
+    "text": "18 December 1932",
+    "year": 1932
+   },
+   "description": "",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b03b67268354e027ace0316e4",
+   "id": "E1848",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0248",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Birth"
+  },
+  "E1849": {
+   "attributes": [],
+   "change": 1798309036,
+   "citations": [
+    "C1992"
+   ],
+   "date": {
+    "day": 4,
+    "iso": "1996-06-04",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2450239,
+    "text": "4 June 1996",
+    "year": 1996
+   },
+   "description": "",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b03b68b1a6e6766a790ef0b58",
+   "id": "E1849",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0248",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
   }
  },
  "families": {
@@ -126427,6 +127012,9 @@
    "children": [
     {
      "ref": "I0021"
+    },
+    {
+     "ref": "I0576"
     }
    ],
    "father": "I0022",
@@ -129187,11 +129775,8 @@
   },
   "F0081": {
    "attributes": [],
-   "change": 1793040838,
+   "change": 1798300546,
    "children": [
-    {
-     "ref": "I0160"
-    },
     {
      "ref": "I0159"
     },
@@ -129207,7 +129792,9 @@
     }
    ],
    "father": "I0247",
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54b78e7c1ba36fed1b7067",
    "id": "F0081",
    "marriage": {
@@ -129229,13 +129816,17 @@
    "mother": "I0156",
    "notes": [],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Married"
   },
@@ -133232,13 +133823,16 @@
   },
   "F0222": {
    "attributes": [],
-   "change": 1798225203,
+   "change": 1798309013,
    "children": [
     {
      "ref": "I0063"
     },
     {
      "ref": "I0540"
+    },
+    {
+     "ref": "I0571"
     }
    ],
    "citations": [
@@ -133839,8 +134433,18 @@
   },
   "F0236": {
    "attributes": [],
-   "change": 1798221603,
-   "children": [],
+   "change": 1798308997,
+   "children": [
+    {
+     "ref": "I0552"
+    },
+    {
+     "ref": "I0553"
+    },
+    {
+     "ref": "I0554"
+    }
+   ],
    "citations": [],
    "events": [],
    "father": "I0043",
@@ -133866,9 +134470,15 @@
   },
   "F0237": {
    "attributes": [],
-   "change": 1798225205,
-   "children": [],
-   "citations": [],
+   "change": 1798309034,
+   "children": [
+    {
+     "ref": "I0377"
+    }
+   ],
+   "citations": [
+    "C1988"
+   ],
    "events": [],
    "father": "I0541",
    "flags": [
@@ -133890,6 +134500,249 @@
     "agent-proposed"
    ],
    "type": "Married"
+  },
+  "F0238": {
+   "attributes": [],
+   "change": 1798309019,
+   "children": [
+    {
+     "ref": "I0160"
+    },
+    {
+     "ref": "I0577"
+    },
+    {
+     "ref": "I0578"
+    }
+   ],
+   "citations": [
+    "C1939"
+   ],
+   "events": [],
+   "father": null,
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105afea6e768621c00f397562a62",
+   "id": "F0238",
+   "media": [],
+   "mother": "I0159",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Unknown"
+  },
+  "F0239": {
+   "children": [
+    {
+     "ref": "I0549"
+    },
+    {
+     "ref": "I0550"
+    },
+    {
+     "ref": "I0551"
+    }
+   ],
+   "father": "I0419",
+   "handle": "105b03afc2ee6693ad96851f1c95",
+   "id": "F0239",
+   "mother": "I0548",
+   "status": "living"
+  },
+  "F0240": {
+   "children": [
+    {
+     "ref": "I0557"
+    }
+   ],
+   "father": "I0021",
+   "handle": "105b03b0d030462b1d1071cd3472",
+   "id": "F0240",
+   "mother": "I0555",
+   "status": "living"
+  },
+  "F0241": {
+   "attributes": [],
+   "change": 1798309006,
+   "children": [
+    {
+     "ref": "I0558"
+    },
+    {
+     "ref": "I0563"
+    }
+   ],
+   "citations": [],
+   "events": [],
+   "father": null,
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b03b14648217c93179841c69e",
+   "id": "F0241",
+   "media": [],
+   "mother": "I0248",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Unknown"
+  },
+  "F0242": {
+   "children": [],
+   "father": "I0558",
+   "handle": "105b03b1764e460506a6e828cf3b",
+   "id": "F0242",
+   "mother": "I0559",
+   "status": "living"
+  },
+  "F0243": {
+   "children": [],
+   "father": "I0564",
+   "handle": "105b03b2121c1fd6dbd66c9b443e",
+   "id": "F0243",
+   "mother": "I0563",
+   "status": "living"
+  },
+  "F0244": {
+   "children": [
+    {
+     "ref": "I0567"
+    },
+    {
+     "ref": "I0569"
+    },
+    {
+     "ref": "I0570"
+    }
+   ],
+   "father": null,
+   "handle": "105b03b2752f65a4840cf8037233",
+   "id": "F0244",
+   "mother": "I0481",
+   "status": "living"
+  },
+  "F0245": {
+   "children": [],
+   "father": "I0568",
+   "handle": "105b03b29f5373a2bc7baf8446de",
+   "id": "F0245",
+   "mother": "I0567",
+   "status": "living"
+  },
+  "F0246": {
+   "children": [
+    {
+     "ref": "I0573"
+    },
+    {
+     "ref": "I0064"
+    }
+   ],
+   "father": null,
+   "handle": "105b03b339886e8c01bf6854de55",
+   "id": "F0246",
+   "mother": "I0572",
+   "status": "living"
+  },
+  "F0247": {
+   "children": [
+    {
+     "ref": "I0379"
+    }
+   ],
+   "father": "I0574",
+   "handle": "105b03b37e0a57952b9aea162bd9",
+   "id": "F0247",
+   "mother": "I0575",
+   "status": "living"
+  },
+  "F0248": {
+   "children": [
+    {
+     "ref": "I0580"
+    }
+   ],
+   "father": "I0577",
+   "handle": "105b03b424f88378d5611cbae1",
+   "id": "F0248",
+   "mother": "I0579",
+   "status": "living"
+  },
+  "F0249": {
+   "children": [
+    {
+     "ref": "I0582"
+    },
+    {
+     "ref": "I0587"
+    }
+   ],
+   "father": "I0580",
+   "handle": "105b03b46eab1ad4162357fafc2",
+   "id": "F0249",
+   "mother": "I0581",
+   "status": "living"
+  },
+  "F0250": {
+   "children": [],
+   "father": "I0582",
+   "handle": "105b03b4b5fc6d8feda771f50f70",
+   "id": "F0250",
+   "mother": "I0583",
+   "status": "living"
+  },
+  "F0251": {
+   "children": [],
+   "father": "I0569",
+   "handle": "105b03b4d6547ffa9aae19df66e3",
+   "id": "F0251",
+   "mother": "I0584",
+   "status": "living"
+  },
+  "F0252": {
+   "children": [],
+   "father": "I0570",
+   "handle": "105b03b4fb442e85fcbd3f44585f",
+   "id": "F0252",
+   "mother": "I0585",
+   "status": "living"
+  },
+  "F0253": {
+   "children": [
+    {
+     "ref": "I0589"
+    }
+   ],
+   "father": "I0578",
+   "handle": "105b03b5623020b5073782586adc",
+   "id": "F0253",
+   "mother": "I0588",
+   "status": "living"
+  },
+  "F0254": {
+   "children": [],
+   "father": "I0590",
+   "handle": "105b03b5aae26b370a5ff623b3ef",
+   "id": "F0254",
+   "mother": "I0576",
+   "status": "living"
   }
  },
  "media": {
@@ -155860,22 +156713,22 @@
    "very high"
   ],
   "counts": {
-   "citations": 1772,
-   "events": 1595,
-   "families": 229,
+   "citations": 1780,
+   "events": 1602,
+   "families": 246,
    "media": 642,
-   "notes": 2980,
-   "people": 542,
+   "notes": 2993,
+   "people": 578,
    "places": 362,
    "repositories": 80,
    "sources": 389
   },
   "counts_people": {
-   "full": 399,
-   "living": 143
+   "full": 401,
+   "living": 177
   },
-  "generated": "2026-12-26T08:17:08+00:00",
-  "generator": "gramps_export.py 0.5.0",
+  "generated": "2026-12-26T18:26:27+00:00",
+  "generator": "gramps_export.py 0.5.1",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
   "living_rule": {
@@ -160000,6 +160853,25 @@
    "tags": [],
    "text": "Image ID: radnice-ro-33_1260-o",
    "type": "Citation"
+  },
+  "N0316": {
+   "attached_to": [
+    {
+     "id": "I0248",
+     "type": "person"
+    }
+   ],
+   "change": 1793036994,
+   "flags": [],
+   "handle": "104ebd54c1517ab9462682cf44f",
+   "html": "<p>family chart</p>",
+   "id": "N0316",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "family chart",
+   "type": "Person Note"
   },
   "N0317": {
    "attached_to": [
@@ -182103,25 +182975,6 @@
    "review": "unreviewed",
    "tags": [],
    "text": "2026-10-31 (karel): RESEARCH SUMMARY — FOUND: d. 4 Nov 1947 Albert Lea (MNHS 1947-MN-004558 index; Albert Lea Tribune 4 Nov 1947 obit abstract on AHGP: b. 10 Sep 1865 Denmark, m. Inger Marie Jensen 3 Jun 1888 Albert Lea, sons Erwin and Russell, daughters Edna Shinafield, Elva Olson, Florence Adair). 1900 Albert Lea household with Mary J. and Irvin W. b. Jun 1898. 1930 census ED 24-2 sh 3B, 105 First Ave N, owner, b. Denmark, with wife Marie and daughters. CONFLICT: birth 1865 (Tribune) vs 10 Sep 1867 (family notes) — LEAD. NOT FOUND: free record naming parents Hans Hansen × Bertha Marie (HOLD); MOMS 1888 marriage (site blocked). Sources: overnight/toepel-round17-florence-vr-27oct.md; overnight/toepel-round18-28oct.md; overnight/toepel-round19-29oct.md.\n\nTier: ai-draft",
-   "type": "Research"
-  },
-  "N1706": {
-   "attached_to": [
-    {
-     "id": "I0379",
-     "type": "person"
-    }
-   ],
-   "change": 1793481371,
-   "flags": [],
-   "handle": "104fc48d18c21ebdeba75ceb939c",
-   "html": "<p>2026-10-31 (karel): RESEARCH SUMMARY — FOUND: m. Charles C. Hansen 3 Jun 1888 Albert Lea (1947 Tribune obit of Charles). 1930 census: Marie Hansen, wife, 62, b. Denmark, at 105 First Ave N, Albert Lea. Death 3 Mar 1944 Albert Lea is an Ancestry hint only — NEEDS REVIEW against MNHS 1944 index. NOT FOUND: free corroboration of parents Soren Jensen × Anna Katherine (HOLD). Sources: overnight/toepel-round17-florence-vr-27oct.md; overnight/toepel-round19-29oct.md; proposals-staging/2026-10-27_1248_hansen-inger_death-1944.json.</p><p>Tier: ai-draft</p>",
-   "id": "N1706",
-   "preformatted": false,
-   "provenance": [],
-   "review": "unreviewed",
-   "tags": [],
-   "text": "2026-10-31 (karel): RESEARCH SUMMARY — FOUND: m. Charles C. Hansen 3 Jun 1888 Albert Lea (1947 Tribune obit of Charles). 1930 census: Marie Hansen, wife, 62, b. Denmark, at 105 First Ave N, Albert Lea. Death 3 Mar 1944 Albert Lea is an Ancestry hint only — NEEDS REVIEW against MNHS 1944 index. NOT FOUND: free corroboration of parents Soren Jensen × Anna Katherine (HOLD). Sources: overnight/toepel-round17-florence-vr-27oct.md; overnight/toepel-round19-29oct.md; proposals-staging/2026-10-27_1248_hansen-inger_death-1944.json.\n\nTier: ai-draft",
    "type": "Research"
   },
   "N1707": {
@@ -217776,6 +218629,258 @@
    "tags": [],
    "text": "Caveat (karel, 2026-12-25): Fills missing birth place in tree (Oskaloosa, Mahaska, IA); verify whether delayed certificate. Flag only, not fixed.",
    "type": "Research"
+  },
+  "N3832": {
+   "attached_to": [
+    {
+     "id": "C1939",
+     "type": "citation"
+    }
+   ],
+   "change": 1798300545,
+   "flags": [],
+   "handle": "105afea6f28021205551dc28103f",
+   "html": "<p>2026-12-26 (karel): I0160 is recorded as a daughter of Božena Taubrová and Bartoloměj Lukáš (F0081). The family&#x27;s own papers make her their granddaughter, a daughter of their daughter Marie (I0159): her own letter calls Božena her grandmother, her chart of Božena&#x27;s descendants puts her under Marie, and her nephew&#x27;s emails of 2009 and 2011 call her his father&#x27;s sister, his father being Marie&#x27;s son.</p>",
+   "id": "N3832",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-26 (karel): I0160 is recorded as a daughter of Božena Taubrová and Bartoloměj Lukáš (F0081). The family's own papers make her their granddaughter, a daughter of their daughter Marie (I0159): her own letter calls Božena her grandmother, her chart of Božena's descendants puts her under Marie, and her nephew's emails of 2009 and 2011 call her his father's sister, his father being Marie's son.",
+   "type": "Research"
+  },
+  "N3833": {
+   "attached_to": [
+    {
+     "id": "C1939",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798300545,
+   "flags": [],
+   "handle": "105afea6f4a61c09278c17aecad0",
+   "html": "<p>Caveat (karel, 2026-12-26): Marie&#x27;s husband is not named in anything read, so the family she joins has a mother only.</p>",
+   "id": "N3833",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-26): Marie's husband is not named in anything read, so the family she joins has a mother only.",
+   "type": "Research"
+  },
+  "N3835": {
+   "attached_to": [
+    {
+     "id": "C1940",
+     "type": "citation"
+    }
+   ],
+   "change": 1798302602,
+   "flags": [],
+   "handle": "105affe0e1d52af1be5fd1507968",
+   "html": "<p>2026-12-26 (karel): The Hansen family notes call the father of I0377 Hans Hansen. A 1911 county history sketch gives the same son&#x27;s birth, 10 September 1867, and prints the parents as H. P. and Marie Nelson (machine-read text, still to be read on the page). This adds a citation of the notes carrying that disagreement as a caveat.</p>",
+   "id": "N3835",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-26 (karel): The Hansen family notes call the father of I0377 Hans Hansen. A 1911 county history sketch gives the same son's birth, 10 September 1867, and prints the parents as H. P. and Marie Nelson (machine-read text, still to be read on the page). This adds a citation of the notes carrying that disagreement as a caveat.",
+   "type": "Research"
+  },
+  "N3836": {
+   "attached_to": [
+    {
+     "id": "C1940",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798302602,
+   "flags": [],
+   "handle": "105affe0e3ed6eb91422bb58744b",
+   "html": "<p>Caveat (karel, 2026-12-26): The surname disagrees between sources: the family notes call him Hans Hansen, while the 1911 county history sketch prints the parents as H. P. and Marie Nelson (machine-read text, still to be read on the page). His Minnesota death certificate of January 1913 should say which.</p>",
+   "id": "N3836",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-26): The surname disagrees between sources: the family notes call him Hans Hansen, while the 1911 county history sketch prints the parents as H. P. and Marie Nelson (machine-read text, still to be read on the page). His Minnesota death certificate of January 1913 should say which.",
+   "type": "Research"
+  },
+  "N3837": {
+   "attached_to": [
+    {
+     "id": "C1941",
+     "type": "citation"
+    }
+   ],
+   "change": 1798302603,
+   "flags": [],
+   "handle": "105affe0f18145d077f98c4e6ac3",
+   "html": "<p>2026-12-26 (karel): The Hansen family notes head her &quot;BERTHA MARIE (Wife of Hans Hansen and Mother of Charles C. Hansen)&quot; and give her no surname of her own. The record is entered as Bertha Hansen, with Hansen as the birth surname. This sets the first name to Bertha Marie and adds Hansen as a married name.</p>",
+   "id": "N3837",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-26 (karel): The Hansen family notes head her \"BERTHA MARIE (Wife of Hans Hansen and Mother of Charles C. Hansen)\" and give her no surname of her own. The record is entered as Bertha Hansen, with Hansen as the birth surname. This sets the first name to Bertha Marie and adds Hansen as a married name.",
+   "type": "Research"
+  },
+  "N3838": {
+   "attached_to": [
+    {
+     "id": "C1941",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798302603,
+   "flags": [],
+   "handle": "105affe0f37b73037eb6a24b034e",
+   "html": "<p>Caveat (karel, 2026-12-26): The notes give her no surname of her own. Hansen stays as the birth surname on the record because the applier cannot clear a surname (set.surname may not be empty); it is also added as the married surname.</p>",
+   "id": "N3838",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-26): The notes give her no surname of her own. Hansen stays as the birth surname on the record because the applier cannot clear a surname (set.surname may not be empty); it is also added as the married surname.",
+   "type": "Research"
+  },
+  "N3896": {
+   "attached_to": [
+    {
+     "id": "C1971",
+     "type": "citation"
+    }
+   ],
+   "change": 1798309017,
+   "flags": [],
+   "handle": "105b03b3b03b2af3dcb0107ba1d4",
+   "html": "<p>2026-12-26 (karel): The 2011 chart of Božena Lukášová&#x27;s descendants gives Rudolf, called Ruda, Svoboda, born 19.5.1943, died 1.3.1985, as the eldest child of Marie Lukášová (I0159). He is not in the tree. He is added under the mother alone, because no husband of hers is named.</p>",
+   "id": "N3896",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-26 (karel): The 2011 chart of Božena Lukášová's descendants gives Rudolf, called Ruda, Svoboda, born 19.5.1943, died 1.3.1985, as the eldest child of Marie Lukášová (I0159). He is not in the tree. He is added under the mother alone, because no husband of hers is named.",
+   "type": "Research"
+  },
+  "N3897": {
+   "attached_to": [
+    {
+     "id": "C1971",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798309017,
+   "flags": [],
+   "handle": "105b03b3b34b40891f3a03bbb3ef",
+   "html": "<p>Caveat (karel, 2026-12-26): The husband or husbands of the mother (I0159) are not named in any family paper read, so the child is filed under the mother alone and no father is given. The mother&#x27;s eldest child is a Svoboda; her two younger children are Karlíček.</p>",
+   "id": "N3897",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-26): The husband or husbands of the mother (I0159) are not named in any family paper read, so the child is filed under the mother alone and no father is given. The mother's eldest child is a Svoboda; her two younger children are Karlíček.",
+   "type": "Research"
+  },
+  "N3930": {
+   "attached_to": [
+    {
+     "id": "C1988",
+     "type": "citation"
+    }
+   ],
+   "change": 1798309033,
+   "flags": [],
+   "handle": "105b03b6189f79bd86e646c6d5ec",
+   "html": "<p>2026-12-26 (karel): Links I0377 (Ancestry 212811655300) as a child of his parents (Ancestry 212825269608 and 212825269625), named in the Hansen family notes. I0377 has no parents in the tree. The couple family is made when the wife is added as spouse; this file reuses it and adds the son.</p>",
+   "id": "N3930",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-26 (karel): Links I0377 (Ancestry 212811655300) as a child of his parents (Ancestry 212825269608 and 212825269625), named in the Hansen family notes. I0377 has no parents in the tree. The couple family is made when the wife is added as spouse; this file reuses it and adds the son.",
+   "type": "Research"
+  },
+  "N3931": {
+   "attached_to": [
+    {
+     "id": "C1988",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798309033,
+   "flags": [],
+   "handle": "105b03b61cf659e6ffb64217f14e",
+   "html": "<p>Caveat (karel, 2026-12-26): Family-supplied/confirming: compiled family notes, not yet checked against a register. The 12 siblings of I0377 listed in the notes are not filed in this batch. Adds parents of an ancestor, so the applier may hold this file for approval. Anyone this file depends on who was proposed earlier on 25 December 2026 and is still waiting for approval holds this file with them.</p>",
+   "id": "N3931",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-26): Family-supplied/confirming: compiled family notes, not yet checked against a register. The 12 siblings of I0377 listed in the notes are not filed in this batch. Adds parents of an ancestor, so the applier may hold this file for approval. Anyone this file depends on who was proposed earlier on 25 December 2026 and is still waiting for approval holds this file with them.",
+   "type": "Research"
+  },
+  "N3934": {
+   "attached_to": [
+    {
+     "id": "C1990",
+     "type": "citation"
+    }
+   ],
+   "change": 1798309034,
+   "flags": [],
+   "handle": "105b03b6544f5878971f068fddd9",
+   "html": "<p>2026-12-26 (karel): The 2011 chart of Božena Lukášová&#x27;s descendants gives I0248, a daughter of Božena, with the married surname Škubalová. I0248 is entered under the birth surname Lukášová; this adds Škubalová as a Married Name only.</p>",
+   "id": "N3934",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-26 (karel): The 2011 chart of Božena Lukášová's descendants gives I0248, a daughter of Božena, with the married surname Škubalová. I0248 is entered under the birth surname Lukášová; this adds Škubalová as a Married Name only.",
+   "type": "Research"
+  },
+  "N3935": {
+   "attached_to": [
+    {
+     "id": "C1991",
+     "type": "citation"
+    }
+   ],
+   "change": 1798309035,
+   "flags": [],
+   "handle": "105b03b6686f7af7a38b4239d94f",
+   "html": "<p>2026-12-26 (karel): The 2011 chart of Božena Lukášová&#x27;s descendants gives the birth of I0248 as 18.12.1932. The chart date is filed. Any birth already on the record is hidden in the public export, so this is filed as add_event: if the record already has a birth of this date the citation is added to it.<br>Conflicts: The Radnice family sheets photographed 4 October 2026 give the birth as 18.12.1931, one year earlier. The chart date is filed; the sheets&#x27; date is recorded here as the conflict.</p>",
+   "id": "N3935",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-26 (karel): The 2011 chart of Božena Lukášová's descendants gives the birth of I0248 as 18.12.1932. The chart date is filed. Any birth already on the record is hidden in the public export, so this is filed as add_event: if the record already has a birth of this date the citation is added to it.\nConflicts: The Radnice family sheets photographed 4 October 2026 give the birth as 18.12.1931, one year earlier. The chart date is filed; the sheets' date is recorded here as the conflict.",
+   "type": "Research"
+  },
+  "N3936": {
+   "attached_to": [
+    {
+     "id": "C1992",
+     "type": "citation"
+    }
+   ],
+   "change": 1798309036,
+   "flags": [],
+   "handle": "105b03b680b14b13d41f4e27c566",
+   "html": "<p>2026-12-26 (karel): The 2011 chart of Božena Lukášová&#x27;s descendants gives the death of I0248 as 4.6.1996. The record is shown as living because no death is recorded. This adds the death.</p>",
+   "id": "N3936",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-26 (karel): The 2011 chart of Božena Lukášová's descendants gives the death of I0248 as 4.6.1996. The record is shown as living because no death is recorded. This adds the death.",
+   "type": "Research"
   }
  },
  "people": {
@@ -219423,19 +220528,21 @@
    }
   },
   "I0021": {
-   "families": [],
+   "families": [
+    "F0240"
+   ],
    "gender": "M",
    "handle": "104ebd54a0ae56ae1e47e90d9f75",
    "id": "I0021",
    "name": {
     "call": "",
-    "display": "Milan Svoboda",
+    "display": "Milan Jonák",
     "first": "Milan",
     "nick": "",
     "prefix": "",
-    "sort": "Svoboda, Milan",
+    "sort": "Jonák, Milan",
     "suffix": "",
-    "surname": "Svoboda",
+    "surname": "Jonák",
     "title": ""
    },
    "parents": [
@@ -223163,7 +224270,9 @@
     "surname": "Ward",
     "title": ""
    },
-   "parents": [],
+   "parents": [
+    "F0246"
+   ],
    "status": "living"
   },
   "I0065": {
@@ -231384,7 +232493,7 @@
     "type": "Birth",
     "year": 1922
    },
-   "change": 1798221604,
+   "change": 1798300545,
    "citations": [
     "C1882"
    ],
@@ -231422,7 +232531,9 @@
      "role": "Primary"
     }
    ],
-   "families": [],
+   "families": [
+    "F0238"
+   ],
    "flags": [
     "agent-proposed"
    ],
@@ -231466,6 +232577,20 @@
    }
   },
   "I0160": {
+   "alt_names": [
+    {
+     "call": "",
+     "display": "Jaroslava Jonáková",
+     "first": "Jaroslava",
+     "nick": "",
+     "prefix": "",
+     "sort": "Jonáková, Jaroslava",
+     "suffix": "",
+     "surname": "Jonáková",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
    "families": [
     "F0012"
    ],
@@ -231473,18 +232598,18 @@
    "handle": "104ebd54b89d1c930eaeffa59bc5",
    "id": "I0160",
    "name": {
-    "call": "",
-    "display": "Jaruska Karlickova",
-    "first": "Jaruska",
+    "call": "Jaruška",
+    "display": "Jaroslava Karlíčková",
+    "first": "Jaroslava",
     "nick": "",
     "prefix": "",
-    "sort": "Karlickova, Jaruska",
+    "sort": "Karlíčková, Jaroslava",
     "suffix": "",
-    "surname": "Karlickova",
+    "surname": "Karlíčková",
     "title": ""
    },
    "parents": [
-    "F0081"
+    "F0238"
    ],
    "status": "living"
   },
@@ -238942,10 +240067,90 @@
    }
   },
   "I0248": {
-   "families": [],
+   "alt_names": [
+    {
+     "call": "",
+     "date": null,
+     "display": "Anna Škubalová",
+     "first": "Anna",
+     "nick": "",
+     "prefix": "",
+     "sort": "Škubalová, Anna",
+     "suffix": "",
+     "surname": "Škubalová",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
+   "attributes": [],
+   "birth": {
+    "date": {
+     "day": 18,
+     "iso": "1931-12-18",
+     "modifier": null,
+     "month": 12,
+     "quality": null,
+     "sort": 2426694,
+     "text": "18 December 1931",
+     "year": 1931
+    },
+    "event": "E1042",
+    "place": null,
+    "type": "Birth",
+    "year": 1931
+   },
+   "change": 1798309036,
+   "citations": [
+    "C1990"
+   ],
+   "death": {
+    "date": {
+     "day": 4,
+     "iso": "1996-06-04",
+     "modifier": null,
+     "month": 6,
+     "quality": null,
+     "sort": 2450239,
+     "text": "4 June 1996",
+     "year": 1996
+    },
+    "event": "E1849",
+    "place": null,
+    "type": "Death",
+    "year": 1996
+   },
+   "events": [
+    {
+     "ref": "E1041",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1042",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1043",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1848",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1849",
+     "role": "Primary"
+    }
+   ],
+   "families": [
+    "F0241"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
    "gender": "F",
    "handle": "104ebd54c14dbaf075391622ff7",
    "id": "I0248",
+   "media": [],
    "name": {
     "call": "",
     "display": "Anna Lukášová",
@@ -238955,12 +240160,33 @@
     "sort": "Lukášová, Anna",
     "suffix": "",
     "surname": "Lukášová",
-    "title": ""
+    "title": "",
+    "type": "Birth Name"
    },
+   "notes": [
+    "N0316"
+   ],
    "parents": [
     "F0081"
    ],
-   "status": "living"
+   "provenance": [
+    "agent-karel",
+    "agent-proposed",
+    "import-ancestry-2026-10-25"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "import-ancestry-2026-10-25",
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "ancestry": "212806422503",
+    "rm_rin": "248"
+   }
   },
   "I0249": {
    "alt_names": [],
@@ -247942,7 +249168,7 @@
   "I0377": {
    "alt_names": [],
    "attributes": [],
-   "change": 1798228837,
+   "change": 1798309033,
    "citations": [
     "C1174",
     "C1932",
@@ -248003,7 +249229,9 @@
    "notes": [
     "N1705"
    ],
-   "parents": [],
+   "parents": [
+    "F0237"
+   ],
    "provenance": [
     "agent-karel",
     "agent-proposed"
@@ -248097,7 +249325,7 @@
     }
    ],
    "attributes": [],
-   "change": 1798228838,
+   "change": 1798309034,
    "citations": [
     "C1176",
     "C1934"
@@ -248146,10 +249374,10 @@
     "title": "",
     "type": "Birth Name"
    },
-   "notes": [
-    "N1706"
+   "notes": [],
+   "parents": [
+    "F0247"
    ],
-   "parents": [],
    "provenance": [
     "agent-karel",
     "agent-proposed"
@@ -251539,7 +252767,7 @@
     "type": "Birth",
     "year": 1958
    },
-   "change": 1795389542,
+   "change": 1798308991,
    "citations": [
     "C1318",
     "C1425"
@@ -251570,7 +252798,9 @@
      "role": "Primary"
     }
    ],
-   "families": [],
+   "families": [
+    "F0239"
+   ],
    "flags": [
     "agent-proposed"
    ],
@@ -253462,7 +254692,9 @@
      "type": "Married Name"
     }
    ],
-   "families": [],
+   "families": [
+    "F0244"
+   ],
    "gender": "F",
    "handle": "10543788fb4923422b69b897cffe",
    "id": "I0481",
@@ -257490,9 +258722,10 @@
     "type": "Birth",
     "year": 1835
    },
-   "change": 1798225205,
+   "change": 1798302603,
    "citations": [
-    "C1890"
+    "C1890",
+    "C1940"
    ],
    "death": {
     "date": {
@@ -257560,7 +258793,21 @@
    }
   },
   "I0542": {
-   "alt_names": [],
+   "alt_names": [
+    {
+     "call": "",
+     "date": null,
+     "display": "Bertha Marie Hansen",
+     "first": "Bertha Marie",
+     "nick": "",
+     "prefix": "",
+     "sort": "Hansen, Bertha Marie",
+     "suffix": "",
+     "surname": "Hansen",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
    "attributes": [],
    "birth": {
     "date": {
@@ -257578,9 +258825,10 @@
     "type": "Birth",
     "year": 1835
    },
-   "change": 1798225205,
+   "change": 1798302603,
    "citations": [
-    "C1891"
+    "C1891",
+    "C1941"
    ],
    "events": [
     {
@@ -257600,11 +258848,11 @@
    "media": [],
    "name": {
     "call": "",
-    "display": "Bertha Hansen",
-    "first": "Bertha",
+    "display": "Bertha Marie Hansen",
+    "first": "Bertha Marie",
     "nick": "",
     "prefix": "",
-    "sort": "Hansen, Bertha",
+    "sort": "Hansen, Bertha Marie",
     "suffix": "",
     "surname": "Hansen",
     "title": "",
@@ -258046,6 +259294,961 @@
    "xref": {
     "ancestry": "212825269709"
    }
+  },
+  "I0548": {
+   "alt_names": [
+    {
+     "call": "",
+     "display": "Sharon K. Wood",
+     "first": "Sharon K.",
+     "nick": "",
+     "prefix": "",
+     "sort": "Wood, Sharon K.",
+     "suffix": "",
+     "surname": "Wood",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
+   "families": [
+    "F0239"
+   ],
+   "gender": "F",
+   "handle": "105b03afba0823bce7bb24e7713e",
+   "id": "I0548",
+   "name": {
+    "call": "",
+    "display": "Sharon K. Marquardt",
+    "first": "Sharon K.",
+    "nick": "",
+    "prefix": "",
+    "sort": "Marquardt, Sharon K.",
+    "suffix": "",
+    "surname": "Marquardt",
+    "title": ""
+   },
+   "parents": [],
+   "status": "living"
+  },
+  "I0549": {
+   "families": [],
+   "gender": "M",
+   "handle": "105b03afdebd2d7d7f72b615322d",
+   "id": "I0549",
+   "name": {
+    "call": "Ben",
+    "display": "Norman Bentley Wood IV",
+    "first": "Norman Bentley",
+    "nick": "",
+    "prefix": "",
+    "sort": "Wood, Norman Bentley",
+    "suffix": "IV",
+    "surname": "Wood",
+    "title": ""
+   },
+   "parents": [
+    "F0239"
+   ],
+   "status": "living"
+  },
+  "I0550": {
+   "families": [],
+   "gender": "F",
+   "handle": "105b03b0097d46953b45a0e8e7d3",
+   "id": "I0550",
+   "name": {
+    "call": "",
+    "display": "Lauren Kay Wood",
+    "first": "Lauren Kay",
+    "nick": "",
+    "prefix": "",
+    "sort": "Wood, Lauren Kay",
+    "suffix": "",
+    "surname": "Wood",
+    "title": ""
+   },
+   "parents": [
+    "F0239"
+   ],
+   "status": "living"
+  },
+  "I0551": {
+   "families": [],
+   "gender": "F",
+   "handle": "105b03b030c67c451d60e7a2269d",
+   "id": "I0551",
+   "name": {
+    "call": "",
+    "display": "Rebecca Christine Wood",
+    "first": "Rebecca Christine",
+    "nick": "",
+    "prefix": "",
+    "sort": "Wood, Rebecca Christine",
+    "suffix": "",
+    "surname": "Wood",
+    "title": ""
+   },
+   "parents": [
+    "F0239"
+   ],
+   "status": "living"
+  },
+  "I0552": {
+   "families": [],
+   "gender": "M",
+   "handle": "105b03b0561556e85a84a67b0c5",
+   "id": "I0552",
+   "name": {
+    "call": "",
+    "display": "Robert Konecny",
+    "first": "Robert",
+    "nick": "",
+    "prefix": "",
+    "sort": "Konecny, Robert",
+    "suffix": "",
+    "surname": "Konecny",
+    "title": ""
+   },
+   "parents": [
+    "F0236"
+   ],
+   "status": "living"
+  },
+  "I0553": {
+   "families": [],
+   "gender": "M",
+   "handle": "105b03b07b665bc71a9d1ad776aa",
+   "id": "I0553",
+   "name": {
+    "call": "",
+    "display": "James Konecny",
+    "first": "James",
+    "nick": "",
+    "prefix": "",
+    "sort": "Konecny, James",
+    "suffix": "",
+    "surname": "Konecny",
+    "title": ""
+   },
+   "parents": [
+    "F0236"
+   ],
+   "status": "living"
+  },
+  "I0554": {
+   "families": [],
+   "gender": "F",
+   "handle": "105b03b0a26a3ed96b383a02f9d6",
+   "id": "I0554",
+   "name": {
+    "call": "",
+    "display": "Marilyn Konecny",
+    "first": "Marilyn",
+    "nick": "",
+    "prefix": "",
+    "sort": "Konecny, Marilyn",
+    "suffix": "",
+    "surname": "Konecny",
+    "title": ""
+   },
+   "parents": [
+    "F0236"
+   ],
+   "status": "living"
+  },
+  "I0555": {
+   "alt_names": [
+    {
+     "call": "",
+     "display": "Gabriela Jonáková",
+     "first": "Gabriela",
+     "nick": "",
+     "prefix": "",
+     "sort": "Jonáková, Gabriela",
+     "suffix": "",
+     "surname": "Jonáková",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
+   "families": [
+    "F0240"
+   ],
+   "gender": "F",
+   "handle": "105b03b0c784d06ad94ec888b94",
+   "id": "I0555",
+   "name": {
+    "call": "",
+    "display": "Gabriela",
+    "first": "Gabriela",
+    "nick": "",
+    "prefix": "",
+    "sort": "Gabriela",
+    "suffix": "",
+    "surname": "",
+    "title": ""
+   },
+   "parents": [],
+   "status": "living"
+  },
+  "I0557": {
+   "families": [],
+   "gender": "M",
+   "handle": "105b03b11d1221df7fa1e223155c",
+   "id": "I0557",
+   "name": {
+    "call": "",
+    "display": "Jiří Jonák",
+    "first": "Jiří",
+    "nick": "",
+    "prefix": "",
+    "sort": "Jonák, Jiří",
+    "suffix": "",
+    "surname": "Jonák",
+    "title": ""
+   },
+   "parents": [
+    "F0240"
+   ],
+   "status": "living"
+  },
+  "I0558": {
+   "families": [
+    "F0242"
+   ],
+   "gender": "M",
+   "handle": "105b03b13e32a308257d829fccf",
+   "id": "I0558",
+   "name": {
+    "call": "",
+    "display": "Josef Škubal",
+    "first": "Josef",
+    "nick": "",
+    "prefix": "",
+    "sort": "Škubal, Josef",
+    "suffix": "",
+    "surname": "Škubal",
+    "title": ""
+   },
+   "parents": [
+    "F0241"
+   ],
+   "status": "living"
+  },
+  "I0559": {
+   "alt_names": [
+    {
+     "call": "",
+     "display": "Miluše Škubalová",
+     "first": "Miluše",
+     "nick": "",
+     "prefix": "",
+     "sort": "Škubalová, Miluše",
+     "suffix": "",
+     "surname": "Škubalová",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
+   "families": [
+    "F0242"
+   ],
+   "gender": "F",
+   "handle": "105b03b16d3746bea5a8085047e1",
+   "id": "I0559",
+   "name": {
+    "call": "",
+    "display": "Miluše",
+    "first": "Miluše",
+    "nick": "",
+    "prefix": "",
+    "sort": "Miluše",
+    "suffix": "",
+    "surname": "",
+    "title": ""
+   },
+   "parents": [],
+   "status": "living"
+  },
+  "I0563": {
+   "alt_names": [
+    {
+     "call": "",
+     "display": "Zdena Zarobská",
+     "first": "Zdena",
+     "nick": "",
+     "prefix": "",
+     "sort": "Zarobská, Zdena",
+     "suffix": "",
+     "surname": "Zarobská",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
+   "families": [
+    "F0243"
+   ],
+   "gender": "F",
+   "handle": "105b03b1ea7c4cdb049b6e016afb",
+   "id": "I0563",
+   "name": {
+    "call": "",
+    "display": "Zdena Škubalová",
+    "first": "Zdena",
+    "nick": "",
+    "prefix": "",
+    "sort": "Škubalová, Zdena",
+    "suffix": "",
+    "surname": "Škubalová",
+    "title": ""
+   },
+   "parents": [
+    "F0241"
+   ],
+   "status": "living"
+  },
+  "I0564": {
+   "families": [
+    "F0243"
+   ],
+   "gender": "M",
+   "handle": "105b03b20a72238c23b273b67d72",
+   "id": "I0564",
+   "name": {
+    "call": "",
+    "display": "Josef Zarobský",
+    "first": "Josef",
+    "nick": "",
+    "prefix": "",
+    "sort": "Zarobský, Josef",
+    "suffix": "",
+    "surname": "Zarobský",
+    "title": ""
+   },
+   "parents": [],
+   "status": "living"
+  },
+  "I0567": {
+   "alt_names": [
+    {
+     "call": "",
+     "display": "Emily Blankenship",
+     "first": "Emily",
+     "nick": "",
+     "prefix": "",
+     "sort": "Blankenship, Emily",
+     "suffix": "",
+     "surname": "Blankenship",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
+   "families": [
+    "F0245"
+   ],
+   "gender": "F",
+   "handle": "105b03b26d3325943b0a86dfa279",
+   "id": "I0567",
+   "name": {
+    "call": "",
+    "display": "Emily Stone",
+    "first": "Emily",
+    "nick": "",
+    "prefix": "",
+    "sort": "Stone, Emily",
+    "suffix": "",
+    "surname": "Stone",
+    "title": ""
+   },
+   "parents": [
+    "F0244"
+   ],
+   "status": "living"
+  },
+  "I0568": {
+   "families": [
+    "F0245"
+   ],
+   "gender": "M",
+   "handle": "105b03b2950a1c2b1ef56ebb660c",
+   "id": "I0568",
+   "name": {
+    "call": "",
+    "display": "Michael Blankenship",
+    "first": "Michael",
+    "nick": "",
+    "prefix": "",
+    "sort": "Blankenship, Michael",
+    "suffix": "",
+    "surname": "Blankenship",
+    "title": ""
+   },
+   "parents": [],
+   "status": "living"
+  },
+  "I0569": {
+   "families": [
+    "F0251"
+   ],
+   "gender": "M",
+   "handle": "105b03b2b7996a01171e9fa3b22b",
+   "id": "I0569",
+   "name": {
+    "call": "",
+    "display": "Dustin Joel Stone",
+    "first": "Dustin Joel",
+    "nick": "",
+    "prefix": "",
+    "sort": "Stone, Dustin Joel",
+    "suffix": "",
+    "surname": "Stone",
+    "title": ""
+   },
+   "parents": [
+    "F0244"
+   ],
+   "status": "living"
+  },
+  "I0570": {
+   "families": [
+    "F0252"
+   ],
+   "gender": "M",
+   "handle": "105b03b2d6cd2cb8e040a9608d5b",
+   "id": "I0570",
+   "name": {
+    "call": "",
+    "display": "Robert Brian Stone",
+    "first": "Robert Brian",
+    "nick": "",
+    "prefix": "",
+    "sort": "Stone, Robert Brian",
+    "suffix": "",
+    "surname": "Stone",
+    "title": ""
+   },
+   "parents": [
+    "F0244"
+   ],
+   "status": "living"
+  },
+  "I0571": {
+   "families": [],
+   "gender": "M",
+   "handle": "105b03b2f6f81c4424d966a53026",
+   "id": "I0571",
+   "name": {
+    "call": "",
+    "display": "Geoffrey Morris",
+    "first": "Geoffrey",
+    "nick": "",
+    "prefix": "",
+    "sort": "Morris, Geoffrey",
+    "suffix": "",
+    "surname": "Morris",
+    "title": ""
+   },
+   "parents": [
+    "F0222"
+   ],
+   "status": "living"
+  },
+  "I0572": {
+   "families": [
+    "F0246"
+   ],
+   "gender": "F",
+   "handle": "105b03b314da29ae29b559bc8520",
+   "id": "I0572",
+   "name": {
+    "call": "",
+    "display": "Vivian Ward",
+    "first": "Vivian",
+    "nick": "",
+    "prefix": "",
+    "sort": "Ward, Vivian",
+    "suffix": "",
+    "surname": "Ward",
+    "title": ""
+   },
+   "parents": [],
+   "status": "living"
+  },
+  "I0573": {
+   "families": [],
+   "gender": "M",
+   "handle": "105b03b32ef356bbf3b8d8adab5",
+   "id": "I0573",
+   "name": {
+    "call": "",
+    "display": "Edward Ward",
+    "first": "Edward",
+    "nick": "",
+    "prefix": "",
+    "sort": "Ward, Edward",
+    "suffix": "",
+    "surname": "Ward",
+    "title": ""
+   },
+   "parents": [
+    "F0246"
+   ],
+   "status": "living"
+  },
+  "I0574": {
+   "families": [
+    "F0247"
+   ],
+   "gender": "M",
+   "handle": "105b03b358f46da91eeb6f7a830b",
+   "id": "I0574",
+   "name": {
+    "call": "",
+    "display": "Soren Jensen",
+    "first": "Soren",
+    "nick": "",
+    "prefix": "",
+    "sort": "Jensen, Soren",
+    "suffix": "",
+    "surname": "Jensen",
+    "title": ""
+   },
+   "parents": [],
+   "status": "living"
+  },
+  "I0575": {
+   "alt_names": [
+    {
+     "call": "",
+     "display": "Anna Katherine Jensen",
+     "first": "Anna Katherine",
+     "nick": "",
+     "prefix": "",
+     "sort": "Jensen, Anna Katherine",
+     "suffix": "",
+     "surname": "Jensen",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
+   "families": [
+    "F0247"
+   ],
+   "gender": "F",
+   "handle": "105b03b372172af73a47981c1934",
+   "id": "I0575",
+   "name": {
+    "call": "",
+    "display": "Anna Katherine",
+    "first": "Anna Katherine",
+    "nick": "",
+    "prefix": "",
+    "sort": "Anna Katherine",
+    "suffix": "",
+    "surname": "",
+    "title": ""
+   },
+   "parents": [],
+   "status": "living"
+  },
+  "I0576": {
+   "alt_names": [
+    {
+     "call": "",
+     "display": "Simona Machová",
+     "first": "Simona",
+     "nick": "",
+     "prefix": "",
+     "sort": "Machová, Simona",
+     "suffix": "",
+     "surname": "Machová",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
+   "families": [
+    "F0254"
+   ],
+   "gender": "F",
+   "handle": "105b03b39d3d7776bfdf2b25bd7",
+   "id": "I0576",
+   "name": {
+    "call": "",
+    "display": "Simona Jonáková",
+    "first": "Simona",
+    "nick": "",
+    "prefix": "",
+    "sort": "Jonáková, Simona",
+    "suffix": "",
+    "surname": "Jonáková",
+    "title": ""
+   },
+   "parents": [
+    "F0012"
+   ],
+   "status": "living"
+  },
+  "I0577": {
+   "alt_names": [],
+   "attributes": [],
+   "birth": {
+    "date": {
+     "day": 19,
+     "iso": "1943-05-19",
+     "modifier": null,
+     "month": 5,
+     "quality": null,
+     "sort": 2430864,
+     "text": "19 May 1943",
+     "year": 1943
+    },
+    "event": "E1841",
+    "place": null,
+    "type": "Birth",
+    "year": 1943
+   },
+   "change": 1798309020,
+   "citations": [
+    "C1971"
+   ],
+   "death": {
+    "date": {
+     "day": 1,
+     "iso": "1985-03-01",
+     "modifier": null,
+     "month": 3,
+     "quality": null,
+     "sort": 2446126,
+     "text": "1 March 1985",
+     "year": 1985
+    },
+    "event": "E1842",
+    "place": null,
+    "type": "Death",
+    "year": 1985
+   },
+   "events": [
+    {
+     "ref": "E1841",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1842",
+     "role": "Primary"
+    }
+   ],
+   "families": [
+    "F0248"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "M",
+   "handle": "105b03b3cc4653a9a100921a5181",
+   "id": "I0577",
+   "media": [],
+   "name": {
+    "call": "Ruda",
+    "display": "Rudolf Svoboda",
+    "first": "Rudolf",
+    "nick": "",
+    "prefix": "",
+    "sort": "Svoboda, Rudolf",
+    "suffix": "",
+    "surname": "Svoboda",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [
+    "F0238"
+   ],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "ancestry": "212825263303"
+   }
+  },
+  "I0578": {
+   "families": [
+    "F0253"
+   ],
+   "gender": "M",
+   "handle": "105b03b3f4b123c1adfd91ed9838",
+   "id": "I0578",
+   "name": {
+    "call": "",
+    "display": "Jan Karlíček",
+    "first": "Jan",
+    "nick": "",
+    "prefix": "",
+    "sort": "Karlíček, Jan",
+    "suffix": "",
+    "surname": "Karlíček",
+    "title": ""
+   },
+   "parents": [
+    "F0238"
+   ],
+   "status": "living"
+  },
+  "I0579": {
+   "families": [
+    "F0248"
+   ],
+   "gender": "F",
+   "handle": "105b03b41c1038c21e42180b4ba",
+   "id": "I0579",
+   "name": {
+    "call": "",
+    "display": "Ivana Waissová",
+    "first": "Ivana",
+    "nick": "",
+    "prefix": "",
+    "sort": "Waissová, Ivana",
+    "suffix": "",
+    "surname": "Waissová",
+    "title": ""
+   },
+   "parents": [],
+   "status": "living"
+  },
+  "I0580": {
+   "families": [
+    "F0249"
+   ],
+   "gender": "M",
+   "handle": "105b03b448d537e830994808ed3e",
+   "id": "I0580",
+   "name": {
+    "call": "",
+    "display": "Daniel Svoboda",
+    "first": "Daniel",
+    "nick": "",
+    "prefix": "",
+    "sort": "Svoboda, Daniel",
+    "suffix": "",
+    "surname": "Svoboda",
+    "title": ""
+   },
+   "parents": [
+    "F0248"
+   ],
+   "status": "living"
+  },
+  "I0581": {
+   "families": [
+    "F0249"
+   ],
+   "gender": "F",
+   "handle": "105b03b466091d493d2080405ca3",
+   "id": "I0581",
+   "name": {
+    "call": "",
+    "display": "Alena Piplová",
+    "first": "Alena",
+    "nick": "",
+    "prefix": "",
+    "sort": "Piplová, Alena",
+    "suffix": "",
+    "surname": "Piplová",
+    "title": ""
+   },
+   "parents": [],
+   "status": "living"
+  },
+  "I0582": {
+   "families": [
+    "F0250"
+   ],
+   "gender": "M",
+   "handle": "105b03b485e67101c8cbd9c8706c",
+   "id": "I0582",
+   "name": {
+    "call": "",
+    "display": "Jan Svoboda",
+    "first": "Jan",
+    "nick": "",
+    "prefix": "",
+    "sort": "Svoboda, Jan",
+    "suffix": "",
+    "surname": "Svoboda",
+    "title": ""
+   },
+   "parents": [
+    "F0249"
+   ],
+   "status": "living"
+  },
+  "I0583": {
+   "families": [
+    "F0250"
+   ],
+   "gender": "F",
+   "handle": "105b03b4acc978211cf29e192b69",
+   "id": "I0583",
+   "name": {
+    "call": "Mary",
+    "display": "Marie Pavelková",
+    "first": "Marie",
+    "nick": "",
+    "prefix": "",
+    "sort": "Pavelková, Marie",
+    "suffix": "",
+    "surname": "Pavelková",
+    "title": ""
+   },
+   "parents": [],
+   "status": "living"
+  },
+  "I0584": {
+   "families": [
+    "F0251"
+   ],
+   "gender": "F",
+   "handle": "105b03b4cf803db1387323106947",
+   "id": "I0584",
+   "name": {
+    "call": "",
+    "display": "Ivy",
+    "first": "Ivy",
+    "nick": "",
+    "prefix": "",
+    "sort": "Ivy",
+    "suffix": "",
+    "surname": "",
+    "title": ""
+   },
+   "parents": [],
+   "status": "living"
+  },
+  "I0585": {
+   "families": [
+    "F0252"
+   ],
+   "gender": "F",
+   "handle": "105b03b4f2323a8b98c2a63de963",
+   "id": "I0585",
+   "name": {
+    "call": "",
+    "display": "Kristy",
+    "first": "Kristy",
+    "nick": "",
+    "prefix": "",
+    "sort": "Kristy",
+    "suffix": "",
+    "surname": "",
+    "title": ""
+   },
+   "parents": [],
+   "status": "living"
+  },
+  "I0587": {
+   "families": [],
+   "gender": "F",
+   "handle": "105b03b53a55a9702751f64d1d3",
+   "id": "I0587",
+   "name": {
+    "call": "",
+    "display": "Anna Svobodová",
+    "first": "Anna",
+    "nick": "",
+    "prefix": "",
+    "sort": "Svobodová, Anna",
+    "suffix": "",
+    "surname": "Svobodová",
+    "title": ""
+   },
+   "parents": [
+    "F0249"
+   ],
+   "status": "living"
+  },
+  "I0588": {
+   "alt_names": [
+    {
+     "call": "",
+     "display": "Marta Karlíčková",
+     "first": "Marta",
+     "nick": "",
+     "prefix": "",
+     "sort": "Karlíčková, Marta",
+     "suffix": "",
+     "surname": "Karlíčková",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
+   "families": [
+    "F0253"
+   ],
+   "gender": "F",
+   "handle": "105b03b558be44f514655d27e340",
+   "id": "I0588",
+   "name": {
+    "call": "",
+    "display": "Marta",
+    "first": "Marta",
+    "nick": "",
+    "prefix": "",
+    "sort": "Marta",
+    "suffix": "",
+    "surname": "",
+    "title": ""
+   },
+   "parents": [],
+   "status": "living"
+  },
+  "I0589": {
+   "families": [],
+   "gender": "M",
+   "handle": "105b03b583302b5320adf70f5b30",
+   "id": "I0589",
+   "name": {
+    "call": "",
+    "display": "Martin Karlíček",
+    "first": "Martin",
+    "nick": "",
+    "prefix": "",
+    "sort": "Karlíček, Martin",
+    "suffix": "",
+    "surname": "Karlíček",
+    "title": ""
+   },
+   "parents": [
+    "F0253"
+   ],
+   "status": "living"
+  },
+  "I0590": {
+   "families": [
+    "F0254"
+   ],
+   "gender": "M",
+   "handle": "105b03b5a2f57e051ba32a0c2f60",
+   "id": "I0590",
+   "name": {
+    "call": "",
+    "display": "Petr Mach",
+    "first": "Petr",
+    "nick": "",
+    "prefix": "",
+    "sort": "Mach, Petr",
+    "suffix": "",
+    "surname": "Mach",
+    "title": ""
+   },
+   "parents": [],
+   "status": "living"
   }
  },
  "places": {
@@ -281498,7 +283701,12 @@
    "citations": [
     "C1882",
     "C1883",
-    "C1884"
+    "C1884",
+    "C1939",
+    "C1971",
+    "C1990",
+    "C1991",
+    "C1992"
    ],
    "flags": [
     "agent-proposed"
@@ -281586,7 +283794,10 @@
     "C1893",
     "C1894",
     "C1895",
-    "C1896"
+    "C1896",
+    "C1940",
+    "C1941",
+    "C1988"
    ],
    "flags": [
     "agent-proposed"
