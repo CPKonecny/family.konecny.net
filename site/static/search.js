@@ -41,6 +41,7 @@
     ['Can you help? Open questions', 'research', '/research/#help', '', 'ask brick wall'],
     ['Checks on the data', 'research', '/research/health/', '', 'flagged findings'],
     ['By the numbers', 'numbers', '/numbers/', '', 'crossings longest lives statistics'],
+    ['Roots: where we come from', 'roots', '/roots/', '', 'percent nationality ancestry heritage czech german danish english how much'],
     ['Everyone, A to Z', 'people', '/people/', '', 'index list names'],
     ['Family lines, a generation at a time', 'lines', '/lines/', '', 'lineage lineages'],
     ['Sources and places', 'records', '/records/', '', 'citations towns villages evidence'],

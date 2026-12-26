@@ -4,7 +4,7 @@ This site is the public face of a family-history research database. It is genera
 
 **Deceased relatives are shown in full**: events, places, sources, transcriptions, the research notes and, where the family owns the image, photographs and documents.
 
-**Living relatives appear by name and relationship only.** No dates, places, photographs, documents or other facts. Whether someone is treated as living follows the database’s own rule (no death record and born within the last 110 years), with a short list of hand-corrections for people known to have died without a record yet and for anyone who asked not to be shown beyond a name. If you are on this site and would rather not be, or would like a correction, write to Chris.
+**Living relatives appear by name and relationship only.** No dates, places, photographs, documents or other facts. A living adult’s page also shows [Roots](/roots/), where their ancestors were born: it is worked out from relatives who have died, never from the living person’s own record. Whether someone is treated as living follows the database’s own rule (no death record and born within the last 110 years), with a short list of hand-corrections for people known to have died without a record yet and for anyone who asked not to be shown beyond a name. If you are on this site and would rather not be, or would like a correction, write to Chris.
 
 **Anything marked private in the database stays off the site.** In practice that is the citizenship paperwork, vital records that carry identification numbers, and family letters.
 

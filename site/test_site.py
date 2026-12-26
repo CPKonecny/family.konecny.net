@@ -29,6 +29,13 @@ Every name here is invented. Covers:
     stylesheet sets type under 0.78rem (13px); a person's page leads with the story and the family; the home page
     puts "Start here" above the counter; and with no script the whole archive and timeline are on the page.
 
+  * roots (site/roots.py, site update 25i): a person's roots are half each birth parent's, a line counts for the
+    land where it reaches somebody born outside North America and is "not traced yet" where it stops short; an
+    adoptive or step-parent is not followed, a living person's own birthplace is never read, a burial abroad or a
+    port of departure is not an origin, and no child under 18 is ever the subject. Built from the same invented
+    tree: the roots are printed on the page of somebody who has died, never on a living relative's, and the data
+    file for the Roots page holds lands and names only.
+
 The parts on the checks and the text need only the standard library; the pages need jinja2 and markdown
 (site/requirements.txt) and are skipped when they, or the export test's helpers, are missing. The parts that read git history make a small
 repository of their own in a temporary folder, and are skipped where there is no git.
@@ -53,6 +60,7 @@ sys.path.insert(0, str(HERE))
 import artifacts     # noqa: E402
 import checks        # noqa: E402
 import gitlog        # noqa: E402
+import roots         # noqa: E402
 import sitedata      # noqa: E402
 
 
@@ -1819,6 +1827,382 @@ def test_the_pages_are_easy_to_read_and_to_tap(work):
     archive_js = open(ROOT / "site" / "static" / "archive.js", encoding="utf-8").read()
     assert "classList.toggle('paged'" in archive_js and ".paged { display: none !important; }" in css["pages.css"]
     assert "@media print { .menu, .tsize, .tsize-one, .totop, .showmore { display: none !important; } }" in css["pages.css"]
+
+
+# ---------------------------------------------------------------- roots: where a person's ancestors were born
+from fractions import Fraction as _F       # noqa: E402
+
+ROOT_PLACES = {"moravia": "Štítná nad Vláří 37, Štítná nad Vláří, Moravia", "bohemia": "Mostiště, Rokycany, Bohemia",
+               "usa": "Albany, New York, USA", "canada": "Granby, Quebec, Canada", "england": "Henlow, Bedfordshire, England",
+               "germany": "Hamburg, Germany", "denmark": "Sæby, Denmark", "france": "Verdun, France", "sweden": "Lillby, Sweden",
+               "norway": "Bergen, Norway", "leiden": "Leiden, Zuid-Holland, Netherlands", "nowhere": "Irchester"}
+
+
+def _roots_tree():
+    t = Tree()
+    pl = {k: t.place(n) for k, n in ROOT_PLACES.items()}
+
+    def born(name, where=None, year=1850, gender="M", **kw):
+        return t.person(name, gender, events=[t.event("Birth", year, place=pl[where] if where else None)], **kw)
+    return t, pl, born
+
+
+def _lands(r):
+    return {x["land"]: x["share"] for x in r["parts"]}
+
+
+def test_roots_are_half_each_parents_and_say_what_is_not_traced(_work):
+    t, pl, born = _roots_tree()
+    vaclav, bozena = born("Vaclav Novak", "moravia", 1820), born("Bozena Kralova", "bohemia", 1822, "F")
+    father = born("Frank Novak", "usa", 1850)
+    t.family(vaclav, bozena, [father])
+    amos = born("Amos Reed", "usa", 1825)                                  # born in the United States, no parents on record
+    john = born("John Hale", "england", 1790)
+    mary = t.person("Mary Unknown", "F")                                   # nothing on record at all
+    ruth = t.person("Ruth Hale", "F", events=[t.event("Death", 1900, place=pl["usa"])])      # no birthplace
+    t.family(john, mary, [ruth])
+    mother = born("Ellen Reed", "usa", 1852, "F")
+    t.family(amos, ruth, [mother])
+    me = born("Sam Novak", "usa", 1880)
+    home = t.family(father, mother, [me])
+    R = roots.Roots(t.B)
+    r = R.of(me)
+    assert _lands(r) == {"Moravia": _F(1, 4), "Bohemia": _F(1, 4), "England": _F(1, 8)}, _lands(r)
+    assert [x["land"] for x in r["parts"]] == ["Bohemia", "Moravia", "England"], "largest first, then by name"
+    assert r["untraced"]["share"] == _F(3, 8) and r["traced"] + r["untraced"]["share"] == 1
+    through = {x["land"]: [e["id"] for e in x["ends"]] for x in r["parts"]}
+    assert through == {"Moravia": [vaclav], "Bohemia": [bozena], "England": [john]}, "each land names who it comes through"
+    stops = [(e["id"], e["share"], e["why"]) for e in r["untraced"]["ends"]]
+    assert stops == [(amos, _F(1, 4), roots.NA_BORN), (mary, _F(1, 8), roots.NO_PLACE)], stops
+    assert [x["pct"] for x in r["parts"]] == ["25%", "25%", "12.5%"] and r["untraced"]["pct"] == "37.5%"
+    assert r["generations"] == 3 and not r["trivial"]
+    assert abs(sum(x["width"] for x in r["parts"]) + r["untraced"]["width"] - 100) < 0.01, "the bar adds up"
+    # a couple's children inherit half of each: here exactly what their child has
+    c = R.of_couple(father, mother)
+    assert _lands(c) == _lands(r) and c["untraced"]["share"] == _F(3, 8)
+    # somebody with no parents on record has nothing to say for themself; in a couple their own birthplace stands
+    assert R.of(vaclav) is None and R.of(amos) is None
+    c = R.of_couple(vaclav, bozena)
+    assert _lands(c) == {"Moravia": _F(1, 2), "Bohemia": _F(1, 2)} and c["untraced"] is None
+    # born in the old country to parents born there: one land, their own, is nothing to tell
+    assert R.of(father)["trivial"] is False and _lands(R.of(father)) == {"Moravia": _F(1, 2), "Bohemia": _F(1, 2)}
+    son = born("Karel Novak", "moravia", 1845)
+    t.B["families"][t.B["people"][father]["parents"][0]]["children"].append({"ref": son})
+    t.B["people"][son]["parents"].append(t.B["people"][father]["parents"][0])
+    vaclav_only = t.family(vaclav, None, [born("Petr Novak", "moravia", 1848)])
+    petr = t.B["families"][vaclav_only]["children"][0]["ref"]
+    assert roots.Roots(t.B).of(petr)["trivial"], "all Moravia, and born there: no block is printed for that"
+    # born in Canada with no parents on record: North America, so not traced, and never a land called Canada
+    alice = born("Alice Morris", "canada", 1881, "F")
+    dick = born("Dick Toepel", "usa", 1905)
+    t.family(None, alice, [dick])
+    r = roots.Roots(t.B).of(dick)
+    assert _lands(r) == {} and r["untraced"]["share"] == 1 and (alice, _F(1, 2), roots.NA_BORN) in [(e["id"], e["share"], e["why"]) for e in r["untraced"]["ends"]]
+    # every subject's parts add up to the whole
+    for pid, x in roots.Roots(t.B).everyone().items():
+        assert x["traced"] + (x["untraced"]["share"] if x["untraced"] else 0) == 1, pid
+    assert home in t.B["families"]
+
+
+def test_roots_use_what_a_missing_birthplace_leaves_to_go_on(_work):
+    t, pl, born = _roots_tree()
+    jan = born("Jan Dvorak", "moravia", 1860)
+    old = t.person("Old Dvorak")                                           # nothing on record: counts with his son, born in Moravia
+    anna = t.person("Anna Dvorakova", "F", events=[t.event("Residence", 1850, place=pl["bohemia"])])    # lived in Bohemia
+    t.family(old, anna, [jan])
+    kate = born("Kate Smith", "usa", 1862, "F")
+    joe = born("Joe Dvorak", "usa", 1890)
+    t.family(jan, kate, [joe])
+    R = roots.Roots(t.B)
+    r = R.of(joe)
+    assert _lands(r) == {"Moravia": _F(1, 4), "Bohemia": _F(1, 4)} and r["untraced"]["share"] == _F(1, 2)
+    assert {x["land"]: [e["id"] for e in x["ends"]] for x in r["parts"]} == {"Moravia": [jan], "Bohemia": [anna]}
+    assert R.born(anna) == ("Bohemia", roots.LIVED_THERE) and R.born(old) == ("", "")
+    # what is not an origin: where a soldier fell and was buried, the port somebody sailed from, two countries at once
+    soldier = t.person("Frank Wood", events=[t.event("Military Service", 1918, place=pl["france"]), t.event("Death", 1918, place=pl["france"]),
+                                             t.event("Burial", 1918, place=pl["france"])])
+    sailed = t.person("Tom Tauber", events=[t.event("Emigration", 1907, place=pl["germany"]), t.event("Departure", 1907, place=pl["germany"])])
+    moved = t.person("Nils Berg", events=[t.event("Residence", 1850, place=pl["denmark"]), t.event("Residence", 1860, place=pl["sweden"])])
+    stayed = t.person("Lars Berg", events=[t.event("Census", 1850, place=pl["denmark"]), t.event("Residence", 1880, place=pl["usa"])])
+    for who, want in ((soldier, ("", "")), (sailed, ("", "")), (moved, ("", "")), (stayed, ("Denmark", roots.LIVED_THERE))):
+        assert R.born(who) == want, (t.B["people"][who]["name"]["display"], R.born(who))
+    # a baptism stands in for a birth; a birthplace that names no country is listed, and nothing is taken from below it
+    baptised = t.person("Ole Berg", events=[t.event("Baptism", 1840, place=pl["norway"])])
+    christened = t.person("Per Berg", events=[t.event("Christening", 1842, place=pl["norway"])])
+    assert R.born(baptised) == ("Norway", roots.BORN) and R.born(christened) == ("Norway", roots.BORN)
+    # a land is carried up only through people with no birthplace: somebody born in America breaks it
+    unknown = t.person("Nobody Known")
+    back = born("Return Novak", "usa", 1830)
+    t.family(unknown, None, [back])
+    ivan = born("Ivan Novak", "moravia", 1860)
+    t.family(back, None, [ivan])
+    ned = born("Ned Novak", "usa", 1890)
+    t.family(ivan, None, [ned])
+    r = roots.Roots(t.B).of(ned)
+    assert _lands(r) == {"Moravia": _F(1, 4)}, "Ivan's missing mother counts with him; his American-born father's line does not"
+    assert {(e["id"], e["share"], e["why"]) for e in r["untraced"]["ends"]} == {(ned, _F(1, 2), roots.NA_BORN), (back, _F(1, 8), roots.NA_BORN),
+                                                                                (unknown, _F(1, 8), roots.NO_PLACE)}
+    lost = born("Hugh Lost", "nowhere", 1600)
+    child = born("Ann Lost", "england", 1630, "F")
+    t.family(lost, None, [child])
+    kid = born("Will Lost", "usa", 1660)
+    t.family(None, child, [kid])
+    R = roots.Roots(t.B)
+    r = R.of(kid)
+    assert R.born(lost) == ("", roots.UNPLACED) and R.unplaced == {"Irchester": 1}
+    # Will's father is not on record (born in America: not traced); his mother Ann, born in England, has no mother on
+    # record (England, through Ann) and a father whose birthplace names no country (not traced, and not England by guess)
+    assert _lands(r) == {"England": _F(1, 4)} and r["untraced"]["share"] == _F(3, 4), (_lands(r), r["untraced"])
+    assert {(e["id"], e["why"]) for e in r["untraced"]["ends"]} == {(kid, roots.NA_BORN), (lost, roots.UNPLACED)}
+    # born in Leiden to English parents: English; with no parents on record, the birthplace is all there is
+    e1, e2 = born("Giles Carver", "england", 1580), born("Joan Carver", "england", 1582, "F")
+    w = born("Isaac Carver", "leiden", 1612)
+    t.family(e1, e2, [w])
+    lone = born("Moses Fletcher", "leiden", 1614)
+    k1, k2 = born("Eli Carver", "usa", 1640), born("Seth Fletcher", "usa", 1642)
+    t.family(w, None, [k1]); t.family(lone, None, [k2])
+    R = roots.Roots(t.B)
+    assert _lands(R.of(k1)) == {"England": _F(1, 2)} and [e["id"] for e in R.of(k1)["parts"][0]["ends"]] == [e1, e2]
+    assert _lands(R.of(k2)) == {"Netherlands": _F(1, 2)}
+
+
+def test_roots_follow_birth_and_never_read_the_living(_work):
+    t, pl, born = _roots_tree()
+    # adopted by both: nothing to say. A stepfather is not followed; the birth mother is
+    a1, a2 = born("Adam Holm", "sweden", 1900), born("Eva Holm", "sweden", 1902, "F")
+    kai = born("Kai Holm", "usa", 1930)
+    adoptive = t.family(a1, a2, [kai])
+    t.B["families"][adoptive]["children"][0].update(frel="Adopted", mrel="Adopted")
+    step, mum = born("Sven Dahl", "denmark", 1900), born("Liv Moe", "norway", 1904, "F")
+    lena = born("Lena Moe", "usa", 1932, "F")
+    f = t.family(step, mum, [lena])
+    t.B["families"][f]["children"][0].update(frel="Stepchild")
+    R = roots.Roots(t.B)
+    assert R.of(kai) is None and R.birth_parents(kai) == (None, None)
+    r = R.of(lena)
+    assert R.birth_parents(lena) == (None, mum)
+    assert _lands(r) == {"Norway": _F(1, 2)} and "Denmark" not in _lands(r), "the stepfather's Denmark is not hers by birth"
+    assert [(e["id"], e["why"]) for e in r["untraced"]["ends"]] == [(lena, roots.NA_BORN)]
+    # a living parent is passed through; nothing of their own is read, even if a place were to slip into the bundle
+    gran = born("Greta Lind", "sweden", 1890, "F")
+    dad = t.person("Olof Lind", status="living", events=[t.event("Birth", 1925, place=pl["france"]), t.event("Residence", 1950, place=pl["germany"])])
+    t.family(None, gran, [dad])
+    girl = t.person("Maja Lind", "F", status="living")
+    home = t.family(dad, None, [girl])
+    small = t.person("Living child", "U", status="living", minor=True)
+    t.family(girl, None, [small])
+    R = roots.Roots(t.B)
+    assert R.born(dad) == ("", ""), "a living person's own birthplace is never read"
+    r = R.of(girl)
+    assert _lands(r) == {"Sweden": _F(1, 4)} and r["untraced"]["share"] == _F(3, 4)
+    assert {(e["id"], e["share"], e["why"]) for e in r["untraced"]["ends"]} == {(girl, _F(1, 2), roots.LIVING), (dad, _F(1, 4), roots.LIVING)}
+    # a child under 18 is never the subject, alone or in a couple, and is in nothing the Roots page is given
+    assert R.of(small) is None and R.of_couple(girl, small) is None and small not in R.everyone()
+    data = roots.data_file(R, R.everyone(), lambda p: p["name"]["display"])
+    assert small not in data["people"] and small not in data["names"] and "Living child" not in json.dumps(data)
+    assert data["names"][girl] == ["Maja Lind", 1] and data["names"][gran] == ["Greta Lind", 0], "name, and whether living"
+    assert data["people"][girl]["p"] == [["Sweden", "x1", 0.25, [[gran, 0.25, roots.BORN]], 0]], data["people"][girl]
+    assert data["people"][girl]["u"][0] == 0.75 and home in t.B["families"]
+    assert set(data["couples"]) == {adoptive, f}, "a couple is two people who may be named; a family with one parent, or a child for one, is not"
+    assert [x[0] for x in data["couples"][f]["p"]] == ["Denmark", "Norway"], "what their own children would inherit is half of each of them"
+    text = json.dumps(data)
+    assert "1925" not in text and "France" not in text and "Germany" not in text, "no date, and nothing of a living person's places"
+    # what a person's own page prints, the living like the dead: the roots, when a line reaches a land. Nobody living
+    # is "born in the one land all their lines come from", because their own birthplace is not read: their page gets
+    # the sum, through their parents. Somebody who has died and was born there needs none.
+    per = t.person("Per Holm", status="living")
+    tor = born("Tor Holm", "sweden", 1931)
+    t.family(a1, a2, [per, tor])
+    ann = t.person("Ann Holm", "F", status="living")
+    t.family(kai, None, [ann])
+    R = roots.Roots(t.B)
+    r = R.of(per)
+    assert _lands(r) == {"Sweden": _F(1)} and not r["trivial"] and roots.for_page(r) is r
+    assert {e["id"] for e in r["parts"][0]["ends"]} == {a1, a2}, "through his parents, never his own birth"
+    r = R.of(tor)
+    assert _lands(r) == {"Sweden": _F(1)} and r["trivial"] and roots.for_page(r) is None
+    r = R.of(girl)
+    assert roots.for_page(r) is r, "a quarter traced is something to print"
+    r = R.of(ann)
+    assert not r["parts"] and r["untraced"]["share"] == 1 and roots.for_page(r) is None, "nothing traced: her page prints nothing"
+
+
+def test_roots_in_words(_work):
+    for share, words in ((_F(1, 4), "25%"), (_F(1, 8), "12.5%"), (_F(1, 16), "6%"), (_F(1, 32), "3%"), (_F(3, 8), "37.5%"),
+                         (_F(1, 256), "under 1%"), (_F(255, 256), "over 99%"), (_F(1), "100%"), (_F(0), "0%"), (0.592, "59%")):
+        assert roots.pct(share) == words, (share, roots.pct(share))
+    for name, land in (("Mostiště, Rokycany, Bohemia", "Bohemia"), ("Štítná house 12", "Moravia"), ("Popov", "Moravia"),
+                       ("Nedašov, Zlinsky, Czech Republic", "Moravia"), ("house 35 Svatý Štěpán, parish Brumov na Vláře", "Moravia"),
+                       ("Plzeň, Bohemia", "Bohemia"), ("Austria", "Bohemia or Moravia"), ("Germany", "Germany"),
+                       ("Two Rivers, Manitowoc, Wisconsin, USA", "United States"), ("Granby, Quebec, Canada", "Canada"),
+                       ("Henlow, Bedfordshire, England", "England"), ("Irchester", ""), ("", "")):
+        assert roots.land_of(name) == land, (name, roots.land_of(name))
+
+
+def test_roots_on_the_pages(work):
+    try:
+        import jinja2, markdown  # noqa: F401
+    except ImportError:
+        print("    (skipped: jinja2/markdown not installed)")
+        return
+    try:
+        x = _export_helpers()
+        t, h = x.lindqvist()
+        rc, B, _text, report, err, out = x.run_export(t, work)
+    except (AttributeError, TypeError, ValueError) as e:
+        print(f"    (skipped: the export test's helpers have changed: {e})")
+        return
+    assert rc == 0, report[-2000:] + err
+    anton, ebba, erik, maja, ingrid, saga = (t.gid(h[k]) for k in ("anton", "ebba", "erik", "maja", "ingrid", "saga"))
+    children = {pid for pid, p in B["people"].items() if p.get("minor")}
+    assert children, "the invented tree has children under 18"
+    # Anton's parents, born in Sweden and in Norway; Ebba born in Sweden. Their son Erik is living.
+    place = lambda pid, name: {"id": pid, "name": name, "display": name, "alt_names": [], "citations": [], "code": "", "enclosed_by": [],      # noqa: E731
+                               "flags": [], "handle": pid, "hierarchy": [pid], "lat": None, "long": None, "media": [], "notes": [],
+                               "provenance": [], "review": "unreviewed", "tags": [], "type": "Town", "urls": []}
+    B["places"].update({"P9001": place("P9001", "Lillby, Sweden"), "P9002": place("P9002", "Bergen, Norway"),
+                        "P9003": place("P9003", "Albany, New York, USA")})
+    a = B["people"][anton]
+    for pid, eid, first, sur, where, gender in (("I9001", "E9001", "Gustav", "Lindqvist", "P9001", "M"), ("I9002", "E9002", "Solveig", "Dahl", "P9002", "F")):
+        ev = dict(B["events"][a["birth"]["event"]], id=eid, handle=eid, place=where, participants=[{"person": pid, "role": "Primary"}])
+        ev["date"] = dict(ev["date"], year=1870, text="1870", iso="1870", month=None, day=None)
+        B["events"][eid] = ev
+        B["people"][pid] = dict(a, id=pid, handle=pid, gender=gender, events=[{"ref": eid, "role": "Primary"}], families=["F9001"], parents=[],
+                                media=[], notes=[], name=dict(a["name"], display=f"{first} {sur}", first=first, surname=sur, sort=f"{sur}, {first}"),
+                                birth=dict(a["birth"], event=eid, place=where, date=ev["date"], year=1870))
+    B["families"]["F9001"] = dict(B["families"][a["families"][0]], id="F9001", handle="F9001", father="I9001", mother="I9002",
+                                  children=[{"ref": anton}], events=[], citations=[], media=[], notes=[])
+    a["parents"] = ["F9001"]
+    # Amos, born in New York; his father is on record with nothing known of him, his mother is not on record
+    B["events"]["E9004"] = dict(B["events"]["E9001"], id="E9004", handle="E9004", place="P9003", participants=[{"person": "I9004", "role": "Primary"}])
+    B["people"]["I9004"] = dict(B["people"]["I9001"], id="I9004", handle="I9004", events=[{"ref": "E9004", "role": "Primary"}], families=[], parents=["F9002"],
+                                name=dict(a["name"], display="Amos Reed", first="Amos", surname="Reed", sort="Reed, Amos"),
+                                birth=dict(B["people"]["I9001"]["birth"], event="E9004", place="P9003"))
+    B["people"]["I9005"] = dict(B["people"]["I9001"], id="I9005", handle="I9005", events=[], families=["F9002"], parents=[], birth=None,
+                                name=dict(a["name"], display="Old Reed", first="Old", surname="Reed", sort="Reed, Old"))
+    B["families"]["F9002"] = dict(B["families"]["F9001"], id="F9002", handle="F9002", father="I9005", mother=None, children=[{"ref": "I9004"}])
+    # Ruth, Amos's daughter, is living: every line of hers stops in America
+    B["people"]["I9006"] = dict(B["people"][erik], id="I9006", handle="I9006", families=[], parents=["F9003"],
+                                name=dict(B["people"][erik]["name"], display="Ruth Reed", first="Ruth", surname="Reed", sort="Reed, Ruth"))
+    B["families"]["F9003"] = dict(B["families"]["F9002"], id="F9003", handle="F9003", father="I9004", mother=None, children=[{"ref": "I9006"}])
+    B["people"]["I9004"]["families"] = ["F9003"]
+    e = B["people"][ebba]
+    e["birth"] = dict(e["birth"], place="P9001")
+    B["events"][e["birth"]["event"]]["place"] = "P9001"
+    bundle_path = os.path.join(out, "data", "bundle.json")
+    json.dump(B, open(bundle_path, "w", encoding="utf-8"))
+    cfg = json.load(open(ROOT / "site" / "config.json", encoding="utf-8"))
+    cfg.update({"lines": [], "root_person": erik})
+    cfg_path = os.path.join(work, "config.json")
+    json.dump(cfg, open(cfg_path, "w", encoding="utf-8"))
+    site = os.path.join(work, "_site")
+    r = subprocess.run([sys.executable, str(ROOT / "site" / "build.py"), "--bundle", bundle_path, "--media", os.path.join(out, "media"),
+                        "--config", cfg_path, "--content", os.path.join(out, "content"), "--out", site], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+
+    def page(rel):
+        return open(os.path.join(site, rel), encoding="utf-8").read()
+
+    def words(html):
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
+
+    # somebody who has died: the roots are printed on the page, after the family and before the evidence
+    html = page(f"person/{anton}/index.html")
+    block = html[html.index('<section class="roots" id="roots">'):]
+    block = block[:block.index("</section>")]
+    said = words(block)
+    assert "50% Norway through Solveig Dahl" in said and "50% Sweden through Gustav Lindqvist" in said, said
+    assert "not DNA" in said and f'href="/roots/#{anton}"' in block and 'href="/person/I9001/"' in block
+    assert "Not traced yet" not in said, "both lines reach the old country"
+    assert html.index('id="family"') < html.index('id="roots"') < html.index('id="life"'), "the story, the family, the roots, then the evidence"
+    assert '<a href="#roots">Roots</a>' in html
+    # born in Sweden with no parents on record: nothing to say, so nothing is printed
+    assert 'id="roots"' not in page("person/I9001/index.html") and 'id="roots"' not in page(f"person/{ebba}/index.html")
+    # a living adult: the roots are printed on their own page too, read from ancestors who have died and never from
+    # their own record. The page says so, and gives no date, no town and nothing of where the living person was born.
+    def roots_block(html):
+        cut = html[html.index('<section class="roots" id="roots">'):]
+        return cut[:cut.index("</section>")]
+
+    def living_note(html):
+        at = html.index('<p class="living-note">')
+        return words(html[at:html.index("</p>", at)])
+
+    side_link = re.compile(r'class="linetag[^"]*" href="/roots/#')
+    living = page(f"person/{erik}/index.html")
+    block = roots_block(living)
+    said = words(block)
+    assert "75% Sweden through" in said and "25% Norway through Solveig Dahl" in said and "Not traced yet" not in said, said
+    assert f'href="/person/{ebba}/"' in block and 'href="/person/I9001/"' in block and 'href="/person/I9002/"' in block
+    assert "Nothing here is read from Erik’s own record" in said and "by birth" not in said and "their own birth" not in said, said
+    assert "Lillby" not in living and "Bergen" not in living and not re.search(r"\b(1[5-9]|20)\d\d\b", said), "no town, no date"
+    assert "and Roots, which is worked out from ancestors who have died" in living_note(living), living_note(living)
+    assert not side_link.search(living) and 'name="robots" content="noindex' in living, "the block stands in for the link"
+    assert living.index('id="family"') < living.index('id="roots"') and 'id="life"' not in living
+    # Saga, living, is Erik and Maja's daughter by birth. Maja's parents are not on record and Maja is living, so that
+    # half is not traced, and the page names Maja as where the line stops without a word of where she was born.
+    block = roots_block(page(f"person/{saga}/index.html"))
+    said = words(block)
+    assert "37.5% Sweden through" in said and "12.5% Norway through Solveig Dahl" in said and "50% Not traced yet" in said, said
+    assert "Where the line stops" in said and "living, with a parent not on record" in said and f'href="/person/{maja}/"' in block, said
+    # no parent on record: nothing to print and nothing to link to, and the note at the top stays as it was
+    lone = page(f"person/{maja}/index.html")
+    assert 'id="roots"' not in lone and '/roots/#' not in lone and "Roots" not in living_note(lone)
+    # Ruth is living and nothing of hers is traced: no block; the page links to the Roots page, which says where her lines stop
+    ruth = page("person/I9006/index.html")
+    assert 'id="roots"' not in ruth and "rbar" not in ruth and "Not traced yet" not in ruth and "Roots" not in living_note(ruth)
+    assert side_link.search(ruth) and 'href="/roots/#I9006"' in ruth
+    # everybody: the block is on a page exactly when a line reaches a land, the living and the dead alike; a living
+    # page has the block or the link, never both; and no block anywhere names a child
+    everyone = roots.Roots(B).everyone()
+    with_block = set()
+    for pid, q in B["people"].items():
+        if q.get("minor"):
+            assert not os.path.exists(os.path.join(site, "person", pid, "index.html")), "a child under 18 has no page"
+            continue
+        html = page(f"person/{pid}/index.html")
+        has = 'id="roots"' in html
+        assert has == bool(roots.for_page(everyone.get(pid))), pid
+        assert not (has and side_link.search(html)), pid
+        if has:
+            with_block.add(pid)
+            assert not any(f"/person/{child}/" in roots_block(html) for child in children) and "Living child" not in roots_block(html), pid
+    assert with_block == {anton, erik, saga}, with_block
+    # the Roots page and its data: lands and names, the living by name, no child, no date
+    assert os.path.exists(os.path.join(site, "roots", "index.html")) and "/roots/</loc>" in page("sitemap.xml")
+    rp = page("roots/index.html")
+    assert f'data-root="{erik}"' in rp and "Sweden" not in rp and "Norway" not in rp, "the page itself prints nobody's roots"
+    assert "not DNA" in words(rp) and "Birth parents only" in words(rp) and 'src="/static/roots.js?v=' in rp
+    data = json.loads(page("data/roots.json"))
+    assert set(data["people"]) == {anton, erik, saga, "I9004", "I9006"} and not children & (set(data["people"]) | set(data["names"]))
+    # nothing traced: the person's own page says nothing; the Roots page has the lines and where they stop
+    assert 'id="roots"' not in page("person/I9004/index.html") and "Not traced yet" not in page("person/I9004/index.html")
+    assert data["people"]["I9004"] == {"p": [], "g": 1, "u": [1.0, [["I9004", 0.5, "na"], ["I9005", 0.5, "noplace"]], 0]}, data["people"]["I9004"]
+    # Ingrid was adopted by Erik and Maja: this follows birth, her birth parents are not on record, so it says nothing of her
+    assert ingrid not in data["people"] and '/roots/#' not in page(f"person/{ingrid}/index.html") and 'id="roots"' not in page(f"person/{ingrid}/index.html")
+    assert data["people"]["I9006"]["p"] == [] and data["people"]["I9006"]["u"][0] == 1.0 and data["people"]["I9006"]["u"][1][0] == ["I9006", 0.5, "living"]
+    assert [x[:3] for x in data["people"][saga]["p"]] == [["Sweden", "x1", 0.375], ["Norway", "x2", 0.125]] and data["people"][saga]["u"][0] == 0.5
+    assert data["people"][erik]["p"] == [["Sweden", "x1", 0.75, [[ebba, 0.5, "born"], ["I9001", 0.25, "born"]], 0],
+                                         ["Norway", "x2", 0.25, [["I9002", 0.25, "born"]], 0]], data["people"][erik]
+    assert "u" not in data["people"][erik] and data["names"][erik] == ["Erik Lindqvist", 1] and data["names"][ebba][1] == 0
+    fam = next(fid for fid, f in B["families"].items() if f.get("father") == erik and f.get("mother") == maja)
+    couple = data["couples"][fam]
+    assert [x[:3] for x in couple["p"]] == [["Sweden", "x1", 0.375], ["Norway", "x2", 0.125]] and couple["u"][0] == 0.5
+    assert couple["u"][1] == [[maja, 0.5, "living"]], "her half is not traced: no parent on record, and her own birthplace is never read"
+    text = json.dumps(data)
+    assert not re.search(r"\b(18|19|20)\d\d\b", text) and "Lillby" not in text and "Bergen" not in text, "no date and no town in the data file"
+    for child in children:
+        assert child not in text
+    fam_page = page(f"family/{fam}/index.html")
+    assert f'href="/roots/#{fam}"' in fam_page and "Sweden" not in fam_page
+    assert 'href="/roots/"' in page("index.html") and "Roots: where we come from" in open(ROOT / "site" / "static" / "search.js", encoding="utf-8").read()
+    # what the site says it shows for the living stays true: the About text and the Czech page name Roots
+    assert "kořeny" in page("cs/index.html") and "nikdy z údajů o žijící osobě" in page("cs/index.html")
+    about = open(ROOT / "content" / "about.md", encoding="utf-8").read()
+    assert "A living adult’s page also shows [Roots](/roots/)" in about and "never from the living person’s own record" in about
+    # the script puts names in as text, and says the shares in the same words as the build
+    js = open(ROOT / "site" / "static" / "roots.js", encoding="utf-8").read()
+    assert "innerHTML" not in js and "'under 1%'" in js and "'over 99%'" in js and "localStorage.getItem('tx-me')" in js
 
 
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]

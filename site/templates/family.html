@@ -18,6 +18,7 @@
     {% if kids_note %}<p class="muted small">Children under 18 are shown as “Living child”, without their names; they appear by name from their 18th birthday. Each one opens in the research database, for family members who have the login.</p>{% endif %}
   </section>
   {% endif %}
+  {% if roots_link %}<p class="rootlink"><a class="famlink" href="/roots/#{{ f.id }}">Roots: what their children inherit</a></p>{% endif %}
 
   {% if evidence %}
   <section class="evidence-card" id="evidence">

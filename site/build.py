@@ -42,6 +42,7 @@ if HERE not in sys.path:          # checks.py and sitedata.py sit beside this fi
 import artifacts                  # noqa: E402  the family archive: /artifacts/, /artifact/<id>/, the readings in content/artifacts/
 import checks                     # noqa: E402  the consistency checks shown at /research/health/
 import gitlog                     # noqa: E402  what changed when, from git: people added, each card's last edit
+import roots as roots_mod        # noqa: E402  where a person's ancestors were born
 import sitedata                   # noqa: E402  search, on this day, the numbers page, places by town, the board's cards
 import timeline                   # noqa: E402  /timeline/: the dated events and the stories on one scroll
 
@@ -1126,6 +1127,17 @@ def main(argv=None) -> int:
             f.write(tpl.render(**ctx))
 
     env.globals["brief"] = lambda person: sitedata.brief(site, person)     # templates/_brief.html
+    # Roots: where each person's ancestors were born. Printed on a person's own page, for the dead and for living
+    # adults alike, when a line reaches a land: a living person's roots are read from ancestors shown in full, never
+    # from their own record. A child under 18 has no page and no roots; a couple's entry in /data/roots.json says
+    # what their children inherit, and the Roots page looks anyone up there.
+    rts = roots_mod.Roots(bundle)
+    roots_all = rts.everyone()
+    roots_file = roots_mod.data_file(rts, roots_all, site.shown_name)
+    if rts.unplaced:
+        names = [n for n, _k in rts.unplaced.most_common()]
+        site.warnings.append(f"roots: {len(names)} birthplace{'s' if len(names) != 1 else ''} whose name says no country, counted as "
+                             f"not traced: {'; '.join(names[:8])}{' …' if len(names) > 8 else ''}")
     env.filters["slug"] = sitedata.slug
     env.filters["paras"] = sitedata.paragraphs
 
@@ -1202,6 +1214,7 @@ def main(argv=None) -> int:
         parent_fams = [site.families[fid] for fid in p.get("parents", []) if fid in site.families]
         siblings = site.siblings_of(p)
         kids_note = any(q.get("minor") for q in siblings) or any(c["person"].get("minor") for fm in fams for c in fm["children"])
+        own_roots = roots_mod.for_page(roots_all.get(p["id"]))
         write(f"person/{p['id']}/index.html", "person.html", p=p, facts=facts, extras=site.extras_of(p) if p["status"] == "full" else {"notes": [], "names": []}, families=fams, parent_families=parent_fams,
               parents=site.parents_of(p), parent_groups=site.parent_groups(p), siblings=siblings, kids_note=kids_note,
               summary=site.review_summary(facts),
@@ -1210,7 +1223,10 @@ def main(argv=None) -> int:
               media=[site.media[m["ref"]] for m in p.get("media", []) if m["ref"] in site.media],
               name_citations=site.ladder(p.get("name", {}).get("citations", [])),
               docs=[archive["by_id"][i] for i in archive["of_person"].get(p["id"], [])] if p["status"] == "full" else [],
-              evidence=site.ladder(p.get("citations", [])) if p["status"] == "full" else [], nav="people")
+              evidence=site.ladder(p.get("citations", [])) if p["status"] == "full" else [],
+              roots=own_roots,
+              # a living relative with nothing traced yet: the Roots page says where their lines stop
+              roots_link=not own_roots and p["status"] != "full" and p["id"] in roots_file["people"], nav="people")
 
     # families
     for f in site.families.values():
@@ -1228,7 +1244,8 @@ def main(argv=None) -> int:
         write(f"family/{f['id']}/index.html", "family.html", f=f, father=father, mother=mother, facts=facts,
               children=children, kids_note=any(c["person"].get("minor") for c in children), title=title, notes=[site.notes[n] for n in f.get("notes", []) if n in site.notes],
               evidence=site.ladder(f.get("citations", [])) if f.get("status") == "full" else [],
-              media=[site.media[m["ref"]] for m in f.get("media", []) if m["ref"] in site.media], nav="people")
+              media=[site.media[m["ref"]] for m in f.get("media", []) if m["ref"] in site.media],
+              roots_link=f["id"] in roots_file["couples"], nav="people")
 
     # citations
     for c in site.citations.values():
@@ -1530,6 +1547,8 @@ def main(argv=None) -> int:
     write("records/index.html", "records.html", stats=stats, rs=rs, cit_rev=cit_rev,
           countries=sum(1 for c in groups if not c["country"].startswith("Not yet")),
           towns=sum(len(c["towns"]) for c in groups), title="Sources and places", nav="records")
+    write("roots/index.html", "roots.html", title="Roots: where we come from", nav="roots", n_people=len(roots_file["people"]),
+          frontier=bool(fr["rows"]))
     write("search/index.html", "search.html", title="Search", nav="search", noindex=True)
     write("cs/index.html", "cs.html", title="Vítejte", nav="cs", stories=stories)
     days = sitedata.days_index(site)
@@ -1554,11 +1573,13 @@ def main(argv=None) -> int:
         json.dump(search, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(out, "data", "days.json"), "w", encoding="utf-8") as f:
         json.dump(days, f, ensure_ascii=False, separators=(",", ":"))
+    with open(os.path.join(out, "data", "roots.json"), "w", encoding="utf-8") as f:
+        json.dump(roots_file, f, ensure_ascii=False, separators=(",", ":"))
     with open(os.path.join(out, "data", "artifacts.json"), "w", encoding="utf-8") as f:
         json.dump(artifacts.index_rows(arts, lines), f, ensure_ascii=False, separators=(",", ":"))
     # for search engines: the pages worth finding. The living have a name-only page each, marked noindex and left
     # out here; so are the citation pages, which are reached from the facts they support.
-    urls = ["/", "/lines/", "/tree/", "/map/", "/stories/", "/numbers/", "/people/", "/places/", "/sources/", "/records/",
+    urls = ["/", "/lines/", "/tree/", "/map/", "/stories/", "/numbers/", "/roots/", "/people/", "/places/", "/sources/", "/records/",
             "/research/", "/research/health/", "/about/", "/cs/"]
     urls += (["/timeline/"] if tl["events"] else []) + (["/artifacts/"] + [f"/artifact/{a['id']}/" for a in arts] if arts else [])
     urls += [f"/line/{ln['slug']}/" for ln in lines]

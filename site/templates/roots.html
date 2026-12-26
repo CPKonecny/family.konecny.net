@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block description %}Where each person's ancestors were born, worked out from the family tree: the paper trail, not DNA, with the part that is not traced yet always shown.{% endblock %}
+{% block body %}
+<article class="prose rootspage" data-root="{{ cfg.root_person }}" data-src="/data/roots.json">
+  <header class="phead"><p class="eyebrow">Roots</p><h1>Where we come from</h1>
+  <p class="span muted">“A quarter Czech, an eighth German”: worked out from the family tree for anyone in it. It is the paper trail, not DNA, and it always shows the part the tree cannot answer yet.</p></header>
+
+  <section class="rwho" aria-live="polite">
+    <h2 id="roots-title">Roots</h2>
+    <div id="roots-out"><p class="muted" data-needs-js>Working it out…</p></div>
+    <noscript><p>This page works the roots out in your browser, so it needs scripts. Without them, open anyone’s own page: where a line reaches the old country, the roots are printed there, under “Roots”.</p></noscript>
+  </section>
+
+  <section class="rchoose" id="choose" data-needs-js>
+    <h2>Choose someone else</h2>
+    <label for="roots-q">Type a name, then pick from the list.</label>
+    <input id="roots-q" type="search" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="A name">
+    <ul id="roots-hits" class="rhits"></ul>
+    <p class="muted small">{{ n_people }} people have roots to show: everyone with a parent on record. A couple’s page has a link to what their children inherit.</p>
+  </section>
+
+  <section id="how">
+    <h2>How this is worked out</h2>
+    <ul class="rrules">
+      <li><b>Half from each parent.</b> A person’s roots are half the father’s and half the mother’s, a generation at a time, as far back as the tree goes.</li>
+      <li><b>By birthplace.</b> Where a line stops, it counts for the land where that ancestor was born, if that was outside North America. The page then names the nearest ancestor born there: the one that part of the family comes through.</li>
+      <li><b>Not traced yet.</b> A line that stops with someone born in the United States or Canada, or with someone whose birthplace is not on record, is not guessed at. It is shown as not traced yet, with the people it stops at. Finding their parents, or a birthplace, moves it.</li>
+      <li><b>Birth parents only.</b> Adoptive parents, step-parents and foster parents are family, but this page follows birth. Where birth parents are not on record it says nothing.</li>
+      <li><b>Bohemia and Moravia are told apart.</b> Borders moved; the page uses the family’s own words for where people came from.</li>
+      <li><b>The living.</b> Nothing about a living person’s own birthplace is used or shown, and no child under 18 is named. A living person’s roots come from ancestors who have died.</li>
+      <li><b>Not DNA.</b> A test measures what was inherited. This measures the paper trail, and it changes whenever the research finds another parent.</li>
+    </ul>
+    {% if frontier %}<p>The gaps on the direct line are listed at <a href="/research/frontier/">Parents still to find</a>.</p>{% endif %}
+  </section>
+</article>
+<script src="{{ asset('roots.js') }}" defer></script>
+{% endblock %}

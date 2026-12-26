@@ -444,3 +444,38 @@ details.ev summary { min-height: 34px; display: inline-flex; align-items: center
   .frlist li { padding: 9px 0; }
   .chkc, .frcards a { display: inline-flex; align-items: center; justify-content: center; gap: 0.45em; min-height: 44px; min-width: 44px; padding: 0 4px; }
 }
+
+/* ---- Roots: where a person's ancestors were born (site/roots.py, templates/_roots.html, static/roots.js) ----
+   The bar is decoration: every part is also a line of the list, with its share in words. */
+.roots { margin-top: 22px; }
+.rbar { display: flex; height: 22px; border-radius: 6px; overflow: hidden; border: 1px solid var(--rule); background: var(--card); margin: 10px 0 12px; }
+.rbar span { display: block; min-width: 3px; background: var(--rl, var(--t-neutral)); }
+.rbar span + span { border-left: 2px solid var(--paper); }
+.roots ul.rlist, .rootspage ul.rlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.rlist > li { display: grid; grid-template-columns: 4.7em 14px minmax(0, 1fr); gap: 2px 9px; align-items: baseline; }
+.rlist .rpct { grid-column: 1; grid-row: 1; font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.rlist .sw { grid-column: 2; grid-row: 1; width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--rule); background: var(--rl, var(--t-neutral)); align-self: center; }
+.rlist .rland { grid-column: 3; grid-row: 1; font-family: var(--display); font-weight: 700; }
+.rlist .rthru, .rlist .rwhere { grid-column: 2 / -1; grid-row: 2; color: var(--muted); font-size: 0.95rem; }
+.rwhere summary { cursor: pointer; color: var(--link); width: fit-content; }
+.rlist .rwhere ul { list-style: none; margin: 6px 0 2px; padding: 0; display: grid; gap: 6px; }
+.rwhere li b { display: inline-block; min-width: 4.6em; font-variant-numeric: tabular-nums; color: var(--ink); }
+.rl-moravia { --rl: var(--t-konecny); } .rl-bohemia { --rl: var(--t-tauber); } .rl-england { --rl: var(--t-wood); }
+.rl-germany { --rl: var(--t-toepel); } .rl-denmark { --rl: var(--t-hansen); }
+.rl-x1 { --rl: var(--sea); } .rl-x2 { --rl: var(--sea-ink); } .rl-x3 { --rl: var(--t-neutral); } .rl-x4 { --rl: var(--muted); }
+.rl-none { --rl: repeating-linear-gradient(135deg, var(--rule) 0 5px, var(--card) 5px 10px); }
+.rootspage .rwho { margin-top: 18px; }
+.rootspage .rwho h2 { font-size: clamp(1.25rem, 4.6vw, 1.6rem); }
+.rchoose label { display: block; margin-bottom: 6px; }
+.rchoose input { width: 420px; max-width: 100%; min-height: 44px; font: 1rem var(--text); padding: 6px 14px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); background: var(--card); }
+.rchoose input:focus { outline: 2px solid var(--link); outline-offset: 2px; }
+.rhits { list-style: none; margin: 8px 0; padding: 0; max-width: 420px; }
+.rhits a { display: flex; align-items: center; min-height: 44px; padding: 4px 6px; border-bottom: 1px solid var(--rule-soft); text-decoration: none; }
+.rhits a:hover { background: var(--card); }
+.rhits .muted { padding: 8px 6px; }
+.rrules { padding-left: 1.2em; display: grid; gap: 8px; }
+.rootlink { margin: 10px 0 0; }
+@media (pointer: coarse), (max-width: 899px) {
+  .rwhere summary { display: flex; align-items: center; min-height: 44px; }
+  .rlist .rthru a, .rwhere li a { padding-block: 4px; }
+}
