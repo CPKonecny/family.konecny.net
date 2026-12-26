@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""apply_proposals.py  v0.7.0  (2026-12-26)
+"""apply_proposals.py  v0.7.1  (2026-12-26)
 
 Promotes Karel's proposal files into the Gramps master, and applies validator verdicts.
 
@@ -46,7 +46,8 @@ set.ancestry_id records that such a person has since been added to the Ancestry 
 What is never applied without Chris's approval (it goes to held/ and waits):
   * private records, and children: anything about a private person; anything about someone who may be living
     (no death, burial or cremation in the tree, and born in the last 100 years or with nothing at all to date
-    them) who may be under 18, or of whom nothing shows that they are 18 or over; a birth, baptism or christening
+    them) who may be under 18, or of whom nothing shows that they are 18 or over (a husband or wife counts as
+    18 or over: see "Husbands and wives" below); a birth, baptism or christening
     date, new or corrected, under which such a person may be under 18; what a file marks private
     (a person, family, event or note) about someone who may be living; a death, burial or cremation for someone
     the tree has as living, which puts all of their details on the public site; anything about someone born in
@@ -67,6 +68,14 @@ of their parents, partner and children allow decides (Tree.latest_birth, which -
 with what other files in the same batch say of them (a child's birth, their own marriage) and what the file in
 hand says (an event of their own: they were born by its day). Someone with nothing at all to date them waits
 as before: the public site names a living adult, and must never name a child.
+
+Husbands and wives (0.7.1; Chris, 26 Dec 2026). A husband or wife whose age nothing shows counts as an adult and
+does not wait. That is a partner in a family the tree records as a marriage (both partners there, and its type
+Married or Civil Union or a marriage, divorce or annulment event on it), or someone whom a file of the batch in
+hand calls one: the new person of an add_person that names a spouse, and that spouse; the partners of an
+add_family filed with its marriage; the two people of a marriage that an add_event files. A birth date still
+decides before any of this. And it does not hold for somebody whose father or mother by birth was born less
+than 30 years ago, 12 years being the least between a parent and a child: they cannot be 18, so they wait.
 
 One person at a time. Chris can tag a person "ask-chris" in Gramps Web: whatever a proposal says about them then
 waits for him, as it did for every living person before 0.7.0. Nothing sets or removes the tag but Chris.
@@ -122,7 +131,7 @@ from pathlib import Path
 
 import requests
 
-VERSION = "0.7.0"
+VERSION = "0.7.1"
 BASE = os.environ.get("GRAMPS_API", "http://127.0.0.1:5055/api")
 HERE = Path(__file__).resolve().parent
 APPROVALS = Path(os.environ.get("APPLIER_APPROVALS", os.path.expanduser("~/.config/family-site/approved-proposals.txt")))
@@ -155,6 +164,9 @@ AGENT_TAGS = {"karel": ["agent-karel", "agent-proposed"], "validator": ["agent-v
 MINOR_TAG = "minor"         # set by the applier from birth dates; the export shows these people as "Living child"
 ASK_TAG = "ask-chris"       # set by Chris on a person in Gramps Web: whatever is about them waits for him, whoever they are
 ADULT_AGE = 18
+WED_TYPES = {"Married", "Civil Union"}          # a family of one of these types is a marriage ...
+WED_EVENTS = {"Marriage", "Divorce", "Annulment"}       # ... and so is one that has any of these events
+PARENT_GAP = 12             # a parent is taken to be at least this many years older than a child
 TAG_COLORS = {"minor": "#607d8b", "ask-chris": "#e91e63", "agent-karel": "#3f51b5", "agent-proposed": "#ff9800", "agent-validator": "#009688",
               "ai-validated": "#8bc34a", "needs-human": "#f44336", "reviewed": "#4caf50",
               "sync-to-ancestry": "#9c27b0", "unreviewed": "#ff9800", "needs-place": "#795548"}
@@ -444,6 +456,7 @@ class Tree:
         self.deferred = {}          # spouse's key -> people already added who named that spouse
         self.batch_names = {}       # key -> name, for the new people of this batch (to describe proposals)
         self.batch_limits = {}      # key -> years by which that new person was born, as other files of this batch imply
+        self.batch_wed = set()      # keys of the people whom a file of this batch calls a husband or wife (see batch_wed)
         self.made = set()           # handles of what this run created: a family one proposal made is new to the next
         self._citations = None      # Gramps ID -> citation, read when a rate or review proposal first needs them
         self._citations_h = {}      # the same citations by handle
@@ -677,6 +690,36 @@ class Tree:
         keys = {str(k) for k in (anc_of(person), local_of(person), person.get("gramps_id")) if k}
         return [y for k in keys for y in self.batch_limits.get(k, [])]
 
+    def wed(self, person):
+        """Whether this person is a husband or wife. By the tree: a partner in a family that has both partners and
+        is recorded as a marriage (its type is Married or Civil Union, or it has a marriage, divorce or annulment
+        event). Or by a file of the batch in hand (batch_wed). The applier types a family Married whenever it
+        makes one with both partners, so two people filed only as the parents of a child count as well; a couple
+        from the import whose family is of unknown type does not, until a marriage is on record for them."""
+        if {str(k) for k in (anc_of(person), local_of(person), person.get("gramps_id")) if k} & self.batch_wed:
+            return True
+        for fh in person.get("family_list", []):
+            fam = self.fam_h.get(fh) or {}
+            if fam.get("father_handle") and fam.get("mother_handle") and (tname(fam) in WED_TYPES or any(
+                    tname(self.events_h.get(r.get("ref")) or {}) in WED_EVENTS for r in fam.get("event_ref_list") or [])):
+                return True
+        return False
+
+    def too_young_by_parents(self, person):
+        """The birth year of a parent by birth that leaves this person under ADULT_AGE whatever else is filed (a
+        parent is at least PARENT_GAP years older than a child), or None. Adoptive, step and foster parents say
+        nothing about a person's age and are not asked."""
+        years = []
+        for fh in person.get("parent_family_list", []):
+            fam = self.fam_h.get(fh) or {}
+            ref = next((c for c in fam.get("child_ref_list", []) if c.get("ref") == person["handle"]), {})
+            for h, rel in ((fam.get("father_handle"), ref.get("frel")), (fam.get("mother_handle"), ref.get("mrel"))):
+                rel = rel if isinstance(rel, str) else (rel or {}).get("string", "")
+                born = self.own(self.people_h.get(h) or {}, BIRTHLIKE)[0] if h and rel in ("", "Birth") else []
+                if born:
+                    years.append(min(born))             # the earliest reading: the more room for the child to be older
+        return too_young_a_parent(years)
+
     def may_be_living(self, person, also=()):
         """No death, burial or cremation in the tree, and born in the last RECENT_YEARS years or nothing to date
         them: the public site shows such a person by name and family links only."""
@@ -708,16 +751,24 @@ class Tree:
         as it allows (as minor_status reads it for the "minor" tag: a year alone is 31 December, "about" adds two
         years). With none, the latest year that the dates of their parents, partner and children allow decides
         (latest_birth, which --minors goes by too), with any further limits the proposal in hand implies (also).
-        With nothing at all to date them they wait: the public site names a living adult and never a child."""
+        With nothing at all to date them they wait: the public site names a living adult and never a child.
+        A husband or wife (see wed) with nothing that shows their age counts as an adult, except when the birth
+        year of a parent of theirs means they cannot be one."""
         label = person_label(person)
         minor, latest = minor_status(person, self)
         if minor is None:
             year = self.latest_birth(person, also)
+            if year is not None and not is_minor_born(latest_day(year)):
+                return None
+            if self.wed(person):                        # 0.7.1: a husband or wife counts as an adult (Chris, 26 Dec 2026) ...
+                parent = self.too_young_by_parents(person)
+                if parent is None:
+                    return None
+                return (f"is recorded as a husband or wife, but cannot be {ADULT_AGE} yet: "       # ... unless that cannot be
+                        f"a parent of theirs was born in {parent} ({label})")
             if year is None:
                 return f"may be living, and whom nothing dates: nothing shows that they are {ADULT_AGE} or over ({label})"
-            if is_minor_born(latest_day(year)):
-                return f"may be living, and whom nothing shows to be {ADULT_AGE} or over ({label}{no_later(year)})"
-            return None
+            return f"may be living, and whom nothing shows to be {ADULT_AGE} or over ({label}{no_later(year)})"
         return f"may be under {ADULT_AGE} ({label}, born by {latest:%d %b %Y})" if minor else None
 
     def recent(self, person, also=()):
@@ -1006,8 +1057,8 @@ def minors_report():
     for p in tree.people:
         if minor_status(p, tree)[0] is None and p.get("parent_family_list"):
             latest = tree.latest_birth(p)            # from the parents' and children's dates; None: nothing to go on
-            if latest is None or latest >= cutoff:
-                unsure.append(p)
+            if (latest is None or latest >= cutoff) and not (tree.wed(p) and tree.too_young_by_parents(p) is None):
+                unsure.append(p)                        # (a husband or wife counts as an adult)
     if unsure:
         print(f"\n{len(unsure)} more {'has' if len(unsure) == 1 else 'have'} no birth date, so the rule can't tell "
               f"whether they are under {ADULT_AGE}. "
@@ -2066,11 +2117,57 @@ def new_person_recent(p, tree):
             limits += [latest + add] if latest else []
             if add == 70:
                 limits += [y + 1 for y in tree.years(other, {"Death", "Burial", "Cremation"})]
+    if limits and (min(limits) < cutoff or not is_minor_born(latest_day(min(limits)))):
+        return None
+    if slot_key(rel, "spouse") or new_key(pe) in tree.batch_wed:    # 0.7.1: filed as a husband or wife, so an adult ...
+        parents = [tree.find(slot_key(rel, role)) for role in ("father", "mother") if (rel.get(f"{role}_rel") or "Birth") == "Birth"]
+        parent = too_young_a_parent([min(born) for born in (tree.own(par, BIRTHLIKE)[0] for par in parents if par) if born])
+        if parent is None:
+            return None
+        return (f"is filed as a husband or wife, but cannot be {ADULT_AGE} yet: "                  # ... unless that cannot be
+                f"a parent of theirs was born in {parent} ({name})")
     if not limits:
         return f"may be living, and whom nothing dates: nothing shows that they are {ADULT_AGE} or over ({name})"
-    if min(limits) < cutoff or not is_minor_born(latest_day(min(limits))):
-        return None
     return f"may be living, and whom nothing shows to be {ADULT_AGE} or over ({name}{no_later(min(limits))})"
+
+
+def too_young_a_parent(years):
+    """Given the birth years of someone's parents by birth: the latest of them, if it leaves that person under
+    ADULT_AGE even when born as soon as could be (PARENT_GAP years after that parent); otherwise None."""
+    latest = max(years, default=None)
+    return latest if latest is not None and is_minor_born(date(latest + PARENT_GAP, 1, 1)) else None
+
+
+def any_key(ref):
+    """The key by which a file names a person, of whichever kind: the Ancestry ID, local ID or Gramps ID it gives,
+    or '' for nobody. (ref_key leaves Gramps IDs out: it is for people who are not in the tree yet.)"""
+    if isinstance(ref, dict):
+        return next((str(ref[k]) for k in ID_KINDS if ref.get(k)), "")
+    return ref if isinstance(ref, str) else ""
+
+
+def batch_wed(loaded):
+    """The people whom a file of the batch in hand calls a husband or wife, by the key the file uses for them:
+    the new person of an add_person that names a spouse, and that spouse; the two partners of an add_family that
+    records their marriage; the two people of a marriage, divorce or annulment that an add_event files. With
+    nothing that shows their age they count as adults (Tree.why_not_adult, new_person_recent)."""
+    out = set()
+    for _f, p in loaded:
+        try:                                            # as in batch_limits: whatever shape a file is in, go on
+            act, pair = p.get("action"), ()
+            if act == "add_person":
+                pair = (slot_key(p.get("relations"), "spouse") and new_key(p.get("person")), slot_key(p.get("relations"), "spouse"))
+            elif act == "add_family":
+                fam = p.get("family") if isinstance(p.get("family"), dict) else {}
+                if isinstance(fam.get("marriage"), dict) and fam["marriage"]:
+                    pair = (slot_key(fam, "father"), slot_key(fam, "mother"))
+            elif act == "add_event" and isinstance(p.get("event"), dict) and p["event"].get("type") in WED_EVENTS:
+                pair = (any_key(p.get("subject")), any_key(p.get("spouse")))
+            if len(pair) == 2 and all(pair):
+                out.update(str(k) for k in pair)
+        except Exception:
+            continue
+    return out
 
 
 def batch_limits(loaded):
@@ -3507,7 +3604,7 @@ def run():
     for f, p in loaded:
         for anc in links_named(p):
             batch_links.setdefault(anc, set()).add(f.name)
-    tree.batch_limits = batch_limits(loaded)
+    tree.batch_limits, tree.batch_wed = batch_limits(loaded), batch_wed(loaded)
     mark_pending(persons, tree, approved)
     for f, p in persons:
         pe = p.get("person") or {}
@@ -3580,6 +3677,7 @@ def run():
             was = tree                                # what we remembered may include the half-made proposal: read it all again
             tree = Tree(api)
             tree.pending, tree.deferred, tree.batch_names, tree.batch_limits = was.pending, was.deferred, was.batch_names, was.batch_limits
+            tree.batch_wed = was.batch_wed
             continue
         print(f"{'WOULD APPLY' if DRY else 'APPLIED'} {f.name}: {p['action']} for {who} -> {handles}"); applied += 1
         if not DRY:

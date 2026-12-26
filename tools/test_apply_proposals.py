@@ -1039,11 +1039,12 @@ def test_living_adults_go_in_and_children_the_undated_and_the_private_wait(w, b)
         b.file("add_person", person=new_person(anc_id(), "Old", "Child", birth={"date": "1880"}),
                relations={"father_ancestry_id": old_anc}): "applied",
         b.file("add_person", person=new_person(anc_id(), "Undated", "Child"), relations={"father_ancestry_id": old_anc}): "applied",
-        # no birth date: the family's dates decide. The wife of a woman born in 1958 was born by 1998; of a man of thirty, who knows
+        # no birth date: the family's dates decide. The wife of a woman born in 1958 was born by 1998. Nothing dates
+        # the wife of a man of thirty, but she is filed as a wife, and a husband or wife counts as an adult (0.7.1)
         b.file("add_person", name="new-spouse-old", person=new_person(anc_id(), "Undated", "Spouse", "F"),
                relations={"spouse_ancestry_id": lately_anc}): "applied",
         b.file("add_person", name="new-spouse-young", person=new_person(anc_id(), "Undated", "Wife", "F"),
-               relations={"spouse_ancestry_id": recent_anc}): "held",
+               relations={"spouse_ancestry_id": recent_anc}): "applied",
         b.file("add_person", name="new-child-undated", person=new_person(anc_id(), "Undated", "Kid"),
                relations={"father_ancestry_id": recent_anc}): "held",
         b.file("add_person", name="new-nothing", person=new_person(anc_id(), "Nobody", "Knows"),
@@ -1101,8 +1102,6 @@ def test_living_adults_go_in_and_children_the_undated_and_the_private_wait(w, b)
                  f"({w.gid('people', undated)} Nothing Known)",
                  f"HOLD new-child.json: adds someone who may be under 18 (New Child, born by 31 Dec {Y - 9})",
                  f"HOLD new-about.json: adds someone who may be under 18 (New About, born by 31 Dec {Y - 17})",
-                 "HOLD new-spouse-young.json: adds someone who may be living, and whom nothing shows to be 18 or over "
-                 "(Undated Wife: no birth date, and no date in hand narrows it)",
                  "HOLD new-child-undated.json: adds someone who may be living, and whom nothing shows to be 18 or over "
                  "(Undated Kid: no birth date, and no date in hand narrows it)",
                  "HOLD new-young-death.json: adds someone who died young (Died Child, 1990–2005)",
@@ -1140,9 +1139,10 @@ def test_living_adults_go_in_and_children_the_undated_and_the_private_wait(w, b)
 
 def test_a_batch_of_living_adults_goes_in_and_only_the_child_waits(w, b):
     """A family from a paper chart, most of them living and half of them undated. The husband's year dates his wife;
-    a son's wife with no date is dated by her own child in the same batch, and a couple by their wedding. The
-    mother of a child of three, with no date of her own, cannot be shown to be 18: she waits, and her daughter
-    after her. Nobody has to approve the others."""
+    a son's wife with no date is dated by her own child in the same batch, and a couple by their wedding. A wife
+    whom nothing dates goes in because she is a wife (0.7.1), and so does a son with no date whom another file
+    calls a husband. The child of three waits, and what is filed about her; so does an unmarried son whom nothing
+    dates, each time a file touches him, until he marries. Nobody has to approve the others."""
     Y = ap.date.today().year
     kin, kin_anc = w.person("Old", "Folio", "M", born=1912, died=1988)
     own = cit(**PAPER)
@@ -1152,7 +1152,7 @@ def test_a_batch_of_living_adults_goes_in_and_only_the_child_waits(w, b):
     add("03-son", local("C-3", "Torsten", "Folio", born=1971), father_local_id="C-1", mother_local_id="C-2")
     add("04-sons-wife", local("C-4", "Birgit", "Folio", "F"), spouse_local_id="C-3")                  # by 2011 from him: not enough …
     add("05-grandson", local("C-5", "Viggo", "Folio", born=1996), father_local_id="C-3", mother_local_id="C-4")   # … by 1984 from her son
-    add("06-grandsons-wife", local("C-6", "Liv", "Folio", "F"), spouse_local_id="C-5")               # nothing shows her age
+    add("06-grandsons-wife", local("C-6", "Liv", "Folio", "F"), spouse_local_id="C-5")               # nothing shows her age: a wife
     add("07-great-grandchild", local("C-7", "Runa", "Folio", "F", born=Y - 3), father_local_id="C-5", mother_local_id="C-6")
     b.file("add_event", "08-adult-event", ancestry_attached=False, subject={"local_id": "C-3"}, citation=own,
            event={"type": "Residence", "date": "2011", "place": "Testov"})
@@ -1162,6 +1162,11 @@ def test_a_batch_of_living_adults_goes_in_and_only_the_child_waits(w, b):
            family={"father_local_id": "C-8", "mother_local_id": "C-9", "marriage": {"date": "1997-05-01"}})
     add("11-groom", local("C-8", "Arvid", "Folio"), father_local_id="C-1", mother_local_id="C-2")        # married in 1997: born by 1985
     add("12-bride", local("C-9", "Solveig", "Folio", "F"), spouse_local_id="C-8")
+    add("13-single-son", local("C-10", "Stig", "Folio"), father_local_id="C-5", mother_local_id="C-6")   # no date, no wife: waits
+    add("14-undated-son", local("C-11", "Halvard", "Folio"), father_local_id="C-1", mother_local_id="C-2")   # no date of his own ...
+    add("15-his-wife", local("C-12", "Ragnhild", "Folio", "F"), spouse_local_id="C-11")                   # ... but her file calls him a husband
+    add("19-daughter", local("C-14", "Gudrun", "Folio", "F"), father_local_id="C-1", mother_local_id="C-2")  # no date, nobody's wife ...
+    add("20-her-son", local("C-15", "Leif", "Folio", born=2001), mother_local_id="C-14")                  # ... but a son of 2001 dates her
     # files in shapes that nobody should send do not stop the run, or the others: each is turned away on its own
     odd = [b.file("add_person", f"9{i}-odd", ancestry_attached=False, citation=own, **fields) for i, fields in enumerate((
         {"person": "C-1", "relations": ["C-2"]}, {"person": {"local_id": "C-90", "birth": "1990"}, "relations": {"father_local_id": ["C-1"]}},
@@ -1178,32 +1183,168 @@ def test_a_batch_of_living_adults_goes_in_and_only_the_child_waits(w, b):
     eq(ap.batch_limits([(Path("x.json"), {"action": "add_person", "person": {"birth": {"date": "9" * 400}}, "relations": {"father_local_id": "C-1"}}),
                         (Path("y.json"), {"action": "add_person", "person": {"birth": {"date": "1990"}}, "relations": {"father_local_id": "C-1"}})]),
        {"C-1": [1978]})
-    for name in ("01-father", "02-mother", "03-son", "04-sons-wife", "05-grandson", "08-adult-event", "10-married", "11-groom", "12-bride"):
+    for name in ("01-father", "02-mother", "03-son", "04-sons-wife", "05-grandson", "06-grandsons-wife", "08-adult-event", "10-married",
+                 "11-groom", "12-bride", "14-undated-son", "15-his-wife", "19-daughter", "20-her-son"):
         eq(b.where(name), "applied", f"{name}\n{out}")
-    for name in ("06-grandsons-wife", "07-great-grandchild", "09-child-event"):
+    for name in ("07-great-grandchild", "09-child-event", "13-single-son"):
         eq(b.where(name), "held", f"{name}\n{out}")
-    has(out, "HOLD 06-grandsons-wife.json: adds someone who may be living, and whom nothing shows to be 18 or over "
-             f"(Liv Folio: no birth date; the dates in hand show only that they were born by {Y - 15})")
-    has(out, "HOLD 07-great-grandchild.json: waits for Liv Folio, who is not approved yet")
+    has(out, f"HOLD 07-great-grandchild.json: adds someone who may be under 18 (Runa Folio, born by 31 Dec {Y - 3})")
     has(out, f"HOLD 09-child-event.json: waits for Runa Folio, born {Y - 3}, who is not approved yet")
+    has(out, "HOLD 13-single-son.json: adds someone who may be living, and whom nothing shows to be 18 or over "
+             "(Stig Folio: no birth date, and no date in hand narrows it)")
     eq(out.count("HOLD "), 3, out)
     birgit = w.by_local("C-4")
     eq(w.families_of(birgit["handle"])[0]["father_handle"], w.by_local("C-3")["handle"])
+    eq(w.families_of(w.by_local("C-12")["handle"])[0]["father_handle"], w.by_local("C-11")["handle"])
     eq(w.by_local("C-7"), None, "the child is not in the tree until Chris says so")
-    # the wife goes in once Chris approves her. The tree still cannot show her age, so what is about her waits again,
-    # her daughter's file first; and the daughter is a child in any case
-    b.run("--held"); out = b.run("--approve", "06-grandsons-wife")
-    eq(b.where("06-grandsons-wife"), "applied", out)
-    eq(b.where("07-great-grandchild"), "held")
-    has(b.run("--held"), "07-great-grandchild  —  about someone who may be living, and whom nothing shows to be 18 or over "
-                         f"({w.by_local('C-6')['gramps_id']} Liv Folio: no birth date; the dates in hand show only that they were born by {Y - 15})")
-    out = b.run("--approve", "all")
+    # the unmarried son goes in once Chris approves him. The tree still cannot show his age, so the next file about him
+    # waits again ...
+    b.run("--held"); out = b.run("--approve", "13-single-son")
+    eq(b.where("13-single-son"), "applied", out)
+    again = b.file("add_note", "16-note-on-him", ancestry_attached=False, subject={"local_id": "C-10"}, note="x")
+    out = b.run()
+    eq(b.where(again), "held", out)
+    has(out, "HOLD 16-note-on-him.json: about someone who may be living, and whom nothing shows to be 18 or over "
+             f"({w.by_local('C-10')['gramps_id']} Stig Folio: no birth date, and no date in hand narrows it)")
+    # ... until he marries: his wife's file goes in, and so, from then on, does what is filed about him
+    wife = add("17-his-wife", local("C-13", "Tora", "Folio", "F"), spouse_local_id="C-10")
+    out = b.run()
+    eq(b.where(wife), "applied", out); eq(b.where(again), "applied", out)
+    later = b.file("add_note", "18-note-on-him", ancestry_attached=False, subject={"local_id": "C-10"}, note="y")
+    out = b.run(); eq(b.where(later), "applied", out)
+    b.run("--held"); out = b.run("--approve", "all")
     for name in ("07-great-grandchild", "09-child-event"):
         eq(b.where(name), "applied", f"{name}\n{out}")
     minor = ap.MINOR_TAG
     tags = {t["handle"]: t["name"] for t in w.send("GET", "tags/", params={"page": 1, "pagesize": 500})}
     eq([tags[t] for t in w.by_local("C-7")["tag_list"] if tags.get(t) == minor], [minor], "and is tagged as a child for the public site")
     eq([tags[t] for t in w.by_local("C-4")["tag_list"] if tags.get(t) == minor], [])
+
+
+def test_a_husband_or_wife_counts_as_an_adult(w, b):
+    """0.7.1 (Chris, 26 Dec 2026). Someone who may be living and whom nothing shows to be 18 waits, but a husband or
+    wife does not: by the tree (a partner in a family recorded as a marriage), or by the file in hand or another of
+    its batch. A birth date still decides, private still waits, and somebody whose parent by birth is too young for
+    them to be 18 waits whatever they are filed as."""
+    Y = ap.date.today().year
+    nobody = lambda first, surname, sex="M": w.person(first, surname, sex, born=None)
+    note = lambda name, anc: b.file("add_note", name=name, subject={"ancestry_id": anc}, note="x")
+    wedding = lambda: [{"_class": "EventRef", "ref": w.event("Marriage"), "role": "Family", "private": False}]
+    child_of = lambda kid, frel="Birth": [{"_class": "ChildRef", "ref": kid, "frel": frel, "mrel": "Birth", "private": False}]
+    # --- by the tree: what kind of family they are a partner in
+    (m1, m1_anc), (f1, f1_anc) = nobody("Wed", "Husband"), nobody("Wed", "Wife", "F")
+    w.family(m1, f1, type="Married")
+    (m2, m2_anc), (f2, f2_anc) = nobody("Import", "Man"), nobody("Import", "Woman", "F")
+    w.family(m2, f2)                                    # of unknown type, as the import leaves a couple with no marriage
+    (m3, m3_anc), (f3, _) = nobody("Event", "Man"), nobody("Event", "Woman", "F")
+    w.family(m3, f3, event_ref_list=wedding())          # of unknown type, with a marriage that has no date
+    (m4, m4_anc), (f4, _) = nobody("Civil", "Man"), nobody("Civil", "Woman", "F")
+    w.family(m4, f4, type="Civil Union")
+    (m5, m5_anc), (f5, _) = nobody("Unwed", "Man"), nobody("Unwed", "Woman", "F")
+    w.family(m5, f5, type="Unmarried")
+    (lone, lone_anc), (kid, _) = nobody("Lone", "Mother", "F"), nobody("Lone", "Kid")
+    w.family(None, lone, [kid], type="Married")         # a mother and her child: nobody's wife, whatever the type says
+    # --- a birth date decides, married or not
+    (old, old_anc), (girl, girl_anc) = w.person("Dated", "Husband", "M", born=1990), w.person("Young", "Wife", "F", born=Y - 16)
+    w.family(old, girl, type="Married")
+    # --- a parent by birth who is too young: born Y-29, their child is 17 at most; born Y-30, the child may be 18
+    (dad29, dad29_anc), (dad30, _) = w.person("Father", "Twentynine", "M", born=Y - 29), w.person("Father", "Thirty", "M", born=Y - 30)
+    (c29, c29_anc), (c30, c30_anc), (step, step_anc) = nobody("Child", "Twentynine", "F"), nobody("Child", "Thirty", "F"), nobody("Step", "Child", "F")
+    w.family(dad29, None, child_ref_list=child_of(c29))
+    w.family(dad30, None, child_ref_list=child_of(c30))
+    (dad29b, _) = w.person("Stepfather", "Twentynine", "M", born=Y - 29)
+    w.family(dad29b, None, child_ref_list=child_of(step, "Stepchild"))
+    (dad50, dad50_anc), (mum29, mum29_anc), (two, two_anc) = (w.person("Father", "Fifty", "M", born=Y - 50), w.person("Mother", "Twentynine", "F", born=Y - 29),
+                                                              nobody("Child", "Ofboth", "F"))
+    w.family(dad50, mum29, child_ref_list=child_of(two))                # of two parents by birth, the younger one decides
+    for bride, n in ((c29, 1), (c30, 2), (step, 3), (two, 4)):
+        w.family(nobody("Groom", f"Number{n}")[0], bride, type="Married")
+    names = {note("wed-husband", m1_anc): "applied", note("wed-wife", f1_anc): "applied",
+             note("import-man", m2_anc): "held", note("import-woman", f2_anc): "held",
+             note("marriage-event", m3_anc): "applied", note("civil-union", m4_anc): "applied",
+             note("unmarried", m5_anc): "held", note("lone-mother", lone_anc): "held",
+             note("young-wife", girl_anc): "held",
+             note("too-young", c29_anc): "held", note("just-old-enough", c30_anc): "applied", note("stepchild", step_anc): "applied",
+             note("young-mother", two_anc): "held"}
+    out = b.run()
+    for name, place in names.items():
+        eq(b.where(name), place, f"{name}\n{out}")
+    for line in (f"HOLD import-man.json: about someone who may be living, and whom nothing dates: nothing shows that they are 18 or over "
+                 f"({w.gid('people', m2)} Import Man)",
+                 f"HOLD unmarried.json: about someone who may be living, and whom nothing dates",
+                 f"HOLD lone-mother.json: about someone who may be living, and whom nothing dates",
+                 f"HOLD young-wife.json: about someone who may be under 18 ({w.gid('people', girl)} Young Wife, born by 31 Dec {Y - 16})",
+                 f"HOLD too-young.json: about someone who is recorded as a husband or wife, but cannot be 18 yet: a parent of theirs "
+                 f"was born in {Y - 29} ({w.gid('people', c29)} Child Twentynine)"):
+        has(out, line)
+    # --minors: the children nobody can judge. A wife is no longer one of them, unless her parent's year says she cannot be 18
+    listing = b.run("--minors").split("no birth date", 1)[1]
+    has(listing, "Child Twentynine"); has(listing, "Lone Kid")
+    lacks(listing, "Child Thirty"); lacks(listing, "Step Child")
+    # --- by the file in hand: a new wife, and the husband she names
+    (bach, bach_anc), (blank, blank_anc), (blank2, blank2_anc) = w.person("Thirty", "Bachelor", "M", born=Y - 30), nobody("Blank", "Bachelor"), nobody("Blank", "Brother")
+    wife = lambda name, first, **rel: b.file("add_person", name=name, person=new_person(anc_id(), first, "Newcomer", "F"), relations=rel)
+    names = {
+        wife("wife-of-thirty", "Alma", spouse_ancestry_id=bach_anc): "applied",
+        wife("wife-of-nobody-dated", "Berta", spouse_ancestry_id=blank_anc): "applied",       # nothing dates either: husband and wife all the same
+        b.file("add_person", name="wife-of-sixteen", person=new_person(anc_id(), "Cilka", "Newcomer", "F", birth={"date": str(Y - 16)}),
+               relations={"spouse_ancestry_id": old_anc}): "held",
+        wife("daughter-too-young", "Dana", spouse_ancestry_id=blank2_anc, father_ancestry_id=dad29_anc): "held",
+        wife("adopted-daughter", "Ema", spouse_ancestry_id=blank2_anc, father_ancestry_id=dad29_anc, father_rel="Adopted"): "applied",
+        wife("daughter-of-both", "Eliska", spouse_ancestry_id=blank2_anc, father_ancestry_id=dad50_anc, mother_ancestry_id=mum29_anc): "held",
+        wife("only-a-daughter", "Fany", father_ancestry_id=bach_anc): "held",                 # no date, and nobody's wife
+        b.file("add_person", name="private-wife", person=new_person(anc_id(), "Gita", "Newcomer", "F", private=True),
+               relations={"spouse_ancestry_id": bach_anc}): "held"}
+    out = b.run()
+    for name, place in names.items():
+        eq(b.where(name), place, f"{name}\n{out}")
+    for line in (f"HOLD wife-of-sixteen.json: adds someone who may be under 18 (Cilka Newcomer, born by 31 Dec {Y - 16})",
+                 f"HOLD daughter-too-young.json: adds someone who is filed as a husband or wife, but cannot be 18 yet: a parent of theirs "
+                 f"was born in {Y - 29} (Dana Newcomer)",
+                 "HOLD only-a-daughter.json: adds someone who may be living, and whom nothing shows to be 18 or over (Fany Newcomer",
+                 "HOLD private-wife.json: adds a private person"):
+        has(out, line)
+    eq(w.families_of(blank)[0]["type"], "Married")
+    # --- by a file that records the marriage: add_family with its marriage, and a marriage filed for a couple who are there
+    pairs = [(nobody("Pair", f"Man{i}"), nobody("Pair", f"Woman{i}", "F")) for i in range(3)]
+    w.family(pairs[2][0][0], pairs[2][1][0])            # of unknown type: the marriage is what is filed now
+    names = {
+        b.file("add_family", name="family-with-marriage", citation=cit(),
+               family={"father_ancestry_id": pairs[0][0][1], "mother_ancestry_id": pairs[0][1][1], "marriage": {"place": "Testov"}}): "applied",
+        b.file("add_family", name="family-without", family={"father_ancestry_id": pairs[1][0][1], "mother_ancestry_id": pairs[1][1][1]}): "held",
+        b.file("add_event", name="marriage-filed", subject={"ancestry_id": pairs[2][0][1]}, spouse={"ancestry_id": pairs[2][1][1]},
+               event={"type": "Marriage", "date": str(Y - 1)}, citation=cit()): "applied",
+        note("on-the-man-of-it", pairs[2][0][1]): "applied"}
+    out = b.run()
+    for name, place in names.items():
+        eq(b.where(name), place, f"{name}\n{out}")
+    has(out, "HOLD family-without.json: about someone who may be living, and whom nothing dates")
+    # the marriage is on record now: what is filed about the two of them later goes in by the tree alone
+    later = note("on-the-woman-later", pairs[2][1][1])
+    out = b.run(); eq(b.where(later), "applied", out)
+    # what another file says of somebody in the tree counts even while that file waits: a woman nothing dates, and a son
+    # of 1995 filed for her on a source rated low. The son waits for Chris; the note about her does not
+    (solo, solo_anc) = nobody("Solo", "Mother", "F")
+    son = b.file("add_person", name="her-son-rated-low", person=new_person(anc_id(), "Son", "Ofsolo", birth={"date": "1995"}),
+                 relations={"mother_ancestry_id": solo_anc}, citation=cit(confidence=1))
+    about = note("about-his-mother", solo_anc)
+    out = b.run()
+    eq(b.where(son), "held", out); has(out, "HOLD her-son-rated-low.json: is rated 1 (low)")
+    eq(b.where(about), "applied", out)
+    # whatever shape a file is in, reading the batch for husbands and wives goes on
+    eq(ap.batch_wed([(Path("a.json"), {"action": "add_event", "event": {"type": ["Marriage"]}, "subject": {"gramps_id": "I0001"}, "spouse": "I0002"}),
+                     (Path("b.json"), {"action": "add_person", "person": {"local_id": "C-1"}, "relations": {"spouse_gramps_id": "I0003"}}),
+                     (Path("c.json"), {"action": "add_person", "person": {"local_id": "C-2"}, "relations": {"father_local_id": "C-1"}}),
+                     (Path("d.json"), {"action": "add_family", "family": {"father_local_id": "C-4", "mother_local_id": "C-5", "marriage": {}}}),
+                     (Path("e.json"), {"action": "add_event", "event": {"type": "Divorce"}, "subject": {"gramps_id": "I0006"}, "spouse": {"local_id": "C-7"}}),
+                     (Path("f.json"), {"action": "add_event", "event": {"type": "Marriage"}, "subject": {"gramps_id": "I0008"}}),
+                     (Path("g.json"), {"action": "add_event", "event": {"type": "Residence"}, "subject": {"gramps_id": "I0010"}, "spouse": {"gramps_id": "I0011"}})]),
+       {"C-1", "I0003", "I0006", "C-7"})
+    # and a file that names a spouse says so by itself, whatever else is in the queue
+    tree = ap.Tree(ap.Api())
+    newcomer = lambda **rel: {"action": "add_person", "person": new_person(anc_id(), "Hana", "Newcomer", "F"), "relations": rel}
+    eq(ap.new_person_recent(newcomer(spouse_ancestry_id=bach_anc), tree), None)
+    has(ap.new_person_recent(newcomer(father_ancestry_id=bach_anc), tree), "nothing shows to be 18")
 
 
 def test_people_with_no_birth_are_dated_by_any_event(w, b):

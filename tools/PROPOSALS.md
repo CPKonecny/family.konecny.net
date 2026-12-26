@@ -5,7 +5,7 @@ Nothing is typed into Gramps by an agent. A researcher writes one JSON file per 
 rejects it, or holds it for Chris. This page is the reference for those files. The applier is the
 judge: if this page and the applier disagree, tell Claude.
 
-Version: applier 0.7.0, 26 December 2026.
+Version: applier 0.7.1, 26 December 2026.
 
 ## Where a file goes, and when
 
@@ -36,7 +36,13 @@ Everything goes in at once, with its rating and its caveats written onto the rec
      been born from any dated event of their own, of a family they head, of their children, partner or
      parents (research notes do not count), and from what other files in the same batch say of them: a
      child's birth, their own wedding. If that year is less than 18 years back, or there is nothing to
-     go on, the file waits. The public site names a living adult and must never name a child;
+     go on, the file waits. The public site names a living adult and must never name a child.
+     **A husband or wife counts as 18 or over** (0.7.1; Chris, 26 Dec 2026): somebody the tree has as
+     a partner in a marriage, the new person of an `add_person` that names a spouse and the spouse it
+     names, the partners of an `add_family` filed with its `marriage`, and the two people of a marriage
+     filed with `add_event`. It counts across the files of one batch: a husband filed with no date goes
+     in when his wife's file names him. A birth date still decides before any of this, and somebody
+     whose father or mother by birth was born less than 30 years ago waits whatever they are filed as;
    - the file gives them a birth, baptism or christening date, new or corrected, under which they may
      be under 18, though the tree has them as an adult;
    - the person is private, the file adds a private person, or it marks what it adds about someone who
@@ -52,7 +58,10 @@ Everything goes in at once, with its rating and its caveats written onto the rec
    an estimate marked `"date_quality": "about"` will do, as for a child; say in the `reasoning` what the
    estimate rests on (a husband's year, a wedding, the eldest child). Someone already in the tree is
    dated the same way with an `add_event` of type `Birth`. A person with no date at all keeps waiting,
-   each time, also after Chris has approved them once.
+   each time, also after Chris has approved them once, unless they are a husband or wife. So name the
+   spouse where the paper gives one (`spouse_…` in `relations`): do not leave a married couple as two
+   people who only share a child. Two people filed only as the parents of a child, with no date between
+   them, wait until Chris has seen them once.
 2. **Low confidence.** A claim rated 0 (very low) or 1 (low). A claim with no `citation` stands on the
    Ancestry tree and counts as 1 at most, so it always waits; approved, it goes in cited to the source
    "Konecny Family Tree (Ancestry)", tier `tree`. (About someone who is not in the Ancestry tree it is
@@ -591,7 +600,8 @@ Gramps IDs; a person may also be given as `{"ancestry_id": "…"}`. Only what is
 * From family papers (the Reunion Book, letters): names, relationships, and dates and places of
   birth, marriage and death only. No health, cause of death, character, work or addresses.
 * Living adults go in with `"private": false`, and since applier 0.7.0 without waiting for Chris when
-  the tree can show that they are 18 or over (see "What goes in, and what waits for Chris"). The public
+  the tree can show that they are 18 or over, or when they are a husband or wife (0.7.1; see "What goes
+  in, and what waits for Chris"). The public
   site shows a living person by name and family links only: no dates, places or details. Make a living
   person private only when Chris has said so for that person.
 * Give every child a birth year, an estimate if need be (`"date_quality": "about"`). From the birth date
