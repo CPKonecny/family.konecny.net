@@ -13,6 +13,14 @@ has changed enough to make it look old.
 | `tour.py` | The thirteen scenes: what the page does while each sentence is spoken. |
 | `join.py` | Joins the filmed parts, lays the voice under them and writes `site/static/film/tour.mp4` and its poster. |
 | `check_guard.py` | Proof that the camera refuses to film a living relative's name: on screen, part-way through a scroll, after a jump. |
+| `take.json` | The timing of the take the film on the site was made from: when each word is said, where the thirteen parts begin, and the five pauses that were lengthened. |
+
+## The film on the site
+
+`site/static/film/tour.mp4` (5 minutes 11 seconds, 780 × 1688, 18.5 MB) and its first picture, `tour.jpg`. The
+pictures were filmed on 26 December 2026 from that day's site; the voice is take 2 of the read of that evening
+(the words are `script.py` as it stands); the two were joined on 27 December. `take.json` is that take's timing,
+so one part can be filmed again to it with no new read. The take itself is not kept here: the film carries it.
 
 ## Making it again
 
