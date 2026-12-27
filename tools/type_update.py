@@ -25,6 +25,8 @@ Installing needs fontTools and brotli (pip install fonttools brotli). --check ne
 run it. The release is read as data: only the .woff2 files in its woff2/ folder are opened, and nothing in it is run.
 Exit 0 done or in order; 1 refused or out of order.
 """
+from __future__ import annotations
+
 import argparse
 import datetime as dt
 import hashlib
