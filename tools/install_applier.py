@@ -36,6 +36,7 @@ BUILT_ON = {
     "78d7441cbf0d5c1859aa2b324b021ee564c49f485222ab5779382d616b24d419": "0.6.0 of 26 Dec 2026",
     "36657e0370751ffb1b9ee59533c9ad8c20c21f1b876f4d43b3273e554c5ec3b6": "0.7.0 of 26 Dec 2026",
     "45ac26d7e3824983805eae2e6e7e7c929aeb08cb71ed0b9ce559d737aa4fbe8c": "0.7.1 of 26 Dec 2026",
+    "2ee0200a935cbead0d090df74b7bdd301d0184059714c0abd9d20bc9ae5db2a7": "0.7.2 of 26 Dec 2026",
 }
 SECRET = re.compile(r"(?i)((?:pass|password|token|key|secret)\w*\s*[=:]\s*)\S+")
 

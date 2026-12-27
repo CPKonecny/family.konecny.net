@@ -393,6 +393,27 @@ def test_a_tagged_child_is_never_published_in_full(work):
     assert "overrides.deceased but tagged minor" in report
 
 
+def test_an_override_shows_someone_the_tree_cannot_date_as_deceased(work):
+    """overrides.deceased, for someone the tree has no dates for and the family says has died (used 27 Dec 2026):
+    she is published in full; her living daughter stays a name and nothing more; a note on her that names the
+    daughter is still held back."""
+    t = Tree()
+    note = t.note("Vera Dahl lived with her daughter Maja Dahl in her last years.")
+    vera = t.person("Vera", "Dahl", gender=0, notes=[note])
+    maja = t.person("Maja", "Dahl", gender=0, events=[t.event("Birth", 1960, 5, 2)])
+    t.family(None, vera, [maja])
+    rc, B, _text, report, err, _out = run_export(t, work)
+    assert rc == 0, report[-3000:] + err
+    assert B["people"][t.gid(vera)]["status"] == "living", "nothing dates her, so she counts as living"
+    rc, B, text, report, err, _out = run_export(t, work, overrides={"deceased": {t.gid(vera): "has died (the family)"}})
+    assert rc == 0, report[-3000:] + err
+    v, m = B["people"][t.gid(vera)], B["people"][t.gid(maja)]
+    assert v["status"] == "full" and m["status"] == "living", (v["status"], m["status"])
+    assert "birth" not in m and "1960" not in json.dumps(m), m
+    assert "lived with her daughter" not in text, "the note names a living person, so it stays back"
+    assert "held back because they name a living/excluded person" in report, report[-1500:]
+
+
 def test_the_audit_fails_if_a_childs_name_gets_in_another_way(work):
     t, h = lindqvist()
     # a place name carrying the child's name: nothing holds places back, so the audit must catch it

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""apply_proposals.py  v0.7.2  (2026-12-26)
+"""apply_proposals.py  v0.7.3  (2026-12-27)
 
 Promotes Karel's proposal files into the Gramps master, and applies validator verdicts.
 
@@ -99,7 +99,9 @@ the same batch: parents are created first (multi-pass), a spouse is linked when 
 pair is created. A new person must be linked to someone (parents, a spouse, or a family proposal in
 the same batch). add_person: 'surname' is the birth surname (may be empty if unknown); optional
 'married_surname' becomes an alternate name of type Married Name; when no source gives either, "surname_unknown":
-true files the first name alone (a surname is never guessed). An event of the same type and date
+true files the first name alone (a surname is never guessed). update_person: set.surname_unknown true
+takes a birth surname off again, for someone who was filed under a husband's or a parent's surname; say
+the married name in the same file (set.married_surname) if it is not on the record yet. An event of the same type and date
 that the person or family already has is reused (the citation is added to it) rather than duplicated;
 for birth, death, burial and baptism an empty placeholder or a year-only event of the same year is
 filled in instead of adding a second one.
@@ -136,7 +138,7 @@ from pathlib import Path
 
 import requests
 
-VERSION = "0.7.2"
+VERSION = "0.7.3"
 BASE = os.environ.get("GRAMPS_API", "http://127.0.0.1:5055/api")
 HERE = Path(__file__).resolve().parent
 APPROVALS = Path(os.environ.get("APPLIER_APPROVALS", os.path.expanduser("~/.config/family-site/approved-proposals.txt")))
@@ -186,7 +188,7 @@ SUPPORTED = ADDS | CHANGES
 # names an agent might reach for, and what the thing is called here (used only to make a rejection helpful)
 OTHER_NAMES = {
     "link_child": "update_family with add_children", "add_child": "update_family with add_children",
-    "rename_person": "update_person (set.first_name, set.surname, set.suffix, set.married_surname)",
+    "rename_person": "update_person (set.first_name, set.surname, set.surname_unknown, set.suffix, set.married_surname)",
     "set_gender": "update_person (set.gender)", "correct_fact": "update_person, update_family or update_event",
     "set_family_parents": "update_family (set.father, set.mother)", "merge_families": "merge_family",
     "merge_events": "merge_event", "delete_event": "merge_event, which folds a duplicate into the event that is kept",
@@ -213,7 +215,7 @@ GENDER = {"F": 0, "M": 1, "U": 2}
 GENDER_WORD = {0: "female", 1: "male", 2: "sex unknown"}
 CHILD_REL = {"Birth", "Adopted", "Stepchild", "Sponsored", "Foster", "Unknown"}
 FAMILY_TYPES = {"Married", "Unmarried", "Civil Union", "Unknown"}
-PERSON_SET = {"first_name", "surname", "suffix", "call_name", "nickname", "married_surname", "also_known_as",
+PERSON_SET = {"first_name", "surname", "surname_unknown", "suffix", "call_name", "nickname", "married_surname", "also_known_as",
               "gender", "private", "prefer_event", "ancestry_id"}
 FAMILY_SET = {"father", "mother", "private", "type"}
 EVENT_SET = {"date", "date_quality", "place", "description", "private"}
@@ -1213,6 +1215,10 @@ def name_text(n):
     sur = " ".join(s.get("surname", "") for s in (n or {}).get("surname_list", []))
     return " ".join(x for x in ((n or {}).get("first_name", ""), sur, (n or {}).get("suffix", "")) if x)
 
+def surnames_of(n):
+    """The surname(s) of one name as text; "" when it has none."""
+    return " ".join(x.get("surname") or "" for x in (n or {}).get("surname_list") or []).strip()
+
 def person_label(p):
     return f"{p['gramps_id']} {name_text(p.get('primary_name', {}))}".strip()
 
@@ -2048,7 +2054,15 @@ def check_file(p, tree, batch_ids=None, batch_links=frozenset()):
             errs.append(f"set must name what to change; it may contain only: {', '.join(sorted(PERSON_SET))}")
             return errs, waits
         for k in ("first_name", "surname", "married_surname"):
-            if k in s and not str(s[k] or "").strip(): errs.append(f"set.{k} may not be empty")
+            if k in s and not str(s[k] or "").strip():
+                errs.append(f"set.{k} may not be empty" + (
+                    ' (if no source gives a birth surname, say "surname_unknown": true and it is taken off)' if k == "surname" else ""))
+        if "surname_unknown" in s:
+            if s["surname_unknown"] is not True:
+                errs.append('set.surname_unknown may only be true: it takes the birth surname off the record '
+                            '(to put one on, give set.surname)')
+            elif "surname" in s:
+                errs.append("set.surname_unknown is true, but a surname is given")
         for k in ("suffix", "call_name", "nickname"):
             if k in s and not isinstance(s[k], str): errs.append(f"set.{k} must be text")
         if "gender" in s and s["gender"] not in GENDER: errs.append("set.gender must be M, F or U")
@@ -2520,8 +2534,20 @@ def describe(p, tree):
         new = dict(old, first_name=s.get("first_name", old.get("first_name", "")), suffix=s.get("suffix", old.get("suffix", "")))
         if "surname" in s:
             new["surname_list"] = [{"surname": s["surname"]}]
+        elif s.get("surname_unknown") is True:
+            new["surname_list"] = []
         if name_text(new) != name_text(old):
-            lines.append(f"    name: {name_text(old) or '(none)'}  →  {name_text(new)}")
+            lines.append(f"    name: {name_text(old) or '(none)'}  →  {name_text(new) or '(none)'}")
+        if s.get("surname_unknown") is True:
+            had = surnames_of(old)
+            if not had:
+                lines.append("    no birth surname is known (none is on the record now: nothing is taken off)")
+            else:
+                kept = had.casefold() == str(s.get("married_surname") or "").strip().casefold() or \
+                    any(surnames_of(n).casefold() == had.casefold() for n in person.get("alternate_names") or [])
+                lines.append(f"    no birth surname is known: {had} is taken off the birth name; " +
+                             ("it stays on the record as a married or other name" if kept else
+                              "it is kept nowhere else on the record"))
         if "married_surname" in s: lines.append(f"    adds the married name {s['married_surname']}")
         for aka in as_list(s.get("also_known_as")): lines.append(f"    adds “also known as” {' '.join(x for x in split_name(aka) if x)}")
         for k, word in (("call_name", "call name"), ("nickname", "nickname")):
@@ -3276,6 +3302,8 @@ def apply(p, tree, api, fname):
                        ((pn.get("surname_list") or [None])[0])
                 if main is None: pn["surname_list"] = [surname_obj(s["surname"])]
                 elif main.get("surname") != s["surname"]: main["surname"] = s["surname"]
+            elif s.get("surname_unknown") is True and surnames_of(pn):
+                pn["surname_list"] = [surname_obj("")]       # as add_person files a first name alone
             if name_text(pn) != was: done.append(f"name {was!r} -> {name_text(pn)!r}")
             def add_name(ntype, first, sur, same_first=True):
                 for n in o.get("alternate_names") or []:

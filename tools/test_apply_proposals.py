@@ -1695,6 +1695,55 @@ def test_update_person(w, b):
     eq(len(w.get("people", per)["alternate_names"]), 3, "filing it again adds nothing")
 
 
+def test_update_person_takes_a_guessed_surname_off(w, b):
+    """A wife who was filed under her husband's surname. No source gives her own, so it comes off the birth name and
+    the married name stays (0.7.3). An empty set.surname is still refused: a surname never goes by accident."""
+    per, anc = w.person("Sigrid", "Halvorsen", "F", born=1835)
+    lone, lone_anc = w.person("Dagny", "Brekke", "F", born=1860)
+    bare, bare_anc = w.person("Ingeborg", "", "F", born=1840)
+    bad = {
+        b.file("update_person", subject={"ancestry_id": anc}, set={"surname_unknown": False}): "may only be true",
+        b.file("update_person", subject={"ancestry_id": anc}, set={"surname_unknown": "yes"}): "may only be true",
+        b.file("update_person", subject={"ancestry_id": anc}, set={"surname_unknown": True, "surname": "Aasen"}): "a surname is given",
+        b.file("update_person", subject={"ancestry_id": anc}, set={"surname": ""}): '"surname_unknown": true',
+    }
+    name = b.file("update_person", name="sigrid", subject={"ancestry_id": anc}, citation=cit(confidence=1),
+                  set={"first_name": "Sigrid Marie", "surname_unknown": True, "married_surname": "Halvorsen"})
+    alone = b.file("update_person", name="dagny", subject={"ancestry_id": lone_anc}, set={"surname_unknown": True}, citation=cit(confidence=1))
+    nothing = b.file("update_person", name="ingeborg", subject={"ancestry_id": bare_anc}, set={"surname_unknown": True}, citation=cit(confidence=1))
+    out = b.run()
+    for n, why in bad.items():
+        eq(b.where(n), "rejected", f"{n}\n{out}"); has(b.reason(n), why)
+    for n in (name, alone, nothing):                    # a weak source: each waits, and --held says what it would do
+        eq(b.where(n), "held", f"{n}\n{out}")
+    listing = b.run("--held")
+    has(listing, "name: Sigrid Halvorsen  →  Sigrid Marie")
+    has(listing, "no birth surname is known: Halvorsen is taken off the birth name; it stays on the record as a married or other name")
+    has(listing, "adds the married name Halvorsen")
+    has(listing, "name: Dagny Brekke  →  Dagny")
+    has(listing, "no birth surname is known: Brekke is taken off the birth name; it is kept nowhere else on the record")
+    has(listing, "none is on the record now: nothing is taken off")
+    out = b.run("--approve", "all")
+    for n in (name, alone, nothing):
+        eq(b.where(n), "applied", f"{n}\n{out}")
+    p = w.get("people", per)
+    eq(ap.name_text(p["primary_name"]), "Sigrid Marie"); eq(ap.surnames_of(p["primary_name"]), "")
+    eq(len(p["primary_name"]["surname_list"]), 1, "one empty surname entry, as add_person files a first name alone")
+    eq([(n["type"], ap.name_text(n)) for n in p["alternate_names"]], [("Married Name", "Sigrid Marie Halvorsen")])
+    eq(ap.name_text(w.get("people", lone)["primary_name"]), "Dagny")
+    eq(ap.name_text(w.get("people", bare)["primary_name"]), "Ingeborg")
+    again = b.file("update_person", name="sigrid-again", subject={"ancestry_id": anc}, set={"surname_unknown": True, "married_surname": "Halvorsen"})
+    out = b.run()                                       # an ordinary source, not on Chris's line: it goes in without waiting
+    has(out, "nothing (already so)"); eq(b.where(again), "applied")
+    eq(len(w.get("people", per)["alternate_names"]), 1, "filing it again adds nothing")
+    has(b.run("--undo", "dagny"), ": undone")
+    eq(ap.name_text(w.get("people", lone)["primary_name"]), "Dagny Brekke", "undo puts the surname back")
+    # when a record does give her own surname later, the usual correction puts it on
+    back = b.file("update_person", name="sigrid-found", subject={"ancestry_id": anc}, set={"surname": "Tollefsen"})
+    b.run()
+    eq(b.where(back), "applied"); eq(ap.name_text(w.get("people", per)["primary_name"]), "Sigrid Marie Tollefsen")
+
+
 def test_update_family(w, b):
     fa, fa_anc = w.person("Anton", "Wacek", "M", born=1866)
     mo, mo_anc = w.person("Anna", "Suchomel", "F", born=1871)

@@ -5,7 +5,7 @@ Nothing is typed into Gramps by an agent. A researcher writes one JSON file per 
 rejects it, or holds it for Chris. This page is the reference for those files. The applier is the
 judge: if this page and the applier disagree, tell Claude.
 
-Version: applier 0.7.2, 26 December 2026.
+Version: applier 0.7.3, 27 December 2026.
 
 ## Where a file goes, and when
 
@@ -106,6 +106,7 @@ Proposals that change the same record are marked there to be read together.
 | file a fact that Ancestry does not have, about someone who is in the tree | any action with its own `citation` and `"ancestry_attached": false` |
 | say that someone filed without Ancestry is now in the Ancestry tree | `update_person`, `set.ancestry_id` |
 | file someone whose surname no source gives | `add_person` with `"surname_unknown": true` |
+| take a surname off someone who was filed under a husband's or a parent's | `update_person`, `"set": {"surname_unknown": true}` (0.7.3) |
 
 Two things cannot be asked for: taking a parent out of a family, and deleting a person. Write those to
 Chris as a question. (A child can be taken out: `move_child`.)
@@ -439,6 +440,20 @@ Give only what changes. `first_name`, `surname` and `suffix` correct the main (b
 `married_surname` and `also_known_as` add alternate names if they are not there yet. `prefer_event`
 makes one of several births or deaths the main one shown. `citation` is optional and goes on the
 person. Filing the same change twice does nothing the second time.
+
+`"set": {"surname_unknown": true}` takes the birth surname off (0.7.3). It is for someone who was filed
+under a surname no source gives her: a wife under her husband's, a child under a parent's. Say the
+married name in the same file if it is not on the record yet:
+
+```json
+"set": {"first_name": "Bertha Marie", "surname_unknown": true, "married_surname": "Hansen"}
+```
+
+The birth name is then the first name alone, as `add_person` files it with `"surname_unknown": true`.
+`--held` says whether the surname that comes off stays on the record as a married or other name. An
+empty `"surname": ""` is still rejected, so that a surname never goes by accident; `surname_unknown`
+together with `surname` is rejected too. When a record gives the birth surname later, `"surname"` puts
+it on.
 
 `"set": {"ancestry_id": "212806949341"}` records that someone who was filed without the Ancestry tree
 has since been added to it ("Not on Ancestry", above). On its own it needs no rating and no citation.
