@@ -1,18 +1,19 @@
 {% extends "base.html" %}
-{% block description %}{% if tour.film %}A film of {{ tour.length }} shows you round the site{% else %}A short guide to the site{% endif %}: finding a person, reading the evidence, the tree, the map and Roots.{% endblock %}
+{% block description %}{% if tour.film %}A video of {{ tour.length }} shows you round the site{% else %}A short guide to the site{% endif %}: finding a person, reading the evidence, the tree, the map and Roots.{% endblock %}
 {% block body %}
 <article class="howto">
-  <header class="phead"><p class="eyebrow">Start here</p><h1>How to use this site</h1>
-  <p class="span">{% if tour.film %}A film of {{ tour.length }} shows you round. The same words are underneath, part by part: tap a time to jump there.{% else %}A short guide, part by part. Each part links to the page it is about.{% endif %}</p></header>
+  <header class="phead"><p class="eyebrow">Start here</p><h1>Site overview</h1>
+  <p class="span">{% if tour.film %}A video of {{ tour.length }} shows you round. The same words are underneath, part by part: tap a time to jump there.{% else %}A short guide, part by part. Each part links to the page it is about.{% endif %}</p></header>
   <div class="tourgrid{% if tour.film %} has-film{% endif %}">
   {% if tour.film %}
   <figure class="film">
-    <video id="tour" controls playsinline preload="metadata" poster="{{ asset('film/tour.jpg') }}" width="{{ tour.width }}" height="{{ tour.height }}" aria-label="How to use this site: a film of {{ tour.length }}">
-      <source src="{{ asset('film/tour.mp4') }}" type="video/mp4">
+    <video id="tour" controls playsinline preload="metadata" poster="{{ asset('video/tour.jpg') }}" width="{{ tour.width }}" height="{{ tour.height }}" aria-label="Site overview: a video of {{ tour.length }}">
+      <source src="{{ asset('video/tour.mp4') }}" type="video/mp4">
       <track kind="captions" srclang="en" label="English" src="/how-to/tour.en.vtt" default>
       {% if tour.has_cs %}<track kind="subtitles" srclang="cs" label="Česky" src="/how-to/tour.cs.vtt">{% endif %}
-      <a href="{{ asset('film/tour.mp4') }}">Open the film</a>
+      <a href="{{ asset('video/tour.mp4') }}">Open the video</a>
     </video>
+    <p class="resume" id="tour-resume" hidden><button type="button">Carry on from <span></span></button></p>
     <figcaption>Captions are on: the CC button turns them off{% if tour.has_cs %}, or to Czech (Česky){% endif %}.</figcaption>
   </figure>
   {% endif %}
@@ -21,7 +22,7 @@
     <ol class="tourparts">
     {% for p in tour.parts %}
       <li id="part-{{ p.n }}" data-start="{{ '%.2f'|format(p.start) }}">
-        <h3>{% if tour.film %}<a class="seek" href="{{ asset('film/tour.mp4') }}#t={{ p.start|int }}" data-seek="{{ '%.2f'|format(p.start) }}" aria-label="Play part {{ p.n }}, {{ p.title }}, from {{ p.clock }}">{{ p.clock }}</a> {% endif %}{{ p.title }}</h3>
+        <h3>{% if tour.film %}<a class="seek" href="{{ asset('video/tour.mp4') }}#t={{ p.start|int }}" data-seek="{{ '%.2f'|format(p.start) }}" aria-label="Play part {{ p.n }}, {{ p.title }}, from {{ p.clock }}">{{ p.clock }}</a> {% endif %}{{ p.title }}</h3>
         <p>{{ p.text }}</p>
         {% if p.links %}<p class="go">{% for href, label in p.links %}<a href="{{ href }}">{{ label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>{% endif %}
       </li>
@@ -31,12 +32,12 @@
   </div>
   {% if tour.film %}
   <section class="howabout">
-    <h2>About the film</h2>
+    <h2>About the video</h2>
     <ul>
       <li><b>The voice is a computer's.</b> It reads words written for this site; nobody in the family is speaking.</li>
-      <li><b>Names are said as they are said at home.</b> Konečný, Svatý Štěpán and Mostiště are spoken the Czech way, on purpose. If you hear a name said wrongly, {% if cfg.contact_email %}<a class="mail" data-u="{{ cfg.contact_email.split('@')[0] }}" data-d="{{ cfg.contact_email.split('@')[1] }}" data-s="family.konecny.net: a name in the film" href="/about/">tell Chris</a>{% else %}tell Chris{% endif %}.</li>
-      <li><b>Who is named on screen.</b> People who have died; Chris, who keeps the site, and his parents; and the well-known cousins the Stories page names. Every other living relative’s name was taken out of the pictures before filming: where the tree would name one, the film shows “Living relative”.</li>
-      <li><b>The numbers keep growing.</b> The film shows the site as it was{% if tour.made %} on {{ tour.made|day }}{% endif %}; the pages themselves are rebuilt every night.</li>
+      <li><b>Names are said as they are said at home.</b> Konečný, Svatý Štěpán and Mostiště are spoken the Czech way, on purpose. If you hear a name said wrongly, {% if cfg.contact_email %}<a class="mail" data-u="{{ cfg.contact_email.split('@')[0] }}" data-d="{{ cfg.contact_email.split('@')[1] }}" data-s="family.konecny.net: a name in the video" href="/about/">tell Chris</a>{% else %}tell Chris{% endif %}.</li>
+      <li><b>Who is named on screen.</b> People who have died; Chris, who keeps the site, and his parents; and the well-known cousins the Stories page names. Every other living relative’s name was taken off the screen before it was recorded: where the tree would name one, the video shows “Living relative”.</li>
+      <li><b>The numbers keep growing.</b> The video shows the site as it was{% if tour.made %} on {{ tour.made|day }}{% endif %}; the pages themselves are rebuilt every night.</li>
       {% if tour.has_cs %}<li lang="cs"><b>České titulky</b> jsou pracovní překlad; opravy vítáme.</li>{% endif %}
     </ul>
   </section>

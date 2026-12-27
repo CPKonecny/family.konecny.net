@@ -1,3 +1,7 @@
+{# The way in to the video overview, with both of its names in one link: "Start here" for a newcomer, "Site overview"
+   once this browser has opened it. The stylesheet shows one or the other from <html data-tour>, which the script in
+   base.html sets from the device's own storage before the page is drawn; with no script it stays "Start here". #}
+{% macro tourbtn(tour) %}<p class="how-cta"><a class="btn-how" href="/how-to/">{% if tour.film %}<span class="tri" aria-hidden="true"></span>{% endif %}<span class="how-new"><b>Start here</b> <span class="how-len">{{ tour.blurb }}</span></span><span class="how-seen"><b>Site overview</b> <span class="how-len">{{ tour.blurb_seen }}</span></span></a></p>{% endmacro %}
 {% macro stamp(obj) -%}
 {% set r = review_label(obj) %}<span class="stamp {{ r[0] }}" title="Review state from the research database">{{ r[1] }}</span>
 {%- endmacro %}

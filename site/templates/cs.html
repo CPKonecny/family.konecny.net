@@ -16,7 +16,7 @@
 
   <h2>Co tu najdete</h2>
   <ul>
-    {% if tour and tour.film and tour.has_cs %}<li><a href="/how-to/#cs"><b>Krátký film</b> (How to use this site)</a> — prohlídka stránek za {{ (tour.seconds / 60)|round|int }} minut, anglicky s českými titulky.</li>{% endif %}
+    {% if tour and tour.film and tour.has_cs %}<li><a href="/how-to/#cs"><b>Krátké video</b> (Start here)</a> — prohlídka stránek za {{ (tour.seconds / 60)|round|int }} minut, anglicky s českými titulky.</li>{% endif %}
     <li><a href="/tree/"><b>Strom</b> (Family tree)</a> — celá rodina v jednom obrázku. Klepněte na osobu a jděte po generacích zpět.</li>
     <li><a href="/map/"><b>Mapa</b> (Map)</a> — kde kdo žil, rok po roce.</li>
     <li><a href="/lines/"><b>Rodové linie</b> (Family lines)</a> — každá linie generaci po generaci, s vyznačenou cestou přes oceán.</li>
@@ -43,6 +43,8 @@
 
   <h2>Soukromí</h2>
   <p>O žijících příbuzných uvádíme jen jméno a rodinné vazby — žádná data, místa ani fotografie. U dospělých žijících příbuzných stránka navíc ukazuje „Roots“ (kořeny): odkud pocházeli jejich předkové. Vychází to jen z údajů o zemřelých předcích, nikdy z údajů o žijící osobě. Děti do 18 let nejsou jmenovány vůbec. Pokud tu jste uvedeni a nepřejete si to, {% if cfg.contact_email %}<a class="mail" data-u="{{ cfg.contact_email.split('@')[0] }}" data-d="{{ cfg.contact_email.split('@')[1] }}" data-s="family.konecny.net" href="/about/">napište Chrisovi</a>{% else %}napište Chrisovi{% endif %} a jméno odstraníme.</p>
+
+  <p>Tento web je veřejný: číst ho může kdokoli. Výzkumná databáze, ze které vychází (<a href="{{ cfg.private_site }}" rel="noopener">{{ cfg.private_site|replace('https://', '') }}</a>), je soukromá a je třeba se do ní přihlásit. O přihlašovací údaje může Chrise požádat kdokoli z rodiny.</p>
 
   <h2>Můžete pomoci?</h2>
   <p>Hledáme hlavně staré fotografie, dopisy z Ameriky, parte a rodinné zápisy. Stačí i fotografie pořízená telefonem. {% if cfg.contact_email %}<a class="mail" data-u="{{ cfg.contact_email.split('@')[0] }}" data-d="{{ cfg.contact_email.split('@')[1] }}" data-s="family.konecny.net" href="/about/">Napište Chrisovi</a>{% else %}Pište{% endif %} česky nebo anglicky.</p>

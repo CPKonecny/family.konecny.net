@@ -128,16 +128,25 @@
   openTarget();
   window.addEventListener('hashchange', openTarget);
 
+  // The way in to the video overview reads "Start here" until this browser has opened the page, then "Site
+  // overview" (fk-tour, kept on this device only; the script in each page's head reads it before the page is drawn).
+  // Opening the page is what counts. A page brought back by the Back button was drawn before that, so it is told here.
+  var seenTour = function () { try { if (localStorage.getItem('fk-tour')) root.setAttribute('data-tour', 'seen'); } catch (e) {} };
+  if (document.querySelector('article.howto')) { try { localStorage.setItem('fk-tour', '1'); } catch (e) {} }
+  seenTour();
+  window.addEventListener('pageshow', seenTour);
+
   document.querySelectorAll('a.mail[data-u]').forEach(function (a) {
     var addr = a.getAttribute('data-u') + '@' + a.getAttribute('data-d');
     a.href = 'mailto:' + addr + '?subject=' + encodeURIComponent(a.getAttribute('data-s') || '');
   });
 })();
 
-/* ---- How to use this site: the film on /how-to/ (templates/howto.html) -----------------------------------------
-   A part's time jumps the film to that part and plays it; the part being played is marked in the list; and a
-   visitor who came for Czech (from the Czech welcome, or with a browser set to Czech) gets the Czech captions.
-   With no script each time is a plain link to the film at that second, and the English captions are on. */
+/* ---- The video overview on /how-to/ (templates/howto.html) ------------------------------------------------------
+   A part's time jumps the video to that part and plays it; the part being played is marked in the list; a visitor
+   who came for Czech (from the Czech welcome, or with a browser set to Czech) gets the Czech captions; and one who
+   stopped part-way is offered the place they stopped at (fk-tour-t, kept on this device only).
+   With no script each time is a plain link to the video at that second, and the English captions are on. */
 (function () {
   'use strict';
   var v = document.getElementById('tour');
@@ -157,6 +166,25 @@
     parts.forEach(function (li) { li.classList.toggle('now', li === now && (t > 0 || !v.paused)); });
   };
   v.addEventListener('timeupdate', mark); v.addEventListener('seeked', mark);
+  var KEY = 'fk-tour-t', offer = document.getElementById('tour-resume'), saved = 0, last = -10;
+  try { saved = +localStorage.getItem(KEY) || 0; } catch (e) {}
+  var clock = function (s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+  if (offer && saved > 15) {
+    offer.querySelector('span').textContent = clock(saved); offer.hidden = false;
+    offer.querySelector('button').addEventListener('click', function () {
+      offer.hidden = true;
+      try { v.currentTime = saved; } catch (err) {}
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+    });
+  }
+  v.addEventListener('timeupdate', function () {
+    var t = v.currentTime, d = v.duration || 0;
+    if (offer && !offer.hidden && !v.paused) offer.hidden = true;                       // it is playing: the offer has had its answer
+    if (Math.abs(t - last) < 5) return;
+    last = t;
+    try { if (t > 15 && (!d || t < d - 10)) localStorage.setItem(KEY, String(Math.round(t))); else if (d && t >= d - 10) localStorage.removeItem(KEY); } catch (e) {}
+  });
+  v.addEventListener('ended', function () { try { localStorage.removeItem(KEY); } catch (e) {} });
   var czech = /(^|[#?&])cs\b/.test(location.hash) || /(^|[?&])cs\b/.test(location.search.replace(/^\?/, '')) || /^cs\b/i.test(navigator.language || '');
   if (czech) {
     var set = function () { for (var i = 0; i < v.textTracks.length; i++) { var tr = v.textTracks[i]; if (tr.language === 'cs') { for (var j = 0; j < v.textTracks.length; j++) v.textTracks[j].mode = v.textTracks[j] === tr ? 'showing' : 'disabled'; return; } } };

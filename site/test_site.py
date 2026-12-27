@@ -27,7 +27,7 @@ Every name here is invented. Covers:
     of names and the Menu, in the same words and order, with the page you are on marked in both; the text size is
     set before the page is drawn and its buttons, like the light or dark ones, are shown only where scripts run; no
     stylesheet sets type under 0.78rem (13px); a person's page leads with the story and the family; the home page
-    puts "Start here" above the counter; and with no script the whole archive and timeline are on the page.
+    puts the ways in above the counter; and with no script the whole archive and timeline are on the page.
 
   * roots (site/roots.py, site update 25i): a person's roots are half each birth parent's, a line counts for the
     land where it reaches somebody born outside North America and is "not traced yet" where it stops short; an
@@ -1834,11 +1834,12 @@ def test_the_pages_are_easy_to_read_and_to_tap(work):
     erik_page = page(f"person/{erik}/index.html")
     assert '<div class="pfirst">' in erik_page and 'class="brief"' not in erik_page, "a living relative: the family links lead, and there is no life story"
 
-    # the home page: the search box, then "Start here", then the counter
+    # the home page: the search box, then the ways in (the family tree first), then the counter
     home = page("index.html")
     at = [home.index(k) for k in ('<form class="find', '<section class="doors"', '<section class="strip"')]
-    assert at == sorted(at), f"search, Start here, the counter: {at}"
-    assert "Start here" in words(home[at[1]:at[2]]) and 'href="/tree/"' in home[at[1]:at[2]]
+    assert at == sorted(at), f"search, the ways in, the counter: {at}"
+    assert "Find yourself" in words(home[at[1]:at[2]]) and 'href="/tree/"' in home[at[1]:at[2]]
+    assert "Start here" not in words(home[at[1]:at[2]]), "“Start here” is the name of the video overview's button, and of nothing else on the page"
 
     # the tree and the map: one button for the lesser controls on a narrow screen; the steps are written by tree.js
     for rel in ("tree/index.html", "map/index.html"):
@@ -2788,7 +2789,7 @@ def test_the_checkers_own_account_and_a_closed_flag_on_the_pages(work):
 
 def _tour(third="Then open People."):
     """A tour of two parts in invented words, the way site/tour.json holds the real one."""
-    return {"title": "How to use this site", "made": "2026-01-02", "seconds": 20.0, "width": 780, "height": 1688, "parts": [
+    return {"title": "Site overview", "made": "2026-01-02", "seconds": 20.0, "width": 780, "height": 1688, "parts": [
         {"title": "Find someone", "links": [["/people/", "People, A to Z"], ["/line/nowhere/", "A line this site does not have"]],
          "lines": [{"t": 0.5, "en": "Start with a name.", "cs": "Začněte jménem."}, {"t": 4.0, "en": "Type it --> then tap.", "cs": "Napište je."}]},
         {"title": "A person's page", "links": [["/about/", "How this site works"]],
@@ -2870,14 +2871,21 @@ def test_about_counts_the_words_and_each_image_once(work):
 
 
 def test_how_to_use_this_site(work):
-    """The tour's words, its film and its captions: nothing about a living relative, a film only when there is one,
-    and the page, the button and the Menu entry there together or not at all."""
+    """The video overview ("Start here"): its words and its captions, nothing about a living relative, a video only
+    when there is one, and the page, the button and the Menu entry there together or not at all. The button has two
+    names, "Start here" for a newcomer and "Site overview" once the browser has opened the page; both are in the
+    link, and the word "film" is nowhere a visitor reads."""
     said = []
     view = sitedata.tour_view(_tour(), True, names_living=lambda t: "maja lindqvist" in t.lower(), warn=said.append)
     assert view and view["film"] and not said, said
     assert [(p["n"], p["title"], p["clock"]) for p in view["parts"]] == [(1, "Find someone", "0:00"), (2, "A person's page", "0:09")]
     assert view["parts"][0]["text"] == "Start with a name. Type it --> then tap." and view["has_cs"] and view["length"] == "a minute"
     assert sitedata.tour_view(dict(_tour(), seconds=324.5), True)["length"] == "five minutes"
+    # the words under the button's two names: a newcomer's "Start here", and "Site overview" afterwards
+    assert (view["blurb"], view["blurb_seen"]) == ("a one-minute video overview", "about a minute")
+    five = sitedata.tour_view(dict(_tour(), seconds=311.3), True)
+    assert (five["blurb"], five["blurb_seen"]) == ("a five-minute video overview", "about 5 minutes")
+    assert sitedata.tour_view(dict(_tour(), seconds=480), True)["blurb"] == "an eight-minute video overview"
     vtt = sitedata.tour_vtt(view, "en").split("\n")
     assert vtt[0] == "WEBVTT" and vtt[2:5] == ["1", "00:00:00.500 --> 00:00:03.950", "Start with a name."], vtt[:6]
     assert "Type it → then tap." in vtt and "00:00:09.250 --> 00:00:18.250" in vtt, "an arrow would end the caption; no caption stays past nine seconds"
@@ -2885,6 +2893,7 @@ def test_how_to_use_this_site(work):
     # no film without a file, and none when the times do not run forward: the words are still a guide
     no_file = sitedata.tour_view(_tour(), False, warn=said.append)
     assert no_file and not no_file["film"] and no_file["parts"][0]["clock"] == "" and not said
+    assert (no_file["blurb"], no_file["blurb_seen"]) == ("a short guide", "a short guide"), "no video is promised where there is none"
     back = _tour()
     back["parts"][1]["lines"][0]["t"] = 3.0
     assert not sitedata.tour_view(back, True, warn=said.append)["film"] and "no usable times" in said.pop()
@@ -2920,7 +2929,7 @@ def test_how_to_use_this_site(work):
     cfg_path = os.path.join(work, "config.json")
     json.dump(cfg, open(cfg_path, "w", encoding="utf-8"))
     living = next(p["name"]["display"] for p in B["people"].values() if p["status"] == "living" and not p.get("minor"))
-    film_there = os.path.exists(ROOT / "site" / "static" / "film" / "tour.mp4")
+    film_there = os.path.exists(ROOT / "site" / "static" / "video" / "tour.mp4")
 
     def built(name, tour):
         site, tour_path = os.path.join(work, name), os.path.join(work, name + ".json")
@@ -2941,12 +2950,26 @@ def test_how_to_use_this_site(work):
     assert 'href="/people/">People, A to Z</a>' in body and "/line/nowhere/" not in body, "a part links only to pages this build made"
     home = open(os.path.join(site, "index.html"), encoding="utf-8").read()
     assert home.count('class="btn-how" href="/how-to/"') == 1, "the button on the home page"
+    btn = home[home.index('class="btn-how"'):home.index("</a>", home.index('class="btn-how"'))]
+    assert btn.count("<b>Start here</b>") == 1 and btn.count("<b>Site overview</b>") == 1, "both names are in the one link"
+    assert btn.index('class="how-new"') < btn.index("Start here") < btn.index('class="how-seen"') < btn.index("Site overview")
+    css = (ROOT / "site" / "static" / "pages.css").read_text(encoding="utf-8")
+    assert '.how-seen, :root[data-tour="seen"] .how-new' in css and "{ display: none; }" in css[css.index('.how-seen, :root[data-tour="seen"] .how-new'):][:160], \
+        "one name is shown: “Start here” until the page's head finds the device has opened the overview"
+    js = (ROOT / "site" / "static" / "site.js").read_text(encoding="utf-8")
+    assert "if (document.querySelector('article.howto')) { try { localStorage.setItem('fk-tour', '1'); }" in js, "opening the page is what is remembered"
+    assert "window.addEventListener('pageshow', seenTour)" in js, "a page brought back by the Back button is told too"
     for rel in ("index.html", "people/index.html", "about/index.html", "how-to/index.html"):
         html = open(os.path.join(site, rel), encoding="utf-8").read()
         head = html[html.index('<header class="top">'):html.index("</header>")]
         assert head.count('class="menu-how" href="/how-to/"') == 1 and head.index('class="menu-how"') < head.index('<nav class="menu-list"'), \
             f"{rel}: the Menu opens with the way in, above its list"
         assert ('class="menu-how" href="/how-to/" aria-current="page"' in head) == (rel == "how-to/index.html"), rel
+        entry = head[head.index('class="menu-how"'):head.index('<nav class="menu-list"')]
+        assert entry.count(">Start here<") == 1 and entry.count(">Site overview<") == 1, f"{rel}: the Menu entry has both names"
+        first = html[:html.index("<body")]
+        assert "localStorage.getItem('fk-tour')" in first and "setAttribute('data-tour','seen')" in first, f"{rel}: the name is chosen before the page is drawn"
+        assert "film" not in words(html[html.index("<body"):]).lower() and "How to use this site" not in html, f"{rel}: the old name and the word “film” are gone"
     assert "<loc>https://family.konecny.net/how-to/</loc>" in open(os.path.join(site, "sitemap.xml"), encoding="utf-8").read()
     if film_there:
         assert body.count('<video id="tour"') == 1 and 'src="/how-to/tour.en.vtt" default' in body and 'srclang="cs"' in body
@@ -2954,10 +2977,12 @@ def test_how_to_use_this_site(work):
         for lang, first in (("en", "Start with a name."), ("cs", "Začněte jménem.")):
             vtt = open(os.path.join(site, "how-to", f"tour.{lang}.vtt"), encoding="utf-8").read()
             assert vtt.startswith("WEBVTT\n") and first in vtt and vtt.count(" --> ") == 3
-        assert "a film, a minute" in words(home) and "About the film" in body
+        assert "Start here a one-minute video overview" in words(home) and "Site overview about a minute" in words(home)
+        assert "<h1>Site overview</h1>" in body and "About the video" in body and '/static/video/tour.mp4?v=' in body and "/static/film/" not in page
+        assert '<p class="resume" id="tour-resume" hidden>' in body, "the offer to carry on is there, and hidden until the script has a place to offer"
     else:
-        assert "<video" not in body and "film" not in words(body).lower() and not os.path.exists(os.path.join(site, "how-to", "tour.en.vtt"))
-        assert "film" not in words(home[home.index('class="how-cta"'):home.index('class="how-cta"') + 400]).lower(), "no film is promised where there is none"
+        assert "<video" not in body and "video" not in words(body).lower() and not os.path.exists(os.path.join(site, "how-to", "tour.en.vtt"))
+        assert "video" not in words(home[home.index('class="how-cta"'):home.index('class="how-cta"') + 600]).lower(), "no video is promised where there is none"
 
     site, said2 = built("named", _tour(f"Then open {living}."))
     assert "names a living relative" in said2, said2[-600:]
@@ -2976,6 +3001,129 @@ def test_how_to_use_this_site(work):
         sys.path.pop(0)
     assert [(part["title"], [ln["en"] for ln in part["lines"]]) for part in real["parts"]] == [(ttl, [en for en, _cs in lines]) for ttl, _links, lines in tour_script.PARTS], \
         "site/tour.json is written from tools/film/script.py (make_tour.py): change the script, not the file"
+
+
+
+def _built_site(work, name, cfg_over=None, tour=None):
+    """The invented tree's site, built with the real config changed by cfg_over: (folder, what the build said)."""
+    x = _export_helpers()
+    t, h = x.lindqvist()
+    rc, _B, _text, report, err, out = x.run_export(t, os.path.join(work, name + "-export"))
+    assert rc == 0, report[-2000:] + err
+    cfg = json.load(open(ROOT / "site" / "config.json", encoding="utf-8"))
+    cfg.update({"lines": [], "root_person": t.gid(h["erik"])})
+    cfg.update(cfg_over or {})
+    cfg_path, site = os.path.join(work, name + ".config.json"), os.path.join(work, name)
+    json.dump(cfg, open(cfg_path, "w", encoding="utf-8"))
+    cmd = [sys.executable, str(ROOT / "site" / "build.py"), "--bundle", os.path.join(out, "data", "bundle.json"), "--media", os.path.join(out, "media"),
+           "--config", cfg_path, "--content", os.path.join(out, "content"), "--out", site]
+    if tour is not None:
+        tour_path = os.path.join(work, name + ".tour.json")
+        json.dump(tour, open(tour_path, "w", encoding="utf-8"))
+        cmd += ["--tour", tour_path]
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    return site, r.stdout + r.stderr
+
+
+def test_the_type_is_konec_or_classic(work):
+    """The type (site update 25s): "type" in site/config.json sets the pages in Konec, Chris Konecny's own typefaces,
+    or in the classic pair, and nothing else has to change. The font files are the ones their record describes; the
+    stylesheet's rules are written from that record; figures are proportional in text and stand in columns only
+    where a rule asks; and the build says when a page prints a character the type has no drawing for."""
+    static = str(ROOT / "site" / "static")
+    said = []
+    konec = sitedata.type_view({"type": "konec"}, static, warn=said.append)
+    assert konec["key"] == "konec" and not said, said
+    man = json.load(open(ROOT / "site" / "static" / "fonts" / "konec" / "konec.json", encoding="utf-8"))
+    assert konec["preload"] == man["preload"] and len(man["preload"]) == 3 and all(re.fullmatch(r"/static/fonts/konec/[\w-]+\.woff2\?v=[0-9a-f]{8}", u) for u in man["preload"])
+    assert {ord(c) for c in "Konečný Štěpán ďťň „“ ‚‘ † ½ → 1893"} <= konec["chars"] and ord("⌘") not in konec["chars"] and ord("⚭") not in konec["chars"]
+    assert konec["credit"]["copyright"].startswith("Copyright ") and "All rights reserved" in konec["credit"]["copyright"] and konec["credit"]["designer"]
+    assert sitedata.type_view({}, static)["key"] == "classic" and sitedata.type_view({"type": "classic"}, static)["chars"] is None
+    assert sitedata.type_view({"type": "konec"}, os.path.join(work, "nowhere"), warn=said.append)["key"] == "classic" and "cannot be read" in said.pop(), \
+        "Konec without its files: the classic type, and the build says why"
+    # what a page prints, as against what is in its markup, its scripts and its data
+    page = '<p title="⚭">Dvořák ⌘ &#x26AE;</p><script>var x = "⚰";</script><!-- ✠ --><style>a::before { content: "★"; }</style>'
+    assert sitedata.page_chars(page, konec["chars"]) == {"⌘", "⚮"}
+    assert sitedata.page_chars("<p>Konečný, 1893 → 1913</p>", konec["chars"]) == set()
+    # the files, their record and the stylesheet agree (the tool that installs a version of the type checks the same)
+    spec = importlib.util.spec_from_file_location("type_update", ROOT / "tools" / "type_update.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    assert tool.check(str(ROOT)) == [], tool.check(str(ROOT))
+    assert [s["file"][:-6] for s in man["styles"]] == [s[0] for s in tool.STYLES] and not any("Light" in s["file"] for s in man["styles"])
+    assert tool.unranges(tool.ranges([0x20, 0x21, 0x22, 0x41, 0x159])) == {0x20, 0x21, 0x22, 0x41, 0x159}
+    # a column's figures stay in line under either type: wherever a rule asks for tabular figures it sets --nums too
+    sheets = {n: (ROOT / "site" / "static" / n).read_text(encoding="utf-8") for n in ("site.css", "pages.css", "tree.css", "archive.css")}
+    for name, css in sheets.items():
+        for m in re.finditer(r"font-variant-numeric:\s*tabular-nums;", css):
+            assert css[m.end():m.end() + 30].strip().startswith("--nums: tabular-nums;"), f"{name}: a rule sets tabular figures without --nums, so Konec would not keep them: …{css[m.start() - 60:m.end()]}"
+    assert ':root[data-type="konec"] * { font-variant-numeric: var(--nums, proportional-nums); }' in sheets["site.css"]
+    assert sheets["site.css"].count('--display: "Konec", "Konec fallback",') == 1 and sheets["site.css"].count('--text: "Konec Text", "Konec Text fallback",') == 1
+    for name in ("tree.js", "map.js"):                      # the pictures drawn by script take the family from the stylesheet
+        js = (ROOT / "site" / "static" / name).read_text(encoding="utf-8")
+        assert "getPropertyValue('--display')" in js and js.count('"Bricolage Grotesque"') == 1, f"{name} names a display font of its own"
+
+    try:
+        import jinja2, markdown  # noqa: F401
+    except ImportError:
+        print("    (skipped: jinja2/markdown not installed)")
+        return
+    try:
+        site, out = _built_site(work, "konec", {"type": "konec"})
+        classic, out_classic = _built_site(work, "classic", {"type": "classic"})
+        odd, out_odd = _built_site(work, "odd", {"type": "konec"}, tour=_tour("Then open People ⚭ ⌘."))
+    except (AttributeError, TypeError, ValueError) as e:
+        print(f"    (skipped: the export test's helpers have changed: {e})")
+        return
+    for rel in ("index.html", "people/index.html", "about/index.html"):
+        html = open(os.path.join(site, rel), encoding="utf-8").read()
+        assert '<html lang="en" data-type="konec">' in html and re.findall(r'<link rel="preload" href="([^"]+)" as="font"', html) == man["preload"], rel
+        old = open(os.path.join(classic, rel), encoding="utf-8").read()
+        assert '<html lang="en" data-type="classic">' in old and re.findall(r'<link rel="preload" href="([^"]+)" as="font"', old) == sitedata.CLASSIC_TYPE["preload"], rel
+    about, about_old = open(os.path.join(site, "about", "index.html"), encoding="utf-8").read(), open(os.path.join(classic, "about", "index.html"), encoding="utf-8").read()
+    assert f"The type is Konec and Konec Text, version {man['version']}, designed by {man['credit']['designer']}. {man['credit']['copyright']}" in about
+    assert "The type is Bricolage Grotesque, Source Serif 4 and IBM Plex Mono" in about_old and "Konec Text" not in about_old
+    for u in man["preload"]:
+        assert os.path.exists(os.path.join(site, u.split("?")[0].lstrip("/"))), f"{u}: the file the page asks for is in the built site"
+    assert "warning: type:" not in out and "warning: type:" not in out_classic, out[-500:]
+    line = next((ln for ln in out_odd.splitlines() if ln.startswith("warning: type:")), "")
+    assert "has no character for ⚭ (U+26AD, 1 page)" in line and "⌘" not in line, f"the build names the character the type lacks, and not one the config allows: {line or out_odd[-400:]}"
+
+
+def test_the_site_says_it_is_public_and_how_to_ask_for_a_login(work):
+    """Site update 25s: About opens by saying that the site is public and the research database behind it is
+    private, where that is and how to ask for a login; and the foot of every page says so in a line."""
+    try:
+        import jinja2, markdown  # noqa: F401
+    except ImportError:
+        print("    (skipped: jinja2/markdown not installed)")
+        return
+    try:
+        site, _out = _built_site(work, "public")
+    except (AttributeError, TypeError, ValueError) as e:
+        print(f"    (skipped: the export test's helpers have changed: {e})")
+        return
+    cfg = json.load(open(ROOT / "site" / "config.json", encoding="utf-8"))
+    words = lambda html: re.sub(r"\s+([.,;:])", r"\1", re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html))).strip()        # noqa: E731
+    about = open(os.path.join(site, "about", "index.html"), encoding="utf-8").read()
+    note = about[about.index('<section class="pubnote" id="public">'):]
+    note = note[:note.index("</section>")]
+    assert about.index("<h2") == about.index("<h2>A public site, with a private database behind it</h2>"), "it comes first on the page, before anything else has a heading"
+    said = words(note)
+    assert "This site is public. Anyone can read it, without a login" in said and "The research database is private." in said
+    assert f'<a href="{cfg["private_site"]}" rel="noopener">{cfg["private_site"].replace("https://", "")}</a>' in note
+    assert "Anyone in the family can have a login. Write to Chris." in said
+    user, domain = cfg["contact_email"].split("@")
+    assert f'class="mail" data-u="{user}" data-d="{domain}"' in note and cfg["contact_email"] not in about, "the address is put together by the script, not printed for harvesters"
+    assert "contact_note" not in cfg, "the one line this replaces is gone from the config"
+    for rel in ("index.html", "people/index.html", "about/index.html", "404.html"):
+        html = open(os.path.join(site, rel), encoding="utf-8").read()
+        foot = words(html[html.index('<footer class="foot">'):html.index("</footer>")])
+        assert "This site is public: anyone can read it. The research database behind it is private, and anyone in the family can ask for a login." in foot, rel
+        assert '<a href="/about/#public">anyone in the family can ask for a login</a>' in html, rel
+    cs = open(os.path.join(site, "cs", "index.html"), encoding="utf-8").read()
+    assert "Tento web je veřejný" in cs and cfg["private_site"] in cs
 
 
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]

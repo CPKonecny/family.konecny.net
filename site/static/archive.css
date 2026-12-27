@@ -168,7 +168,7 @@ article.archive, article.artifact, article.timeline-page { max-width: 1100px; }
 .tdec ol { list-style: none; margin: 0 0 14px; padding: 0; }
 .tdec li[hidden] { display: none; }
 .tl-ev { display: grid; grid-template-columns: 8.6rem minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; padding: 6px 0 6px 11px; border-bottom: 1px solid var(--rule-soft); border-left: 3px solid var(--thread, var(--t-neutral)); }
-.tw { font: 0.85rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.tw { font: 0.85rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; --nums: tabular-nums; }
 .te { min-width: 0; font-size: 1rem; overflow-wrap: anywhere; }
 .te b { font-family: var(--display); font-weight: 700; }
 .tm { display: flex; gap: 8px; align-items: center; justify-content: flex-end; white-space: nowrap; }

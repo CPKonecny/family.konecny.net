@@ -1071,7 +1071,7 @@ def main(argv=None) -> int:
     ap.add_argument("--config", default=os.path.join(HERE, "config.json"))
     ap.add_argument("--content", default=os.path.join(ROOT, "content"))
     ap.add_argument("--out", default=os.path.join(ROOT, "_site"))
-    ap.add_argument("--tour", default=os.path.join(HERE, "tour.json"), help="the words of “How to use this site” (default: site/tour.json)")
+    ap.add_argument("--tour", default=os.path.join(HERE, "tour.json"), help="the words of the video overview, “Start here” (default: site/tour.json)")
     ap.add_argument("--today", metavar="YYYY-MM-DD", type=dt.date.fromisoformat,
                     help="the day the research cards count from (\"Worked 3d ago\"); default: today in the site's time zone")
     args = ap.parse_args(argv)
@@ -1125,15 +1125,20 @@ def main(argv=None) -> int:
         "updated": exported.strftime("%-d %B %Y"), "updated_time": exported.strftime("%H:%M %Z"),
         "CONF_LABEL": CONF_LABEL, "TIER_LABEL": TIER_LABEL,
     })
-    # The narrated tour, "How to use this site": its words are in site/tour.json and the film itself in
-    # static/film/. Every template can ask for it (the button on the home page, the entry in the Menu), so it is
+    # The narrated tour, the video overview behind "Start here": its words are in site/tour.json and the video itself
+    # in static/video/. Every template can ask for it (the button on the home page, the entry in the Menu), so it is
     # read before the first page is written; a tour that names a living relative is left out everywhere.
     tour = None
     if os.path.exists(args.tour):
         with open(args.tour, encoding="utf-8") as f:
-            tour = sitedata.tour_view(json.load(f), os.path.exists(os.path.join(HERE, "static", "film", "tour.mp4")),
+            tour = sitedata.tour_view(json.load(f), os.path.exists(os.path.join(HERE, "static", "video", "tour.mp4")),
                                       names_living=site.names_living, warn=site.warnings.append)
     env.globals["tour"] = tour
+    # The type the pages are set in ("type" in site/config.json): Konec, when its files and their record are there,
+    # or the classic pair. With Konec every page's words are checked against the characters it has (see write()).
+    kind = sitedata.type_view(cfg, os.path.join(HERE, "static"), warn=site.warnings.append)
+    env.globals["type"] = kind
+    printed = collections.Counter()                       # a character Konec lacks -> the pages that print it
 
     def content(name: str) -> str:
         path = os.path.join(args.content, name)
@@ -1154,8 +1159,11 @@ def main(argv=None) -> int:
         full = os.path.join(out, path)
         os.makedirs(os.path.dirname(full), exist_ok=True)
         tpl = env.get_template(template)
+        page = tpl.render(**ctx)
         with open(full, "w", encoding="utf-8") as f:
-            f.write(tpl.render(**ctx))
+            f.write(page)
+        if kind["chars"] is not None:
+            printed.update(sitedata.page_chars(page, kind["chars"]))
 
     env.globals["brief"] = lambda person: sitedata.brief(site, person)     # templates/_brief.html
     # Roots: where each person's ancestors were born. Printed on a person's own page, for the dead and for living
@@ -1611,7 +1619,7 @@ def main(argv=None) -> int:
             return not path.startswith("/") or os.path.exists(os.path.join(out, path.strip("/"), "index.html"))
         for part in tour["parts"]:
             part["links"] = [x for x in part["links"] if made(x[0])]
-        write("how-to/index.html", "howto.html", title="How to use this site", nav="howto")
+        write("how-to/index.html", "howto.html", title="Site overview", nav="howto")
         if tour["film"]:
             for lang in ("en", "cs") if tour["has_cs"] else ("en",):
                 with open(os.path.join(out, "how-to", f"tour.{lang}.vtt"), "w", encoding="utf-8") as f:
@@ -1662,6 +1670,14 @@ def main(argv=None) -> int:
     n_pages = sum(len(files) for _, _, files in os.walk(out) if True)
     print(f"built {out}: {len(site.people)} people, {len(site.families)} families, {len(site.citations)} citations, "
           f"{len(site.places)} places, {len(lines)} lines; {n_pages} files")
+    # a character the type has no drawing for is filled in by whatever font the visitor's device has: the page still
+    # reads, but that character is not in the family's type. "type_missing_ok" in the config lists the ones that are
+    # known and left so (the ⌘ of the search box's hint, which only a Mac shows).
+    lacking = {c: n for c, n in printed.items() if c not in (cfg.get("type_missing_ok") or "")}
+    if lacking:
+        shown = ", ".join(f"{c} (U+{ord(c):04X}, {n} page{'s' if n != 1 else ''})" for c, n in sorted(lacking.items(), key=lambda kv: -kv[1])[:12])
+        site.warnings.append(f"type: Konec {kind['version']} has no character for {shown}{' …' if len(lacking) > 12 else ''}: "
+                             f"a system font fills in. Tell the font's makers, or list it in type_missing_ok (site/config.json)")
     for w in site.warnings:
         print("warning:", w)
     return 0

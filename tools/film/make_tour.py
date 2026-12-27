@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes site/tour.json, the words of "How to use this site" as the page and the captions use them.
+"""Writes site/tour.json, the words of the video overview ("Start here") as the page and the captions use them.
 
   python3 tools/film/make_tour.py [timing.json] [--made YYYY-MM-DD] [--out site/tour.json]
 
@@ -30,7 +30,7 @@ def tour(timing=None, made=""):
         if timing and i != len(timing["words"][k]):
             raise SystemExit(f"part {k + 1}: {i} words in the script, {len(timing['words'][k])} in the timing")
         parts.append({"title": title, "links": [list(x) for x in links], "lines": rows})
-    return {"title": "How to use this site", "made": made, "seconds": round(timing["seconds"], 2) if timing else 0, "width": 780, "height": 1688,
+    return {"title": "Site overview", "made": made, "seconds": round(timing["seconds"], 2) if timing else 0, "width": 780, "height": 1688,
             "voice": "Kateřina, a computer voice from ElevenLabs (eleven_v4); names given to it in IPA", "parts": parts}
 
 

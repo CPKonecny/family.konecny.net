@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Joins the filmed parts, lays the voice under them and writes the film the site serves.
 
-  python3 tools/film/join.py OUT_DIR --voice take.mp3 --timing take.json [--film site/static/film/tour.mp4] [--poster site/static/film/tour.jpg]
+  python3 tools/film/join.py OUT_DIR --voice take.mp3 --timing take.json [--film site/static/video/tour.mp4] [--poster site/static/video/tour.jpg]
 
 OUT_DIR is where tour.py left part01.mp4 ... The parts are joined as they are (no re-encoding) into OUT_DIR/silent.mp4;
 the film for the site is then encoded once from that, smaller (the pages are still pictures of text, so it stays
@@ -61,8 +61,8 @@ def lengthen(voice, timing, out):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("out"); ap.add_argument("--voice", required=True); ap.add_argument("--timing")
-    ap.add_argument("--film", default=str(ROOT / "site" / "static" / "film" / "tour.mp4"))
-    ap.add_argument("--poster", default=str(ROOT / "site" / "static" / "film" / "tour.jpg"))
+    ap.add_argument("--film", default=str(ROOT / "site" / "static" / "video" / "tour.mp4"))
+    ap.add_argument("--poster", default=str(ROOT / "site" / "static" / "video" / "tour.jpg"))
     ap.add_argument("--crf", default="28", help="quality of the film for the site: lower is better and bigger (default 28)")
     a = ap.parse_args()
     out = pathlib.Path(a.out)

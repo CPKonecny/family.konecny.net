@@ -21,7 +21,8 @@ var W = 0, H = 0, dpr = 1, col = {}, raf = 0, last = 0, hashT = 0, hashWant = ''
 var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
 var lerp = function (a, b, k) { return a + (b - a) * k; };
 var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-var DISP = '"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif', MONO = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+/* the display family is whatever the stylesheet says (--display: Konec, or Bricolage Grotesque with "type": "classic") */
+var DISP = (getComputedStyle(document.documentElement).getPropertyValue('--display') || '').trim() || '"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif', DISP1 = DISP.split(',')[0], MONO = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
 var S = { lens: 'map', year: 1913, y0: 1600, y1: 2000, playing: false, line: null, place: null, person: null, region: 'all', hits: [], touched: false, moved: false,
           t0: 1560, t1: 2030, scroll: 0, rows: [], lanes: 0, heads: [] };
 var cam = { x: 0, y: 0, k: 300 }, camT = { x: 0, y: 0, k: 300 };
@@ -420,7 +421,7 @@ function start(data) {
   $('#mx-slide').min = S.y0; $('#mx-slide').max = S.y1; $('#mx-end').textContent = String(S.y1);
   resize(); wire(); sync();
   fetch(app.getAttribute('data-atlas')).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(shapes).catch(function (err) { if (window.console) console.error(err); });
-  if (document.fonts && document.fonts.load) Promise.all(['600 11.5px "Bricolage Grotesque"', '500 10px "IBM Plex Mono"'].map(function (f) { return document.fonts.load(f, 'Mostiště'); })).then(function () { wCache = {}; go(); }).catch(function () {});
+  if (document.fonts && document.fonts.load) Promise.all(['600 11.5px ' + DISP1, '500 10px "IBM Plex Mono"'].map(function (f) { return document.fonts.load(f, 'Mostiště'); })).then(function () { wCache = {}; go(); }).catch(function () {});
 }
 if (app.hasAttribute('data-debug')) window.__mx = { S: S, cam: cam, camT: camT, where: where, people: function () { return PEO; }, places: function () { return PL; } };
 fetch(app.getAttribute('data-src')).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(start).catch(function (err) {

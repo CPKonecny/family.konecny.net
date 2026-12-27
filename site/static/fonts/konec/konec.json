@@ -1,0 +1,171 @@
+{
+ "about": "Konec and Konec Text on family.konecny.net. Written by tools/type_update.py; see NOTICE.txt beside this file.",
+ "version": "0.96",
+ "installed": "2026-12-27",
+ "release": "Konec-v0.96.zip",
+ "credit": {
+  "copyright": "Copyright 2026 Chris Konecny. All rights reserved.",
+  "designer": "Chris Konecny",
+  "written_by": "the site's copies only: the release carries none"
+ },
+ "styles": [
+  {
+   "file": "Konec-Regular.woff2",
+   "family": "Konec",
+   "weight": "400",
+   "style": "normal",
+   "bytes": 37404,
+   "sha256": "e71e3f67be0a1ceadf22c99a1670a954eaa9799c78199843db6e0bdb04562e44",
+   "release_sha256": "e5393d778205865b8fbd4bab5211d8ea6a0b52be49ad52cbfda4a0bd2c5252a2"
+  },
+  {
+   "file": "Konec-Italic.woff2",
+   "family": "Konec",
+   "weight": "400",
+   "style": "italic",
+   "bytes": 40988,
+   "sha256": "dac0e9962cc14bf5013ee0bd8a7559cc11a7fc1674afe5f2d114cda9011f1053",
+   "release_sha256": "fb7a54f6b9c6e6847c9276e6b561cef1d42aa0e9ccc9b48dc151e6fe7c63c772"
+  },
+  {
+   "file": "Konec-Medium.woff2",
+   "family": "Konec",
+   "weight": "500",
+   "style": "normal",
+   "bytes": 37756,
+   "sha256": "86e710826d19536c60c8e0daee123f107f29f6c84fa7aa7cd07962310f33edef",
+   "release_sha256": "67bb5397962f690834da86e875da7b1ddcd7d126919cca64645e129061953916"
+  },
+  {
+   "file": "Konec-MediumItalic.woff2",
+   "family": "Konec",
+   "weight": "500",
+   "style": "italic",
+   "bytes": 41568,
+   "sha256": "3c7e04efadbe4a3f2259ecb84cceab1223683dc306c15327c3475d4cb82c247c",
+   "release_sha256": "d91b5f75f22223c8fcf20a998310bce33df8cc27360a30ccd9594d1ef5dcd918"
+  },
+  {
+   "file": "Konec-Bold.woff2",
+   "family": "Konec",
+   "weight": "600 900",
+   "style": "normal",
+   "bytes": 37828,
+   "sha256": "373ca44ec14ad3b5285ffec6487f49315b2124bd9a0bc0720a080b2ab8962412",
+   "release_sha256": "fc1359296d329f377e68b76da2aa4a3ad4e3c22567064f4df756563d351d0851"
+  },
+  {
+   "file": "Konec-BoldItalic.woff2",
+   "family": "Konec",
+   "weight": "600 900",
+   "style": "italic",
+   "bytes": 42364,
+   "sha256": "491dcb56dcc083dbd33a48acf606f92f535ce8da7cf8130341f92c8b3430b9eb",
+   "release_sha256": "a93a8b612b8a496dad08272d0a86e2f22399fd6231b29a51cf59a3e8f0d9d146"
+  },
+  {
+   "file": "KonecText-Regular.woff2",
+   "family": "Konec Text",
+   "weight": "400 500",
+   "style": "normal",
+   "bytes": 38076,
+   "sha256": "be5f6cd3821acfe656a6e109eea31498dae816e3bc11b46970401b5a625a2389",
+   "release_sha256": "b615d12b4bcebe3effc1ee916be6ce4241c084a7c8817bd2dcec9b35602385b9"
+  },
+  {
+   "file": "KonecText-Italic.woff2",
+   "family": "Konec Text",
+   "weight": "400 500",
+   "style": "italic",
+   "bytes": 40084,
+   "sha256": "6b41b2d4b26c524c6de2063a9acc35ef858b5f2bab633fb8f0ba96de5f215032",
+   "release_sha256": "3dfa4a8098306841e2385183fa7d028feb2b8935baf53cd08c6f7da06b6ed2f4"
+  },
+  {
+   "file": "KonecText-Bold.woff2",
+   "family": "Konec Text",
+   "weight": "600 900",
+   "style": "normal",
+   "bytes": 39304,
+   "sha256": "33e751baece9c9cd14dde8e566a9e1ad62bb626adeb94b410e0a834daff2c444",
+   "release_sha256": "840209c9ae961fd3b4e5e56b15aedfdb5a1fa0a6735152780a372aeda1c30473"
+  },
+  {
+   "file": "KonecText-BoldItalic.woff2",
+   "family": "Konec Text",
+   "weight": "600 900",
+   "style": "italic",
+   "bytes": 42076,
+   "sha256": "6e4a11554c6901dcce154c001e3a6f02e2a717d06d4f5a54264ca0735ce99797",
+   "release_sha256": "e25dc38c0b052d536eadb77a1a592fb314d8d98bbac45e34226c22ff3330848b"
+  }
+ ],
+ "left_out": [
+  "Konec-Light",
+  "Konec-LightItalic"
+ ],
+ "preload": [
+  "/static/fonts/konec/KonecText-Regular.woff2?v=be5f6cd3",
+  "/static/fonts/konec/Konec-Bold.woff2?v=373ca44e",
+  "/static/fonts/konec/Konec-Medium.woff2?v=86e71082"
+ ],
+ "characters": "20-7E A0-17F 192 218-21B 237 2BC 2C6-2C7 2C9 2D8-2DD 300-304 306-308 30A-30C 312 326-328 394 3A9 3BC 3C0 1E80-1E85 1E9E 1EF2-1EF3 2002-200B 2010-2011 2013-2014 2018-201A 201C-201E 2020-2022 2026 202F-2030 2032-2033 2039-203A 2044 2070 2074-2079 2080-2089 20AC 20B9-20BA 20BD 20BF 2122 2126 2153-2154 215B-215E 2190-2199 2202 2206 220F 2211-2212 221A 221E 222B 2248 2260 2264-2265 25A0-25A1 25B2 25B6 25BC 25C0 25C6 25CA-25CB 25CF 2713 2717 FB01-FB02",
+ "character_count": 460,
+ "features": [
+  "calt",
+  "case",
+  "ccmp",
+  "dnom",
+  "frac",
+  "locl",
+  "numr",
+  "pnum",
+  "rlig",
+  "sinf",
+  "subs",
+  "sups",
+  "tnum",
+  "zero"
+ ],
+ "metrics": {
+  "units_per_em": 2000,
+  "ascent": 1873,
+  "descent": -567,
+  "x_height": 951,
+  "cap_height": 1306
+ },
+ "fallback": [
+  {
+   "family": "Konec Text fallback",
+   "weight": "400 500",
+   "src": "local(\"Arial\"), local(\"ArialMT\"), local(\"Liberation Sans\"), local(\"Arimo\")",
+   "size_adjust": 98.0,
+   "ascent": 95.5,
+   "descent": 28.9
+  },
+  {
+   "family": "Konec Text fallback",
+   "weight": "600 900",
+   "src": "local(\"Arial Bold\"), local(\"Arial-BoldMT\"), local(\"Liberation Sans Bold\"), local(\"Arimo Bold\")",
+   "size_adjust": 96.0,
+   "ascent": 97.5,
+   "descent": 29.5
+  },
+  {
+   "family": "Konec fallback",
+   "weight": "400 500",
+   "src": "local(\"Arial\"), local(\"ArialMT\"), local(\"Liberation Sans\"), local(\"Arimo\")",
+   "size_adjust": 95.4,
+   "ascent": 98.2,
+   "descent": 29.7
+  },
+  {
+   "family": "Konec fallback",
+   "weight": "600 900",
+   "src": "local(\"Arial Bold\"), local(\"Arial-BoldMT\"), local(\"Liberation Sans Bold\"), local(\"Arimo Bold\")",
+   "size_adjust": 93.9,
+   "ascent": 99.7,
+   "descent": 30.2
+  }
+ ]
+}

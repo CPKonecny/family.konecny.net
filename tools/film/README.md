@@ -1,8 +1,12 @@
-# The film "How to use this site"
+# The video overview ("Start here")
 
-The page `/how-to/` shows a narrated film of the site and, under it, the same words part by part. This folder is
-what makes them. Nothing here runs in the nightly build: the film is made by hand, once, and remade when the site
-has changed enough to make it look old.
+The page `/how-to/`, "Site overview", shows a narrated video of the site and, under it, the same words part by
+part. Its button reads "Start here" for a newcomer and "Site overview" afterwards. This folder is what makes the
+video. Nothing here runs in the nightly build: it is made by hand, once, and remade when the site has changed
+enough to make it look old.
+
+The pages call it a video (Chris, 27 December 2026: not a film). These tools were written when it was called a
+film, and keep the word in their own names and in this file; nothing a visitor reads does.
 
 | File | What it is |
 |---|---|
@@ -11,16 +15,21 @@ has changed enough to make it look old.
 | `timing.py` | Makes that timing: when every word of a take is spoken, from the voice tool's own word times; and lengthens a pause between two parts that the voice made too short. |
 | `camera.py` | Films a built copy of the site at a phone's size, a frame at a time, and keeps living relatives' names off the screen. |
 | `tour.py` | The thirteen scenes: what the page does while each sentence is spoken. |
-| `join.py` | Joins the filmed parts, lays the voice under them and writes `site/static/film/tour.mp4` and its poster. |
+| `join.py` | Joins the filmed parts, lays the voice under them and writes `site/static/video/tour.mp4` and its poster. |
 | `check_guard.py` | Proof that the camera refuses to film a living relative's name: on screen, part-way through a scroll, after a jump. |
 | `take.json` | The timing of the take the film on the site was made from: when each word is said, where the thirteen parts begin, and the five pauses that were lengthened. |
 
 ## The film on the site
 
-`site/static/film/tour.mp4` (5 minutes 11 seconds, 780 × 1688, 18.5 MB) and its first picture, `tour.jpg`. The
-pictures were filmed on 26 December 2026 from that day's site; the voice is take 2 of the read of that evening
-(the words are `script.py` as it stands); the two were joined on 27 December. `take.json` is that take's timing,
-so one part can be filmed again to it with no new read. The take itself is not kept here: the film carries it.
+`site/static/video/tour.mp4` (5 minutes 11 seconds, 780 × 1688, 16.8 MB) and its first picture, `tour.jpg`. The
+pictures were filmed on 27 December 2026 from that evening's site, set in Konec, with the button reading "Start
+here" (site update 25s); the voice is take 2 of the read of 26 December (the words are `script.py` as it stands),
+the same take as the first film of 26 December, so the sound is the same sample for sample. `take.json` is that
+take's timing, so all of it or one part can be filmed again to it with no new read. The take itself is not kept
+here: the film carries it.
+
+A count or a date that a scene marks is read from the page on the day (`printed()` in `tour.py`): "908 dated
+events", "updated 27 December 2026". A dry run says so when a page no longer prints what a scene points at.
 
 ## Making it again
 
@@ -30,14 +39,15 @@ python3 tools/film/timing.py take.json --head ... --tail ... --pause 1.2  # when
 python3 tools/film/check_guard.py /tmp/site                             # the camera stops at a living relative's name: 11 cases
 python3 tools/film/tour.py /tmp/site /tmp/film --timing take.json --dry # no film: a still of every outline, mark and tap
 python3 tools/film/tour.py /tmp/site /tmp/film --timing take.json       # films part01.mp4 ... part13.mp4
-python3 tools/film/join.py /tmp/film --voice take.mp3 --timing take.json  # -> site/static/film/tour.mp4, tour.jpg
-python3 tools/film/make_tour.py take.json --made 2026-12-26             # -> site/tour.json, with the captions' times
+python3 tools/film/join.py /tmp/film --voice take.mp3 --timing take.json  # -> site/static/video/tour.mp4, tour.jpg
+python3 tools/film/make_tour.py take.json --made 2026-12-27             # -> site/tour.json, with the captions' times; --made is the day it was filmed
 python3 site/test_site.py how_to && python3 tools/check_stories.py
 ```
 
-(*) The film shows the site with the film on it: the button on the home page reads "a film, five minutes". So the
-copy that is filmed is built with a film in place: the last one, or any short mp4 at `site/static/film/tour.mp4`,
-and a `tour.json` that has times (`build.py --tour`).
+(*) The film shows the site with the video on it: the button on the home page reads "Start here · a five-minute
+video overview". So the copy that is filmed is built with a video in place: the last one, or any short mp4 at
+`site/static/video/tour.mp4`, and a `tour.json` that has times (`build.py --tour`). The camera is a newcomer: it
+never opens `/how-to/`, so the button stays "Start here" all the way through.
 
 It needs Playwright with Chrome, Pillow and ffmpeg, which the site's build does not. One part can be filmed again
 alone (`--parts 5`); each part is exactly as long as the voice takes for it, so the others stay in step.

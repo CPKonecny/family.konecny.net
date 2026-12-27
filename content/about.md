@@ -1,4 +1,4 @@
-This site is the public face of a family-history research database. It is generated every night from that database, and it shows the research as it stands, including what is still uncertain. The person, family, place and source pages come from that database: every name, date, place and source on them comes from the database, and every fact says how well it is supported. [Family stories](/stories/) are written by hand from the research notes, and they keep each citation, source and confidence label as it was written (Proven, Possible, family claim, compiled source only).
+The site is generated every night from the research database, and it shows the research as it stands, including what is still uncertain. The person, family, place and source pages come from that database: every name, date, place and source on them comes from it, and every fact says how well it is supported. [Family stories](/stories/) are written by hand from the research notes, and they keep each citation, source and confidence label as it was written (Proven, Possible, family claim, compiled source only).
 
 ## What is here, and what is not
 
@@ -31,4 +31,4 @@ When sources disagree, the fact shows the reading the research currently keeps, 
 
 ## Where the data lives
 
-The research database is Gramps, kept on the family server, with a private web front end for family members. This site is a static copy of the public-safe part of it, rebuilt nightly and hosted on GitHub Pages. Every page links to its record in the database for those with a login.
+The research database is Gramps, kept on the family server; familytree.konecny.net is its web front end, for family members with a login ([how to ask for one](/about/#public)). This site is a static copy of the public-safe part of it, rebuilt nightly and hosted on GitHub Pages. Every page links to its record in the database for those with a login.

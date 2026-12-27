@@ -430,7 +430,8 @@ function readTheme() {
   col.dark = rgb[0] + rgb[1] + rgb[2] < 380; col.paper0 = 'rgba(' + rgb.join(',') + ',0)';
   K = clamp(parseFloat(cs.fontSize) / 16 || 1, 1, 1.6); cardFonts();
 }
-var DISP = '"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif', MONO = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
+/* the display family is whatever the stylesheet says (--display: Konec, or Bricolage Grotesque with "type": "classic") */
+var DISP = (getComputedStyle(document.documentElement).getPropertyValue('--display') || '').trim() || '"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif', DISP1 = DISP.split(',')[0], MONO = '"IBM Plex Mono", ui-monospace, Menlo, monospace';
 var wCache = {};
 /* The labels in the picture follow the page's text size: K is the root size against 16px (1.06 as the site is set,
    more with "Larger text" in the header), and every size and line height drawn here is multiplied by it. */
@@ -1243,7 +1244,7 @@ function start(data) {
   if (!P[S.me] || P[S.me].st === 'm') S.me = null;
   if (!route()) { var home = refPerson(); build(home); S.sel = home; setPath(home); sync(); panel(); }
   aim(true);
-  if (document.fonts && document.fonts.load) Promise.all(['700 13px "Bricolage Grotesque"', '800 15px "Bricolage Grotesque"', '500 12px "Bricolage Grotesque"', '600 condensed 10px "Bricolage Grotesque"', '500 10px "IBM Plex Mono"']
+  if (document.fonts && document.fonts.load) Promise.all(['700 13px ' + DISP1, '800 15px ' + DISP1, '500 12px ' + DISP1, '600 condensed 10px ' + DISP1, '500 10px "IBM Plex Mono"']
     .map(function (f) { return document.fonts.load(f, 'Konečný Štěpán'); })).then(function () { wCache = {}; go(); }).catch(function () {});
 }
 if (app.hasAttribute('data-debug')) window.__tx = { S: S, cam: cam, camT: camT, select: select, focusOn: focusOn, turn: turn, yearShown: yearShown, kinOf: kinOf, kinSay: kinSay, showKin: showKin, setMe: setMe, people: function () { return P; } };

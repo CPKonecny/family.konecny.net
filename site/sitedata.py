@@ -17,7 +17,11 @@ from __future__ import annotations
 
 import collections
 import datetime as dt
+import html
+import json
+import os
 import re
+import unicodedata
 
 from checks import fold, town_of
 
@@ -895,7 +899,7 @@ def numbers(site, lines: list) -> dict:
             "spans": spans, "earliest": earliest, "dated": sum(half.values())}
 
 
-# ---- the narrated tour (site/tour.json): the words of the film "How to use this site", a caption at a time -------
+# ---- the narrated tour (site/tour.json): the words of the video overview, "Start here", a caption at a time ------
 
 def _clock(sec: float) -> str:
     sec = int(sec)
@@ -914,8 +918,12 @@ def tour_view(data: dict, has_film: bool, names_living=None, warn=None) -> dict 
     "links": [[address, words]], "lines": [{"t": the second it is spoken at, "en": ..., "cs": ...}]}]}.
     A part's text is its lines joined, so the page reads the same with the sound off and with no film at all.
     The words are checked like any other text on the site: if a line names a living relative the whole tour is
-    left out, page, button and Menu entry, and the build says so. With no film (no static/film/tour.mp4, or no
-    times in the file) the page still has the words, and nothing on it promises a film."""
+    left out, page, button and Menu entry, and the build says so. With no video (no static/video/tour.mp4, or no
+    times in the file) the page still has the words, and nothing on it promises a video. ("film" in the names
+    here is the same thing: the pages call it a video.)
+
+    "blurb" and "blurb_seen" are the words under the two names of the way in: "Start here" for a newcomer and
+    "Site overview" once the browser has opened it (templates/_macros.html, tourbtn)."""
     warn = warn or (lambda _m: None)
     parts = []
     for i, p in enumerate(data.get("parts") or [], 1):
@@ -944,7 +952,11 @@ def tour_view(data: dict, has_film: bool, names_living=None, warn=None) -> dict 
     for p in parts:
         p["clock"] = _clock(p["start"]) if film else ""
     minutes = round(seconds / 60) if film else 0
+    word = NUMBER_WORDS.get(minutes, str(minutes)) if minutes > 1 else "one"
     return {"parts": parts, "film": film, "seconds": seconds if film else 0, "made": data.get("made") or "",
+            "minutes": minutes,
+            "blurb": f"{'an' if word in ('eight', 'eleven', '18') else 'a'} {word}-minute video overview" if film else "a short guide",
+            "blurb_seen": (f"about {minutes} minutes" if minutes > 1 else "about a minute") if film else "a short guide",
             "width": int(data.get("width") or 780), "height": int(data.get("height") or 1688),
             "length": f"{NUMBER_WORDS.get(minutes, minutes)} minutes" if minutes > 1 else "a minute",
             "has_cs": all(p["text_cs"] for p in parts)}
@@ -971,3 +983,56 @@ def sitemap(site_url: str, urls: list[str], lastmod: str) -> str:
     rows = "".join(f"<url><loc>{site_url.rstrip('/')}{u}</loc><lastmod>{lastmod}</lastmod></url>\n" for u in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
             f"{rows}</urlset>\n")
+
+
+# ---- the type (site/static/fonts/konec/konec.json, kept by tools/type_update.py) ----------------------------------
+
+CLASSIC_TYPE = {"key": "classic", "version": "", "credit": {}, "chars": None,
+                "preload": ["/static/fonts/bricolage-grotesque-latin-standard-normal.woff2",
+                            "/static/fonts/source-serif-4-latin-standard-normal.woff2"]}
+
+
+def type_view(cfg: dict, static_dir: str, warn=None) -> dict:
+    """Which type the pages are set in, as the templates and the build want it.
+
+    "type": "konec" in site/config.json asks for Konec and Konec Text, Chris Konecny's own typefaces. They are used
+    only when the record tools/type_update.py keeps beside the font files is there and every file it lists is too;
+    otherwise, or with any other word, the pages are set in the classic pair and the build says why. "preload" is
+    the fonts the top of a page is set in, by the address the stylesheet uses for them; "chars" is every character
+    Konec has, for the nightly check that the pages print nothing it lacks (None: no check)."""
+    warn = warn or (lambda _m: None)
+    if (cfg.get("type") or "classic") != "konec":
+        return dict(CLASSIC_TYPE)
+    folder = os.path.join(static_dir, "fonts", "konec")
+    try:
+        with open(os.path.join(folder, "konec.json"), encoding="utf-8") as f:
+            man = json.load(f)
+        chars = set()
+        for part in man["characters"].split():
+            a, _, b = part.partition("-")
+            chars.update(range(int(a, 16), int(b or a, 16) + 1))
+        missing = [s["file"] for s in man["styles"] if not os.path.exists(os.path.join(folder, s["file"]))]
+        view = {"key": "konec", "version": str(man["version"]), "credit": dict(man["credit"]), "chars": chars, "preload": list(man["preload"])}
+    except (OSError, ValueError, KeyError, TypeError) as e:
+        warn(f"type: site/config.json asks for Konec but its record cannot be read ({type(e).__name__}): the pages are set in the classic type")
+        return dict(CLASSIC_TYPE)
+    if missing:
+        warn(f"type: site/config.json asks for Konec but {len(missing)} of its files are missing ({missing[0]}): the pages are set in the classic type")
+        return dict(CLASSIC_TYPE)
+    return view
+
+
+_NOT_TEXT = re.compile(r"<(script|style|template)\b.*?</\1\s*>|<!--.*?-->|<[^>]*>", re.S | re.I)
+_ENTITY = re.compile(r"&(?:#\d+|#[xX][0-9a-fA-F]+|[A-Za-z][A-Za-z0-9]*);")
+
+
+def page_chars(page: str, known: set) -> set:
+    """The characters a page prints that are not in `known` (code points): letters, figures, marks and signs in its
+    words, written as themselves or as an entity; not what is in its markup, scripts or data. Most pages print
+    none, and those cost one pass."""
+    odd = {c for c in set(page) if ord(c) > 0x7F and ord(c) not in known}
+    odd |= {c for e in set(_ENTITY.findall(page)) for c in html.unescape(e) if ord(c) > 0x7F and ord(c) not in known}
+    if not odd:
+        return odd
+    words = set(html.unescape(_NOT_TEXT.sub(" ", page)))
+    return {c for c in odd & words if unicodedata.category(c)[0] in "LNPS"}

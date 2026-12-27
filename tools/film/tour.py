@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Makes the film "How to use this site" from a built copy of the site and the timing of a take of the voice.
+"""Makes the video overview, the site's "Start here", from a built copy of the site and the timing of a take of the voice.
+(The pages call it a video; these tools were written when it was called a film, and keep the word.)
 
   python3 tools/film/tour.py SITE_DIR OUT_DIR --timing timing.json [--parts 1,5] [--dry]
 
@@ -179,7 +180,7 @@ def part8(f):       # The map and the timeline
     f.timelapse([(t0, lo), (f.cue("Plymouth"), 1640), (f.cue("Mostiště"), 1745), (f.cue("and Svatý"), 1890), (f.cue("in Moravia"), 1898),
                  (f.cue("the crossings"), 1903), (f.cue("Wisconsin."), 1914), (f.cue("The Timeline") - 0.25, 1965)], rate=7, what="map")
     f.use(f.pg); f.go("/timeline/")
-    f.at("more than nine", lead=0.2); f.mark(".phead .span", "903 dated events", until=f.cue("from 1565"))
+    f.at("more than nine", lead=0.2); f.mark(".phead .span", printed(f, ".phead .span", r"[\d,]+ dated events"), until=f.cue("from 1565"))
     f.mark(".phead .span", "from 1565 to 2025", until=f.cue("to today") + 0.5)
     f.scroll(f.y_text("1560s", tags="h2,h3", pad=120) or 500, f.left() - 0.05)
 
@@ -215,6 +216,15 @@ def about_number(f, label, what):
     if not m:
         f.log.append(f"part {f.part}: About prints no “{label}” number like {what}")
     return f"dl.kinlist > div:nth-child({n}) > dd", (m.group(0) if m else label)
+
+
+def printed(f, sel, pattern):
+    """The words in `sel` that match `pattern`, as the page prints them on the day it is filmed: a count or a date
+    that the scene marks, and that the next export may have changed. The pattern itself when the page has none,
+    so that the dry run says there was nothing to mark."""
+    text = f.page.evaluate("s => (document.querySelector(s) || {}).textContent || ''", sel)
+    m = re.search(pattern, text)
+    return m.group(0) if m else pattern
 
 
 def part10(f):      # What it took
@@ -278,7 +288,7 @@ def part13(f):      # Can you help?
     f.use(f.pg); f.standard_text(); f.extra_hide[:] = ["article.source .phead .span"]         # an editor's or author's name under a source's title
     f.go("/research/", fade=False)
     f.at("This is never"); f.box(".research .kpis", until=f.cue("The site is rebuilt") - 0.1)
-    f.mark(".phead .span", "the counts come from the research database, updated 26 December 2026", until=f.cue("A good deal") - 0.2)
+    f.mark(".phead .span", printed(f, ".phead .span", r"the counts come from the research database, updated \d+ \w+ \d{4}"), until=f.cue("A good deal") - 0.2)
     f.go(f"/source/{REUNION_BOOK}/")
     f.at("a reunion book", lead=0.3); f.box(".phead h1", until=f.cue("old papers") - 0.35)
     f.go(f"/source/{PARENTS_PAPERS}/")
@@ -297,7 +307,7 @@ def part13(f):      # Can you help?
     f.extra_hide[:] = []
     f.go("/")
     f.show(".door", nth=0, at=0.3, sec=0.5)
-    f.at("find yourself", lead=0.5); f.mark(".door .ds", "Find yourself", until=f.cue("in it.") + 0.8)
+    f.at("find yourself", lead=0.5); f.mark(".door .dk", "Find yourself", until=f.cue("in it.") + 0.8)
     f.scroll(0, 0.7)
 
 

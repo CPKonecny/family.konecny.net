@@ -1,4 +1,4 @@
-"""The narrated tour "How to use this site": the words, a caption at a time, in English as spoken and in Czech.
+"""The narrated tour, the site's video overview ("Start here"): the words, a caption at a time, in English as spoken and in Czech.
 
 Draft 13, 26 December 2026. Thirteen parts. Each part is a list of (English, Czech) pairs: the English pieces, joined
 by spaces, are exactly what the voice reads; each pair is one caption on screen. IPA is what the voice is given in

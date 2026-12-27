@@ -1,8 +1,15 @@
 {% extends "base.html" %}
+{% from "_macros.html" import tourbtn %}
 {% block body %}
 <article class="prose">
   <header class="phead"><p class="eyebrow">About</p><h1>How this site works</h1></header>
-  {% if tour %}<p class="how-cta"><a class="btn-how" href="/how-to/">{% if tour.film %}<span class="tri" aria-hidden="true"></span>{% endif %}<b>How to use this site</b> <span class="how-len">{% if tour.film %}a film, {{ tour.length }}{% else %}a short guide{% endif %}</span></a></p>{% endif %}
+  {% if tour %}{{ tourbtn(tour) }}{% endif %}
+  <section class="pubnote" id="public">
+    <h2>A public site, with a private database behind it</h2>
+    <p><b>This site is public.</b> Anyone can read it, without a login, and search engines list it. That is why living relatives appear here by name and family links only, with their pages kept out of search engines, and why some records are held back. What is shown and what is not is set out below.</p>
+    <p><b>The research database is private.</b> It is at <a href="{{ cfg.private_site }}" rel="noopener">{{ cfg.private_site|replace('https://', '') }}</a> and asks for a login. It is where the research is done and kept; this site is a copy of the part that can be public, made again every night. With a login you can see what this site holds back: the dates and places of living relatives, and the record images from Ancestry, FamilySearch and the newspaper archives. The foot of each page here links to the same record there, marked “family login”.</p>
+    <p><b>Anyone in the family can have a login.</b> {% if cfg.contact_email %}<a class="mail" data-u="{{ cfg.contact_email.split('@')[0] }}" data-d="{{ cfg.contact_email.split('@')[1] }}" data-s="family.konecny.net: a login to the research database" href="/about/#public">Write to Chris</a>{% else %}Write to Chris{% endif %}.</p>
+  </section>
   {{ body|md|safe }}
   <h2>The state of the research, in numbers</h2>
   <dl class="kinlist">
@@ -14,6 +21,6 @@
     <div><dt>Images</dt><dd>{{ stats.images }} — {{ stats.images_public }} public, {{ stats.images_login }} behind the family login</dd></div>
     <div><dt>Database</dt><dd>Gramps {{ meta.gramps_version }}, exported {{ meta.generated[:10] }} with the living rule at {{ meta.living_rule.max_age }} years</dd></div>
   </dl>
-  <p class="muted">{{ cfg.contact_note|typo }}</p>
+  <p class="muted">{% if type.key == 'konec' %}The type is Konec and Konec Text, version {{ type.version }}, designed by {{ type.credit.designer }}. {{ type.credit.copyright }} The font files are here to show these pages and are not free to copy or use elsewhere. Record numbers and small labels are in IBM Plex Mono, under the SIL Open Font License.{% else %}The type is Bricolage Grotesque, Source Serif 4 and IBM Plex Mono, all under the SIL Open Font License.{% endif %}</p>
 </article>
 {% endblock %}
