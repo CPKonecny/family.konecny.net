@@ -237,21 +237,35 @@ class Film:
     def scroll(self, y1, sec, y0=None):
         y0 = self.page.evaluate("scrollY") if y0 is None else y0
         frames = max(1, round(sec * FPS))
-        if self.dry:
-            self.jump(y1); self.emit(self.grab(), frames); self.check("after a scroll"); return
+        if self.dry:                                             # no film, but every stretch of page the scroll passes is read
+            for k in range(1, max(2, int(abs(y1 - y0) // 240) + 1)):
+                self.jump(y0 + (y1 - y0) * k / max(2, int(abs(y1 - y0) // 240) + 1), read=False); self.check("during a scroll")
+            self.jump(y1, read=False); self.check("after a scroll"); self.emit(self.grab(), frames); return
+        seen = y0
         for i in range(1, frames + 1):
-            self.page.evaluate("y => scrollTo({top: y, behavior: 'instant'})", y0 + (y1 - y0) * ease(i / frames))
+            y = y0 + (y1 - y0) * ease(i / frames)
+            self.page.evaluate("y => scrollTo({top: y, behavior: 'instant'})", y)
+            if abs(y - seen) >= 240:                             # what scrolls past is on screen too: read it before the frame is drawn
+                seen = y; self.check("during a scroll")
             self.emit(self.grab())
         self.check("after a scroll")
 
     def scroll_el(self, sel, y1, sec):
         y0 = self.page.evaluate("s => document.querySelector(s).scrollTop", sel)
+        y1 = min(y1, self.page.evaluate("s => { const e = document.querySelector(s); return e.scrollHeight - e.clientHeight; }", sel))
         frames = max(1, round(sec * FPS))
         if self.dry:
-            self.page.evaluate("([s, y]) => { document.querySelector(s).scrollTop = y; }", [sel, y1]); self.emit(self.grab(), frames); return
+            for k in range(1, max(2, int(abs(y1 - y0) // 240) + 1)):
+                self.page.evaluate("([s, y]) => { document.querySelector(s).scrollTop = y; }", [sel, y0 + (y1 - y0) * k / max(2, int(abs(y1 - y0) // 240) + 1)]); self.check("during a scroll")
+            self.page.evaluate("([s, y]) => { document.querySelector(s).scrollTop = y; }", [sel, y1]); self.emit(self.grab(), frames); self.check("after a scroll"); return
+        seen = y0
         for i in range(1, frames + 1):
-            self.page.evaluate("([s, y]) => { document.querySelector(s).scrollTop = y; }", [sel, y0 + (y1 - y0) * ease(i / frames)])
+            y = y0 + (y1 - y0) * ease(i / frames)
+            self.page.evaluate("([s, y]) => { document.querySelector(s).scrollTop = y; }", [sel, y])
+            if abs(y - seen) >= 240:
+                seen = y; self.check("during a scroll")
             self.emit(self.grab())
+        self.check("after a scroll")
 
     def y_of(self, sel, pad=76, nth=0):
         return self.page.evaluate("([s, pad, nth]) => { const e = document.querySelectorAll(s)[nth]; return e ? Math.max(0, e.getBoundingClientRect().top + scrollY - pad) : null; }", [sel, pad, nth])
@@ -260,8 +274,10 @@ class Film:
         return self.page.evaluate("""([text, tags, pad, nth]) => { const e = [...document.querySelectorAll(tags)].filter(e => e.textContent.replace(/\\s+/g, ' ').trim().startsWith(text) && e.getBoundingClientRect().width)[nth];
             return e ? Math.max(0, e.getBoundingClientRect().top + scrollY - pad) : null; }""", [text, tags, pad, nth])
 
-    def jump(self, y):
+    def jump(self, y, read=True):
         self.page.evaluate("y => scrollTo({top: y, behavior: 'instant'})", y)
+        if read:                                                 # a new stretch of page: read it before a frame of it is drawn
+            self.check("after a jump down the page")
 
     def xfade(self, frames=8, before=None):
         if self.dry:

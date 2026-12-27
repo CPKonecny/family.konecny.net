@@ -12,11 +12,13 @@ has changed enough to make it look old.
 | `camera.py` | Films a built copy of the site at a phone's size, a frame at a time, and keeps living relatives' names off the screen. |
 | `tour.py` | The thirteen scenes: what the page does while each sentence is spoken. |
 | `join.py` | Joins the filmed parts, lays the voice under them and writes `site/static/film/tour.mp4` and its poster. |
+| `check_guard.py` | Proof that the camera refuses to film a living relative's name: on screen, part-way through a scroll, after a jump. |
 
 ## Making it again
 
 ```
 python3 site/build.py --out /tmp/site                                   # the site to film, from today's data
+python3 tools/film/check_guard.py /tmp/site                             # the camera stops at a living relative's name: 11 cases
 python3 tools/film/tour.py /tmp/site /tmp/film --timing take.json --dry # no film: a still of every outline, mark and tap
 python3 tools/film/tour.py /tmp/site /tmp/film --timing take.json       # films part01.mp4 ... part13.mp4
 python3 tools/film/join.py /tmp/film --voice take.mp3                   # -> site/static/film/tour.mp4, tour.jpg
@@ -44,8 +46,14 @@ that in four ways, and stops the filming rather than show a name:
 - links and buttons that lead to a living relative are taken off each page before a frame is drawn, and so is a
   label of the site's own that uses a living relative's first name (`camera.MASK`);
 - a source whose title names a living relative is opened below its title, and an author's line under a title is hidden;
-- before frames are drawn the words on screen are read, and a living relative's name among them, in any of the
-  ways the site writes it, stops the film with the person's ID.
+- the words on screen are read before they are filmed: when a page opens, after every tap and typed letter, as a
+  page scrolls (every 240 pixels of it, so nothing passes unread), as the tree and the map move, and at each part's
+  end. A living relative's name among them, in any of the ways the site writes it, stops the film with the
+  person's ID. A dry run reads the same stretches of every page.
+
+The tree and the map are drawn on a canvas, where words cannot be read back. That is why the tree's data is
+changed before it is drawn (the first way above). The map needs no change: it draws from `lives.json`, which holds
+no living person, because the site shows no dates or places for the living.
 
 Children under 18 are never named anywhere on the site, so the film shows the site's own "Living child". The
 famous cousins on the Stories page are public figures and are left as the page has them.

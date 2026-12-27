@@ -167,6 +167,8 @@ def part8(f):       # The map and the timeline
     for i in range(1, frames + 1):                                                           # the slider, drawn back to the first year
         f.page.evaluate("y => { const s = document.querySelector('#mx-slide'); s.value = y; s.dispatchEvent(new Event('input', { bubbles: true })); }", round(now + (lo - now) * camera.ease(i / frames)))
         f.run(1000 / camera.FPS)
+        if i % 6 == 0 or i == frames:
+            f.check("as the map's year is drawn back")
         if not f.dry or i == frames:
             f.emit(f.grab(), 1 if not f.dry else frames)
     f.page.evaluate("document.querySelector('#mx-slide').dispatchEvent(new Event('change', { bubbles: true }))")
