@@ -16,6 +16,7 @@
 
   <h2>Co tu najdete</h2>
   <ul>
+    {% if tour and tour.film and tour.has_cs %}<li><a href="/how-to/#cs"><b>Krátký film</b> (How to use this site)</a> — prohlídka stránek za {{ (tour.seconds / 60)|round|int }} minut, anglicky s českými titulky.</li>{% endif %}
     <li><a href="/tree/"><b>Strom</b> (Family tree)</a> — celá rodina v jednom obrázku. Klepněte na osobu a jděte po generacích zpět.</li>
     <li><a href="/map/"><b>Mapa</b> (Map)</a> — kde kdo žil, rok po roce.</li>
     <li><a href="/lines/"><b>Rodové linie</b> (Family lines)</a> — každá linie generaci po generaci, s vyznačenou cestou přes oceán.</li>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""apply_proposals.py  v0.7.1  (2026-12-26)
+"""apply_proposals.py  v0.7.2  (2026-12-26)
 
 Promotes Karel's proposal files into the Gramps master, and applies validator verdicts.
 
@@ -77,6 +77,11 @@ add_family filed with its marriage; the two people of a marriage that an add_eve
 decides before any of this. And it does not hold for somebody whose father or mother by birth was born less
 than 30 years ago, 12 years being the least between a parent and a child: they cannot be 18, so they wait.
 
+What the applier says (0.7.2). --approve all approves what --held last listed. A file in held/ that the list did
+not show is named as not approved only if a run would still hold it; one that needs no approval any more (the
+rules or the tree have changed since it was held) is named as going in on this run. And a review reports each
+fact that keeps its flag once, as it stands when every source of the file has been dealt with.
+
 One person at a time. Chris can tag a person "ask-chris" in Gramps Web: whatever a proposal says about them then
 waits for him, as it did for every living person before 0.7.0. Nothing sets or removes the tag but Chris.
 
@@ -131,7 +136,7 @@ from pathlib import Path
 
 import requests
 
-VERSION = "0.7.1"
+VERSION = "0.7.2"
 BASE = os.environ.get("GRAMPS_API", "http://127.0.0.1:5055/api")
 HERE = Path(__file__).resolve().parent
 APPROVALS = Path(os.environ.get("APPLIER_APPROVALS", os.path.expanduser("~/.config/family-site/approved-proposals.txt")))
@@ -2787,7 +2792,7 @@ def close_flags(p, tree, api, fname, handles):
         tl = [t for t in o.get("tag_list", []) if t not in states]
         o["tag_list"] = tl if human in tl else tl + [checked]
 
-    closed, lifted, kept, idle = [], [], [], []
+    closed, lifted, waiting, idle = [], [], {}, []
     for r in p["reviews"]:
         plan = review_plan(r, p, tree)
         c = plan["citation"]
@@ -2809,15 +2814,18 @@ def close_flags(p, tree, api, fname, handles):
         for endpoint, obj in tree.facts_of(c):
             if flag not in (obj.get("tag_list") or []):
                 continue
-            others = tree.flagged_sources(obj, but=c)
-            if others:
-                kept.append(f"{obj.get('gramps_id')} ({', '.join(o['gramps_id'] for o in others)} still flagged)")
+            if tree.flagged_sources(obj, but=c):
+                waiting[obj.get("gramps_id")] = obj              # for now: a later source of this file may be its last
                 continue
             api.modify(endpoint, obj["handle"], settle)
             lifted.append(obj.get("gramps_id"))
+            waiting.pop(obj.get("gramps_id"), None)
+    # what keeps its flag is said once, as it stands now that every source of the file has been dealt with
+    kept = [f"{gid} ({', '.join(o['gramps_id'] for o in tree.flagged_sources(obj))} still flagged)"
+            for gid, obj in waiting.items() if tree.flagged_sources(obj)]
     handles["closed"] = closed
-    if lifted: handles["facts"] = lifted
-    if kept: handles["facts still flagged"] = list(dict.fromkeys(kept))
+    if lifted: handles["facts"] = list(dict.fromkeys(lifted))
+    if kept: handles["facts still flagged"] = kept
     if idle: handles["nothing to do"] = idle
     return handles, f"{len(closed)} source(s) and {len(lifted)} fact(s)"
 
@@ -3733,6 +3741,17 @@ def run_quietly():
         return run()
 
 
+def would_wait():
+    """The waiting files a run would hold as things stand, by their hashes: a dry pass, which writes nothing."""
+    global DRY
+    was, DRY = DRY, True
+    try:
+        result = run_quietly()
+    finally:
+        DRY = was
+    return {file_hash(h["file"]) for h in result["held"] if h["file"].exists()}
+
+
 def queue_files():
     return sorted(HELD.glob("*.json")) + [f for f in sorted(INBOX.glob("*.json")) if not (HELD / f.name).exists()]
 
@@ -3754,11 +3773,18 @@ def approve(names):
     if names == ["all"]:
         seen = set(seen_file().read_text(encoding="utf-8").split()) if seen_file().exists() else set()
         files = [f for f in queue_files() if file_hash(f) in seen]
-        new = [f for f in sorted(HELD.glob("*.json")) if file_hash(f) not in seen]
+        unseen = [f for f in sorted(HELD.glob("*.json")) if file_hash(f) not in seen]
+        still = would_wait() if unseen else set()          # a pass that writes nothing: which of them a run would hold now
+        new, free = [f for f in unseen if file_hash(f) in still], [f for f in unseen if file_hash(f) not in still]
         if new:
             print(f"{len(new)} held proposal(s) arrived or changed since you last ran --held; they are NOT approved:")
             for f in new: print(f"   {f.stem}")
             print("Run --held again to see them.")
+        if free:
+            print(f"{len(free)} proposal(s) in held/ {'needs' if len(free) == 1 else 'need'} no approval any more "
+                  f"(the rules or the tree have changed since {'it was' if len(free) == 1 else 'they were'} held) and "
+                  f"{'goes' if len(free) == 1 else 'go'} in on this run:")
+            for f in free: print(f"   {f.stem}")
     else:
         files = pick(names)
     if not files:

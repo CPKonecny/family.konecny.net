@@ -5,7 +5,7 @@ Nothing is typed into Gramps by an agent. A researcher writes one JSON file per 
 rejects it, or holds it for Chris. This page is the reference for those files. The applier is the
 judge: if this page and the applier disagree, tell Claude.
 
-Version: applier 0.7.1, 26 December 2026.
+Version: applier 0.7.2, 26 December 2026.
 
 ## Where a file goes, and when
 

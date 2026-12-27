@@ -67,6 +67,7 @@
   <details class="menu" id="menu">
     <summary><span class="m-open">Menu</span><span class="m-close">Close</span></summary>
     <div class="menu-panel">
+      {% if tour %}<a class="menu-how" href="/how-to/"{% if current == 'howto' %} aria-current="page"{% endif %}><b>{% if tour.film %}<span class="tri" aria-hidden="true"></span>{% endif %}How to use this site</b><span>{% if tour.film %}A film of {{ tour.length }} that shows you round.{% else %}A short guide to finding your way round.{% endif %}</span></a>{% endif %}
       <nav class="menu-list" aria-label="Site, as a list">
         {% for key, href, label, about in navitems %}
         <a href="{{ href }}"{% if navkey == key %} aria-current="page"{% endif %}><b>{{ label }}</b><span>{{ about }}</span></a>
@@ -104,6 +105,7 @@
     <div><p class="eyebrow">The research</p>
       <a href="/research/">Where it stands</a>
       <a href="/research/health/">Checks on the data</a>
+      {% if tour %}<a href="/how-to/">How to use this site</a>{% endif %}
       <a href="/about/">How this site works</a>
       <a href="/cs/" lang="cs" hreflang="cs">Česky</a></div>
   </nav>

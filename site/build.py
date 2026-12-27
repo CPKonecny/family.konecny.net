@@ -1071,6 +1071,7 @@ def main(argv=None) -> int:
     ap.add_argument("--config", default=os.path.join(HERE, "config.json"))
     ap.add_argument("--content", default=os.path.join(ROOT, "content"))
     ap.add_argument("--out", default=os.path.join(ROOT, "_site"))
+    ap.add_argument("--tour", default=os.path.join(HERE, "tour.json"), help="the words of “How to use this site” (default: site/tour.json)")
     ap.add_argument("--today", metavar="YYYY-MM-DD", type=dt.date.fromisoformat,
                     help="the day the research cards count from (\"Worked 3d ago\"); default: today in the site's time zone")
     args = ap.parse_args(argv)
@@ -1124,6 +1125,15 @@ def main(argv=None) -> int:
         "updated": exported.strftime("%-d %B %Y"), "updated_time": exported.strftime("%H:%M %Z"),
         "CONF_LABEL": CONF_LABEL, "TIER_LABEL": TIER_LABEL,
     })
+    # The narrated tour, "How to use this site": its words are in site/tour.json and the film itself in
+    # static/film/. Every template can ask for it (the button on the home page, the entry in the Menu), so it is
+    # read before the first page is written; a tour that names a living relative is left out everywhere.
+    tour = None
+    if os.path.exists(args.tour):
+        with open(args.tour, encoding="utf-8") as f:
+            tour = sitedata.tour_view(json.load(f), os.path.exists(os.path.join(HERE, "static", "film", "tour.mp4")),
+                                      names_living=site.names_living, warn=site.warnings.append)
+    env.globals["tour"] = tour
 
     def content(name: str) -> str:
         path = os.path.join(args.content, name)
@@ -1582,6 +1592,17 @@ def main(argv=None) -> int:
           health=health, crossings=len(nums["crossings"]), has_days=bool(days), strip=strip,
           art_n=art_n, tl=tl)
     write("404.html", "404.html", title="Not found")
+    if tour:                                               # last, so that a part links only to pages this build has made
+        def made(href: str) -> bool:
+            path = href.split("#")[0].split("?")[0]
+            return not path.startswith("/") or os.path.exists(os.path.join(out, path.strip("/"), "index.html"))
+        for part in tour["parts"]:
+            part["links"] = [x for x in part["links"] if made(x[0])]
+        write("how-to/index.html", "howto.html", title="How to use this site", nav="howto")
+        if tour["film"]:
+            for lang in ("en", "cs") if tour["has_cs"] else ("en",):
+                with open(os.path.join(out, "how-to", f"tour.{lang}.vtt"), "w", encoding="utf-8") as f:
+                    f.write(sitedata.tour_vtt(tour, lang))
 
     # static, data, media, CNAME
     shutil.copytree(os.path.join(HERE, "static"), os.path.join(out, "static"))
@@ -1603,7 +1624,7 @@ def main(argv=None) -> int:
     # for search engines: the pages worth finding. The living have a name-only page each, marked noindex and left
     # out here; so are the citation pages, which are reached from the facts they support.
     urls = ["/", "/lines/", "/tree/", "/map/", "/stories/", "/numbers/", "/roots/", "/people/", "/places/", "/sources/", "/records/",
-            "/research/", "/research/health/", "/about/", "/cs/"]
+            "/research/", "/research/health/", "/about/", "/cs/"] + (["/how-to/"] if tour else [])
     urls += (["/timeline/"] if tl["events"] else []) + (["/artifacts/"] + [f"/artifact/{a['id']}/" for a in arts] if arts else [])
     urls += [f"/line/{ln['slug']}/" for ln in lines]
     urls += [f"/stories/{sec['id']}/" for sec in (stories or {}).get("sections", [])] if stories else []

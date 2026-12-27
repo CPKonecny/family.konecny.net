@@ -86,7 +86,9 @@ _LANG_HINTS = [
     ("fr", re.compile(r"\b(?:baptisé|né le|née le|fils de|fille de|inhumé|épouse|époux|paroisse|soussigné)\b", re.I)),
     ("da", re.compile(r"\b(?:født|døbt|gaardmand|husmand|datter af|søn af)\b", re.I)),
 ]
-_YEAR = re.compile(r"(?<![\d\-–—/])(1[5-9]\d\d|20[0-2]\d)(?![\d\-–—/])")       # a year on its own, not an end of a span
+# a year on its own: not an end of a span ("1861–1888"), and not four digits inside a roll, film or record number
+# ("NARA M1509", "citation C1707", "Roll: T625_1994"), which a letter or an underscore touches
+_YEAR = re.compile(r"(?<![\w\-–—/])(1[5-9]\d\d|20[0-2]\d)(?![\w\-–—/])")
 _YEAR_ANY = re.compile(r"(?<!\d)(1[5-9]\d\d|20[0-2]\d)(?!\d)")
 _ACCESSED = re.compile(r"\b(?:accessed|retrieved|viewed|downloaded|saved|harvested|captured)\b[^;.)]*", re.I)
 _PATHLIKE = re.compile(r"_media/|\.(?:jpe?g|png|tiff?|pdf)$", re.I)
@@ -131,29 +133,54 @@ def record_kind(*texts: str) -> str:
     return "other"
 
 
-def record_year(citation_date: dict | None, *texts: str, known=()):
+def record_year(citation_date: dict | None, *texts: str, known=(), within=None):
     """-> (year, exact). The record's own date if the citation has one. Otherwise a year written in the citation's
     page or the image's description: one that a fact the record is cited for also carries if there is one (`known`),
-    else the first. Never a span ('deaths 1861–1888' dates nothing), nor the day someone looked the record up."""
+    else the first. Never a span ('deaths 1861–1888' dates nothing), nor the day someone looked the record up, nor
+    a year outside the years the source's own title sets for it (`within`, from title_range)."""
     if citation_date and citation_date.get("year"):
         return int(citation_date["year"]), True
+    ok = (lambda y: within[0] <= y <= within[1]) if within else (lambda y: True)
     found = []
     for t in texts:
         if not t:
             continue
         t = _ACCESSED.sub(" ", t)
         m = re.search(r"\bYear:\s*(\d{4})\b", t)
-        if m and 1500 <= int(m.group(1)) <= 2029:
+        if m and 1500 <= int(m.group(1)) <= 2029 and ok(int(m.group(1))):
             return int(m.group(1)), False
-        found += [int(y) for y in _YEAR.findall(t)]
+        found += [int(y) for y in _YEAR.findall(t) if ok(int(y))]
     hit = [y for y in found if y in known]
     return (hit[0] if hit else found[0], False) if found else (None, False)
 
 
+_TITLE_SPAN = re.compile(r"(?<!\d)(1[5-9]\d\d|20[0-2]\d)\s*[-–—]\s*(1[5-9]\d\d|20[0-2]\d)(?!\d)")
+_TITLE_OPEN = re.compile(r"(?i)(?:\b(?:pre|before|until|to|since|from|after|ca?|circa|about)[-–—.\s]+|[-–—]\s*)$")
+
+
+def title_range(title: str):
+    """The years a source's own title sets for its records: (1940, 1940) for '1940 United States Federal Census',
+    (1917, 1918) for 'World War I Draft Registration Cards, 1917-1918', (1907, 2017) for 'Death Records, 1907-2017'.
+    None when the title gives no year, several, or only a limit ('pre-1870', '1600s-Current')."""
+    title = title or ""
+    spans = _TITLE_SPAN.findall(title)
+    rest = _TITLE_SPAN.sub(" ", title)
+    singles = []
+    for m in _YEAR_ANY.finditer(rest):
+        if rest[m.end():m.end() + 1].lower() == "s" or _TITLE_OPEN.search(rest[:m.start()]) or re.match(r"\s*[-–—]", rest[m.end():]):
+            return None                                           # '1600s', 'pre-1870', '1908-': a limit, not a date
+        singles.append(int(m.group(1)))
+    if len(spans) == 1 and not singles and int(spans[0][0]) <= int(spans[0][1]):
+        return int(spans[0][0]), int(spans[0][1])
+    if not spans and len(set(singles)) == 1:
+        return singles[0], singles[0]
+    return None
+
+
 def title_year(title: str):
     """A year the source's own title gives, when it gives exactly one ('1940 United States Federal Census')."""
-    ys = set(_YEAR_ANY.findall(title or ""))
-    return int(next(iter(ys))) if len(ys) == 1 and not re.search(r"\d{4}\s*[-–]\s*\d{4}", title or "") else None
+    r = title_range(title)
+    return r[0] if r and r[0] == r[1] else None
 
 
 def detect_languages(text: str) -> list[str]:
@@ -692,10 +719,14 @@ def collect(site, content_dir: str, media_dir: str, person_line: dict | None = N
         text = "\n".join(n["text"] for n in notes)
         facts = supported(cids)
         fact_years = {(r["event"].get("date") or {}).get("year") for r in facts}
+        of_title = title_range(src_title)                        # the years the source's own title allows a record of it
         year, exact = record_year(next((C[c].get("date") for c in cids if (C[c].get("date") or {}).get("year")), None), desc, page,
-                                  known=fact_years)
-        if year is None:
-            year, exact = title_year(src_title), False
+                                  known=fact_years, within=of_title)
+        if year is None and of_title and of_title[1] - of_title[0] <= 3:
+            year = of_title[0]                                   # '1940 … Census', 'Draft Registration Cards, 1917-1918': the title says when
+        one = fact_years - {None}
+        if year is None and len(one) == 1 and (not of_title or of_title[0] <= min(one) <= of_title[1]):
+            year = min(one)                                      # nothing else says when: the year of the one fact it is cited for
         date = next((C[c]["date"] for c in cids if (C[c].get("date") or {}).get("year")), None)
         people = people_of(cids, g["persons"])
         # where: the place most of the facts of the record's own year name, else most of its facts

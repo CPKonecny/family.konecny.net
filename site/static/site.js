@@ -133,3 +133,33 @@
     a.href = 'mailto:' + addr + '?subject=' + encodeURIComponent(a.getAttribute('data-s') || '');
   });
 })();
+
+/* ---- How to use this site: the film on /how-to/ (templates/howto.html) -----------------------------------------
+   A part's time jumps the film to that part and plays it; the part being played is marked in the list; and a
+   visitor who came for Czech (from the Czech welcome, or with a browser set to Czech) gets the Czech captions.
+   With no script each time is a plain link to the film at that second, and the English captions are on. */
+(function () {
+  'use strict';
+  var v = document.getElementById('tour');
+  if (!v) return;
+  var parts = [].slice.call(document.querySelectorAll('.tourparts > li[data-start]'));
+  [].slice.call(document.querySelectorAll('a[data-seek]')).forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      try { v.currentTime = +a.getAttribute('data-seek'); } catch (err) {}
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      if (v.getBoundingClientRect().top < 0 || v.getBoundingClientRect().bottom > window.innerHeight) v.scrollIntoView({ block: 'nearest' });
+    });
+  });
+  var mark = function () {
+    var t = v.currentTime, now = null;
+    parts.forEach(function (li) { if (+li.getAttribute('data-start') <= t + 0.05) now = li; });
+    parts.forEach(function (li) { li.classList.toggle('now', li === now && (t > 0 || !v.paused)); });
+  };
+  v.addEventListener('timeupdate', mark); v.addEventListener('seeked', mark);
+  var czech = /(^|[#?&])cs\b/.test(location.hash) || /(^|[?&])cs\b/.test(location.search.replace(/^\?/, '')) || /^cs\b/i.test(navigator.language || '');
+  if (czech) {
+    var set = function () { for (var i = 0; i < v.textTracks.length; i++) { var tr = v.textTracks[i]; if (tr.language === 'cs') { for (var j = 0; j < v.textTracks.length; j++) v.textTracks[j].mode = v.textTracks[j] === tr ? 'showing' : 'disabled'; return; } } };
+    set(); v.addEventListener('loadedmetadata', set);
+  }
+})();

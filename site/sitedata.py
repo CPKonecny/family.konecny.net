@@ -886,6 +886,78 @@ def numbers(site, lines: list) -> dict:
             "spans": spans, "earliest": earliest, "dated": sum(half.values())}
 
 
+# ---- the narrated tour (site/tour.json): the words of the film "How to use this site", a caption at a time -------
+
+def _clock(sec: float) -> str:
+    sec = int(sec)
+    return f"{sec // 60}:{sec % 60:02d}"
+
+
+def _vtt_time(sec: float) -> str:
+    ms = max(0, round(sec * 1000))
+    return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d}.{ms % 1000:03d}"
+
+
+def tour_view(data: dict, has_film: bool, names_living=None, warn=None) -> dict | None:
+    """The tour as the pages want it, or None when there is nothing to show.
+
+    site/tour.json: {"seconds": the film's length, "made": "YYYY-MM-DD", "width", "height", "parts": [{"title",
+    "links": [[address, words]], "lines": [{"t": the second it is spoken at, "en": ..., "cs": ...}]}]}.
+    A part's text is its lines joined, so the page reads the same with the sound off and with no film at all.
+    The words are checked like any other text on the site: if a line names a living relative the whole tour is
+    left out, page, button and Menu entry, and the build says so. With no film (no static/film/tour.mp4, or no
+    times in the file) the page still has the words, and nothing on it promises a film."""
+    warn = warn or (lambda _m: None)
+    parts = []
+    for i, p in enumerate(data.get("parts") or [], 1):
+        lines = [ln for ln in p.get("lines") or [] if (ln.get("en") or "").strip()]
+        if not p.get("title") or not lines:
+            warn(f"site/tour.json: part {i} has no title or no words: the tour is left out")
+            return None
+        for ln in lines:
+            for lang in ("en", "cs"):
+                if names_living and names_living(ln.get(lang) or ""):
+                    warn(f"site/tour.json: part {i} names a living relative ({lang}): the tour is left out")
+                    return None
+        parts.append({"n": i, "title": p["title"], "links": [list(x) for x in p.get("links") or []], "lines": lines,
+                      "text": " ".join(ln["en"].strip() for ln in lines),
+                      "text_cs": " ".join((ln.get("cs") or "").strip() for ln in lines if (ln.get("cs") or "").strip()),
+                      "start": float(lines[0].get("t") or 0)})
+    if not parts:
+        return None
+    seconds = float(data.get("seconds") or 0)
+    times = [ln.get("t") for p in parts for ln in p["lines"]]
+    timed = seconds > 0 and all(isinstance(t, (int, float)) for t in times) and all(a < b for a, b in zip(times, times[1:])) \
+        and times[-1] < seconds
+    if has_film and not timed:
+        warn("site/tour.json: the film is there but the words have no usable times: the page shows the words only")
+    film = bool(has_film and timed)
+    for p in parts:
+        p["clock"] = _clock(p["start"]) if film else ""
+    minutes = round(seconds / 60) if film else 0
+    return {"parts": parts, "film": film, "seconds": seconds if film else 0, "made": data.get("made") or "",
+            "width": int(data.get("width") or 780), "height": int(data.get("height") or 1688),
+            "length": f"{NUMBER_WORDS.get(minutes, minutes)} minutes" if minutes > 1 else "a minute",
+            "has_cs": all(p["text_cs"] for p in parts)}
+
+
+NUMBER_WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten",
+                11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen", 15: "fifteen"}
+
+
+def tour_vtt(view: dict, lang: str) -> str:
+    """The captions for the film, as a WebVTT file: each line from the second it is spoken to the next line's
+    start, and never longer than nine seconds, so a caption is gone by the time the voice has moved on."""
+    cues = [(ln["t"], (ln.get(lang) or "").strip()) for p in view["parts"] for ln in p["lines"]]
+    out = ["WEBVTT", ""]
+    for i, (t, text) in enumerate(cues):
+        if not text:
+            continue
+        end = min(cues[i + 1][0] - 0.05 if i + 1 < len(cues) else view["seconds"], t + 9.0)
+        out += [str(i + 1), f"{_vtt_time(t)} --> {_vtt_time(max(end, t + 0.4))}", text.replace("-->", "→"), ""]
+    return "\n".join(out)
+
+
 def sitemap(site_url: str, urls: list[str], lastmod: str) -> str:
     rows = "".join(f"<url><loc>{site_url.rstrip('/')}{u}</loc><lastmod>{lastmod}</lastmod></url>\n" for u in urls)
     return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

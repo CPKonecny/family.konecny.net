@@ -18,6 +18,9 @@ when the citation has none, and tags everything it touched agent-validator.
     python3 validator.py --limit 20 --apply             # + tags, notes, tiers in Gramps (Editor account)
     python3 validator.py --all --apply                  # the whole queue
 
+The day in a note (0.6.1). A check is stamped with the server's own time; before, with Greenwich's, so
+that a check made in the evening carried the next day's date in its note.
+
 What it is told (0.6.0). Beside the claims and the record, the model is given what the tree already
 holds about the people in the claims: their other names (a married name above all), parents, spouses
 and children, and their own dated events. A difference that is ordinary for the kind of record, such
@@ -57,7 +60,7 @@ import urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gramps_export import (Api, ApiError, TABLES, date_obj, name_of, plain_text, tag_names, typestr)  # noqa: E402
 
-VERSION = "0.6.0"
+VERSION = "0.6.1"
 DONE_TAGS = {"reviewed", "ai-validated", "needs-human"}
 QUEUE_TAGS = {"unreviewed", "agent-proposed"}
 VERDICTS = ("supports", "consistent", "partial", "contradicts", "unreadable", "irrelevant")
@@ -968,7 +971,9 @@ def main(argv=None) -> int:
             # what the citation carried when it was read: a flagged one is never unflagged here (see apply_verdict)
             "was": {"flagged": "needs-human" in tree.tags_of(c), "verdict": before["verdict"] if before else None,
                     "when": before["when"] if before else None},
-            "model": use.model, "checked": dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
+            # the server's own time, with its offset: the day in a note is then the day it was written there, not
+            # the day it was in Greenwich (an evening's check used to be dated the next day)
+            "model": use.model, "checked": dt.datetime.now().astimezone().replace(microsecond=0).isoformat(),
         }
         results[verdict] += 1
         if outcome == "needs-human":

@@ -1,0 +1,54 @@
+# The film "How to use this site"
+
+The page `/how-to/` shows a narrated film of the site and, under it, the same words part by part. This folder is
+what makes them. Nothing here runs in the nightly build: the film is made by hand, once, and remade when the site
+has changed enough to make it look old.
+
+| File | What it is |
+|---|---|
+| `script.py` | The words: thirteen parts, each a list of captions in English (as spoken) and Czech, the pages each part links to, and how the voice is to say the names (IPA). |
+| `make_tour.py` | Writes `site/tour.json` from the script: the words the page prints and the captions, with the second each caption is spoken at when it is given a take's timing. |
+| `timing.py` | Makes that timing: when every word of a take is spoken, from the voice tool's own word times. |
+| `camera.py` | Films a built copy of the site at a phone's size, a frame at a time, and keeps living relatives' names off the screen. |
+| `tour.py` | The thirteen scenes: what the page does while each sentence is spoken. |
+| `join.py` | Joins the filmed parts, lays the voice under them and writes `site/static/film/tour.mp4` and its poster. |
+
+## Making it again
+
+```
+python3 site/build.py --out /tmp/site                                   # the site to film, from today's data
+python3 tools/film/tour.py /tmp/site /tmp/film --timing take.json --dry # no film: a still of every outline, mark and tap
+python3 tools/film/tour.py /tmp/site /tmp/film --timing take.json       # films part01.mp4 ... part13.mp4
+python3 tools/film/join.py /tmp/film --voice take.mp3                   # -> site/static/film/tour.mp4, tour.jpg
+python3 tools/film/make_tour.py take.json --made 2026-12-26             # -> site/tour.json, with the captions' times
+python3 site/test_site.py how_to && python3 tools/check_stories.py
+```
+
+It needs Playwright with Chrome, Pillow and ffmpeg, which the site's build does not. One part can be filmed again
+alone (`--parts 5`); each part is exactly as long as the voice takes for it, so the others stay in step.
+
+## The voice
+
+A computer voice (ElevenLabs, model `eleven_v4`, the voice "Kateřina"), given `script.prompt()`: the words with each
+name replaced by its sound in IPA, so that Konečný, Svatý Štěpán and Mostiště are said as they are said at home.
+A new read is only needed when the words change. Changing the words means a new take, a new timing and a new film,
+in that order; changing only a picture means filming that part again.
+
+## Who may be seen
+
+The site names living relatives; the film does not. Only people who have died are named on screen, with three
+exceptions that Chris allowed on 26 December 2026: himself and his parents (`camera.ALLOWED`). The camera keeps to
+that in four ways, and stops the filming rather than show a name:
+
+- the tree and the search box are given their data with every other living name replaced by "Living relative";
+- links and buttons that lead to a living relative are taken off each page before a frame is drawn, and so is a
+  label of the site's own that uses a living relative's first name (`camera.MASK`);
+- a source whose title names a living relative is opened below its title, and an author's line under a title is hidden;
+- before frames are drawn the words on screen are read, and a living relative's name among them, in any of the
+  ways the site writes it, stops the film with the person's ID.
+
+Children under 18 are never named anywhere on the site, so the film shows the site's own "Living child". The
+famous cousins on the Stories page are public figures and are left as the page has them.
+
+No living person's full name is written in this folder: the scenes point at people by ID, and the one first name
+the camera masks is one that the site's own labels already print.

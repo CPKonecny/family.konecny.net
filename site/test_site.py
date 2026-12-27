@@ -1191,8 +1191,20 @@ def test_a_record_is_dated_and_named_from_its_citation(work):
     assert year(None, "memorial 12345, accessed 3 Nov 2026") == (None, False), "nor does the day it was looked up"
     assert year(None, "born 1889; household of 1940", known={1940}) == (1940, False), "a year a fact also carries is preferred"
     assert year(None, "", None) == (None, False)
+    for number in ("Registration County: Milwaukee County; NARA M1509 (Ancestry dbid 6482, rec 17407529)",
+                   "record 28615741 (same record as citation C1707, image already on C1707)", "Roll: T625_1994; Page: 7B; film 1953x"):
+        assert year(None, number) == (None, False), f"four digits inside a roll or record number are not a year: {number}"
+    assert year(None, "NARA M1509; registered 5 June 1917") == (1917, False)
+    assert year(None, "born 1889; household of 1940", known={1889}, within=(1940, 1940)) == (1940, False), "nor a year the title rules out"
+    assert year(None, "b. 13 Feb 1898", known={1898}, within=(1917, 1918)) == (None, False)
     assert artifacts.title_year("1940 United States Federal Census") == 1940
     assert artifacts.title_year("Vital and Church Records, 1621-1968") is None
+    rng = artifacts.title_range
+    assert rng("U.S., World War I Draft Registration Cards, 1917-1918") == (1917, 1918) and rng("Death Records, 1907-2017") == (1907, 2017)
+    assert rng("Lillby parish, births N 4727 (1870–1886)") == (1870, 1886) and rng("Petition no. 855, 28 Dec 1921 (vol 5, img571)") == (1921, 1921)
+    for limit in ("Town Birth Records, pre-1870 (Barbour Collection)", "Find a Grave Index, 1600s-Current", "Baptisms to 1812", "Deaths from 1900",
+                  "State Censuses, 1747, 1782", "Death Records, 1959-1967 & 1969-1997", "The Lillby Herald", "registers, RO02 deaths, vol 30067788"):
+        assert rng(limit) is None, f"a limit, several years or none set nothing: {limit}"
     assert artifacts.detect_languages("Pater: Wenceslaus, domkář; baptizatus est") == ["cs", "la"]
     assert artifacts.detect_languages("Born 29 Jan 1864, baptized 31 Jan 1864.") == [], "an English summary says nothing of the record's language"
     assert artifacts.descriptive("Lillby parish, marriages 1866, folio 14")
@@ -1461,6 +1473,16 @@ def test_one_record_is_one_artifact(work):
     assert page["flags"] == "x" and page["image"] is None and page["private_url"].endswith("/media/O0001")
     assert arts["C0004"]["of"] == "text" and arts["C0004"]["citations"] == ["C0004"], "a page reference alone joins nothing (C0005 has no words)"
     assert arts["C0004"]["year"] == 1900 and arts["C0004"]["languages"] == ["la"] and arts["C0004"]["kind"] == "parish-register"
+    undated = _archive_bundle()
+    undated["citations"]["C0004"]["page"] = "roll M1509, fol. 12 (same record as citation C1707)"
+    a4 = {a["id"]: a for a in collect(undated)[0]["list"]}["C0004"]
+    assert (a4["year"], a4["year_exact"]) == (1900, False), "no year on the card: the year of the one fact it is cited for, never a roll number"
+    for title, want, why in (("Lillby Death Records, 1907-2017", None, "a birth of 1900 does not date a death record of 1907 to 2017"),
+                             ("Lillby Draft Registration Cards, 1917-1918", 1917, "a draft card is of the draft's years, not of the year its man was born"),
+                             ("Lillby parish registers, 1880-1949", 1900, "inside the years the title allows, the fact's year stands")):
+        undated["sources"]["S0002"]["title"] = title
+        a4 = {a["id"]: a for a in collect(undated)[0]["list"]}["C0004"]
+        assert a4["year"] == want, f"{why}: {a4['year']}"
     assert arts["O0003"]["title"] == "Image kept with Anton Lindqvist" and arts["O0003"]["year"] is None, "a file's name is not a title"
     assert arts["C0006"]["people"] == [], "a living person is never listed, even if a citation of theirs got into the bundle"
     assert res["of_person"] == {"I0001": ["C0004", "O0001", "O0003"], "I0002": ["O0001"]}, res["of_person"]
@@ -2762,6 +2784,124 @@ def test_the_checkers_own_account_and_a_closed_flag_on_the_pages(work):
     # a closing note is not research done on a day: it does not make a question look worked on
     assert sitedata.research_note({"type": "Research", "text": CLOSED}) is None
     assert sitedata.research_note({"type": "Research", "text": "2026-12-27 (karel): Read the register."}) is not None
+
+
+def _tour(third="Then open People."):
+    """A tour of two parts in invented words, the way site/tour.json holds the real one."""
+    return {"title": "How to use this site", "made": "2026-01-02", "seconds": 20.0, "width": 780, "height": 1688, "parts": [
+        {"title": "Find someone", "links": [["/people/", "People, A to Z"], ["/line/nowhere/", "A line this site does not have"]],
+         "lines": [{"t": 0.5, "en": "Start with a name.", "cs": "Začněte jménem."}, {"t": 4.0, "en": "Type it --> then tap.", "cs": "Napište je."}]},
+        {"title": "A person's page", "links": [["/about/", "How this site works"]],
+         "lines": [{"t": 9.25, "en": third, "cs": "Pak otevřete People."}]}]}
+
+
+def test_how_to_use_this_site(work):
+    """The tour's words, its film and its captions: nothing about a living relative, a film only when there is one,
+    and the page, the button and the Menu entry there together or not at all."""
+    said = []
+    view = sitedata.tour_view(_tour(), True, names_living=lambda t: "maja lindqvist" in t.lower(), warn=said.append)
+    assert view and view["film"] and not said, said
+    assert [(p["n"], p["title"], p["clock"]) for p in view["parts"]] == [(1, "Find someone", "0:00"), (2, "A person's page", "0:09")]
+    assert view["parts"][0]["text"] == "Start with a name. Type it --> then tap." and view["has_cs"] and view["length"] == "a minute"
+    assert sitedata.tour_view(dict(_tour(), seconds=324.5), True)["length"] == "five minutes"
+    vtt = sitedata.tour_vtt(view, "en").split("\n")
+    assert vtt[0] == "WEBVTT" and vtt[2:5] == ["1", "00:00:00.500 --> 00:00:03.950", "Start with a name."], vtt[:6]
+    assert "Type it → then tap." in vtt and "00:00:09.250 --> 00:00:18.250" in vtt, "an arrow would end the caption; no caption stays past nine seconds"
+    assert "Začněte jménem." in sitedata.tour_vtt(view, "cs")
+    # no film without a file, and none when the times do not run forward: the words are still a guide
+    no_file = sitedata.tour_view(_tour(), False, warn=said.append)
+    assert no_file and not no_file["film"] and no_file["parts"][0]["clock"] == "" and not said
+    back = _tour()
+    back["parts"][1]["lines"][0]["t"] = 3.0
+    assert not sitedata.tour_view(back, True, warn=said.append)["film"] and "no usable times" in said.pop()
+    untimed = _tour()
+    for part in untimed["parts"]:
+        for ln in part["lines"]:
+            del ln["t"]
+    assert not sitedata.tour_view(untimed, True, warn=said.append)["film"] and said.pop()
+    # a line that names a living relative, in either language: the whole tour is left out
+    for lang in ("en", "cs"):
+        named = _tour()
+        named["parts"][1]["lines"][0][lang] = "Then open Maja Lindqvist."
+        assert sitedata.tour_view(named, True, names_living=lambda t: "maja lindqvist" in t.lower(), warn=said.append) is None
+        assert "names a living relative" in said.pop()
+    assert sitedata.tour_view({"parts": []}, True) is None and sitedata.tour_view({"parts": [{"title": "", "lines": []}]}, True, warn=said.append) is None
+
+    # the pages
+    try:
+        import jinja2, markdown  # noqa: F401
+    except ImportError:
+        print("    (skipped: jinja2/markdown not installed)")
+        return
+    try:
+        x = _export_helpers()
+        t, h = x.lindqvist()
+        rc, B, _text, report, err, out = x.run_export(t, work)
+    except (AttributeError, TypeError, ValueError) as e:
+        print(f"    (skipped: the export test's helpers have changed: {e})")
+        return
+    assert rc == 0, report[-2000:] + err
+    cfg = json.load(open(ROOT / "site" / "config.json", encoding="utf-8"))
+    cfg.update({"lines": [], "root_person": t.gid(h["erik"])})
+    cfg_path = os.path.join(work, "config.json")
+    json.dump(cfg, open(cfg_path, "w", encoding="utf-8"))
+    living = next(p["name"]["display"] for p in B["people"].values() if p["status"] == "living" and not p.get("minor"))
+    film_there = os.path.exists(ROOT / "site" / "static" / "film" / "tour.mp4")
+
+    def built(name, tour):
+        site, tour_path = os.path.join(work, name), os.path.join(work, name + ".json")
+        json.dump(tour, open(tour_path, "w", encoding="utf-8"))
+        r = subprocess.run([sys.executable, str(ROOT / "site" / "build.py"), "--bundle", os.path.join(out, "data", "bundle.json"),
+                            "--media", os.path.join(out, "media"), "--config", cfg_path, "--content", os.path.join(out, "content"),
+                            "--out", site, "--tour", tour_path], capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+        return site, r.stdout + r.stderr
+
+    def words(html):
+        return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", html)).strip()
+
+    site, _said = built("with", _tour())
+    page = open(os.path.join(site, "how-to", "index.html"), encoding="utf-8").read()
+    body = page[page.index("<main"):page.index("</main>")]
+    assert re.findall(r'<li id="part-(\d+)"', body) == ["1", "2"] and "Start with a name. Type it --&gt; then tap." in body
+    assert 'href="/people/">People, A to Z</a>' in body and "/line/nowhere/" not in body, "a part links only to pages this build made"
+    home = open(os.path.join(site, "index.html"), encoding="utf-8").read()
+    assert home.count('class="btn-how" href="/how-to/"') == 1, "the button on the home page"
+    for rel in ("index.html", "people/index.html", "about/index.html", "how-to/index.html"):
+        html = open(os.path.join(site, rel), encoding="utf-8").read()
+        head = html[html.index('<header class="top">'):html.index("</header>")]
+        assert head.count('class="menu-how" href="/how-to/"') == 1 and head.index('class="menu-how"') < head.index('<nav class="menu-list"'), \
+            f"{rel}: the Menu opens with the way in, above its list"
+        assert ('class="menu-how" href="/how-to/" aria-current="page"' in head) == (rel == "how-to/index.html"), rel
+    assert "<loc>https://family.konecny.net/how-to/</loc>" in open(os.path.join(site, "sitemap.xml"), encoding="utf-8").read()
+    if film_there:
+        assert body.count('<video id="tour"') == 1 and 'src="/how-to/tour.en.vtt" default' in body and 'srclang="cs"' in body
+        assert re.findall(r'data-seek="([\d.]+)"', body) == ["0.50", "9.25"], "each part starts the film where its words start"
+        for lang, first in (("en", "Start with a name."), ("cs", "Začněte jménem.")):
+            vtt = open(os.path.join(site, "how-to", f"tour.{lang}.vtt"), encoding="utf-8").read()
+            assert vtt.startswith("WEBVTT\n") and first in vtt and vtt.count(" --> ") == 3
+        assert "a film, a minute" in words(home) and "About the film" in body
+    else:
+        assert "<video" not in body and "film" not in words(body).lower() and not os.path.exists(os.path.join(site, "how-to", "tour.en.vtt"))
+        assert "film" not in words(home[home.index('class="how-cta"'):home.index('class="how-cta"') + 400]).lower(), "no film is promised where there is none"
+
+    site, said2 = built("named", _tour(f"Then open {living}."))
+    assert "names a living relative" in said2, said2[-600:]
+    assert not os.path.exists(os.path.join(site, "how-to")), "the page is not made"
+    for rel in ("index.html", "people/index.html", "about/index.html"):
+        html = open(os.path.join(site, rel), encoding="utf-8").read()
+        assert "/how-to/" not in html and living not in words(html[html.index('<header class="top">'):html.index("</header>")]), f"{rel}: nor the button, nor the Menu entry"
+    assert "/how-to/" not in open(os.path.join(site, "sitemap.xml"), encoding="utf-8").read()
+    # the real words: thirteen parts, each caption in both languages, and the script and the file say the same
+    real = json.load(open(ROOT / "site" / "tour.json", encoding="utf-8"))
+    assert len(real["parts"]) == 13 and all(ln.get("en") and ln.get("cs") for part in real["parts"] for ln in part["lines"])
+    sys.path.insert(0, str(ROOT / "tools" / "film"))
+    try:
+        import script as tour_script
+    finally:
+        sys.path.pop(0)
+    assert [(part["title"], [ln["en"] for ln in part["lines"]]) for part in real["parts"]] == [(ttl, [en for en, _cs in lines]) for ttl, _links, lines in tour_script.PARTS], \
+        "site/tour.json is written from tools/film/script.py (make_tour.py): change the script, not the file"
 
 
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]

@@ -13,6 +13,7 @@
     <button type="submit">Find</button>
     <ul class="gs-results" id="home-results" hidden></ul>
   </form>
+  {% if tour %}<p class="how-cta"><a class="btn-how" href="/how-to/">{% if tour.film %}<span class="tri" aria-hidden="true"></span>{% endif %}<b>How to use this site</b> <span class="how-len">{% if tour.film %}a film, {{ tour.length }}{% else %}a short guide{% endif %}</span></a></p>{% endif %}
 </section>
 
 {% if body %}<section class="prose intro">{{ body|md|safe }}</section>{% endif %}

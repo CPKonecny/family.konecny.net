@@ -1,0 +1,509 @@
+{
+ "title": "How to use this site",
+ "made": "",
+ "seconds": 0,
+ "width": 780,
+ "height": 1688,
+ "voice": "Kateřina, a computer voice from ElevenLabs (eleven_v4); names given to it in IPA",
+ "parts": [
+  {
+   "title": "Welcome",
+   "links": [
+    [
+     "/",
+     "Home"
+    ]
+   ],
+   "lines": [
+    {
+     "en": "Welcome.",
+     "cs": "Vítejte."
+    },
+    {
+     "en": "This is the Konečný family, all in one place.",
+     "cs": "Tohle je rodina Konečných, celá na jednom místě."
+    },
+    {
+     "en": "Nearly six hundred people so far, over more than four centuries:",
+     "cs": "Zatím skoro šest set lidí, během více než čtyř století:"
+    },
+    {
+     "en": "from a passenger on the Mayflower, and villages in Bohemia and Moravia, to those of us here today.",
+     "cs": "od cestujícího na lodi Mayflower a vesnic v Čechách a na Moravě až po nás, kteří tu jsme dnes."
+    },
+    {
+     "en": "And it isn't just names.",
+     "cs": "A nejsou to jen jména."
+    },
+    {
+     "en": "Each fact shows the record behind it, or says plainly that there isn't one yet.",
+     "cs": "U každého údaje je vidět záznam, o který se opírá, nebo je rovnou napsáno, že zatím žádný není."
+    },
+    {
+     "en": "Let me show you around. It takes a few minutes.",
+     "cs": "Provedu vás tu. Zabere to pár minut."
+    }
+   ]
+  },
+  {
+   "title": "Find someone",
+   "links": [
+    [
+     "/people/",
+     "People, A to Z"
+    ],
+    [
+     "/search/",
+     "Search"
+    ]
+   ],
+   "lines": [
+    {
+     "en": "Start with a name: yours, a grandparent's, or a village.",
+     "cs": "Začněte jménem: svým, prarodiče, nebo jménem vesnice."
+    },
+    {
+     "en": "Type it in the search box, then tap the one you want.",
+     "cs": "Napište je do vyhledávání a klepněte na to, které hledáte."
+    },
+    {
+     "en": "Accents don't matter, so a name typed without them is still found.",
+     "cs": "Na háčcích a čárkách nezáleží: jméno napsané bez nich se najde také."
+    },
+    {
+     "en": "Or open People for everyone, A to Z.",
+     "cs": "Nebo otevřete People: všichni od A do Z."
+    }
+   ]
+  },
+  {
+   "title": "A person's page",
+   "links": [
+    [
+     "/person/I0145/",
+     "Petr Pavel Konečný"
+    ]
+   ],
+   "lines": [
+    {
+     "en": "Each person has a page.",
+     "cs": "Každý člověk má svou stránku."
+    },
+    {
+     "en": "This is Petr Pavel Konečný, known in America as Peter.",
+     "cs": "Tohle je Petr Pavel Konečný, v Americe známý jako Peter."
+    },
+    {
+     "en": "He was born in Svatý Štěpán, in Moravia, and sailed to New York in 1913 on the Kaiser Wilhelm the Second.",
+     "cs": "Narodil se ve Svatém Štěpánu na Moravě a roku 1913 připlul do New Yorku na lodi Kaiser Wilhelm II."
+    },
+    {
+     "en": "First comes his life in a few sentences, then his family:",
+     "cs": "Nejdřív je tu jeho život v několika větách, pak rodina:"
+    },
+    {
+     "en": "parents, brothers and sisters, wife and children.",
+     "cs": "rodiče, sourozenci, manželka a děti."
+    },
+    {
+     "en": "Tap any name to go there.",
+     "cs": "Klepnutím na jméno přejdete na jeho stránku."
+    }
+   ]
+  },
+  {
+   "title": "How sure, and who has checked",
+   "links": [
+    [
+     "/person/I0145/#life",
+     "Peter's facts, with the evidence"
+    ],
+    [
+     "/about/",
+     "How this site works"
+    ]
+   ],
+   "lines": [
+    {
+     "en": "Below the family is every fact we have, with the records it comes from.",
+     "cs": "Pod rodinou jsou všechny údaje, které máme, i se záznamy, ze kterých pocházejí."
+    },
+    {
+     "en": "This is what sets the site apart: nothing is taken on trust.",
+     "cs": "Tím se tyto stránky liší: nic se nebere na slovo."
+    },
+    {
+     "en": "Two marks sit beside each fact.",
+     "cs": "U každého údaje jsou dvě značky."
+    },
+    {
+     "en": "The dots are the confidence: how strong the evidence is.",
+     "cs": "Tečky ukazují spolehlivost: jak silný je doklad."
+    },
+    {
+     "en": "The stamp says whether anyone has checked.",
+     "cs": "Razítko říká, jestli to někdo zkontroloval."
+    },
+    {
+     "en": "Reviewed: a person has checked it against the record.",
+     "cs": "Reviewed: člověk to porovnal se záznamem."
+    },
+    {
+     "en": "AI-checked: a computer check found no conflict.",
+     "cs": "AI-checked: počítačová kontrola nenašla rozpor."
+    },
+    {
+     "en": "Unreviewed: nobody has looked yet, which doesn't mean it's wrong.",
+     "cs": "Unreviewed: zatím se na to nikdo nedíval, což neznamená, že je to špatně."
+    },
+    {
+     "en": "Needs a look: something doesn't fit, and the page says what.",
+     "cs": "Needs a look: něco nesedí a stránka říká co."
+    }
+   ]
+  },
+  {
+   "title": "The family tree",
+   "links": [
+    [
+     "/tree/",
+     "The family tree"
+    ]
+   ],
+   "lines": [
+    {
+     "en": "The family tree is everyone in one picture, and you can walk through it.",
+     "cs": "Rodokmen ukazuje všechny v jednom obrázku a dá se jím procházet."
+    },
+    {
+     "en": "Tap a person, then Father or Mother to step back a generation, or Children to come forward.",
+     "cs": "Klepněte na osobu, pak na Father nebo Mother o generaci zpět, nebo na Children o generaci vpřed."
+    },
+    {
+     "en": "Find your own name and choose This is me.",
+     "cs": "Najděte své jméno a zvolte This is me."
+    },
+    {
+     "en": "From then on the tree starts with you,",
+     "cs": "Od té chvíle strom začíná u vás"
+    },
+    {
+     "en": "and it tells you how you're related to anyone in it, from a great-grandfather to a third cousin.",
+     "cs": "a řekne vám, jak jste příbuzní s kýmkoli v něm, od pradědečka po bratrance ze třetího kolena."
+    }
+   ]
+  },
+  {
+   "title": "Family lines",
+   "links": [
+    [
+     "/lines/",
+     "The family lines"
+    ],
+    [
+     "/line/wood/",
+     "The Wood line"
+    ]
+   ],
+   "lines": [
+    {
+     "en": "Family lines follows one line at a time, a generation to a step.",
+     "cs": "Family lines sleduje vždy jednu linii, generaci po generaci."
+    },
+    {
+     "en": "There are six: Konečný, Tauber, Wood, Toepel, Hansen and Morris.",
+     "cs": "Je jich šest: Konečný, Tauber, Wood, Toepel, Hansen a Morris."
+    },
+    {
+     "en": "The Wood line runs fourteen generations, back to John Howland, who came on the Mayflower in 1620.",
+     "cs": "Linie Woodů má čtrnáct generací a vede k Johnu Howlandovi, který roku 1620 připlul na lodi Mayflower."
+    },
+    {
+     "en": "Two of the family joined the Mayflower Society on that line in the 1970s;",
+     "cs": "Dva z rodiny díky té linii vstoupili v sedmdesátých letech do Mayflower Society;"
+    },
+    {
+     "en": "original papers for two of its generations are still being sought.",
+     "cs": "pro dvě její generace se původní doklady stále hledají."
+    },
+    {
+     "en": "It makes us distant cousins of presidents, poets, and Humphrey Bogart.",
+     "cs": "Jsme díky ní vzdálení příbuzní prezidentů, básníků a Humphreyho Bogarta."
+    },
+    {
+     "en": "The Czech lines go back to villages in Moravia and Bohemia, through parish registers from as early as 1740.",
+     "cs": "České linie vedou do vesnic na Moravě a v Čechách, přes matriky sahající až k roku 1740."
+    }
+   ]
+  },
+  {
+   "title": "Roots",
+   "links": [
+    [
+     "/roots/",
+     "Roots"
+    ]
+   ],
+   "lines": [
+    {
+     "en": "Roots answers the question everyone asks: how Czech am I?",
+     "cs": "Roots odpovídá na otázku, kterou si klade každý: jak moc jsem Čech?"
+    },
+    {
+     "en": "It adds up where your ancestors were born, and gives the answer in percentages.",
+     "cs": "Sečte, kde se narodili vaši předkové, a odpoví v procentech."
+    },
+    {
+     "en": "Frank, Peter's son, was all Czech:",
+     "cs": "Frank, Petrův syn, byl celý Čech:"
+    },
+    {
+     "en": "half Bohemian through his mother, Anna Tauber, and half Moravian through his father.",
+     "cs": "napůl z Čech po matce, Anně Tauberové, a napůl z Moravy po otci."
+    },
+    {
+     "en": "Roots also says how much isn't traced yet.",
+     "cs": "Roots také říká, kolik ještě není dohledáno."
+    },
+    {
+     "en": "It's the paper trail, not DNA.",
+     "cs": "Vychází z dokladů, ne z DNA."
+    }
+   ]
+  },
+  {
+   "title": "The map and the timeline",
+   "links": [
+    [
+     "/map/",
+     "The map"
+    ],
+    [
+     "/timeline/",
+     "The timeline"
+    ]
+   ],
+   "lines": [
+    {
+     "en": "The Map shows where the family lived, year by year.",
+     "cs": "Mapa ukazuje, kde rodina žila, rok po roce."
+    },
+    {
+     "en": "Press Play and four centuries go by:",
+     "cs": "Stiskněte Play a přeběhnou čtyři století:"
+    },
+    {
+     "en": "Plymouth, the villages of Mostiště in Bohemia and Svatý Štěpán in Moravia, the crossings, Wisconsin.",
+     "cs": "Plymouth, vesnice Mostiště v Čechách a Svatý Štěpán na Moravě, cesty přes oceán, Wisconsin."
+    },
+    {
+     "en": "The Timeline lists the same events in order:",
+     "cs": "Timeline uvádí tytéž události popořadě:"
+    },
+    {
+     "en": "more than nine hundred of them, from 1565 to today.",
+     "cs": "je jich přes devět set, od roku 1565 po dnešek."
+    }
+   ]
+  },
+  {
+   "title": "Stories and documents",
+   "links": [
+    [
+     "/stories/",
+     "Family stories"
+    ],
+    [
+     "/artifacts/",
+     "The family archive"
+    ]
+   ],
+   "lines": [
+    {
+     "en": "Stories has the soldiers, from the Revolutionary War to the World Wars;",
+     "cs": "Stories má vojáky, od americké války za nezávislost po světové války;"
+    },
+    {
+     "en": "the ships; the old villages; and those famous cousins.",
+     "cs": "lodě; staré vesnice; a ty slavné příbuzné."
+    },
+    {
+     "en": "Documents is the family archive: more than six hundred records.",
+     "cs": "Documents je rodinný archiv: přes šest set záznamů."
+    },
+    {
+     "en": "Census pages, parish registers, ship lists and newspapers,",
+     "cs": "Sčítací archy, matriky, lodní seznamy a noviny,"
+    },
+    {
+     "en": "with what each one says and who it names.",
+     "cs": "a u každého, co v něm stojí a koho jmenuje."
+    }
+   ]
+  },
+  {
+   "title": "What it took",
+   "links": [
+    [
+     "/sources/",
+     "The sources"
+    ],
+    [
+     "/research/",
+     "Where the research stands"
+    ]
+   ],
+   "lines": [
+    {
+     "en": "A word about what it took.",
+     "cs": "Pár slov o tom, co to obnášelo."
+    },
+    {
+     "en": "Many of these records are in no index at all.",
+     "cs": "Mnohé z těch záznamů nejsou v žádném rejstříku."
+    },
+    {
+     "en": "The Czech parish registers had to be found page by page, in old handwriting,",
+     "cs": "České matriky bylo třeba projít stránku po stránce, ve starém rukopisu,"
+    },
+    {
+     "en": "in Czech, Latin and German, then deciphered and translated.",
+     "cs": "česky, latinsky a německy, a pak rozluštit a přeložit."
+    },
+    {
+     "en": "Ship lists were read line by line, because the indexes get the names wrong:",
+     "cs": "Lodní seznamy se četly řádek po řádku, protože rejstříky jména komolí:"
+    },
+    {
+     "en": "Tauber turns up as Tanber, and as Pauber.",
+     "cs": "Tauber se v nich objevuje jako Tanber i jako Pauber."
+    },
+    {
+     "en": "More than a thousand sources have been checked, one by one, against the facts they support.",
+     "cs": "Přes tisíc pramenů bylo jeden po druhém porovnáno s údaji, které dokládají."
+    },
+    {
+     "en": "Hired out to professionals, research like this would cost tens of thousands of dollars.",
+     "cs": "Kdyby se takový výzkum zadal profesionálům, stál by desítky tisíc dolarů."
+    },
+    {
+     "en": "Here it is, free, for the whole family.",
+     "cs": "Tady je zdarma, pro celou rodinu."
+    }
+   ]
+  },
+  {
+   "title": "Living relatives",
+   "links": [
+    [
+     "/about/",
+     "What is here, and what is not"
+    ]
+   ],
+   "lines": [
+    {
+     "en": "The site is careful with the living.",
+     "cs": "K žijícím jsou stránky ohleduplné."
+    },
+    {
+     "en": "If you're living, it shows your name, your family links and your roots, and that's all.",
+     "cs": "Pokud žijete, ukazují vaše jméno, rodinné vazby a kořeny, a to je vše."
+    },
+    {
+     "en": "No dates, no places, no photos.",
+     "cs": "Žádná data, žádná místa, žádné fotografie."
+    },
+    {
+     "en": "Children under eighteen aren't named at all.",
+     "cs": "Děti do osmnácti let nejsou jmenovány vůbec."
+    },
+    {
+     "en": "If you'd rather not be listed, tell Chris.",
+     "cs": "Pokud tu být nechcete, řekněte Chrisovi."
+    }
+   ]
+  },
+  {
+   "title": "On a phone",
+   "links": [
+    [
+     "/cs/",
+     "Česky: the welcome in Czech"
+    ]
+   ],
+   "lines": [
+    {
+     "en": "It all works on a phone.",
+     "cs": "Všechno funguje i na telefonu."
+    },
+    {
+     "en": "The Menu button lists every section, and the A plus button makes the type bigger.",
+     "cs": "Tlačítko Menu ukáže všechny oddíly a tlačítko A+ zvětší písmo."
+    },
+    {
+     "en": "For our Czech family there is a welcome in Czech.",
+     "cs": "Pro naši českou rodinu je tu přivítání v češtině."
+    },
+    {
+     "en": "Look for Česky, at the foot of the Menu.",
+     "cs": "Hledejte Česky, úplně dole v Menu."
+    }
+   ]
+  },
+  {
+   "title": "Can you help?",
+   "links": [
+    [
+     "/research/",
+     "Research: can you help?"
+    ]
+   ],
+   "lines": [
+    {
+     "en": "One last thing.",
+     "cs": "Ještě jedna věc."
+    },
+    {
+     "en": "This is never finished, and that's the best part.",
+     "cs": "Tohle není nikdy hotové, a to je na tom to nejlepší."
+    },
+    {
+     "en": "The site is rebuilt every night with whatever was found that day.",
+     "cs": "Stránky se každou noc sestavují znovu, se vším, co se ten den našlo."
+    },
+    {
+     "en": "A good deal of it came from the family:",
+     "cs": "Hodně z toho přišlo od rodiny:"
+    },
+    {
+     "en": "a reunion book, old papers, a chart typed up years ago.",
+     "cs": "kniha z rodinného srazu, staré papíry, rodokmen napsaný před lety na stroji."
+    },
+    {
+     "en": "If you have something, it belongs here too.",
+     "cs": "Pokud něco máte, patří to sem také."
+    },
+    {
+     "en": "The Research page has a list called Can you help:",
+     "cs": "Na stránce Research je seznam Can you help:"
+    },
+    {
+     "en": "questions a relative might answer with a photo, a letter, or a name on the back of a picture.",
+     "cs": "otázky, na které může příbuzný odpovědět fotografií, dopisem nebo jménem na zadní straně snímku."
+    },
+    {
+     "en": "If something is wrong, or someone is missing, write to Chris.",
+     "cs": "Pokud je něco špatně nebo někdo chybí, napište Chrisovi."
+    },
+    {
+     "en": "Thanks for looking.",
+     "cs": "Díky, že jste se dívali."
+    },
+    {
+     "en": "Now go and find yourself in it.",
+     "cs": "A teď se tu běžte najít."
+    }
+   ]
+  }
+ ]
+}

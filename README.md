@@ -6,9 +6,10 @@ The public family-history site, generated from a public-safe export of the Gramp
 export/      gramps_export.py (runs on the server), overrides.json, publish.sh, README (runbook)
 data/        bundle.json + report.md — written by the export, committed by the server, never by hand
 media/       public media files + thumbnails — same
-site/        build.py, config.json, templates/, static/ (site.css, site.js, tree.css, tree.js, fonts/) — the generator
+site/        build.py, config.json, templates/, static/ (site.css, site.js, tree.css, tree.js, fonts/, film/) — the generator; tour.json, the words of the film
 content/     about.md, research/ (board.json, frontier.json), stories/ — hand-written (the export never writes here; see the READMEs there)
-tools/       checks and repairs run by hand or in the build (check_stories.py runs in both workflows; apply_update.py pulls a code update from a git bundle)
+tools/       checks and repairs run by hand or in the build (check_stories.py runs in both workflows; apply_update.py pulls a code update from a git bundle);
+             film/ makes the narrated film on the “How to use this site” page (its README says how)
 .github/     pages.yml: on every push to main, check the stories, build _site/ and deploy; check.yml: build every pull request
 CNAME        family.konecny.net
 ```

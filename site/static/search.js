@@ -22,7 +22,10 @@
     d.pages.forEach(function (s) { s.k = norm(s[1]); s.n = s.k; });
     d.docs = d.docs || [];
     d.docs.forEach(function (s) { s.k = norm(s[1] + ' ' + s[4] + ' ' + s[2] + ' ' + s[3] + ' ' + (s[6] || '')); s.n = norm(s[1]); });
-    d.go = GO.map(function (g) { var r = [g[0], g[1], g[2], g[3]]; r.k = norm(g[0] + ' ' + (g[4] || '')); r.n = norm(g[0]); return r; });
+    /* the guide to the site is listed only where there is one: every page then has the way in at the top of its Menu */
+    var how = document.querySelector('a.menu-how');
+    var go = how ? GO.concat([['How to use this site', 'start here', how.getAttribute('href'), '', 'help guide tour video film watch demo how to begin introduction']]) : GO;
+    d.go = go.map(function (g) { var r = [g[0], g[1], g[2], g[3]]; r.k = norm(g[0] + ' ' + (g[4] || '')); r.n = norm(g[0]); return r; });
     DATA = d;
     return d;
   }

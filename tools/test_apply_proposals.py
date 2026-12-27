@@ -959,6 +959,37 @@ def test_new_arrivals_are_not_covered_by_approve_all(w, b):
     b.run()
     out = b.run("--approve", "all")
     has(out, "NOT approved"); eq(b.where(one), "applied"); eq(b.where(two), "held")
+    lacks(out, "no approval any more")
+
+
+def test_a_held_file_that_needs_no_approval_any_more_is_said_to_go_in(w, b):
+    """0.7.2. A file can sit in held/ though nothing holds it any longer: the rules changed with a new applier, or
+    the tree now shows what it did not. --approve all used to call it 'NOT approved' and then apply it."""
+    old, old_anc = w.person("Seen", "Before", "M", born=1834)
+    listed = b.file("update_person", name="a-listed", subject={"ancestry_id": old_anc}, set={"surname": "Listed"}, citation=cit(confidence=1))
+    per, anc = w.person("Nothing", "Dated", "F", born=None)
+    freed = b.file("add_note", name="b-freed", subject={"ancestry_id": anc}, note="x")
+    later, later_anc = w.person("Seen", "Later", "M", born=1840)
+    out = b.run()
+    eq(b.where(listed), "held", out); eq(b.where(freed), "held", out)
+    has(out, "HOLD b-freed.json: about someone who may be living, and whom nothing dates")
+    # the tree learns when she was born: nothing holds the note now, but no run has been made since
+    person = w.get("people", per)
+    person["event_ref_list"] = [{"_class": "EventRef", "ref": w.event("Birth", (1950,)), "role": "Primary", "private": False}]
+    person["birth_ref_index"] = 0
+    w.send("PUT", f"people/{per}", json=person)
+    listing = b.run("--held")
+    has(listing, "a-listed"); lacks(listing, "b-freed")
+    unseen = b.file("update_person", name="c-unseen", subject={"ancestry_id": later_anc}, set={"surname": "Unseen"}, citation=cit(confidence=1))
+    held_now = b.run("--dry-run")                             # a dry run moves nothing: the new file is put in held/ by hand, as a run would
+    has(held_now, "HOLD c-unseen.json")
+    ap.shutil.move(str(ap.INBOX / "c-unseen.json"), ap.HELD / "c-unseen.json")
+    out = b.run("--approve", "all")
+    has(out, "1 held proposal(s) arrived or changed since you last ran --held; they are NOT approved:\n   c-unseen")
+    has(out, "1 proposal(s) in held/ needs no approval any more (the rules or the tree have changed since it was held) and goes in on this run:\n   b-freed")
+    has(out, "approved a-listed"); lacks(out, "approved b-freed"); lacks(out, "approved c-unseen")
+    eq(b.where(listed), "applied", out); eq(b.where(freed), "applied", out); eq(b.where(unseen), "held", out)
+    eq(ap.name_text(w.get("people", later)["primary_name"]), "Seen Later", "what was not approved was not applied")
 
 
 def born_on(day):
@@ -2973,6 +3004,29 @@ def tags_of(w, endpoint, handle, tag):
 def closing_notes(w, citation):
     texts = [w.get("notes", h)["text"]["string"] for h in w.get("citations", citation)["note_list"]]
     return [t for t in texts if t.startswith("Flag closed (")]
+
+
+def test_a_review_says_once_what_keeps_its_flag_as_it_stands_at_the_end(w, b):
+    """0.7.2. A fact with several flagged sources was reported after each of them: 'still flagged' for sources that
+    the same file went on to close, and the same fact several times over."""
+    tag, citation = flag_kit(w)
+    c1, c2, c3, c4, c5 = (citation(f"page {i}") for i in range(1, 6))
+    flagged = [tag["needs-human"], tag["agent-validator"]]
+    born = w.event("Birth", (1880, 3, 12), citation_list=[c1, c2, c3], tag_list=flagged)      # every source of it is in the file
+    lived = w.event("Residence", (1900,), citation_list=[c3, c4, c5], tag_list=flagged)       # one of its sources is not
+    per, anc = w.person("Anna", "Novak", "F", born=None, died=1950, events=(born, lived))
+    g = lambda h: w.gid("citations", h)                                                      # noqa: E731
+    name = b.file("review", ancestry_attached=None, reasoning="Ordinary differences for a census.",
+                  reviews=[{"citation": g(c)} for c in (c1, c2, c3, c4)])
+    b.run(); b.run("--held"); out = b.run("--approve", "all")
+    eq(b.where(name), "applied", out); has(out, "review for 4 source(s) and 1 fact(s)")
+    eq(tags_of(w, "events", born, tag), ["agent-validator", "ai-validated"], "its last flagged source closed, the birth's flag went")
+    eq(tags_of(w, "events", lived, tag), ["agent-validator", "needs-human"], "a source the file did not name still flags the residence")
+    line = next(ln for ln in out.split("\n") if ln.startswith(f"APPLIED {name}.json"))
+    eq(line.count(w.gid("events", lived)), 1, f"the residence is said once: {line}")
+    has(line, f"'facts still flagged': ['{w.gid('events', lived)} ({g(c5)} still flagged)']")
+    has(line, f"'facts': ['{w.gid('events', born)}']")
+    lacks(line.split("'facts still flagged'")[1], w.gid("events", born))                     # the birth is not called flagged: it no longer is
 
 
 def test_review_waits_for_chris_then_closes_the_flag_and_keeps_the_reason(w, b):

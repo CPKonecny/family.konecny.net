@@ -7,6 +7,9 @@ every name a living (name-only) person carries in data/bundle.json — first
 name + surname, and first given name + surname — is searched for in all text
 of content/stories/stories.json (and any .md under content/stories/).
 A name a deceased person also carries (a namesake) is skipped and listed.
+The words of the narrated tour (site/tour.json: the "How to use this site" page and
+the film's captions, in English and in Czech) are hand-written too, and are
+checked the same way.
 
 If naming someone is fine (name and relationship only, nothing else), list
 their Gramps ID in content/stories/living-ok.txt, one per line, with a reason
@@ -22,6 +25,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 BUNDLE = os.path.join(ROOT, "data", "bundle.json")
 STORIES = os.path.join(ROOT, "content", "stories")
 ALLOW = os.path.join(STORIES, "living-ok.txt")
+TOUR = os.path.join(ROOT, "site", "tour.json")
 
 
 def fold(t: str) -> str:
@@ -41,8 +45,8 @@ def strings(x):
 
 
 def main() -> int:
-    if not os.path.isdir(STORIES):
-        print("check_stories: no content/stories/ — nothing to check")
+    if not os.path.isdir(STORIES) and not os.path.exists(TOUR):
+        print("check_stories: no content/stories/ and no site/tour.json — nothing to check")
         return 0
     if not os.path.exists(BUNDLE):
         print("check_stories: no data/bundle.json — nothing to check against")
@@ -80,7 +84,10 @@ def main() -> int:
     rx = [(re.compile(r"(?<!\w)" + r"\s+".join(map(re.escape, k.split())) + r"(?!\w)"), v) for k, v in pats.items()]
 
     texts = []
-    for dirpath, _dirs, files in os.walk(STORIES):
+    if os.path.exists(TOUR):
+        with open(TOUR, encoding="utf-8") as f:
+            texts += [(os.path.relpath(TOUR, ROOT), t) for t in strings(json.load(f))]
+    for dirpath, _dirs, files in os.walk(STORIES) if os.path.isdir(STORIES) else ():
         for fn in sorted(files):
             path = os.path.join(dirpath, fn)
             rel = os.path.relpath(path, ROOT)
@@ -98,7 +105,7 @@ def main() -> int:
             if r.search(low):
                 hits.add((rel, pid, display))
     if hits:
-        print("check_stories: stories name living people — remove them, or list the ID in content/stories/living-ok.txt:")
+        print("check_stories: hand-written text names living people — remove them, or list the ID in content/stories/living-ok.txt:")
         for rel, pid, display in sorted(hits):
             print(f"  {rel}: {pid} {display}")
         return 1
