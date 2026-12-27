@@ -9,7 +9,7 @@ mark and tap in OUT_DIR/stills/ instead. join() puts the parts and the voice tog
 
 Each part is a function below: what the page does, cued to the words ("at(...)" waits for the voice to reach them).
 """
-import argparse, json, pathlib, sys
+import argparse, json, pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import camera, script                                           # noqa: E402
@@ -71,8 +71,7 @@ def part4(f):       # How sure, and who has checked
     if f"/person/{PETER}/" not in f.page.url:
         f.go(f"/person/{PETER}/", fade=False)
     f.show("#life", at=0.1, sec=1.0)
-    f.at("with the records"); f.box("#life li.fact .topsrc", nth=0, until=f.cue("This is what"))
-    f.box("#life .sumbar", until=f.cue("Two marks"))
+    f.at("with the records"); f.box("#life li.fact .topsrc", nth=0, until=f.cue("Two marks"))
     f.show("#life li.fact", nth=0, at=0.25, sec=0.6)
     f.at("The dots are"); f.box("#life li.fact .topsrc .conf", nth=0, until=f.cue("The stamp says"))
     f.box("#life li.fact .mark .stamp", nth=0, until=f.cue("Reviewed:"))
@@ -114,10 +113,12 @@ def part6(f):       # Family lines
     f.use(f.pg); f.go("/lines/", fade=False)
     f.at("Family lines"); f.box(".phead h1", until=f.cue("a generation to"))
     f.mark(".phead", "one station for every generation", until=f.cue("There are six"))
-    for k, name in enumerate(("Konečný,", "Tauber,", "Wood,", "Toepel,", "Hansen", "Morris")):
+    names = ("Konečný,", "Tauber,", "Wood,", "Toepel,", "Hansen", "Morris")
+    for k, name in enumerate(names):                                # each card as its name is said, however fast the six are read
+        after = f.cue(names[k + 1], lead=0.1) if k + 1 < len(names) else f.cue("The Wood line") - 0.1
         f.show("article.lcard", nth=k, at=0.3, sec=0.22 if k else 0.5)
         f.at(name, lead=0.1)
-        f.box("article.lcard h3", nth=k, sec=0.36)
+        f.box("article.lcard h3", nth=k, until=max(f.t() + 0.15, min(f.t() + 0.36, after - 0.24)))
     f.until(f.cue("The Wood line") - 0.1)
     f.go("/line/wood/")
     f.at("runs fourteen"); f.box("article .eyebrow", until=f.cue("generations,") + 0.3)
@@ -134,9 +135,9 @@ def part6(f):       # Family lines
     f.mark(".cousin dd", "Humphrey Bogart", until=f.cue("The Czech lines") - 0.1)
     f.go("/lines/")
     f.at("villages in"); f.mark("article.lcard.c-konecny .ls", "Vlachovice and Štítná nad Vláří", until=f.cue("and Bohemia"))
-    f.mark("article.lcard.c-tauber .ls", "Mostiště, Radnice parish", until=f.cue("through parish") - 0.1)
+    f.mark("article.lcard.c-tauber .ls", "Mostiště, Radnice parish", until=f.cue("through parish") - 0.4)
     f.go(f"/artifact/{OLDEST_REGISTER}/")
-    f.at("parish registers", lead=0.3); f.box(".phead .eyebrow", until=f.cue("from as early"))
+    f.at("parish registers", lead=0.15); f.box(".phead .eyebrow", until=f.cue("from as early"))
     f.mark(".phead .span", "27 January 1740", until=f.left() + f.t() - 0.1)
 
 
@@ -204,6 +205,18 @@ def part9(f):       # Stories and documents
     f.box("#agrid .acard .ac-who", nth=0, until=f.left() + f.t() - 0.1)
 
 
+def about_number(f, label, what):
+    """A number on the About page: (where its row is, the words the page prints it in today), so that the film
+    marks what is there on the day it is filmed."""
+    n, text = f.page.evaluate("""label => { const rows = [...document.querySelectorAll('dl.kinlist > div')];
+        const k = rows.findIndex(d => d.querySelector('dt').textContent.trim() === label);
+        return [k + 1, k < 0 ? '' : rows[k].querySelector('dd').textContent]; }""", label)
+    m = re.search(what, text)
+    if not m:
+        f.log.append(f"part {f.part}: About prints no “{label}” number like {what}")
+    return f"dl.kinlist > div:nth-child({n}) > dd", (m.group(0) if m else label)
+
+
 def part10(f):      # What it took
     f.use(f.pg); f.go("/artifacts/?kind=parish-register", fade=False, y=lambda: f.y_of("#afilter", pad=90))
     f.at("Many of these"); f.box("#agrid .acard .ac-ph", nth=0, until=f.cue("The Czech parish") - 0.2)        # the first is the entry of 1740
@@ -220,14 +233,14 @@ def part10(f):      # What it took
     f.show_text("li .xt", "indexed “Vaclav Tanber”", at=0.4, sec=0.6)
     f.at("Tauber turns", lead=0.2); f.mark("li .xt", "indexed “Vaclav Tanber”", until=f.cue("and as Pauber") - 0.45)
     f.show_text("li .xt", "Indexed “Antonia Pauber”", at=0.45, sec=0.35)
-    f.mark("li .xt", "Indexed “Antonia Pauber”", until=f.cue("More than a thousand") - 0.2)
-    f.go("/about/", y=lambda: f.y_phrase("dl.kinlist dd", "1888 from", at=0.4))
-    f.at("a thousand sources", lead=0.2); f.mark("dl.kinlist dd", "1048 AI-checked", until=f.cue("against the facts"))
-    f.mark("dl.kinlist dd", "1888 from 419 sources", until=f.cue("Hired out") - 0.2)
-    f.go("/numbers/")
-    f.at("research like this", lead=0.3); f.scroll(520, f.cue("Here it is") - 0.3 - f.t())
-    f.go("/")
-    f.at("free,", lead=0.2); f.box(".wordmark", until=f.left() + f.t() - 0.1)
+    f.mark("li .xt", "Indexed “Antonia Pauber”", until=f.cue("So far:") - 0.2)
+    f.go("/about/", y=lambda: f.y_phrase("dl.kinlist dd", " sources — ", at=0.3))                           # the numbers, as About prints them today
+    count = lambda label, what: about_number(f, label, what)                                               # noqa: E731
+    f.at("over four hundred", lead=0.15); f.mark(*count("Citations", r"\d+ sources"), until=f.cue("five hundred images") - 0.1)
+    f.mark(*count("Images", r"\d+"), until=f.cue("and a hundred thousand") - 0.1)
+    f.mark(*count("Transcriptions", r"[\d,]+ words"), until=f.cue("of transcriptions") + 0.45)
+    f.mark(*count("Research notes", r"[\d,]+ words"), until=f.cue("More than a thousand") - 0.15)
+    f.at("More than a thousand", lead=0.1); f.mark(*count("Citations", r"\d+ AI-checked"), until=f.left() + f.t() - 0.1)
 
 
 def part11(f):      # Living relatives

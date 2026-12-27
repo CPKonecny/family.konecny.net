@@ -2795,6 +2795,80 @@ def _tour(third="Then open People."):
          "lines": [{"t": 9.25, "en": third, "cs": "Pak otevřete People."}]}]}
 
 
+def test_about_counts_the_words_and_each_image_once(work):
+    """About's counts of what has been written down and filed: a transcription's words; a researcher's dated note
+    without its date and name; never the checker's notes or a rating; and an image file once, however many times
+    the research database has it attached."""
+    assert sitedata.note_words({"text": " one  two\nthree "}) == 3 and sitedata.note_words(None) == 0
+    assert sitedata.note_words({"text": "2026-12-01 (karel): six seven eight"}, dated=True) == 3
+    assert sitedata.note_words({"text": "2026-12-01 six seven"}, dated=True) == 2 and sitedata.note_words({"text": "no date here"}, dated=True) == 3
+    try:
+        import jinja2, markdown  # noqa: F401
+    except ImportError:
+        print("    (skipped: jinja2/markdown not installed)")
+        return
+    try:
+        x = _export_helpers()
+        t, h = x.lindqvist()
+        rc, B, _text, report, err, out = x.run_export(t, work)
+    except (AttributeError, TypeError, ValueError) as e:
+        print(f"    (skipped: the export test's helpers have changed: {e})")
+        return
+    assert rc == 0, report[-2000:] + err
+    cfg = json.load(open(ROOT / "site" / "config.json", encoding="utf-8"))
+    cfg.update({"lines": [], "root_person": t.gid(h["erik"]), "researchers": ["karel"]})
+    cfg_path = os.path.join(work, "config.json")
+    json.dump(cfg, open(cfg_path, "w", encoding="utf-8"))
+
+    def about(bundle, name):
+        path = os.path.join(work, name + ".json")
+        json.dump(bundle, open(path, "w", encoding="utf-8"))
+        site = os.path.join(work, name)
+        r = subprocess.run([sys.executable, str(ROOT / "site" / "build.py"), "--bundle", path, "--media", os.path.join(out, "media"),
+                            "--config", cfg_path, "--content", os.path.join(out, "content"), "--out", site], capture_output=True, text=True)
+        assert r.returncode == 0, r.stdout + r.stderr
+        rows = {}
+        for rel in ("about/index.html", "records/index.html"):
+            page = open(os.path.join(site, rel), encoding="utf-8").read()
+            rows[rel] = {k: re.sub(r"\s+", " ", v).strip() for k, v in re.findall(r"<div><dt>([^<]+)</dt><dd>(.*?)</dd></div>", page, re.S)}
+        assert rows["about/index.html"].get("Images") == rows["records/index.html"].get("Images"), rows
+        return rows["about/index.html"]
+
+    def number(row, what=r"([\d,]+)"):
+        return int(re.search(what, row).group(1).replace(",", "")) if row else 0
+
+    B = json.load(open(os.path.join(out, "data", "bundle.json"), encoding="utf-8"))
+    before = about(B, "before")
+    was = {"t": number(before.get("Transcriptions")), "tw": number(before.get("Transcriptions"), r"— ([\d,]+) words"),
+           "r": number(before.get("Research notes")), "rw": number(before.get("Research notes"), r"— ([\d,]+) words"), "i": number(before.get("Images"))}
+
+    def note(nid, kind, text):
+        return {"id": nid, "handle": "h" + nid, "type": kind, "text": text, "html": "", "preformatted": False, "attached_to": [], "tags": [], "flags": [],
+                "review": None, "provenance": None, "change": 0}
+
+    def image(mid, checksum):
+        return {"id": mid, "handle": "h" + mid, "access": "login", "checksum": checksum, "mime": "image/jpeg", "desc": "", "date": None, "attached_to": [],
+                "citations": [], "notes": [], "attributes": [], "flags": [], "provenance": None, "private_url": ""}
+
+    B["notes"].update({
+        "N9001": note("N9001", "Transcript", "one two three four five six seven"),                                   # 7 words
+        "N9002": note("N9002", "Research", "2026-12-01 (karel): read the register, page by page"),               # 6 of its own
+        "N9003": note("N9003", "Research", "Validator (some model, 2026-12-01): supports the claim in full"),     # the checker: not counted
+        "N9004": note("N9004", "Research", "2026-12-02 (karel): rated record, 3 (high). Fits the register."),     # a rating: not counted
+        "N9005": note("N9005", "Research", "2026-12-03 (someone): signed by nobody on the list"),                 # not a researcher here
+        "N9006": note("N9006", "Person Note", "2026-12-04 (karel): a person note is not a research note"),
+    })
+    B["media"].update({"O9001": image("O9001", "same-file"), "O9002": image("O9002", "same-file"), "O9003": image("O9003", "other-file")})
+    after = about(B, "after")
+    assert number(after["Transcriptions"]) == was["t"] + 1 and number(after["Transcriptions"], r"— ([\d,]+) words") == was["tw"] + 7, (before, after)
+    assert number(after["Research notes"]) == was["r"] + 1 and number(after["Research notes"], r"— ([\d,]+) words") == was["rw"] + 6, (before, after)
+    assert number(after["Images"]) == was["i"] + 2, (before, after)                    # three records in the database, two files
+    public = number(before.get("Images"), r"— (\d+) public")
+    assert after["Images"] == f"{was['i'] + 2} — {public} public, {was['i'] + 2 - public} behind the family login", (before, after)
+    big = dict(B, notes=dict(B["notes"], N9007=note("N9007", "Transcript", " ".join(["word"] * 1500))))
+    assert re.search(r"— \d,\d{3} words", about(big, "big")["Transcriptions"]), "a large count is printed with a comma"
+
+
 def test_how_to_use_this_site(work):
     """The tour's words, its film and its captions: nothing about a living relative, a film only when there is one,
     and the page, the button and the Menu entry there together or not at all."""

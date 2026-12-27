@@ -426,6 +426,15 @@ def research_note(n: dict | None, researchers=RESEARCHERS) -> dict | None:
     return {"date": m.group(1), "who": who, "text": short_text(body, 420), "id": n.get("id")}
 
 
+def note_words(n: dict | None, dated=False) -> int:
+    """How many words a note runs to. dated: a research note's own words, without the date and the name it begins with."""
+    text = ((n or {}).get("text") or "").strip()
+    if dated:
+        m = _NOTE_HEAD.match(text)
+        text = text[m.end():] if m else text
+    return len(text.split())
+
+
 def research_notes(site, researchers=RESEARCHERS, title=None) -> dict:
     """{person id: [research notes about them]}: the dated research notes on the person, and those on a citation
     that cites the person, one of their events, or a family they head. Each row links to where the note is shown;

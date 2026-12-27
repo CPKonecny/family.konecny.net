@@ -1444,6 +1444,19 @@ def main(argv=None) -> int:
                   "events": len(site.events), "citations": len(site.citations), "sources": len(site.sources),
                   "places": len(site.places), "media_public": sum(1 for m in site.media.values() if m["access"] == "public"),
                   "media_login": sum(1 for m in site.media.values() if m["access"] == "login")})
+    # how much has been written down: the transcriptions, and the researchers' own dated notes (the checker's notes,
+    # caveats and ratings are not counted: research_note() is the rule the research cards use)
+    signers = [str(r).lower() for r in cfg.get("researchers") or sitedata.RESEARCHERS]
+    transcripts = [n for n in site.notes.values() if (n.get("type") or "") == "Transcript"]
+    dated = [n for n in site.notes.values() if sitedata.research_note(n, signers)]
+    stats.update({"transcripts": len(transcripts), "transcript_words": sum(sitedata.note_words(n) for n in transcripts),
+                  "research_notes": len(dated), "research_words": sum(sitedata.note_words(n, dated=True) for n in dated)})
+    # images, each file once: a scan attached to three citations is three media records in the research database
+    files = collections.defaultdict(set)
+    for mid, m in site.media.items():
+        files[m.get("checksum") or mid].add(m["access"])
+    stats.update({"images": len(files), "images_public": sum(1 for a in files.values() if "public" in a)})
+    stats["images_login"] = stats["images"] - stats["images_public"]
     write("about/index.html", "about.html", body=content("about.md"), stats=stats, rs=rs, cit_rev=cit_rev, title="About this site", nav="about")
     recent = sorted([p for p in site.people.values() if p["status"] == "full" and p.get("change")], key=lambda p: -p["change"])[:8]
     ref = exported.timestamp()

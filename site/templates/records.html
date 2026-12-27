@@ -23,7 +23,7 @@
   <dl class="kinlist">
     <div><dt>Facts</dt><dd>{{ rs.total }} — {{ rs.human }} reviewed by a person, {{ rs.ai }} AI-checked, {{ rs.un }} unreviewed{% if rs.needs %} ({{ rs.needs }} flagged for a look){% endif %}</dd></div>
     <div><dt>Citations</dt><dd>{{ stats.citations }} from {{ stats.sources }} sources — {{ cit_rev.get('human', 0) }} reviewed, {{ cit_rev.get('ai', 0) }} AI-checked, {{ cit_rev.get('un', 0) + cit_rev.get('needs', 0) }} unreviewed</dd></div>
-    <div><dt>Images</dt><dd>{{ stats.media_public }} public, {{ stats.media_login }} behind the family login</dd></div>
+    <div><dt>Images</dt><dd>{{ stats.images }} — {{ stats.images_public }} public, {{ stats.images_login }} behind the family login</dd></div>
   </dl>
   <p class="muted">The tiers and the review states are explained in full on <a href="/about/">How this site works</a>.</p>
 </article>

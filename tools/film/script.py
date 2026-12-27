@@ -1,8 +1,11 @@
 """The narrated tour "How to use this site": the words, a caption at a time, in English as spoken and in Czech.
 
-Draft 9, 26 December 2026. Thirteen parts. Each part is a list of (English, Czech) pairs: the English pieces, joined
+Draft 13, 26 December 2026. Thirteen parts. Each part is a list of (English, Czech) pairs: the English pieces, joined
 by spaces, are exactly what the voice reads; each pair is one caption on screen. IPA is what the voice is given in
 place of a name as written, so that it is said as it is said at home.
+
+The tone is the site's own: plain and matter of fact. It says what is here and what was done, gives the numbers,
+and leaves the praise out. Every number is one a page of the site shows (About prints the counts of part 10).
 """
 PARTS = [
     ("Welcome", [("/", "Home")], [
@@ -33,7 +36,6 @@ PARTS = [
     ]),
     ("How sure, and who has checked", [("/person/I0145/#life", "Peter's facts, with the evidence"), ("/about/", "How this site works")], [
         ("Below the family is every fact we have, with the records it comes from.", "Pod rodinou jsou všechny údaje, které máme, i se záznamy, ze kterých pocházejí."),
-        ("This is what sets the site apart: nothing is taken on trust.", "Tím se tyto stránky liší: nic se nebere na slovo."),
         ("Two marks sit beside each fact.", "U každého údaje jsou dvě značky."),
         ("The dots are the confidence: how strong the evidence is.", "Tečky ukazují spolehlivost: jak silný je doklad."),
         ("The stamp says whether anyone has checked.", "Razítko říká, jestli to někdo zkontroloval."),
@@ -92,11 +94,10 @@ PARTS = [
         ("in Czech, Latin and German, then deciphered and translated.", "česky, latinsky a německy, a pak rozluštit a přeložit."),
         ("Ship lists were read line by line, because the indexes get the names wrong:", "Lodní seznamy se četly řádek po řádku, protože rejstříky jména komolí:"),
         ("Tauber turns up as Tanber, and as Pauber.", "Tauber se v nich objevuje jako Tanber i jako Pauber."),
-        ("More than a thousand sources have been checked, one by one, against the facts they support.",
-         "Přes tisíc pramenů bylo jeden po druhém porovnáno s údaji, které dokládají."),
-        ("Hired out to professionals, research like this would cost tens of thousands of dollars.",
-         "Kdyby se takový výzkum zadal profesionálům, stál by desítky tisíc dolarů."),
-        ("Here it is, free, for the whole family.", "Tady je zdarma, pro celou rodinu."),
+        ("So far: over four hundred sources, five hundred images of records,", "Zatím: přes čtyři sta pramenů, pět set snímků záznamů"),
+        ("and a hundred thousand words of transcriptions and notes.", "a sto tisíc slov přepisů a poznámek."),
+        ("More than a thousand citations have been checked, one by one, against the facts they support.",
+         "Přes tisíc citací bylo jednu po druhé porovnáno s údaji, které dokládají."),
     ]),
     ("Living relatives", [("/about/", "What is here, and what is not")], [
         ("The site is careful with the living.", "K žijícím jsou stránky ohleduplné."),

@@ -8,7 +8,7 @@ has changed enough to make it look old.
 |---|---|
 | `script.py` | The words: thirteen parts, each a list of captions in English (as spoken) and Czech, the pages each part links to, and how the voice is to say the names (IPA). |
 | `make_tour.py` | Writes `site/tour.json` from the script: the words the page prints and the captions, with the second each caption is spoken at when it is given a take's timing. |
-| `timing.py` | Makes that timing: when every word of a take is spoken, from the voice tool's own word times. |
+| `timing.py` | Makes that timing: when every word of a take is spoken, from the voice tool's own word times; and lengthens a pause between two parts that the voice made too short. |
 | `camera.py` | Films a built copy of the site at a phone's size, a frame at a time, and keeps living relatives' names off the screen. |
 | `tour.py` | The thirteen scenes: what the page does while each sentence is spoken. |
 | `join.py` | Joins the filmed parts, lays the voice under them and writes `site/static/film/tour.mp4` and its poster. |
@@ -17,14 +17,19 @@ has changed enough to make it look old.
 ## Making it again
 
 ```
-python3 site/build.py --out /tmp/site                                   # the site to film, from today's data
+python3 site/build.py --out /tmp/site                                   # the site to film, from today's data (*)
+python3 tools/film/timing.py take.json --head ... --tail ... --pause 1.2  # when each word of the take is said (the head of the file says how)
 python3 tools/film/check_guard.py /tmp/site                             # the camera stops at a living relative's name: 11 cases
 python3 tools/film/tour.py /tmp/site /tmp/film --timing take.json --dry # no film: a still of every outline, mark and tap
 python3 tools/film/tour.py /tmp/site /tmp/film --timing take.json       # films part01.mp4 ... part13.mp4
-python3 tools/film/join.py /tmp/film --voice take.mp3                   # -> site/static/film/tour.mp4, tour.jpg
+python3 tools/film/join.py /tmp/film --voice take.mp3 --timing take.json  # -> site/static/film/tour.mp4, tour.jpg
 python3 tools/film/make_tour.py take.json --made 2026-12-26             # -> site/tour.json, with the captions' times
 python3 site/test_site.py how_to && python3 tools/check_stories.py
 ```
+
+(*) The film shows the site with the film on it: the button on the home page reads "a film, five minutes". So the
+copy that is filmed is built with a film in place: the last one, or any short mp4 at `site/static/film/tour.mp4`,
+and a `tour.json` that has times (`build.py --tour`).
 
 It needs Playwright with Chrome, Pillow and ffmpeg, which the site's build does not. One part can be filmed again
 alone (`--parts 5`); each part is exactly as long as the voice takes for it, so the others stay in step.
@@ -35,6 +40,15 @@ A computer voice (ElevenLabs, model `eleven_v4`, the voice "Kateřina"), given `
 name replaced by its sound in IPA, so that Konečný, Svatý Štěpán and Mostiště are said as they are said at home.
 A new read is only needed when the words change. Changing the words means a new take, a new timing and a new film,
 in that order; changing only a picture means filming that part again.
+
+The words are agreed with Chris before a read is made: a read costs credits and ten minutes of his listening. Their
+tone is the site's own (Chris, 26 December 2026): understated, matter of fact, no marketing and nothing flowery.
+The film says what is here and what was done, and gives numbers that a page of the site prints (the scene shows
+them on About as they are said).
+
+The voice does not always leave a long pause where the script asks for one. `timing.py --pause 1.2` lengthens the
+short ones in the timing, and `join.py --timing` puts the same silence into the voice, in the middle of each pause.
+The take itself is kept as it was read.
 
 ## Who may be seen
 

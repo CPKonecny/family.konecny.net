@@ -1,23 +1,28 @@
 #!/usr/bin/env python3
 """Turns ElevenLabs' timing of a take into what the film needs: where each part begins and when each word is said.
 
-  python3 timing.py OUT.json --head HEAD.json --tail TAIL.json --cut SECONDS --long "a-b a-b ..." --seconds N
+  python3 timing.py OUT.json --head HEAD.json --tail TAIL.json --cut SECONDS --long "a-b a-b ..." --seconds N [--pause 1.2]
 
 HEAD: the timing of the text given to the voice (bracketed directions, then each word with start and end); the tool
       returns the first 600 tokens only, which reaches about part 9.
 TAIL: a transcription of the take from --cut onwards (a second-half file cut in ElevenLabs' sandbox): the words as
       heard, with times from the cut. They are matched to the script's words; a word heard differently takes its
       time from its neighbours.
---long: the twelve long pauses between the parts, start-end in seconds, as silencedetect found them in the take.
-OUT: {"seconds": the film's length, "audio": the take's, "cuts": where each part's pictures begin, then the end,
-      "words": for each part [{"t": the word as written, "s": start, "e": end}]}.
+--long: the twelve pauses between the parts, start-end in seconds, as silencedetect found them in the take (the
+      pause that ends where each part's first word begins: the voice does not always make them long).
+--pause: the least a pause between two parts may be. A shorter one is lengthened with silence in its middle when
+      the voice is laid under the pictures (join.py --timing), so that a page is not changed on the heels of the
+      last word. The times written here are those of the voice as lengthened.
+OUT: {"seconds": the film's length, "audio": the voice's as lengthened, "raw": the take's own length,
+      "pad": [[where in the take, seconds of silence to add]], "cuts": where each part's pictures begin, then the
+      end, "words": for each part [{"t": the word as written, "s": start, "e": end}]}.
 """
 import argparse, difflib, json, re, unicodedata
 import script
 
 ap = argparse.ArgumentParser()
 ap.add_argument("out"); ap.add_argument("--head"); ap.add_argument("--tail"); ap.add_argument("--cut", type=float)
-ap.add_argument("--long"); ap.add_argument("--seconds", type=float)
+ap.add_argument("--long"); ap.add_argument("--seconds", type=float); ap.add_argument("--pause", type=float, default=0.0)
 a = ap.parse_args()
 
 
@@ -87,8 +92,21 @@ for k, p in enumerate(parts):                                    # a part's firs
     p_written = written[k]
     for x, w in zip(p, p_written):
         x["w"] = w
-cuts = [0.0] + [round(s - 0.6, 3) for s in starts[1:]] + [round(a.seconds + 2.4, 3)]
-json.dump({"seconds": cuts[-1], "audio": a.seconds, "cuts": cuts, "words": parts}, open(a.out, "w", encoding="utf-8"), ensure_ascii=False)
+# a pause between two parts that is too short is lengthened: silence goes into its middle, and all that follows moves on
+pad, added = [], 0.0
+for k, (s0, e0) in enumerate(longs):
+    short = round(a.pause - (e0 - s0), 3)
+    if short > 0.0005:
+        pad.append([round((s0 + e0) / 2, 3), short]); added = round(added + short, 3)
+    for p in parts[k + 1:k + 2]:                                # the part after this pause, and through `added` all later ones
+        for x in p:
+            x["s"], x["e"] = round(x["s"] + added, 3), round(x["e"] + added, 3)
+    starts[k + 1] = round(starts[k + 1] + added, 3)
+cuts = [0.0] + [round(s - 0.6, 3) for s in starts[1:]] + [round(a.seconds + added + 2.4, 3)]
+json.dump({"seconds": cuts[-1], "audio": round(a.seconds + added, 3), "raw": a.seconds, "pad": pad, "cuts": cuts, "words": parts},
+          open(a.out, "w", encoding="utf-8"), ensure_ascii=False)
+if pad:
+    print(f"{len(pad)} pauses between parts lengthened to {a.pause} s: {added} s of silence added in all, at " + " ".join(f"{t:.1f}" for t, _ in pad))
 print(f"{len(parts)} parts; {done} timed from the script's own tokens, {len(parts) - done} from the transcription")
 print("\n".join(report))
-print("the voice", a.seconds, "s; the film", cuts[-1], "s; parts begin at", " ".join(f"{c:.1f}" for c in cuts[:-1]))
+print("the voice", round(a.seconds + added, 3), "s; the film", cuts[-1], "s; parts begin at", " ".join(f"{c:.1f}" for c in cuts[:-1]))
