@@ -23,6 +23,10 @@ Rules (see the bundle schema document for the full statement):
   4. Review state is exported honestly from the tags on each object:
      reviewed -> human, ai-validated -> ai, everything else -> unreviewed
      (needs-human and agent-proposed are kept as flags).
+  5. No Social Security number leaves here, however long ago the person died:
+     each is replaced by "[number withheld]" wherever it stands in the bundle.
+  6. A text that names a grandchild out of a recent obituary is held back:
+     that child is probably under 18 and not in the tree, so rule 1 can't tell.
 
 Usage
   python3 gramps_export.py --dry-run                # report only, writes nothing
@@ -54,9 +58,22 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-VERSION = "0.5.2"
+VERSION = "0.6.0"
 SCHEMA_VERSION = "0.5"
 CAVEAT_RE = re.compile(r"^Caveat \(")      # the applier's caveat notes (applier 0.4.0): shown beside the fact
+
+# Social Security numbers. A death index prints them and the notes copy them, and a family site has no use for one.
+# Two shapes: 123-45-6789 anywhere (but not an archive's "Series 123-45-6789", which files draft cards), and nine
+# digits, together or broken up, straight after the words for it ("Social Security: 123456789", "SSN 123 45 6789").
+# site/build.py runs the same without_numbers() over the bundle it is given.
+NUMBER_WITHHELD = "[number withheld]"
+SSN_RE = re.compile(r"(?<!Series )(?<![\d-])\d{3}-\d{2}-\d{4}(?![\d-])")
+SSN_SAID_RE = re.compile(r"(\b(?:social security(?: (?:number|no\.?|#))?|ssn|ss ?(?:no\.?|#))\s*[:=#]?\s*(?:(?:is|was)\s+)?)"
+                         r"\d{3}[ \u2010-\u2015-]?\d{2}[ \u2010-\u2015-]?\d{4}(?!\d)", re.I)
+GRANDCHILD_WHY = "names a grandchild out of a recent obituary"
+# "… his grandchildren Pia and Emil", "two granddaughters, Pia …": the word, then a name
+GRANDCHILD_RE = re.compile(r"\b(?i:(?:great-?\s?)*grand(?:child(?:ren)?|sons?|daughters?|kids?))\b[\s,:(\u2013\u2014-]*"
+                           r"(?:(?:are|is|include|includes|including|named|also)\b[\s,:]*)?[A-Z\u00c0-\u017d][a-z\u00df-\u017f]")
 
 TABLES = [
     "people", "families", "events", "places", "citations",
@@ -791,6 +808,38 @@ def fold_name(t: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFKD", t or "") if not unicodedata.combining(c)).lower()
 
 
+def without_numbers(x, where: str = "", hits: list | None = None):
+    """the same JSON-like value with every Social Security number in its strings replaced; hits collects the places"""
+    if isinstance(x, str):
+        if not any(ch.isdigit() for ch in x):
+            return x
+        y = SSN_RE.sub(NUMBER_WITHHELD, SSN_SAID_RE.sub(lambda m: m.group(1) + NUMBER_WITHHELD, x))
+        if y != x and hits is not None:
+            hits.append(where)
+        return y
+    if isinstance(x, dict):
+        return {k: without_numbers(v, f"{where}.{k}" if where else str(k), hits) for k, v in x.items()}
+    if isinstance(x, list):
+        return [without_numbers(v, where, hits) for v in x]
+    return x
+
+
+OBITUARY_RE = re.compile(r"\b(?:obit\w*|surviv\w+|preceded|passed away|funeral|death notice|mourn\w*)\b", re.I)
+# the day an assistant wrote a note says nothing of when the obituary was printed
+WORK_DATE_RE = re.compile(r"\b20\d\d-\d\d-\d\d\b|\(Review pack[^()]*\)")
+
+
+def names_grandchild(text, today: dt.date) -> bool:
+    """True when a text drawn from an obituary names a grandchild and speaks of a year less than 18 years ago: that
+    child may still be under 18, and has no record here to say so. It leans to yes (any recent year will do); a text
+    held back for nothing is listed in the report, and overrides.public_text lets it through."""
+    t = plain_text(text)
+    if not t or not GRANDCHILD_RE.search(t) or not OBITUARY_RE.search(t):
+        return False
+    years = [int(y) for y in re.findall(r"\b(?:19|20)\d\d\b", WORK_DATE_RE.sub(" ", t))]
+    return max(years, default=0) >= today.year - ADULT_AGE
+
+
 def is_tool_note(n: dict) -> bool:
     """GEDCOM/Gramps import reports and similar tool output, attached to whoever was the default person"""
     if (typestr(n.get("type")) or "").lower() in HIDDEN_NOTE_TYPES:
@@ -1196,6 +1245,9 @@ class Exporter:
                 if self.names_minor(ev.get("description")):
                     withheld_events[eh] = "names a child under 18"
                     continue
+                if names_grandchild(ev.get("description"), self.today) and not self.ov.has("public_text", ev):
+                    withheld_events[eh] = GRANDCHILD_WHY
+                    continue
                 inc["events"].add(eh)
                 self.event_participants[eh].append((h, typestr(ref.get("role")) or "Primary"))
                 cit_refs.update(self._citation_refs(ref))
@@ -1225,6 +1277,9 @@ class Exporter:
                     continue
                 if self.names_minor(ev.get("description")):
                     withheld_events[eh] = "names a child under 18"
+                    continue
+                if names_grandchild(ev.get("description"), self.today) and not self.ov.has("public_text", ev):
+                    withheld_events[eh] = GRANDCHILD_WHY
                     continue
                 inc["events"].add(eh)
                 self.event_families[eh].append((h, typestr(ref.get("role")) or "Family"))
@@ -1297,6 +1352,9 @@ class Exporter:
             if self.names_minor(m.get("desc")):
                 self.media_access[mh] = ("excluded", "its description names a child under 18")
                 continue
+            if names_grandchild(m.get("desc"), self.today) and not self.ov.has("public_text", m):
+                self.media_access[mh] = ("excluded", GRANDCHILD_WHY)
+                continue
             if mh in media_by_living:
                 self.media_access[mh] = ("login", "attached to a living or excluded person")
             elif self.ov.has("public_media", m):
@@ -1324,6 +1382,7 @@ class Exporter:
         name_pats = self.living_name_patterns()
         self.notes_held = []      # (note id, person id): note text names a living/excluded person
         self.notes_held_minor = []  # (note id, person id): note text names a child under 18 (public_text does not release it)
+        self.notes_held_grand = []  # note id: names a grandchild out of a recent obituary
         self.notes_toolout = 0    # import logs and other tool output
         for nh in note_refs:
             n = self.idx.notes.get(nh)
@@ -1335,6 +1394,9 @@ class Exporter:
                 if kid:
                     self.notes_held_minor.append((n.get("gramps_id"), kid))
                     continue
+                if names_grandchild(n.get("text"), self.today) and not self.ov.has("public_text", n):
+                    self.notes_held_grand.append(n.get("gramps_id"))
+                    continue
                 low = fold_name(plain_text(n.get("text")))
                 hit = next((pid for rx, pid in name_pats if rx.search(low)), None)
                 if hit and not self.ov.has("public_text", n):
@@ -1344,6 +1406,9 @@ class Exporter:
         self.ev_withheld = collections.Counter(withheld_events.values())
         self.events_held_minor = sorted(self.idx.events[e].get("gramps_id") or e
                                         for e, why in withheld_events.items() if why == "names a child under 18")
+        self.held_grand = sorted(self.notes_held_grand
+                                 + [self.idx.events[e].get("gramps_id") or e for e, why in withheld_events.items() if why == GRANDCHILD_WHY]
+                                 + [self.idx.media[h].get("gramps_id") or h for h, (_a, w) in self.media_access.items() if w == GRANDCHILD_WHY])
         self.media_by_living = media_by_living
 
     # ---- id maps --------------------------------------------------------- #
@@ -1796,6 +1861,12 @@ class Exporter:
             # hand-written parts of content/ that name a child under 18, by place only: the build leaves them out
             "minor_text": list(getattr(self, "minor_text", [])),
         }
+        self.numbers_out = []       # where a Social Security number stood
+        B = without_numbers(B, "", self.numbers_out)
+        if self.numbers_out:
+            where = sorted({" ".join(w.split(".")[:2]) for w in self.numbers_out})
+            self.report.warn(f"Social Security numbers replaced by {NUMBER_WITHHELD!r} in {len(where)} objects (take them out of the text "
+                             "in Gramps): " + ", ".join(where))
         self.bundle = B
         return B
 
@@ -1918,6 +1989,10 @@ class Exporter:
         if held_kids:
             r.warn(f"{len(held_kids)} notes held back because they name a child under 18 (edit the note; overrides.public_text "
                    "does not release these): " + "; ".join(f"{n} names {p}" for n, p in sorted(held_kids)))
+        if getattr(self, "held_grand", None):
+            r.warn("held back because the text names a grandchild out of a recent obituary, who may be under 18 and is not in the "
+                   "tree (take the names out of the text in Gramps, or list it in overrides.public_text if they are grown): "
+                   + ", ".join(self.held_grand))
         kid_events = getattr(self, "events_held_minor", [])
         if kid_events:
             r.warn("events held back because the description names a child under 18 (edit the description): "
@@ -2027,6 +2102,9 @@ class Exporter:
             if kid:
                 problems.append(f"{path} names child under 18 {kid} (edit the text in Gramps; if the name is "
                                 f"someone else's, list {kid} in overrides.minor_ok)")
+        for path, s in _strings_at(B, "bundle"):
+            if SSN_RE.search(s) or SSN_SAID_RE.search(s):
+                problems.append(f"{path} carries a Social Security number")
         for g, e in B["events"].items():
             for part in e["participants"]:
                 if part["person"] in living_ids or part["person"] in excluded_ids:

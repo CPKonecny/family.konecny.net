@@ -17,6 +17,23 @@
 <link rel="stylesheet" href="{{ asset('pages.css') }}">
 {% block styles %}{% endblock %}
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ asset('touch-icon.png') }}">
+{# what a text message or a post shows for a shared link. A living relative's page is shared as the site itself, with
+   no name in it. #}
+{% if cfg.site_url %}
+{% set _root = cfg.site_url.rstrip('/') %}
+<meta property="og:site_name" content="{{ cfg.site_name }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ cfg.site_name if _living else title|default(cfg.site_name, true) }}">
+<meta property="og:description" content="{% if _living %}{{ cfg.tagline }}{% else %}{{ self.description() }}{% endif %}">
+{% if not _living %}<meta property="og:url" content="{{ _root }}{{ address }}">
+{% endif %}
+<meta property="og:image" content="{{ _root }}{{ asset('share.png') }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ cfg.site_name }}, a family history">
+<meta name="twitter:card" content="summary_large_image">
+{% endif %}
 <script>(function(d){d.className+=' js';try{var t=localStorage.getItem('fk-theme'),z=localStorage.getItem('fk-text');if(t==='light'||t==='dark'){d.setAttribute('data-theme',t)}if(z==='l'||z==='xl'){d.setAttribute('data-text',z)}if(localStorage.getItem('fk-tour')){d.setAttribute('data-tour','seen')}}catch(e){}})(document.documentElement)</script>
 </head>
 {% set current = nav|default('') %}
@@ -111,6 +128,8 @@
   </nav>
   <p>{{ cfg.site_name }} · built {{ now }} from the research database as of {{ updated }} · {{ meta.counts_people.full + meta.counts_people.living }} people: {{ meta.counts_people.full }} with their records, {{ meta.counts_people.living }} living by name only. Every fact shows its sources and whether anyone has checked it; <a href="/about/">how to read them</a>.</p>
   <p>This site is public: anyone can read it. The research database behind it is private, and <a href="/about/#public">anyone in the family can ask for a login</a>.</p>
+  {% from "_macros.html" import mail %}
+  <p>Something wrong, or something to add? {{ mail('Write to Chris', 'family.konecny.net: ' ~ (title|default('the site', true))) }}.</p>
 </footer>
 {% endblock %}
 <script src="{{ asset('site.js') }}" defer></script>

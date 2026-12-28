@@ -46,11 +46,25 @@ import gitlog                     # noqa: E402  what changed when, from git: peo
 import roots as roots_mod        # noqa: E402  where a person's ancestors were born
 import sitedata                   # noqa: E402  search, on this day, the numbers page, places by town, the board's cards
 import timeline                   # noqa: E402  /timeline/: the dated events and the stories on one scroll
+sys.path.append(os.path.join(ROOT, "export"))
+from gramps_export import without_numbers  # noqa: E402  no Social Security number on a page or in /data/bundle.json
 
 TIER_RANK = {"record": 0, "index": 1, "compiled": 2, "tree": 3, "oral": 4, "ai-draft": 5}
 TIER_LABEL = {"record": "record", "index": "index", "compiled": "compiled", "tree": "tree", "oral": "oral", "ai-draft": "AI draft"}
 CONF_LABEL = ["very low", "low", "normal", "high", "very high"]
 CAVEAT_NOTE = re.compile(r"^Caveat \((?P<who>[^,)]*),\s*(?P<when>[0-9-]{10})\):\s*(?P<text>.*)$", re.S)
+# a caveat that says there is none ("No conflict recorded in the harvest sidecar."): left off the pages
+NO_CAVEAT = re.compile(r"^Caveat \([^)]*\):\s*(?:no conflicts? recorded\b[^.]*|none(?: beyond the transcription)?)\.?\s*$", re.I)
+CAVEAT_WORKING = re.compile(r"[.;,]?\s*Flag only(?:, not fixed)?\.?$")      # a researcher's remark to himself at the end of one
+
+
+# a note an assistant wrote: Karel's dated notes and caveats, and the checker's. A page that shows one says so, with
+# a link to /about/#who
+ASSISTANT_NOTE = re.compile(r"\s*(?:Validator \(|(?:Caveat|20\d\d-\d\d-\d\d) \(karel\b)")
+
+
+def by_assistants(notes: list) -> bool:
+    return any(ASSISTANT_NOTE.match(n.get("text") or "") for n in notes or [])
 
 
 def caveat_of(note: dict) -> dict:
@@ -58,7 +72,7 @@ def caveat_of(note: dict) -> dict:
     m = CAVEAT_NOTE.match(note.get("text") or "")
     if not m:
         return {"text": (note.get("text") or "").strip(), "who": "", "when": "", "id": note.get("id")}
-    return {"text": " ".join(m["text"].split()), "who": m["who"].strip(), "when": m["when"], "id": note.get("id")}
+    return {"text": CAVEAT_WORKING.sub(".", " ".join(m["text"].split())), "who": m["who"].strip(), "when": m["when"], "id": note.get("id")}
 EVENT_LABEL = {
     "Birth": "Born", "Baptism": "Baptized", "Christening": "Christened", "Adult Christening": "Christened as an adult",
     "Death": "Died", "Burial": "Buried", "Cremation": "Cremated", "Cause Of Death": "Cause of death",
@@ -100,9 +114,14 @@ def _rel_side(word: str, parent: str) -> str:
 TIER_ALIASES, estimate_tier = checks.TIER_ALIASES, checks.estimate_tier
 
 
+def plain(t: str) -> str:
+    """A citation's words as imported -> as read: an "&amp;" kept as text becomes "&", and two stops at the end one."""
+    return re.sub(r"(?<!\.)\.\.$", ".", html.unescape(t or ""))
+
+
 def clean_title(t: str) -> str:
     """RootsMagic/Ancestry source titles -> readable: drop <I> tags, leading commas, 'N.p.' and publisher tails."""
-    s = re.sub(r"</?i>", "", t or "", flags=re.I).strip().lstrip(",").strip()
+    s = re.sub(r"</?i>", "", plain(t), flags=re.I).strip().lstrip(",").strip()
     s = re.sub(r"\s*\(N\.p\.:?\s*n\.p\.,?\s*n\.d\.\)\.?\s*$", "", s)
     s = re.sub(r"\s*\((Provo|Lehi|Salt Lake City|Orem)[^()]*\)\.?\s*$", "", s)
     s = re.sub(r"^Ancestry\.com(?: and The Church of Jesus Christ of Latter-day Saints)?,\s*", "", s)
@@ -197,6 +216,16 @@ def day_text(iso) -> str:
         return dt.date.fromisoformat(str(iso)).strftime("%-d %B %Y")
     except ValueError:
         return str(iso or "")
+
+
+def mail_links(page: str, address: str) -> str:
+    """content/*.md writes [write to Chris](#write); the page gets the templates' own mail link (mail() in
+    _macros.html), whose address site.js puts together. With no address in the config the words stand alone."""
+    user, _, host = address.partition("@")
+    if not host:
+        return re.sub(r'<a href="#write">(.*?)</a>', r"\1", page, flags=re.S)
+    return page.replace('<a href="#write">', f'<a class="mail" data-u="{html.escape(user)}" data-d="{html.escape(host)}" '
+                                             'data-s="family.konecny.net" href="/about/#public">')
 
 
 def md(text: str) -> str:
@@ -382,8 +411,10 @@ class Site:
         for src in self.sources.values():
             src["title_raw"] = src.get("title", "")
             src["title"] = clean_title(src.get("title", ""))
+        for c in self.citations.values():
+            c["page"] = plain(c.get("page", ""))
         self.repositories = bundle["repositories"]
-        self.notes = bundle["notes"]
+        self.notes = {i: n for i, n in bundle["notes"].items() if not (n.get("caveat") and NO_CAVEAT.match(n.get("text") or ""))}
         self.media = bundle["media"]
         self.meta = bundle["meta"]
         self.warnings: list[str] = []
@@ -528,6 +559,12 @@ class Site:
                     seen.add(c["ref"])
                     out.append(self.people[c["ref"]])
         return out
+
+    @staticmethod
+    def married(f: dict) -> bool:
+        """on record as married: the tree says so, or holds the marriage. A family with a living partner carries
+        neither (the export keeps both back), so nothing is claimed of it."""
+        return f.get("status") == "full" and (f.get("type") == "Married" or bool(f.get("marriage")))
 
     def spouse_in(self, f: dict, pid: str) -> dict | None:
         other = f.get("mother") if f.get("father") == pid else f.get("father")
@@ -884,7 +921,7 @@ def tree_data(site: "Site", lines: list, board: list) -> dict:
                          "b": f.get("mother") if f.get("mother") in site.people else None, "k": kids}
         # "w": married, so the explorer may say husband and wife. Only of two people both shown in full: for the
         # living a couple is a family link and nothing more, so they are each other's partner
-        if (f.get("type") == "Married" or f.get("marriage")) and all(people.get(families[fid][k], {}).get("st") == "f" for k in ("a", "b")):
+        if site.married(f) and all(people.get(families[fid][k], {}).get("st") == "f" for k in ("a", "b")):
             families[fid]["w"] = 1
     named = [pid for pid, o in people.items() if o["st"] != "m"]
     start = site.resolve(str(cfg.get("root_person") or ""))
@@ -1086,7 +1123,12 @@ def main(argv=None) -> int:
                           "living_rule": {"max_age": 110}, "counts": {}}
     with open(args.config, encoding="utf-8") as f:
         cfg = json.load(f)
+    numbers: list[str] = []            # the export takes them out; this is for a bundle written before it did
+    bundle = without_numbers(bundle, "", numbers)
     site = Site(bundle, cfg)
+    if numbers:
+        site.warnings.append(f"identification numbers withheld in {len({'.'.join(w.split('.')[:2]) for w in numbers})} objects of the bundle "
+                             "(the export does this from 0.6.0: run export/publish.sh)")
     # the readings of the checker's remarks, kept by hand like the board; the living-name check is the board's
     site.flag_readings = flags_mod.load(
         os.path.join(args.content, "research", "flags.json"), warn=site.warnings.append,
@@ -1104,6 +1146,8 @@ def main(argv=None) -> int:
     env.filters["fold"] = fold
     env.filters["day"] = day_text
     env.filters["shown"] = site.shown_name
+    env.filters["by_assistants"] = by_assistants
+    env.filters["mailto"] = lambda page: mail_links(page, cfg.get("contact_email") or "")
     try:
         from zoneinfo import ZoneInfo
         tz = ZoneInfo(cfg.get("timezone", "America/New_York"))
@@ -1159,7 +1203,7 @@ def main(argv=None) -> int:
         full = os.path.join(out, path)
         os.makedirs(os.path.dirname(full), exist_ok=True)
         tpl = env.get_template(template)
-        page = tpl.render(**ctx)
+        page = tpl.render(address="/" + re.sub(r"(^|/)index\.html$", r"\1", path), **ctx)      # its own address, for a shared link
         with open(full, "w", encoding="utf-8") as f:
             f.write(page)
         if kind["chars"] is not None:
@@ -1249,7 +1293,7 @@ def main(argv=None) -> int:
             f = site.families.get(fid)
             if not f:
                 continue
-            fams.append({"family": f, "spouse": site.spouse_in(f, p["id"]), "children": site.children_in(f)})
+            fams.append({"family": f, "spouse": site.spouse_in(f, p["id"]), "children": site.children_in(f), "married": site.married(f)})
         parent_fams = [site.families[fid] for fid in p.get("parents", []) if fid in site.families]
         siblings = site.siblings_of(p)
         kids_note = any(q.get("minor") for q in siblings) or any(c["person"].get("minor") for fm in fams for c in fm["children"])

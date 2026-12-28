@@ -1,9 +1,9 @@
 {% extends "base.html" %}
-{% from "_macros.html" import plink, rel, placelink, datetext, stamp, fact, notecard, mediacard, ladder %}
+{% from "_macros.html" import plink, rel, placelink, datetext, stamp, fact, notecard, mediacard, ladder, dblogin, signed %}
 {% block body %}
 <article class="family">
   <header class="phead">
-    <p class="eyebrow">Family · {{ f.id }}{% if f.type and f.type != 'Married' %} · {{ f.type|lower }}{% endif %}</p>
+    <p class="eyebrow">Family · {{ f.id }}{% if f.status == 'full' and father and mother and not site.married(f) %} · {{ 'no marriage on record yet' if f.type == 'Unknown' else f.type|lower }}{% endif %}</p>
     <h1>{% if father %}{{ father|shown }}{% endif %}{% if father and mother %} <span class="amp">&amp;</span> {% endif %}{% if mother %}{{ mother|shown }}{% endif %}</h1>
     <p class="span">
       {% if father %}{{ plink(father) }}{% endif %}{% if father and mother %} · {% endif %}{% if mother %}{{ plink(mother) }}{% endif %}
@@ -35,8 +35,8 @@
   </section>
   {% endif %}
 
-  {% if notes %}<section class="notes"><h2>Notes</h2>{% for n in notes %}{{ notecard(n) }}{% endfor %}</section>{% endif %}
+  {% if notes %}<section class="notes"><h2>Notes</h2>{{ signed(notes) }}{% for n in notes %}{{ notecard(n) }}{% endfor %}</section>{% endif %}
   {% if media %}<section class="gallery"><h2>Images</h2><div class="mediarow">{% for m in media %}{{ mediacard(m) }}{% endfor %}</div></section>{% endif %}
-  <footer class="pfoot"><p>Research database: <a href="{{ cfg.private_site }}/family/{{ f.id }}" rel="noopener">{{ f.id }}</a> (family login)</p></footer>
+  <footer class="pfoot"><p>Research database: <a href="{{ cfg.private_site }}/family/{{ f.id }}" rel="noopener">{{ f.id }}</a> {{ dblogin() }}</p></footer>
 </article>
 {% endblock %}

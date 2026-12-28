@@ -12,7 +12,9 @@ Builds a small invented tree as a raw cache (the form --raw-dir writes), runs th
   * adopted, step and foster children are labelled, in living families too, but never a child under 18;
   * the leak audit passes on all that, and fails when a child's name gets into the bundle another way;
   * the tree explorer's data (data/tree.json) carries a name and family links for a living person and the
-    placeholder for a child, and nothing else about either.
+    placeholder for a child, and nothing else about either;
+  * no Social Security number leaves the export, or gets on a page from a bundle written before it was taken out;
+  * a text that names a grandchild out of a recent obituary is held back, for a child the tree does not know.
 
 Needs only the standard library for the export; the site build needs jinja2 and markdown
 (site/requirements.txt), and that part is skipped when they are missing.
@@ -433,6 +435,97 @@ def test_the_audit_fails_if_a_childs_name_gets_in_another_way(work):
     assert B["people"][t.gid(h["tove"])]["name"] == gx.MINOR_NAME, "minor_ok does not show her name"
 
 
+# 987-65-4320 to -4329 are kept for advertisements: no such number was ever anybody's
+SSN, SSN_RUN = "987-65-4321", "987654322"
+
+
+def test_no_social_security_number_leaves_the_export(work):
+    t, h = lindqvist()
+    src = t.source("Death index")
+    anton = next(p for p in t.t["people"] if p["handle"] == h["anton"])
+    death = next(e for e in t.t["events"] if e["handle"] == anton["event_ref_list"][1]["ref"])
+    death["description"] = f"SSDI: b. 2 Apr 1900; SSN {SSN} IL; record 987654323"
+    note = t.note(f"Both entries carry the same Social Security number, {SSN}, which ties them to one person.")
+    dashed = t.citation(src, f"Anton Lindqvist, SSN {SSN}, issued before 1951", notes=[note], on=[death["handle"]])
+    run = t.citation(src, f"Place: Lakeside; Date: 9 Jan 1970; Social Security: {SSN_RUN}", on=[death["handle"]])
+    series = t.citation(src, "NARA St. Louis, RG 147, Series 987-65-4324, Box 91; image 987654325", on=[death["handle"]])
+    photo = t.medium(f"Death index — Anton Lindqvist, SSN {SSN}")
+    anton["media_list"].append({"ref": photo, "rect": None, "private": False, "citation_list": [], "note_list": [], "attribute_list": []})
+    rc, B, text, report, err, out = run_export(t, work)
+    assert rc == 0, report[-3000:] + err
+    assert SSN not in text and SSN_RUN not in text, "a number is in the bundle"
+    assert SSN not in report and SSN_RUN not in report, "the report says where it stood, not what it was"
+    C, w = B["citations"], gx.NUMBER_WITHHELD
+    assert C[t.gid(dashed)]["page"] == f"Anton Lindqvist, SSN {w}, issued before 1951"
+    assert C[t.gid(run)]["page"] == f"Place: Lakeside; Date: 9 Jan 1970; Social Security: {w}"
+    assert C[t.gid(series)]["page"] == "NARA St. Louis, RG 147, Series 987-65-4324, Box 91; image 987654325", "an archive's series and image numbers stay"
+    n = B["notes"][t.gid(note)]
+    assert n["text"] == f"Both entries carry the same Social Security number, {w}, which ties them to one person." and w in n["html"]
+    ev = next(e for e in B["events"].values() if e["type"] == "Death")
+    assert ev["description"] == f"SSDI: b. 2 Apr 1900; SSN {w} IL; record 987654323", ev["description"]
+    assert B["media"][t.gid(photo)]["desc"].endswith(f"SSN {w}")
+    assert "Social Security numbers replaced" in report and f"citations {t.gid(run)}" in report and f"notes {t.gid(note)}" in report, report[-2500:]
+    # the audit is the second lock: with the mask taken away nothing is written
+    keep, gx.without_numbers = gx.without_numbers, lambda x, *_a: x
+    try:
+        rc, B2, _text, report, _err, _out = run_export(t, os.path.join(work, "unmasked"))
+    finally:
+        gx.without_numbers = keep
+    assert rc == 3 and B2 is None and "carries a Social Security number" in report, (rc, report[-1500:])
+    # a bundle written before the export did this: the build takes the numbers out itself, of the pages and of the copy it publishes
+    try:
+        import jinja2, markdown  # noqa: F401
+    except ImportError:
+        print("    (site part skipped: jinja2/markdown not installed)")
+        return
+    B["citations"][t.gid(dashed)]["page"] = f"Anton Lindqvist, SSN {SSN}"
+    B["citations"][t.gid(run)]["page"] = f"Social Security: {SSN_RUN}"
+    B["notes"][t.gid(note)].update(text=f"Social Security number {SSN}", html=f"<p>Social Security number {SSN}</p>")
+    old, cfg_path, site = (os.path.join(work, x) for x in ("old.json", "config.json", "_site"))
+    json.dump(B, open(old, "w", encoding="utf-8"))
+    cfg = json.load(open(ROOT / "site" / "config.json", encoding="utf-8"))
+    cfg.update({"lines": [], "root_person": t.gid(h["erik"])})
+    json.dump(cfg, open(cfg_path, "w", encoding="utf-8"))
+    r = subprocess.run([sys.executable, str(ROOT / "site" / "build.py"), "--bundle", old, "--media", os.path.join(out, "media"),
+                        "--config", cfg_path, "--content", os.path.join(out, "content"), "--out", site], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    assert "identification numbers withheld in 3 objects" in r.stdout and SSN not in r.stdout + r.stderr, r.stdout
+    seen = 0
+    for dirpath, _d, files in os.walk(site):
+        for fn in files:
+            if fn.endswith((".html", ".json", ".xml", ".txt")):
+                page = open(os.path.join(dirpath, fn), encoding="utf-8").read()
+                assert SSN not in page and SSN_RUN not in page, os.path.join(dirpath, fn)
+                seen += w in page
+    assert seen >= 4, "the pages and the published bundle say that a number was withheld"
+
+
+def test_a_grandchild_out_of_a_recent_obituary_is_held_back(work):
+    t, h = lindqvist()
+    anton = next(p for p in t.t["people"] if p["handle"] == h["anton"])
+    texts = {
+        "recent": "Obituary, 21 Mar 2024: survived by two children; four grandchildren, Vilma, Emil and the twins.",
+        "years ago": "Per the Lakeside Herald obituary, 2011: grandson Emil and great-granddaughter Vilma (parent not stated).",
+        "grown": "Per the Lakeside Herald obituary, 1990: grandchildren Vilma and Emil. (Review pack K9, 9 Oct 2026)",
+        "unnamed": "Obituary, 2024: survived by four grandchildren and two great-grandsons; Emil Berg spoke at the funeral.",
+        "register": "Added 13 Aug 2026 from the 1893 baptism of his grandson Emil Lindqvist.",
+        "stamp": "2026-12-10 (karel): the 1970 obituary names a granddaughter, Vilma.",
+        "released": "Deceased per grandson Viktor, who read the obituary of 2015."}
+    notes = {k: t.note(v) for k, v in texts.items()}
+    anton["note_list"] += list(notes.values())
+    ev = t.event("Research Note", desc="TO CONFIRM: obituary, 2019: grandchildren Vilma and Emil")
+    anton["event_ref_list"].append({"ref": ev, "role": "Primary", "private": False, "citation_list": [], "note_list": [], "attribute_list": []})
+    photo = t.medium("Funeral card, 2020, with his granddaughter Vilma")
+    anton["media_list"].append({"ref": photo, "rect": None, "private": False, "citation_list": [], "note_list": [], "attribute_list": []})
+    rc, B, text, report, err, _out = run_export(t, work, overrides={"public_text": {t.gid(notes["released"]): "he is grown, and gave the information"}})
+    assert rc == 0, report[-3000:] + err
+    shown = {k for k, n in notes.items() if t.gid(n) in B["notes"]}
+    assert shown == {"grown", "unnamed", "register", "stamp", "released"}, shown
+    assert t.gid(ev) not in B["events"] and t.gid(photo) not in B["media"]
+    line = next(ln for ln in report.splitlines() if "held back because the text names a grandchild" in ln)
+    assert all(t.gid(x) in line for x in (notes["recent"], notes["years ago"], ev, photo)) and "Vilma" not in line and "Emil" not in line, line
+
+
 def test_the_date_rule_leans_late(work):
     D = lambda y, m=0, d=0, mod=0, q=0, end=None: {"dateval": [d, m, y, False] + (list(end) + [False] if end else []),
                                                   "modifier": mod, "quality": q}
@@ -471,7 +564,9 @@ def test_ratings_and_caveats_are_shown_beside_the_facts(work):
     cav = t.note("Caveat (karel, 2026-12-13): The year is written over; it may be 1901.")
     live = t.note("Caveat (karel, 2026-12-13): Erik Lindqvist remembers it differently.")
     fam_cav = t.note("Caveat (karel, 2026-12-13): Only the parish book links Erik to this couple.")
-    rated = t.citation(src, "p. 12", 3, tier="record", notes=[why, cav, live], on=[birth])
+    nothing = t.note("Caveat (karel, 2026-12-26): No conflict recorded in the harvest sidecar.")
+    working = t.note("Caveat (karel, 2026-12-24): The census age gives 1901. Flag only, not fixed.")
+    rated = t.citation(src, "p. 12", 3, tier="record", notes=[why, cav, live, nothing, working], on=[birth])
     unrated = t.citation(src, "p. 40", 2, on=[ebba_birth])
     fam = next(f for f in t.t["families"] if f["father_handle"] == h["anton"])
     linked = t.citation(src, "p. 77", 2, tier="index", notes=[fam_cav], on=[fam["handle"]])
@@ -497,7 +592,8 @@ def test_ratings_and_caveats_are_shown_beside_the_facts(work):
                         "--out", site], capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
     page = open(os.path.join(site, "person", t.gid(h["anton"]), "index.html"), encoding="utf-8").read()
-    assert '<span class="cvlabel">Caveat</span> The year is written over; it may be 1901. <span class="cvwho">— Karel, 2026-12-13</span>' in page, page
+    assert '<span class="cvlabel">Caveat</span> The year is written over; it may be 1901. <span class="cvwho">— <a href="/about/#who">Karel</a>, 2026-12-13</span>' in page, page
+    assert "The census age gives 1901. <span" in page and "Flag only" not in page, "a working remark at the end of a caveat is left off"
     assert "very high" not in page and '<span class="conflabel">high</span>' in page
     assert "not rated yet" not in page and "remembers it differently" not in page
     assert "not rated yet" in open(os.path.join(site, "person", t.gid(h["ebba"]), "index.html"), encoding="utf-8").read(), \
@@ -507,6 +603,7 @@ def test_ratings_and_caveats_are_shown_beside_the_facts(work):
     cpage = open(os.path.join(site, "citation", t.gid(rated), "index.html"), encoding="utf-8").read()
     assert "<h2>Caveats</h2>" in cpage and "The year is written over" in cpage
     assert cpage.count("The year is written over") == 1, "the caveat is not repeated among the notes"
+    assert "No conflict recorded" not in page + cpage, "a caveat that says there is none is not shown"
     upage = open(os.path.join(site, "citation", t.gid(unrated), "index.html"), encoding="utf-8").read()
     assert "not rated yet" in upage
 

@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import plink, placelink, ladder, notecard %}
+{% from "_macros.html" import plink, placelink, ladder, notecard, dblogin, signed %}
 {% block description %}{{ a.title }}{% if a.year %}, {{ a.year }}{% endif %}: what the record says, who it names and how far it can be trusted.{% endblock %}
 {% block styles %}<link rel="stylesheet" href="{{ asset('archive.css') }}">{% endblock %}
 {% block body %}
@@ -104,6 +104,7 @@
       {% else %}
         {% if a.notes %}
         <h2>What was read from it</h2>
+        {{ signed(a.notes) }}
         {% for n in a.notes %}{{ notecard(n) }}{% endfor %}
         <p class="muted small">This is the transcription as the citation carries it. Nobody has read this record line by line yet: no translation, and no outlines on the image.</p>
         {% else %}
@@ -139,7 +140,7 @@
   </section>
   {% endif %}
 
-  <footer class="pfoot"><p>{% if a.media or a.citations %}Research database: {% for m in a.media %}<a href="{{ cfg.private_site }}/media/{{ m.id }}" rel="noopener">{{ m.id }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if a.media and a.citations %} · {% endif %}{% for cid in a.citations[:6] %}<a href="{{ cfg.private_site }}/citation/{{ cid }}" rel="noopener">{{ cid }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if a.citations|length > 6 %} and {{ a.citations|length - 6 }} more{% endif %} (family login){% if sc %} · {% endif %}{% endif %}{% if sc %}{{ 'Reading' if not (a.media or a.citations) else 'reading' }}: <code>content/artifacts/{{ sc.id }}.json</code>{% endif %}</p></footer>
+  <footer class="pfoot"><p>{% if a.media or a.citations %}Research database: {% for m in a.media %}<a href="{{ cfg.private_site }}/media/{{ m.id }}" rel="noopener">{{ m.id }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if a.media and a.citations %} · {% endif %}{% for cid in a.citations[:6] %}<a href="{{ cfg.private_site }}/citation/{{ cid }}" rel="noopener">{{ cid }}</a>{% if not loop.last %}, {% endif %}{% endfor %}{% if a.citations|length > 6 %} and {{ a.citations|length - 6 }} more{% endif %} {{ dblogin() }}{% if sc %} · {% endif %}{% endif %}{% if sc %}{{ 'Reading' if not (a.media or a.citations) else 'reading' }}: <code>content/artifacts/{{ sc.id }}.json</code>{% endif %}</p></footer>
 </article>
 <script src="{{ asset('archive.js') }}" defer></script>
 {% endblock %}

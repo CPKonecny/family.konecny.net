@@ -508,11 +508,11 @@
     },
     {
       "id": "R32",
-      "status": "next",
+      "status": "done",
       "line": "all",
       "title": "Missing WWI and WWII draft cards",
-      "summary": "Peter’s and William Gust Chill’s First World War draft cards, and William’s Second World War card, are already in hand. Still missing are the cards for Richard Oscar Toepel (1925–2015), known as Dick, and for his father Oscar M. Toepel (1882–1963); for Ervin William Hansen (about 1899–1954); and for Norman Bentley Wood (1889–1950). Norman’s son Franklin (10 January 1921 – 27 February 2013) has no card yet, but his 1946 wedding story says he graduated from West Point in 1943, served in the India-Burma theater during the war, and was then an Army captain in the coast artillery corps.",
-      "detail": "Search Ancestry or Fold3 for WWI (NARA M1509) and WWII draft registrations. Richard Oscar and Dick are the same man; there is not a separate Richard O. Toepel to look up. Identify the 1921 Wood man by those dates so he is not confused with anyone else of the same name, in particular his uncle Franklin G. Wood (1895–1918). Two Rivers Reporter, 11 June 1946, page 5, the wedding story of Captain Franklin, Norman’s son: “son of Col. and Mrs. Norman B. Wood, Two Rivers, took as his bride Miss Beatrice Elizabeth Wentura, daughter of Mr. and Mrs. Rudolph Wentura, Newark, N. J.”, at the home of the bride’s parents on 8 June 1946; “The groom was graduated from the United States Military academy at West Point in 1943. He served in the India-Burma theater of operations during the war. He holds his rank in the coast artillery corps.” He had just been ordered to headquarters, mid-Pacific area, Oahu, Hawaii.",
+      "summary": "The cards this question was about are found. Oscar M. Toepel (1882–1963) registered in 1918 and again in 1942, his son Richard, known as Dick (1925–2015), in 1943, and Ervin William Hansen (1898–1954) in 1918 and 1942. No card was found for Norman Bentley Wood (1889–1950), who was already in the Army when registration began in 1917, and none is on file for his son Franklin (1921–2013), who graduated from West Point in 1943.",
+      "detail": "On file: Oscar M. Toepel, Ashland, Wisconsin, 12 September 1918 (Ancestry 6482, record 16400292), and Albert Lea, Minnesota, 1942 (Ancestry 1002, record 17968951); Richard Oscar Toepel, Albert Lea, 1943 (Ancestry 2238, record 16543637); Ervin William Hansen, Albert Lea, 5 June 1918 (Ancestry 6482, record 28615741), and 1942 (Ancestry 2238, record 16804241). Richard Oscar and Dick are the same man. Norman’s 1950 headstone application gives his service as June 1916 to November 1920 and March 1941 to November 1949; his Army service file is a question of its own (R33). Norman’s son Franklin is not to be confused with his uncle Franklin G. Wood (1895–1918). Two Rivers Reporter, 11 June 1946, page 5, the wedding story of Captain Franklin, Norman’s son: “son of Col. and Mrs. Norman B. Wood, Two Rivers, took as his bride Miss Beatrice Elizabeth Wentura, daughter of Mr. and Mrs. Rudolph Wentura, Newark, N. J.”, at the home of the bride’s parents on 8 June 1946; “The groom was graduated from the United States Military academy at West Point in 1943. He served in the India-Burma theater of operations during the war. He holds his rank in the coast artillery corps.” He had just been ordered to headquarters, mid-Pacific area, Oahu, Hawaii.",
       "owner": "Karel",
       "people": [
         "I0023",
@@ -522,7 +522,9 @@
         "I0056",
         "I0181"
       ],
-      "since": "2026-11-09"
+      "since": "2026-11-09",
+      "short": "Found: the cards of Oscar and Dick Toepel and of Ervin Hansen. Norman Wood was already in the Army and has none.",
+      "done": "2026-12-17"
     },
     {
       "id": "R33",

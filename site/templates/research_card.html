@@ -7,7 +7,7 @@
   <header class="phead">
     <p class="eyebrow"><a href="/research/">Research</a> · <span class="bid">{{ it.id }}</span>{% if it.line_title %} · <a href="/line/{{ it.line }}/">{{ it.line_title }}</a>{% endif %}</p>
     <h1>{{ it.title|typo }}</h1>
-    <p class="rmeta"><span class="rstatus s-{{ it.status }}">{{ STATUS.get(it.status, it.status) }}</span>{% if it.status == 'done' and it.done_txt %} · settled {{ it.done_txt }}{% elif it.since_txt %} · open since {{ it.since_txt }}{% endif %}{% if it.owner %} · with {{ it.owner }}{% endif %}</p>
+    <p class="rmeta"><span class="rstatus s-{{ it.status }}">{{ STATUS.get(it.status, it.status) }}</span>{% if it.status == 'done' and it.done_txt %} · settled {{ it.done_txt }}{% elif it.since_txt %} · open since {{ it.since_txt }}{% endif %}{% if it.owner %} · with {% if it.owner == 'Karel' %}<a href="/about/#who">Karel</a>{% else %}{{ it.owner }}{% endif %}{% endif %}</p>
     <p class="rdates">{% if it.status == 'done' %}{% if it.worked_txt %}Last worked on {{ it.worked_txt }}{% if it.worked_by %} ({{ it.worked_by }}){% endif %}{% endif %}{% elif it.worked_txt %}Last worked on <b>{{ it.worked_txt }}</b>{% if it.worked_by %} ({{ it.worked_by }}){% endif %}{% else %}No research note is on record for this question yet{% endif %}{% if it.changed_txt %}{% if it.worked_txt or it.status != 'done' %} · {% endif %}Card updated {{ it.changed_txt }}{% endif %}</p>
     {% if it.worked and it.status != 'done' %}<p class="rstale" data-stale-from="{{ it.worked }}"{% if it.stale.cls != 'stale' %} hidden{% endif %}>Nobody has worked on this for <span data-since="{{ it.worked }}">{{ it.stale.days }}</span> days; a fresh look is welcome.</p>{% endif %}
   </header>

@@ -8,9 +8,9 @@
     <h2>A public site, with a private database behind it</h2>
     <p><b>This site is public.</b> Anyone can read it, without a login, and search engines list it. That is why living relatives appear here by name and family links only, with their pages kept out of search engines, and why some records are held back. What is shown and what is not is set out below.</p>
     <p><b>The research database is private.</b> It is at <a href="{{ cfg.private_site }}" rel="noopener">{{ cfg.private_site|replace('https://', '') }}</a> and asks for a login. It is where the research is done and kept; this site is a copy of the part that can be public, made again every night. With a login you can see what this site holds back: the dates and places of living relatives, and the record images from Ancestry, FamilySearch and the newspaper archives. The foot of each page here links to the same record there, marked “family login”.</p>
-    <p><b>Anyone in the family can have a login.</b> {% if cfg.contact_email %}<a class="mail" data-u="{{ cfg.contact_email.split('@')[0] }}" data-d="{{ cfg.contact_email.split('@')[1] }}" data-s="family.konecny.net: a login to the research database" href="/about/#public">Write to Chris</a>{% else %}Write to Chris{% endif %}.</p>
+    <p><b>Anyone in the family can have a login.</b> {% if cfg.contact_email %}<a class="mail" data-u="{{ cfg.contact_email.split('@')[0] }}" data-d="{{ cfg.contact_email.split('@')[1] }}" data-s="family.konecny.net: a login to the research database" href="/about/#public">Write to Chris</a>{% else %}Write to Chris{% endif %} first and he will add your email address. The login page asks for that address and sends a code to it. It says it has sent one even to an address that is not on the list, so if no code comes, that is why.</p>
   </section>
-  {{ body|md|safe }}
+  {{ body|md|mailto|safe }}
   <h2>The state of the research, in numbers</h2>
   <dl class="kinlist">
     <div><dt>People</dt><dd>{{ stats.people_full + stats.people_living }} — {{ stats.people_full }} deceased, shown with their records; {{ stats.people_living }} living, by name and relationship only</dd></div>

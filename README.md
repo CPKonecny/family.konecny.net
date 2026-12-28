@@ -68,6 +68,16 @@ The site is read by people of every age, many of them on a phone, so these hold 
 
 Measured on the 24 Dec 2026 export, 25 kinds of page at 18 screen sizes and text sizes (320px to 1280px, light and dark): no sideways scroll, no text under 13px (it was up to 45% of a page), no text under 4.5:1 contrast, 98% of controls at 44px on a phone (it was 25%).
 
+## Sharing a page, and reaching Chris
+
+(Site update 25u, 28 Dec 2026, before the site was sent round.)
+
+- **What a shared link shows.** Every page carries the tags that messages and posts read (`og:` and `twitter:` in `base.html`): the page's name, its line of description and one picture for the whole site, `site/static/share.png` (1200 × 630). A living relative's page, and a family with a living partner, is shared as the site itself: no name. The picture and the phone's home-screen icon (`touch-icon.png`, 180 × 180) are drawn from `design/share/share.html` by `design/share/make.mjs`.
+- **Write to Chris** is at the foot of every page, with the page's name in the subject line, and at the top of a living relative's own page, for anyone who would rather not be listed. The macro is `mail()` in `_macros.html`; in `content/*.md` write `[write to Chris](#write)`. `site.js` puts the address together, so no page prints it.
+- **The login.** Beside “family login” at the foot of a page is how to get one. The login page (Cloudflare Access) says a code has been sent even when the address is not on its list, so About says that.
+- **Who wrote a note.** A page that shows a note signed `karel` or `Validator` says that these are AI assistants, with a link to `/about/#who`.
+- **Couples.** “Married” is said only where the tree has the marriage or the family type Married; otherwise “Spouse or partner”. For a couple with a living partner the export carries neither, so it is always the second.
+
 ## The tree explorer
 
 `/tree/` shows everyone in one picture, three ways. **Long view**: depth is time; the person you stand with is at the front, each generation behind shares the width of the view (father's side left, mother's side right), and the view narrows to the branch you walk into. **Tree**: the same people from above, ancestors up and descendants down, on a true time scale. **Fan**: ancestors in rings, each wedge sized by how much of that branch is known; it opens on the inner rings, where the names can be read, and Fit shows all of it. Any person can be the centre (“Stand here”; in the Tree and Fan views a double-tap too), the lines from `config.json` can be followed like a flight, and the Evidence switch recolours everything by the review state of each person's facts.

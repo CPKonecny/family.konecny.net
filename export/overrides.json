@@ -19,5 +19,18 @@
   },
   "exclude": {},
   "public_media": {},
-  "withhold": {}
+  "withhold": {
+    "N0802": "obituary of 2016: names living relatives who are not in the tree, with their towns; to be filed again without them (Claude, 28 Dec)",
+    "N2663": "obituary of 1995: names a relative by marriage who may be living, with her town; the same (Claude, 28 Dec)",
+    "N1845": "reunion book, title page: garbled, and replaced by N1846 (Claude, 28 Dec)",
+    "N1847": "reunion book, p. 2: the park, and the book's own request that it be kept in a secure place (Claude, 28 Dec)",
+    "N1848": "reunion book, p. 3: a street map reprinted from a visitors guide (Claude, 28 Dec)",
+    "N1873": "reunion book, p. 25: a magazine article about the ice cream sundae, someone else's text (Claude, 28 Dec)",
+    "N1891": "reunion book, p. 43: a visitors guide's page on lighthouses, someone else's text (Claude, 28 Dec)",
+    "N1916": "reunion book, p. 65: a history of the Hamilton company taken from a website, someone else's text (Claude, 28 Dec)",
+    "N1917": "reunion book, p. 66: a museum's visitor page, someone else's text (Claude, 28 Dec)"
+  },
+  "public_text": {
+    "N0100": "the grandson it names is Chris, who gave the information (Claude, 28 Dec)"
+  }
 }

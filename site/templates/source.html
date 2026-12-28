@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import stamp, notecard %}
+{% from "_macros.html" import stamp, notecard, dblogin, signed %}
 {% block body %}
 <article class="source">
   <header class="phead">
@@ -14,7 +14,7 @@
   </section>
   {% endif %}
   {% if s.attributes %}<section class="kin"><h2>Details</h2><dl class="kinlist">{% for k, v in s.attributes.items() %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl></section>{% endif %}
-  {% if notes %}<section class="notes"><h2>Notes</h2>{% for n in notes %}{{ notecard(n) }}{% endfor %}</section>{% endif %}
+  {% if notes %}<section class="notes"><h2>Notes</h2>{{ signed(notes) }}{% for n in notes %}{{ notecard(n) }}{% endfor %}</section>{% endif %}
   <section class="cits">
     <h2>Citations from this source · {{ citations|length }}</h2>
     {% if citations %}
@@ -25,6 +25,6 @@
     </ul>
     {% else %}<p class="muted">No published citation uses this source yet.</p>{% endif %}
   </section>
-  <footer class="pfoot"><p>Research database: <a href="{{ cfg.private_site }}/source/{{ s.id }}" rel="noopener">{{ s.id }}</a> (family login)</p></footer>
+  <footer class="pfoot"><p>Research database: <a href="{{ cfg.private_site }}/source/{{ s.id }}" rel="noopener">{{ s.id }}</a> {{ dblogin() }}</p></footer>
 </article>
 {% endblock %}

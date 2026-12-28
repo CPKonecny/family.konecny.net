@@ -52,6 +52,7 @@ import json
 import os
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -3122,7 +3123,8 @@ def test_the_site_says_it_is_public_and_how_to_ask_for_a_login(work):
     said = words(note)
     assert "This site is public. Anyone can read it, without a login" in said and "The research database is private." in said
     assert f'<a href="{cfg["private_site"]}" rel="noopener">{cfg["private_site"].replace("https://", "")}</a>' in note
-    assert "Anyone in the family can have a login. Write to Chris." in said
+    assert "Anyone in the family can have a login. Write to Chris first and he will add your email address." in said
+    assert "It says it has sent one even to an address that is not on the list" in said, "the login page cannot say no, so About does"
     user, domain = cfg["contact_email"].split("@")
     assert f'class="mail" data-u="{user}" data-d="{domain}"' in note and cfg["contact_email"] not in about, "the address is put together by the script, not printed for harvesters"
     assert "contact_note" not in cfg, "the one line this replaces is gone from the config"
@@ -3131,8 +3133,92 @@ def test_the_site_says_it_is_public_and_how_to_ask_for_a_login(work):
         foot = words(html[html.index('<footer class="foot">'):html.index("</footer>")])
         assert "This site is public: anyone can read it. The research database behind it is private, and anyone in the family can ask for a login." in foot, rel
         assert '<a href="/about/#public">anyone in the family can ask for a login</a>' in html, rel
+        assert "Something wrong, or something to add? Write to Chris." in foot and f'data-u="{user}" data-d="{domain}"' in html[html.index('<footer class="foot">'):], rel
     cs = open(os.path.join(site, "cs", "index.html"), encoding="utf-8").read()
     assert "Tento web je veřejný" in cs and cfg["private_site"] in cs
+
+
+def test_a_shared_link_reaching_chris_and_who_karel_is(work):
+    """Site update 25u, before the site is shared. A link sent in a message shows the page's name, a line and the
+    site's picture, and a living relative's page shows the site and no name; every page says how to reach Chris, and a
+    living relative's page says it at the top; a couple is "Married" only where the tree has them so; and a page that
+    shows an assistant's note says that it is one."""
+    build = _build()
+    if build is None:
+        print("    (skipped: jinja2/markdown not installed)")
+        return
+    # what the tree has as a marriage
+    m = build.Site.married
+    assert m({"status": "full", "type": "Married"}) and m({"status": "full", "type": "Unknown", "marriage": {"year": 1919}})
+    assert not m({"status": "full", "type": "Unknown"}) and not m({"status": "full", "type": "Unmarried"})
+    assert not m({"status": "living"}), "nothing is said of a couple when one of the two is living"
+    # an assistant's notes, by how they begin
+    said = lambda t: build.by_assistants([{"text": t}])        # noqa: E731
+    assert said("2026-12-13 (karel): the register names Anton.") and said("Validator (claude-sonnet-5-6, 2026-12-22): supports.") and said("Caveat (karel, 2026-12-13): it may be 1901.")
+    assert not said("2026-12-13 (chris): my grandfather told me.") and not said("Karel Lindqvist was baptized here.") and not build.by_assistants([])
+    # words that came through an import with their HTML still in them
+    assert build.plain("COL U.S. ARMY WWI &amp; II") == "COL U.S. ARMY WWI & II" and build.plain("Holbrook Institute..") == "Holbrook Institute." and build.plain("and so on...") == "and so on..."
+    assert build.clean_title(", <I>Waugh &amp; Wood, Caldwell Manor (N.p.: n.p., n.d.).") == "Waugh & Wood, Caldwell Manor"
+    # [write to Chris](#write) in content/*.md
+    assert build.mail_links('<p><a href="#write">write to Chris</a>.</p>', "a@b.example") == \
+        '<p><a class="mail" data-u="a" data-d="b.example" data-s="family.konecny.net" href="/about/#public">write to Chris</a>.</p>'
+    assert build.mail_links('<p><a href="#write">write to Chris</a>.</p>', "") == "<p>write to Chris.</p>"
+    # the picture and the phone icon are the size the pages say
+    for name, size in (("share.png", (1200, 630)), ("touch-icon.png", (180, 180))):
+        head = open(ROOT / "site" / "static" / name, "rb").read(24)
+        assert head[:8] == b"\x89PNG\r\n\x1a\n" and struct.unpack(">II", head[16:24]) == size, name
+    about = open(ROOT / "content" / "about.md", encoding="utf-8").read()
+    assert '<h2 id="who">' in about and "Neither is a person." in about and "[write to Chris](#write)" in about
+    assert "reunion book" not in next(ln for ln in about.splitlines() if ln.startswith("| tree |")), "it is a compiled source; the citations drawn from it say so"
+    x = _export_helpers()
+    t, h = x.lindqvist()
+    anton = next(p for p in t.t["people"] if p["handle"] == h["anton"])
+    note = t.note("2026-12-13 (karel): the register names Anton and his father.")
+    anton["note_list"].append(note)
+    odd = t.person("Olof", "Lindqvist", events=[t.event("Birth", 1880, 1, 1), t.event("Death", 1950, 1, 1)])       # two couples of the dead
+    una = t.person("Una", "Sjöberg", gender=0, events=[t.event("Birth", 1882, 1, 1), t.event("Death", 1951, 1, 1)])
+    fam = t.family(odd, una, [h["anton"]])
+    next(f for f in t.t["families"] if f["handle"] == fam)["type"] = "Unknown"
+    rc, B, _text, report, err, out = x.run_export(t, os.path.join(work, "x"))
+    assert rc == 0, report[-2000:] + err
+    cfg = json.load(open(ROOT / "site" / "config.json", encoding="utf-8"))
+    cfg.update({"lines": [], "root_person": t.gid(h["erik"])})
+    cfg_path, site = os.path.join(work, "config.json"), os.path.join(work, "site")
+    json.dump(cfg, open(cfg_path, "w", encoding="utf-8"))
+    shutil.copy(ROOT / "content" / "about.md", os.path.join(out, "content", "about.md"))
+    r = subprocess.run([sys.executable, str(ROOT / "site" / "build.py"), "--bundle", os.path.join(out, "data", "bundle.json"), "--media", os.path.join(out, "media"),
+                        "--config", cfg_path, "--content", os.path.join(out, "content"), "--out", site], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout + r.stderr
+    page = lambda rel: open(os.path.join(site, rel), encoding="utf-8").read()        # noqa: E731
+    meta = lambda html, k: re.search(rf'<meta (?:property|name)="{re.escape(k)}" content="([^"]*)">', html)        # noqa: E731
+    val = lambda html, k: meta(html, k).group(1) if meta(html, k) else None        # noqa: E731
+    apage, mpage, home = page(f"person/{t.gid(h['anton'])}/index.html"), page(f"person/{t.gid(h['maja'])}/index.html"), page("index.html")
+    for html in (apage, mpage, home):
+        assert re.fullmatch(re.escape(cfg["site_url"]) + r"/static/share\.png\?v=[0-9a-f]{8}", val(html, "og:image")), val(html, "og:image")
+        assert val(html, "twitter:card") == "summary_large_image" and val(html, "og:site_name") == cfg["site_name"]
+        assert re.search(r'<link rel="apple-touch-icon" href="/static/touch-icon\.png\?v=[0-9a-f]{8}">', html)
+        assert cfg["contact_email"] not in html, "the address is put together by the script"
+    assert val(home, "og:title") == cfg["site_name"] and val(home, "og:url") == cfg["site_url"] + "/"
+    assert val(apage, "og:title") == "Anton Lindqvist" and "1900" in val(apage, "og:description")
+    assert val(apage, "og:url") == f"{cfg['site_url']}/person/{t.gid(h['anton'])}/"
+    assert val(mpage, "og:title") == cfg["site_name"] and val(mpage, "og:description") == val(home, "og:description") and val(mpage, "og:url") is None
+    assert not any("Maja" in x for x in re.findall(r'<meta property="og:[^>]*>', mpage)), "a living relative's page is shared as the site"
+    lpage = page(f"family/{B['people'][t.gid(h['maja'])]['families'][0]}/index.html")
+    assert val(lpage, "og:title") == cfg["site_name"], "and so is the page of a family with a living partner"
+    # reaching Chris: at the foot of every page with a foot, and at the top of a living relative's own
+    assert re.search(r'<p class="living-note">.*?you would rather not be listed.*?class="mail"[^>]*data-s="[^"]*' + t.gid(h["maja"]) + '"', mpage, re.S), mpage[:3000]
+    assert "living-note" not in apage and '<a href="/about/#public">how to get one</a>' in apage and '<a href="/about/#public">how to get one</a>' in mpage
+    # couples
+    dt = lambda html: re.findall(r"<dt>(Married|Spouse or partner)</dt>", html)        # noqa: E731
+    assert dt(apage) == ["Married"], "two of the dead, on record as married"
+    assert dt(page(f"person/{t.gid(odd)}/index.html")) == ["Spouse or partner"] and dt(mpage) == ["Spouse or partner"]
+    assert "no marriage on record yet" in page(f"family/{t.gid(fam)}/index.html") and "on record yet" not in lpage
+    # who wrote the notes, said where there is one
+    sign = "are written by AI assistants"
+    assert sign in apage and sign not in page(f"person/{t.gid(h['ebba'])}/index.html") and sign not in mpage
+    ab = page("about/index.html")
+    assert '<h2 id="who">Who does the research</h2>' in ab and 'href="#write"' not in ab and ab.count('class="mail"') >= 3
+    assert "umělou inteligencí" in page("cs/index.html")
 
 
 TESTS = [v for k, v in sorted(globals().items()) if k.startswith("test_")]

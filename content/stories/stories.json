@@ -51,9 +51,15 @@
           "status": "Proven"
         },
         {
-          "lead": "1917–45",
+          "lead": "1916–49",
           "title": "Col. Norman Bentley Wood, U.S. Army, WWI and WWII",
-          "detail": "His stone at Forest View Cemetery, Two Rivers reads: Colonel U.S. Army Ret., WWI & II, 6 Nov 1889 to 10 Sep 1950. Source: Manitowoc County Genealogy cemetery list, 2manitowoc.com/89CS.html. His service file and draft card are not pulled yet.",
+          "detail": "He joined the Illinois National Guard as a private in 1909 and came up through the ranks. His obituary says that he served on the Mexican border in 1916, went through the First World War as a captain of infantry, and won the Silver Star for heroism in the Meuse-Argonne. That was the offensive in which his brother Franklin was killed; a third brother, George, was a captain in France too. Between the wars Norman was in the Reserves and worked in business, from 1930 in Two Rivers. He was called back in March 1941, went overseas in 1942 and served on 17 Pacific islands, New Caledonia and Okinawa among them. For that war he had the Legion of Merit and the Bronze Star with two oak leaf clusters. He retired as a colonel in 1949, after 34 years, active and reserve. His stone at Forest View Cemetery, Two Rivers reads: Colonel U.S. Army Ret., WWI & II, 6 Nov 1889 to 10 Sep 1950. Sources: Two Rivers Reporter, 11 Sep 1950 (obituary), and the family's own account, both in the Wood Family Genealogy (2019), pp. 10–12; Headstone Applications for Military Veterans, 1950; Marshfield News-Herald, 15 Aug 1977, p. 6 (George's obituary); Manitowoc County Genealogy cemetery list, 2manitowoc.com/89CS.html. His Army service file has not been read yet.",
+          "status": "Proven"
+        },
+        {
+          "lead": "1943",
+          "title": "Franklin Wood, West Point class of June 1943, WWII and Korea",
+          "detail": "Born 10 Jan 1921 at Rockford, Illinois, the eldest child of Col. Norman Wood. He graduated from West Point in June 1943, held his rank in the coast artillery corps and served in the India-Burma theater. The family's 2019 reunion book adds that he was soon recruited into a unit for code-breaking and intelligence, was in India and Burma under General Joseph Stilwell, worked on the ULTRA project, served again in the Korean War, and stayed in Army and Defense intelligence for the rest of his military career. He died on 27 Feb 2013 and was buried at Arlington National Cemetery on 16 May 2013. Sources: Two Rivers Reporter, 11 Jan 1944, p. 5 (engagement), and 11 Jun 1946, p. 5 (wedding); Wood Family Genealogy (2019), p. 14. Not to be confused with his uncle, Capt. Franklin G. Wood.",
           "status": "Proven"
         },
         {
@@ -64,7 +70,7 @@
         }
       ],
       "after": [
-        "Still to search: Dick Toepel (1925–2015) WWII service, Oscar Toepel's draft cards, Richard O. Toepel's draft card, Ervin Hansen's WWI card, Norman Wood's WWI draft card and Army file, and Franklin Wood (b. 1921) WWII service. Free sites blocked these searches."
+        "A draft card shows that a man registered, not that he served. Cards are also on file for Oscar Toepel (1918 and 1942), his son Dick (1943) and Ervin Hansen (1918 and 1942). Still to find: Norman Wood's Army service file, which is at the National Archives in St. Louis if it survived the fire there in 1973."
       ]
     },
     {
@@ -83,7 +89,13 @@
           "Peter Konecny, age 20",
           "Kaiser Wilhelm II, from Bremen",
           "New York, 20 Aug 1913",
-          "Passenger list image; arrival cert. 1072798 in his naturalization papers"
+          "Passenger list image; his naturalization papers"
+        ],
+        [
+          "Anna Tauber, age 19",
+          "George Washington, from Bremen",
+          "New York, 20 Feb 1911",
+          "New York passenger lists (National Archives T715, Ancestry 7488)"
         ],
         [
           "John Howland and Elizabeth Tilley",
@@ -101,9 +113,9 @@
       "after": [
         "Peter came over alone at 20. On the ship list he named his mother Veronika back home in Košťany, Bohemia, and said his father Jan was already in America. He was going to Milwaukee. His naturalization petition (No. 855, Manitowoc, granted 6 Jun 1922) repeats the ship and date.",
         "Careful: another young Petr Konečný landed at Galveston on the Rhein in Dec 1912. He was a miner bound for Texas and is not our Peter.",
+        "Anna Tauber came two and a half years before Peter, also by way of Bremen. The list has her as single, a servant, from Moštice (Mostiště, near Radnice in Bohemia), where her mother Anna was, and going to her brother W. Tauber in Chicago. She was 19; the list makes her a little older. She and Peter married in Chicago on 22 Feb 1919. Her birth, 15 Sep 1891, is in the Radnice parish register: SOA Plzeň (Porta fontium), RO 32, births 1883–1909, p. 96, https://www.portafontium.eu/iipimage/30071489/radnice-ro-32_0901-n.",
         "Howland's fall overboard: during a fierce storm mid-ocean, John Howland fell into the sea. He grabbed a topsail halyard trailing in the water and was hauled back aboard. Governor William Bradford told the story in Of Plymouth Plantation; it is retold at en.wikipedia.org/wiki/John_Howland.",
-        "Without that rope there would be no Howland line, and no us on this side. Elizabeth Tilley was a teenager on the same ship and lost both parents that first winter. Read more at en.wikipedia.org/wiki/John_Howland and en.wikipedia.org/wiki/Elizabeth_Tilley.",
-        "Anna Tauber's arrival: not found yet. She was born in Mostiště (written 'Moštice' in the Radnice parish register) near Radnice, Bohemia, on 15 Sep 1891 and married Peter in Chicago on 22 Feb 1919, so she arrived before then. Source: SOA Plzeň (Porta fontium), Radnice parish register RO 32, births 1883–1909, p. 96, https://www.portafontium.eu/iipimage/30071489/radnice-ro-32_0901-n."
+        "Without that rope there would be no Howland line, and no us on this side. Elizabeth Tilley was a teenager on the same ship and lost both parents that first winter. Read more at en.wikipedia.org/wiki/John_Howland and en.wikipedia.org/wiki/Elizabeth_Tilley."
       ]
     },
     {
@@ -152,7 +164,7 @@
           "id": "svaty-stepan",
           "heading": "Svatý Štěpán (Bylnice): Peter's birthplace",
           "paragraphs": [
-            "A glassworks hamlet founded after 1815 by Count Štěpán Illésházy, owner of the Brumov estate, and named for him. The houses were workers' homes around the glass furnace, which ran until the Depression shut it in 1936. Peter Petr Pavel was born here at house 160 on 28 Jun 1893 and baptized the next day in Brumov parish. Its chapel is St. John of Nepomuk, built after 1815; the parish church is St. Wenceslas in Brumov, from the 1300s.",
+            "A glassworks hamlet founded after 1815 by Count Štěpán Illésházy, owner of the Brumov estate, and named for him. The houses were workers' homes around the glass furnace, which ran until the Depression shut it in 1936. Petr Pavel (Peter) was born here at house 160 on 28 Jun 1893 and baptized the next day in Brumov parish. Its chapel is St. John of Nepomuk, built after 1815; the parish church is St. Wenceslas in Brumov, from the 1300s.",
             "Birth record: MZA Brno, Acta Publica book 4021, image 151, mza.cz/actapublica/matrika/detail/300. Map: openstreetmap.org/?mlat=49.0453&mlon=18.0289#map=14/49.0453/18.0289"
           ],
           "photo": "v6.jpg",
@@ -296,8 +308,8 @@
         ],
         [
           "Col. Norman B. Wood",
-          "Career U.S. Army officer",
-          "Forest View stone, 2manitowoc.com/89CS.html"
+          "Bookkeeper, Chicago (1910); Army officer; manager of the Veterans Bureau at Danville, Illinois (1922); general manager of the Metal Ware Corporation, Two Rivers (1930); salesman for Hamilton Manufacturing (from 1937); in the Army again 1941–49; machine service manager (1950)",
+          "Censuses of 1910, 1940 and 1950; Wood Family Genealogy (2019), pp. 10–12; headstone application, 1950"
         ],
         [
           "C. C. Hansen (Charles Christian Hansen), Albert Lea, Minnesota",
@@ -368,11 +380,6 @@
   "further": {
     "heading": "Where to read more",
     "links": [
-      {
-        "title": "Our family site",
-        "site": "family.konecny.net",
-        "href": "https://family.konecny.net/"
-      },
       {
         "title": "Peter's birth book 4021",
         "site": "MZA Brno Acta Publica",

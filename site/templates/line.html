@@ -27,7 +27,7 @@
         {% if p.status == 'full' %}
         <div class="place">{% if s.birth_place %}{{ s.birth_place }}{% endif %}{% if s.death_place and s.death_place != s.birth_place %}{% if s.birth_place %} → {% endif %}{{ s.death_place }}{% endif %}</div>
         <div class="yrs">{{ s.lifespan }}{% if s.marriage and s.marriage.date %} · m. {{ s.marriage.date.text }}{% endif %}{% if s.siblings %} · {{ s.siblings }} sibling{{ 's' if s.siblings != 1 }}{% endif %}</div>
-        {% if s.facts and s.facts.total %}<div class="mini">{{ s.facts.total }} facts · {{ s.facts.human }} reviewed · {{ s.facts.ai }} AI-checked · {{ s.facts.un }} unreviewed</div>{% endif %}
+        {% if s.facts and s.facts.total %}<div class="mini">{{ s.facts.total }} fact{{ 's' if s.facts.total != 1 }} · {{ s.facts.human }} reviewed · {{ s.facts.ai }} AI-checked · {{ s.facts.un }} unreviewed</div>{% endif %}
         {% else %}
         <div class="yrs">living · name only</div>
         {% endif %}

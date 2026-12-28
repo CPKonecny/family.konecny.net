@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "_macros.html" import plink, rel, placelink, datetext, stamp, fact, ladder, notecard, mediacard, summarybar, lookblock %}
+{% from "_macros.html" import plink, rel, placelink, datetext, stamp, fact, ladder, notecard, mediacard, summarybar, lookblock, mail, dblogin, signed %}
 {% block description %}{{ p|shown }}{% if p.status == 'full' %}, {{ p|lifespan }}{% if p.birth and p.birth.place %}, born {{ site.place_name(p.birth.place) }}{% endif %}{% endif %}.{% endblock %}
 {% block body %}
 {% set full = p.status == 'full' %}
@@ -11,11 +11,11 @@
     {% if full %}
     <p class="span">
       <b>{{ p|lifespan }}</b>
-      {% if p.birth %} · born {% if p.birth.date %}{{ p.birth.date.text }}{% endif %}{% if p.birth.place %} {{ placelink(site.place(p.birth.place)) }}{% endif %}{% endif %}
-      {% if p.death %} · died {% if p.death.date %}{{ p.death.date.text }}{% endif %}{% if p.death.place %} {{ placelink(site.place(p.death.place)) }}{% endif %}{% endif %}
+      {% if p.birth and (p.birth.place or (p.birth.date and p.birth.date.text)) %} · born {% if p.birth.date %}{{ p.birth.date.text }}{% endif %}{% if p.birth.place %} {{ placelink(site.place(p.birth.place)) }}{% endif %}{% endif %}
+      {% if p.death and (p.death.place or (p.death.date and p.death.date.text)) %} · died {% if p.death.date %}{{ p.death.date.text }}{% endif %}{% if p.death.place %} {{ placelink(site.place(p.death.place)) }}{% endif %}{% endif %}
     </p>
     {% else %}
-    <p class="living-note">A living member of the family. This site shows only the name and the family links{% if roots %}, and Roots, which is worked out from ancestors who have died{% endif %}; nothing else is published for living people. Family members with the login can see more in the research database (link at the foot of the page).</p>
+    <p class="living-note">A living member of the family. This site shows only the name and the family links{% if roots %}, and Roots, which is worked out from ancestors who have died{% endif %}; nothing else is published for living people. Family members with the login can see more in the research database (link at the foot of the page). If this is you and you would rather not be listed, or something is wrong, {{ mail('write to Chris', 'family.konecny.net: ' ~ (p|shown) ~ ', ' ~ p.id) }}.</p>
     {% endif %}
   </header>
 
@@ -29,7 +29,7 @@
       {% for g in parent_groups %}<div><dt>{{ g.label }}</dt><dd>{% for r in g.parents %}{{ plink(r.person) }}{{ rel(r.rel) }}{% if not loop.last %} · {% endif %}{% endfor %} <a class="famlink" href="/family/{{ g.family.id }}/">family page</a></dd></div>{% endfor %}
       {% if siblings %}<div><dt>Siblings</dt><dd>{% for q in siblings %}{{ plink(q) }}{% if not loop.last %} · {% endif %}{% endfor %}</dd></div>{% endif %}
       {% for fm in families %}
-      <div><dt>{% if fm.spouse %}Married{% else %}Family{% endif %}</dt>
+      <div><dt>{% if not fm.spouse %}Family{% elif fm.married %}Married{% else %}Spouse or partner{% endif %}</dt>
         <dd>{% if fm.spouse %}{{ plink(fm.spouse) }}{% endif %}{% if fm.family.status == 'full' and fm.family.marriage and fm.family.marriage.date %} <span class="yrs">m. {{ fm.family.marriage.date.text }}{% if fm.family.marriage.place %}, {{ site.town(fm.family.marriage.place) }}{% endif %}</span>{% endif %}
           <a class="famlink" href="/family/{{ fm.family.id }}/">family page</a>
           {% if fm.children %}<div class="kids">Children: {% for c in fm.children %}{{ plink(c.person) }}{{ rel(c.rel) }}{% if not loop.last %} · {% endif %}{% endfor %}</div>{% endif %}
@@ -105,6 +105,7 @@
   {% if notes or extras.notes %}
   <section class="notes" id="notes">
     <h2>Notes</h2>
+    {{ signed(notes) }}
     {% for n in extras.notes %}
     <div class="note">
       <div class="notehead"><span class="ntype">research note</span> {{ stamp(n.event) }}</div>
@@ -136,7 +137,7 @@
 
   {% endif %}
   <footer class="pfoot" id="record">
-    <p>Research database: <a href="{{ cfg.private_site }}/person/{{ p.id }}" rel="noopener">{{ p.id }}</a> (family login){% if full and p.xref and p.xref.ancestry %} · Ancestry tree person {{ p.xref.ancestry }}{% endif %}{% if full and p.provenance %} · from {{ p.provenance|join(', ') }}{% endif %}</p>
+    <p>Research database: <a href="{{ cfg.private_site }}/person/{{ p.id }}" rel="noopener">{{ p.id }}</a> {{ dblogin() }}{% if full and p.xref and p.xref.ancestry %} · Ancestry tree person {{ p.xref.ancestry }}{% endif %}{% if full and p.provenance %} · from {{ p.provenance|join(', ') }}{% endif %}</p>
   </footer>
   </div>
 </article>

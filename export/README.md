@@ -1,6 +1,6 @@
 # family.konecny.net — server runbook (export, validator, geocoder)
 
-`gramps_export.py` turns the Gramps master into the public-safe data bundle the site builds from. It runs on the server, talks only to the loopback API (`http://127.0.0.1:5055/api`), needs nothing beyond Python 3.8's standard library, and writes exactly three things into the site repo: `data/bundle.json`, `data/report.md`, `media/` (public files + thumbnails). Export 0.3.1 · validator 0.5 · geocoder 0.1.1 · bundle schema 0.3 · all tested against gramps-webapi 3.24 / Gramps 6.0.8. Three scripts live in `export/`; they share one API client and never store a password.
+`gramps_export.py` turns the Gramps master into the public-safe data bundle the site builds from. It runs on the server, talks only to the loopback API (`http://127.0.0.1:5055/api`), needs nothing beyond Python 3.8's standard library, and writes exactly three things into the site repo: `data/bundle.json`, `data/report.md`, `media/` (public files + thumbnails). Export 0.6.0 · validator 0.6.1 · geocoder 0.1.1 · bundle schema 0.5 · all tested against gramps-webapi 3.24 / Gramps 6.0.8. Three scripts live in `export/`; they share one API client and never store a password.
 
 ## 1. First dry run (done 27 Oct 2026; kept for a rebuild)
 
@@ -37,9 +37,13 @@ Exit codes: 0 fine · 1 dry run found leak-audit problems · 2 login/API error �
 }
 ```
 
-Precedence per person: `exclude` → private flag → the `minor` tag (with no death event) → `deceased` → `living` → Gramps' own probably-alive verdict (`GET /api/living/{handle}`, max age 110, overridable with `--max-age`). `public_media` forces a file public; `withhold` keeps any family, event, citation, note or media object off the site regardless of other rules. A note whose text names a living or excluded person (first name + surname, any of their names) is held back automatically and listed in the report's warnings; `public_text` releases one after you have read it.
+Precedence per person: `exclude` → private flag → the `minor` tag (with no death event) → `deceased` → `living` → Gramps' own probably-alive verdict (`GET /api/living/{handle}`, max age 110, overridable with `--max-age`). `public_media` forces a file public; `withhold` keeps any family, event, citation, note or media object off the site regardless of other rules. It is also where a reprint of someone else's article goes: seven pages of the 2019 reunion book are there. A note whose text names a living or excluded person (first name + surname, any of their names) is held back automatically and listed in the report's warnings; `public_text` releases one after you have read it.
 
 **Children under 18.** The applier tags them `minor` from their birth dates (it can see private births; this Guest account can't), and a birth this account can see that is less than 18 years ago counts too. Such a child is published as a placeholder, “Living child”: an ID, the family links and `"minor": true`, no name, no gender, no adopted/step label, and the site gives them no page. Text that names a child (as “Pia Novak” or “Novak, Pia”) is held back: notes (`public_text` does not release these), event descriptions and media descriptions. The parts of `content/` that name one are listed in `meta.minor_text` by place only (file, and section or card id); the site leaves them out. A child's name anywhere else in the bundle fails the audit. A name that someone shown on the site also carries is not checked (the report lists these), and `minor_ok` turns the checks off for a child whose name is in a source about someone else; neither shows the child's name.
+
+**Social Security numbers** (0.6.0). A death index prints them and notes copy them. Every one is replaced by “[number withheld]” wherever it stands in the bundle: `123-45-6789` anywhere (an archive's “Series 123-45-6789” is left alone), and nine digits straight after “Social Security”, “SSN” or “SS no.”. The report lists the records to correct in Gramps, without the numbers; one that is still in the bundle fails the audit. `site/build.py` runs the same function over the bundle it is given.
+
+**Grandchildren in obituaries** (0.6.0). An obituary names children the tree has no record of, so the under-18 rule cannot know them. A note, event description or media description that comes from an obituary, names a grandchild and speaks of a year less than 18 years ago is held back and listed in the report. Take the names out of the text in Gramps, or list it in `public_text` when they are grown.
 
 ## 3. What the rules do (short form)
 
@@ -55,7 +59,7 @@ Precedence per person: `exclude` → private flag → the `minor` tag (with no d
 
 Review state per object from tags: `reviewed` → `human`, `ai-validated` → `ai`, anything else → `unreviewed`; `needs-human`, `agent-proposed`, `sync-to-ancestry` are carried as flags; provenance tags (`import-…`, `agent-…`, `chris`) are carried as `provenance`.
 
-Before writing, the script audits its own output: no living/excluded person outside name-and-relationship fields, no child under 18 beyond the placeholder and no child's name anywhere, no `private` flag anywhere, every reference resolvable. A failed audit means no bundle is written. `python3 export/test_gramps_export.py` checks all this on an invented tree, and the site built from it.
+Before writing, the script audits its own output: no living/excluded person outside name-and-relationship fields, no child under 18 beyond the placeholder and no child's name anywhere, no Social Security number, no `private` flag anywhere, every reference resolvable. A failed audit means no bundle is written. `python3 export/test_gramps_export.py` checks all this on an invented tree, and the site built from it.
 
 ## 4. Nightly run (after v0 is live)
 

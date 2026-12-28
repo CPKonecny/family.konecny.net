@@ -2,6 +2,27 @@
    once this browser has opened it. The stylesheet shows one or the other from <html data-tour>, which the script in
    base.html sets from the device's own storage before the page is drawn; with no script it stays "Start here". #}
 {% macro tourbtn(tour) %}<p class="how-cta"><a class="btn-how" href="/how-to/">{% if tour.film %}<span class="tri" aria-hidden="true"></span>{% endif %}<span class="how-new"><b>Start here</b> <span class="how-len">{{ tour.blurb }}</span></span><span class="how-seen"><b>Site overview</b> <span class="how-len">{{ tour.blurb_seen }}</span></span></a></p>{% endmacro %}
+{# A mail link. site.js puts the address together from its two halves, so no page holds one to harvest; with no
+   script the link leads to the About page. #}
+{% macro mail(text, subject) -%}
+{% if cfg.contact_email %}<a class="mail" data-u="{{ cfg.contact_email.split('@')[0] }}" data-d="{{ cfg.contact_email.split('@')[1] }}" data-s="{{ subject }}" href="/about/#public">{{ text }}</a>{% else %}{{ text }}{% endif %}
+{%- endmacro %}
+
+{# the foot of a page: the same record in the research database, which opens only for someone Chris has given a login #}
+{% macro dblogin() -%}
+(family login; <a href="/about/#public">how to get one</a>)
+{%- endmacro %}
+
+{# above notes the assistants wrote: who "karel" and "Validator" are #}
+{% macro signed(notes) -%}
+{% if notes|by_assistants %}<p class="muted small signed">Notes signed “karel” and “Validator” are written by AI assistants: <a href="/about/#who">who does the research</a>.</p>{% endif %}
+{%- endmacro %}
+
+{# the name under a caveat; Karel's leads to who he is #}
+{% macro byline(who) -%}
+{% if who == 'karel' %}<a href="/about/#who">Karel</a>{% else %}{{ who|capitalize }}{% endif %}
+{%- endmacro %}
+
 {% macro stamp(obj) -%}
 {% set r = review_label(obj) %}<span class="stamp {{ r[0] }}" title="Review state from the research database">{{ r[1] }}</span>
 {%- endmacro %}
@@ -27,7 +48,7 @@
 {%- endmacro %}
 
 {% macro caveat(c) -%}
-<p class="caveat"><span class="cvlabel">Caveat</span> {{ c.text|typo }}{% if c.when %} <span class="cvwho">— {{ c.who|capitalize }}, {{ c.when }}</span>{% endif %}</p>
+<p class="caveat"><span class="cvlabel">Caveat</span> {{ c.text|typo }}{% if c.when %} <span class="cvwho">— {{ byline(c.who) }}, {{ c.when }}</span>{% endif %}</p>
 {%- endmacro %}
 
 {% macro looksay(look) -%}
@@ -88,7 +109,7 @@
   <details class="ev">
     <summary>All evidence · {{ f.citations|length }} source{{ 's' if f.citations|length != 1 }}{% if f.notes %} · {{ f.notes|length }} note{{ 's' if f.notes|length != 1 }}{% endif %}</summary>
     {{ ladder(f.citations, say=False) }}
-    {% for n in f.notes %}{{ notecard(n) }}{% endfor %}
+    {{ signed(f.notes) }}{% for n in f.notes %}{{ notecard(n) }}{% endfor %}
     {% if f.media %}<div class="mediarow">{% for m in f.media %}{{ mediacard(m) }}{% endfor %}</div>{% endif %}
   </details>
   {% endif %}
@@ -118,6 +139,6 @@
 <p class="sumbar"><span>{{ s.total }} fact{{ 's' if s.total != 1 }}</span>
   <span class="human">{{ s.human }} reviewed</span>
   <span class="ai">{{ s.ai }} AI-checked</span>
-  <span class="un">{{ s.un }} unreviewed</span>{% if s.needs %} <span class="needs">{{ s.needs }} need a look</span>{% endif %}</p>
+  <span class="un">{{ s.un }} unreviewed</span>{% if s.needs %} <span class="needs">{{ s.needs }} need{{ 's' if s.needs == 1 }} a look</span>{% endif %}</p>
 {% endif %}
 {%- endmacro %}
