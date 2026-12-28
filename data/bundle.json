@@ -4741,7 +4741,7 @@
    "tier": "record"
   },
   "C0158": {
-   "change": 1793041349,
+   "change": 1798499502,
    "cited_by": [
     {
      "id": "I0032",
@@ -4892,7 +4892,7 @@
    "tier": "record"
   },
   "C0163": {
-   "change": 1793041349,
+   "change": 1798499502,
    "cited_by": [
     {
      "id": "E0116",
@@ -5070,7 +5070,7 @@
    "tier": null
   },
   "C0169": {
-   "change": 1793041349,
+   "change": 1798499502,
    "cited_by": [
     {
      "id": "E0120",
@@ -27647,7 +27647,7 @@
    "tier": null
   },
   "C0884": {
-   "change": 1793041348,
+   "change": 1798499502,
    "cited_by": [
     {
      "id": "I0216",
@@ -27674,7 +27674,7 @@
    "tier": null
   },
   "C0885": {
-   "change": 1793041348,
+   "change": 1798499502,
    "cited_by": [
     {
      "id": "E0908",
@@ -27701,7 +27701,7 @@
    "tier": null
   },
   "C0886": {
-   "change": 1793041348,
+   "change": 1798499502,
    "cited_by": [
     {
      "id": "E0909",
@@ -31656,7 +31656,7 @@
    "tier": "index"
   },
   "C1015": {
-   "change": 1793041350,
+   "change": 1798499503,
    "cited_by": [
     {
      "id": "I0269",
@@ -31683,7 +31683,7 @@
    "tier": null
   },
   "C1016": {
-   "change": 1793041350,
+   "change": 1798499503,
    "cited_by": [
     {
      "id": "E1136",
@@ -31710,7 +31710,7 @@
    "tier": null
   },
   "C1017": {
-   "change": 1793041350,
+   "change": 1798499503,
    "cited_by": [
     {
      "id": "E1137",
@@ -31737,7 +31737,7 @@
    "tier": null
   },
   "C1018": {
-   "change": 1793041347,
+   "change": 1798499501,
    "cited_by": [
     {
      "id": "I0270",
@@ -31764,7 +31764,7 @@
    "tier": null
   },
   "C1019": {
-   "change": 1793041347,
+   "change": 1798499501,
    "cited_by": [
     {
      "id": "E1141",
@@ -31791,7 +31791,7 @@
    "tier": null
   },
   "C1020": {
-   "change": 1793041347,
+   "change": 1798499501,
    "cited_by": [
     {
      "id": "E1142",
@@ -31882,7 +31882,7 @@
    "tier": "compiled"
   },
   "C1023": {
-   "change": 1793041349,
+   "change": 1798499502,
    "cited_by": [
     {
      "id": "I0272",
@@ -31909,7 +31909,7 @@
    "tier": null
   },
   "C1024": {
-   "change": 1793041349,
+   "change": 1798499502,
    "cited_by": [
     {
      "id": "E1148",
@@ -31936,7 +31936,7 @@
    "tier": null
   },
   "C1025": {
-   "change": 1793041350,
+   "change": 1798499503,
    "cited_by": [
     {
      "id": "E1149",
@@ -36878,6 +36878,7 @@
     }
    ],
    "notes": [
+    "N0802",
     "N0803",
     "N1477"
    ],
@@ -37332,7 +37333,7 @@
   },
   "C1202": {
    "ancestry_record_id": "",
-   "change": 1793222316,
+   "change": 1798499503,
    "cited_by": [
     {
      "id": "E1537",
@@ -39317,7 +39318,7 @@
   },
   "C1257": {
    "ancestry_record_id": "",
-   "change": 1794063608,
+   "change": 1798499503,
    "cited_by": [
     {
      "id": "I0391",
@@ -39356,7 +39357,7 @@
   },
   "C1258": {
    "ancestry_record_id": "",
-   "change": 1794063608,
+   "change": 1798499503,
    "cited_by": [
     {
      "id": "I0392",
@@ -39483,7 +39484,7 @@
   },
   "C1262": {
    "ancestry_record_id": "",
-   "change": 1794063612,
+   "change": 1798499503,
    "cited_by": [
     {
      "id": "F0182",
@@ -42392,6 +42393,7 @@
    "information": "",
    "media": [],
    "notes": [
+    "N2090",
     "N3132"
    ],
    "page": "Nelson-Doran funeral notice; Brainerd Dispatch 21 Mar 2024",
@@ -45164,7 +45166,7 @@
   },
   "C1497": {
    "ancestry_record_id": "",
-   "change": 1797913631,
+   "change": 1798499503,
    "cited_by": [
     {
      "id": "I0226",
@@ -46526,7 +46528,7 @@
   },
   "C1529": {
    "ancestry_record_id": "24616306",
-   "change": 1797913842,
+   "change": 1798499501,
    "cited_by": [
     {
      "id": "E1744",
@@ -46648,7 +46650,7 @@
   },
   "C1531": {
    "ancestry_record_id": "30721560",
-   "change": 1797913858,
+   "change": 1798499501,
    "cited_by": [
     {
      "id": "E1748",
@@ -52608,6 +52610,7 @@
    "information": "secondary",
    "media": [],
    "notes": [
+    "N2663",
     "N2664",
     "N3304"
    ],
@@ -84458,6 +84461,438 @@
    ],
    "tier": "compiled",
    "url": "https://www.legacy.com/us/obituaries/tucson/name/robert-preskar-obituary?id=22594989"
+  },
+  "C2350": {
+   "ancestry_record_id": "",
+   "change": 1798498803,
+   "cited_by": [
+    {
+     "id": "E1895",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 11,
+    "iso": "1950-09-11",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2433536,
+    "text": "11 September 1950",
+    "year": 1950
+   },
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b74d2b6f469eb0d14f08bb010",
+   "id": "C2350",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N5174",
+    "N5175"
+   ],
+   "page": "11 September 1950, \"Col. N. B. Wood of Two Rivers Dies Suddenly\", section \"Made Colonel in 1939\"",
+   "proposal_file": "2026-12-28_preshare-04-01_wood-norman_military-1909-guard.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0329",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C2351": {
+   "ancestry_record_id": "",
+   "change": 1798498804,
+   "cited_by": [
+    {
+     "id": "E1896",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 11,
+    "iso": "1950-09-11",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2433536,
+    "text": "11 September 1950",
+    "year": 1950
+   },
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b74d2cbd52bf6b1f97b5e01d9",
+   "id": "C2351",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N5176",
+    "N5177"
+   ],
+   "page": "11 September 1950, \"Col. N. B. Wood of Two Rivers Dies Suddenly\", section \"Retired by Army\"",
+   "proposal_file": "2026-12-28_preshare-04-02_wood-norman_military-1916-mexican-border.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0329",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C2352": {
+   "ancestry_record_id": "",
+   "change": 1798498804,
+   "cited_by": [
+    {
+     "id": "E1897",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 11,
+    "iso": "1950-09-11",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2433536,
+    "text": "11 September 1950",
+    "year": 1950
+   },
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b74d2e3583230a554b13fb19d",
+   "id": "C2352",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N5178",
+    "N5179"
+   ],
+   "page": "11 September 1950, \"Col. N. B. Wood of Two Rivers Dies Suddenly\", sections \"Made Colonel in 1939\" and decorations",
+   "proposal_file": "2026-12-28_preshare-04-03_wood-norman_military-wwi-captain-silver-star.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0329",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C2353": {
+   "ancestry_record_id": "",
+   "change": 1798498805,
+   "cited_by": [
+    {
+     "id": "E1898",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 11,
+    "iso": "1950-09-11",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2433536,
+    "text": "11 September 1950",
+    "year": 1950
+   },
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b74d2fd383227ce48d49b5b35",
+   "id": "C2353",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N5180",
+    "N5181"
+   ],
+   "page": "11 September 1950, \"Col. N. B. Wood of Two Rivers Dies Suddenly\", section \"Assigned to Rockford\"",
+   "proposal_file": "2026-12-28_preshare-04-04_wood-norman_occupation-1930-two-rivers.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0329",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C2354": {
+   "ancestry_record_id": "",
+   "change": 1798498805,
+   "cited_by": [
+    {
+     "id": "E1899",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 11,
+    "iso": "1950-09-11",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2433536,
+    "text": "11 September 1950",
+    "year": 1950
+   },
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b74d3142f54f8ec963f519031",
+   "id": "C2354",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N5182",
+    "N5183"
+   ],
+   "page": "11 September 1950, \"Col. N. B. Wood of Two Rivers Dies Suddenly\", sections on World War II service and decorations",
+   "proposal_file": "2026-12-28_preshare-04-05_wood-norman_military-1941-active-duty.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0329",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C2355": {
+   "ancestry_record_id": "",
+   "change": 1798498806,
+   "cited_by": [
+    {
+     "id": "E1900",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 11,
+    "iso": "1950-09-11",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2433536,
+    "text": "11 September 1950",
+    "year": 1950
+   },
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b74d3301e48d474bd6ab162d3",
+   "id": "C2355",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N5184",
+    "N5185"
+   ],
+   "page": "11 September 1950, \"Col. N. B. Wood of Two Rivers Dies Suddenly\", sections \"Retired by Army\" and \"Retired by Army\" continued",
+   "proposal_file": "2026-12-28_preshare-04-06_wood-norman_military-1949-retirement.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0329",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C2356": {
+   "ancestry_record_id": "",
+   "change": 1798498807,
+   "cited_by": [
+    {
+     "id": "E1901",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "2019-07",
+    "modifier": null,
+    "month": 7,
+    "quality": null,
+    "sort": 2458666,
+    "text": "July 2019",
+    "year": 2019
+   },
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b74d347e84f501aa28f77ad94",
+   "id": "C2356",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N5186",
+    "N5187"
+   ],
+   "page": "p. 14 (printed; PDF page 8), Franklin Wood",
+   "proposal_file": "2026-12-28_preshare-04-07_wood-franklin_military-west-point-1943.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0234",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C2357": {
+   "ancestry_record_id": "",
+   "change": 1798498807,
+   "cited_by": [
+    {
+     "id": "E0228",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "2019-07",
+    "modifier": null,
+    "month": 7,
+    "quality": null,
+    "sort": 2458666,
+    "text": "July 2019",
+    "year": 2019
+   },
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b74d35ba71694bcd1b16ce9cf",
+   "id": "C2357",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N5188",
+    "N5189"
+   ],
+   "page": "p. 14 (printed; PDF page 8), Franklin Wood",
+   "proposal_file": "2026-12-28_preshare-04-09_wood-franklin_burial-E0228-citation.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0234",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C2358": {
+   "ancestry_record_id": "",
+   "change": 1798498808,
+   "cited_by": [
+    {
+     "id": "E0536",
+     "type": "event"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": 6,
+    "iso": "1922-06-06",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2423212,
+    "text": "6 June 1922",
+    "year": 1922
+   },
+   "evidence": "",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b74d370f32d6825ff8ac94651",
+   "id": "C2358",
+   "information": "",
+   "media": [],
+   "notes": [
+    "N5190",
+    "N5191"
+   ],
+   "page": "Konecny, Peter, 1922, Manitowoc Series 46, certificate 1640386, read 28 December 2026",
+   "proposal_file": "2026-12-28_preshare-06_konecny-petr_E0536-uwgb-index-citation.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0484",
+   "source_type": "",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "index",
+   "url": "https://uwgb.edu/archives/search"
   }
  },
  "events": {
@@ -92166,8 +92601,10 @@
   },
   "E0228": {
    "attributes": [],
-   "change": 1793040913,
-   "citations": [],
+   "change": 1798498807,
+   "citations": [
+    "C2357"
+   ],
    "date": {
     "day": 16,
     "iso": "2013-05-16",
@@ -92180,7 +92617,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54a83a53269cfbe58f8f23",
    "id": "E0228",
    "media": [],
@@ -92193,12 +92632,16 @@
    ],
    "place": "P0081",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Burial"
   },
@@ -102242,9 +102685,10 @@
   },
   "E0536": {
    "attributes": [],
-   "change": 1793216536,
+   "change": 1798498808,
    "citations": [
-    "C0602"
+    "C0602",
+    "C2358"
    ],
    "date": {
     "day": 6,
@@ -102258,7 +102702,9 @@
    },
    "description": "",
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54b316787c4b1301af43b1",
    "id": "E0536",
    "media": [],
@@ -102271,6 +102717,8 @@
    ],
    "place": "P0171",
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "agent-validator",
     "import-ancestry-2026-10-25"
    ],
@@ -102278,7 +102726,9 @@
    "tags": [
     "import-ancestry-2026-10-25",
     "ai-validated",
-    "agent-validator"
+    "agent-validator",
+    "agent-karel",
+    "agent-proposed"
    ],
    "type": "Naturalization"
   },
@@ -115300,7 +115750,7 @@
   },
   "E0911": {
    "attributes": [],
-   "change": 1793221460,
+   "change": 1798499504,
    "citations": [
     "C0887"
    ],
@@ -125482,6 +125932,35 @@
    ],
    "type": "Burial"
   },
+  "E1241": {
+   "attributes": [],
+   "change": 1798499504,
+   "citations": [],
+   "date": null,
+   "description": "TO CONFIRM: grade B (obituary). Per Manitowoc Herald Times Reporter obituary of Gladys Raduenz, 2007: three grandchildren and one great-grandson.",
+   "families": [],
+   "flags": [],
+   "handle": "104ebd54c58d5f8b6282c3af03f7",
+   "id": "E1241",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0301",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "import-ancestry-2026-10-25"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "import-ancestry-2026-10-25",
+    "unreviewed"
+   ],
+   "type": "Research Note"
+  },
   "E1242": {
    "attributes": [],
    "change": 1793041132,
@@ -126098,6 +126577,35 @@
     "agent-validator"
    ],
    "type": "Death"
+  },
+  "E1264": {
+   "attributes": [],
+   "change": 1798499504,
+   "citations": [],
+   "date": null,
+   "description": "TO CONFIRM: grade B (obituary). Per Herald Times Reporter obituary, 2011: two grandchildren (parent not stated, not added); former wife Sandra Konecny (died before him), not added. (Review pack K9, 9 Oct 2026)",
+   "families": [],
+   "flags": [],
+   "handle": "104ebd54c60d62dc0c288e1d5792",
+   "id": "E1264",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0307",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "import-ancestry-2026-10-25"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "import-ancestry-2026-10-25",
+    "unreviewed"
+   ],
+   "type": "Research Note"
   },
   "E1286": {
    "attributes": [],
@@ -134139,7 +134647,7 @@
   },
   "E1547": {
    "attributes": [],
-   "change": 1794885377,
+   "change": 1798499504,
    "citations": [
     "C1224"
    ],
@@ -145173,6 +145681,307 @@
     "agent-proposed"
    ],
    "type": "Death"
+  },
+  "E1895": {
+   "attributes": [],
+   "change": 1798498803,
+   "citations": [
+    "C2350"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1909",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2418308,
+    "text": "1909",
+    "year": 1909
+   },
+   "description": "Enlisted as a private in the Illinois National Guard, 2nd Infantry; served with the Guard through 1917",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b74d2baf25af7cfd13eb5fc94",
+   "id": "E1895",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0023",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Military"
+  },
+  "E1896": {
+   "attributes": [],
+   "change": 1798498804,
+   "citations": [
+    "C2351"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1916",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2420864,
+    "text": "1916",
+    "year": 1916
+   },
+   "description": "Mexican border service with the Illinois National Guard",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b74d2d1321261c444a58f4a22",
+   "id": "E1896",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0023",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Military"
+  },
+  "E1897": {
+   "attributes": [],
+   "change": 1798498804,
+   "citations": [
+    "C2352"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1918",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2421595,
+    "text": "1918",
+    "year": 1918
+   },
+   "description": "First World War: captain of infantry, commanding the 132nd Infantry company, six major campaigns; Silver Star for heroism in the Meuse-Argonne sector; afterwards with the army of occupation in Germany",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b74d2e9201796ca9a40183095",
+   "id": "E1897",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0023",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Military"
+  },
+  "E1898": {
+   "attributes": [],
+   "change": 1798498805,
+   "citations": [
+    "C2353"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1930",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2425978,
+    "text": "1930",
+    "year": 1930
+   },
+   "description": "Came to Two Rivers in 1930 to a position with the Metal Ware corporation; later in the sales department of the Hamilton Manufacturing Company",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b74d302f2433f11cf83ace644",
+   "id": "E1898",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0023",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0016",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Occupation"
+  },
+  "E1899": {
+   "attributes": [],
+   "change": 1798498806,
+   "citations": [
+    "C2354"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1941-03",
+    "modifier": null,
+    "month": 3,
+    "quality": null,
+    "sort": 2430055,
+    "text": "March 1941",
+    "year": 1941
+   },
+   "description": "Called to active duty, assigned as morale officer for the 6th Corps Area; overseas from July 1942, served on 17 Pacific islands; World War II as a colonel; Legion of Merit for outstanding service in the Pacific theater; Bronze Star with two oak leaf clusters",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b74d3195812f90d619df83e7d",
+   "id": "E1899",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0023",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Military"
+  },
+  "E1900": {
+   "attributes": [],
+   "change": 1798498806,
+   "citations": [
+    "C2355"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1949-11",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2433222,
+    "text": "November 1949",
+    "year": 1949
+   },
+   "description": "Retired on pension by the U.S. Army as a colonel, after 34 years of service; at retirement from the reserve he held a brigadier general's command, 450th Infantry Training Division, Neenah",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b74d334d274bf73a5e4777f4d",
+   "id": "E1900",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0023",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Military"
+  },
+  "E1901": {
+   "attributes": [],
+   "change": 1798498807,
+   "citations": [
+    "C2356"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1943-06",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2430877,
+    "text": "June 1943",
+    "year": 1943
+   },
+   "description": "Graduated from the U.S. Military Academy at West Point, Class of June 1943, commissioned Second Lieutenant; World War II and Korean War service: recruited into a specialized unit for code-breaking and intelligence analysis; served in India and Burma under General Joseph Stilwell; worked on the ULTRA project; remained in Defense and Army intelligence",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b74d34c181c8baf0803fc4856",
+   "id": "E1901",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0056",
+     "role": "Primary"
+    }
+   ],
+   "place": null,
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Military"
   }
  },
  "families": {
@@ -183240,21 +184049,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 2106,
-   "events": 1649,
+   "citations": 2115,
+   "events": 1658,
    "families": 263,
    "media": 861,
-   "notes": 4138,
+   "notes": 4159,
    "people": 614,
    "places": 368,
-   "repositories": 84,
-   "sources": 472
+   "repositories": 85,
+   "sources": 473
   },
   "counts_people": {
    "full": 420,
    "living": 194
   },
-  "generated": "2026-12-28T21:29:11+00:00",
+  "generated": "2026-12-28T23:15:00+00:00",
   "generator": "gramps_export.py 0.6.0",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -183635,7 +184444,7 @@
      "type": "person"
     }
    ],
-   "change": 1793041584,
+   "change": 1798499505,
    "flags": [],
    "handle": "104ebd54a1c06791dc44ba03c3bc",
    "html": "<p>Meta Ida Amalia Chill b. 27 Juli 1891 bapt 5 Jan 1892 St Matthew Chicago (Synod 62265/233026) — fa Albert Chill, mo Ottilie Bieging. Confirm 62265/250914 same birth day. HTR 1984 July 27 LEAD only. Cook birth index MISS. Prefer Bieging. William 1 Nov 1899 not on Mae.<br>Cook Co. marriage HIT: Norman B. Wood × Mae Chill 16 Jun 1915 Chicago — Cook Marriage Index 1914–1942 p.11785 serial 0699219 (Ancestry 2273); Illinois Cook Marriages Index extract 2556 / FHL 1030598. Ages 31/23. Parents not on index. License image film 1030598 not pulled. HTR/obit LEAD only for same day.<br>Death LOCK 15 Jan 1984 Two Rivers / Manitowoc — WI Death Index 1979–84 row 163061; Ancestry 8790 cert 001597; HTR 16 Jan 1984 p.3 (“died Sunday, Jan. 15” at Hamilton Memorial Home). SSDI [number withheld] Jan 1984 last res 54241 — do not lock DMF 1 Jan as day. FG 41177748 LEAD. Prefer Bieging over HTR Beiging for parents.</p>",
@@ -190079,6 +190888,25 @@
    "text": "2026-10-27 (karel): CREATE mother Mary Toepel from 1900 Soundex head card (Ashland WI). Birth abt Jun 1854 Wisconsin. Husband not on card face. Maiden unknown — Ancestry form required a maiden field so surname Toepel was entered for display only; NEEDS REVIEW (not a maiden lock). Potential Maria Magdalena Weihler hint may be same woman — do not auto-merge.",
    "type": "Research"
   },
+  "N0802": {
+   "attached_to": [
+    {
+     "id": "C1188",
+     "type": "citation"
+    }
+   ],
+   "change": 1798499505,
+   "flags": [],
+   "handle": "104ef8b705aa4e5d0127e9a0a6ef",
+   "html": "<p>Transcription (as written): MOULTRIE, Ga.- A. Ronald Tauber, 78, of Moultrie, died Wednesday, August 17, 2016 at Archbold Medical Center in Thomasville. Born April 15, 1938 in Chicago, Ill., he was the son of the late Alois Tauber and Irene Benz Tauber. Survivors include his wife; a daughter; a son; two stepsons [names and towns left out]. Cobb Funeral Chapel.</p>",
+   "id": "N0802",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): MOULTRIE, Ga.- A. Ronald Tauber, 78, of Moultrie, died Wednesday, August 17, 2016 at Archbold Medical Center in Thomasville. Born April 15, 1938 in Chicago, Ill., he was the son of the late Alois Tauber and Irene Benz Tauber. Survivors include his wife; a daughter; a son; two stepsons [names and towns left out]. Cobb Funeral Chapel.",
+   "type": "Transcript"
+  },
   "N0803": {
    "attached_to": [
     {
@@ -190599,7 +191427,7 @@
      "type": "citation"
     }
    ],
-   "change": 1793136848,
+   "change": 1798499505,
    "flags": [],
    "handle": "104ef8d9426d23018b243fda7449",
    "html": "<p>Transcription (as written): TAUBER, IRENE, also known as IRENE BENZ TAUBER and IRENE BENZ, was born 18 February 1914 in CHICAGO, Illinois, daughter of HERMAN BENZ (father) and ANNA ROESNER, was assigned Social Security number [number withheld] (indicating Illinois), is listed as a U.S. citizen, and died 3 November 1993, while residing in Zip Code 33884-2640. The Social Security field office at LAKELAND FL received the claim 11 November 1975.</p>",
@@ -204768,7 +205596,7 @@
      "type": "citation"
     }
    ],
-   "change": 1793222316,
+   "change": 1798499505,
    "flags": [],
    "handle": "104f2bcaa7394f0249ff753338c",
    "html": "<p>Validator (claude-sonnet-5-5, 2026-10-28): supports, confidence 2/4, tier index.<br>The transcription states birth on 18 February 1914 in Chicago, Illinois, for Irene Tauber, aka Irene Benz and Irene Benz Tauber. This matches the claim&#x27;s date and place directly. The county is only implied, and the record is an index tier source, so confidence is capped at 2 per the stated rule.<br>Matches: Birth date 18 February 1914 is stated explicitly; Birth place Chicago, Illinois matches the claim; Name variants IRENE BENZ and IRENE BENZ TAUBER are listed as aka, so Irene Benz is covered; Death 3 November 1993 and Zip 33884-2640 match the research note; Parents are named as Herman Benz and Anna Roesner, consistent with a maiden name of Benz; The SSN [number withheld] is an Illinois-issued number, which fits a Chicago birth<br>Limits: Derivative index page (SortedByName.com transcription of the SSA NUMIDENT), not an image of the original application; The record gives only &#x27;Chicago, Illinois&#x27;, so the county (Cook) is not stated; The ZIP code does not name a death place; Cypress Gardens/Winter Haven, Polk FL is inferred from the zip and is not stated in the record; Nothing in the record links this Irene to the specific person in the tree beyond the name, birth date and parents; the claim does not give parents to check against; The page is a rendered clip, not a scan of the original record</p>",
@@ -211149,7 +211977,7 @@
      "type": "citation"
     }
    ],
-   "change": 1794063608,
+   "change": 1798499505,
    "flags": [],
    "handle": "1051213d9ddd71de9fa261c4bbc9",
    "html": "<p>Transcription (as written): TAUBER, IRENE, also known as IRENE BENZ TAUBER and IRENE BENZ, was born 18 February 1914 in CHICAGO, Illinois, daughter of HERMAN BENZ (father) and ANNA ROESNER, was assigned Social Security number [number withheld] (indicating Illinois), is listed as a U.S. citizen, and died 3 November 1993, while residing in Zip Code 33884-2640. The Social Security field office at LAKELAND FL received the claim 11 November 1975.</p>",
@@ -211187,7 +212015,7 @@
      "type": "citation"
     }
    ],
-   "change": 1794063608,
+   "change": 1798499505,
    "flags": [],
    "handle": "1051213daf915cd9f1fe7ff4d02c",
    "html": "<p>Transcription (as written): TAUBER, IRENE, also known as IRENE BENZ TAUBER and IRENE BENZ, was born 18 February 1914 in CHICAGO, Illinois, daughter of HERMAN BENZ (father) and ANNA ROESNER, was assigned Social Security number [number withheld] (indicating Illinois), is listed as a U.S. citizen, and died 3 November 1993, while residing in Zip Code 33884-2640. The Social Security field office at LAKELAND FL received the claim 11 November 1975.</p>",
@@ -211301,7 +212129,7 @@
      "type": "citation"
     }
    ],
-   "change": 1794063612,
+   "change": 1798499505,
    "flags": [],
    "handle": "1051213e44b4438f384cbd998e6f",
    "html": "<p>Transcription (as written): TAUBER, IRENE, also known as IRENE BENZ TAUBER and IRENE BENZ, was born 18 February 1914 in CHICAGO, Illinois, daughter of HERMAN BENZ (father) and ANNA ROESNER, was assigned Social Security number [number withheld] (indicating Illinois), is listed as a U.S. citizen, and died 3 November 1993, while residing in Zip Code 33884-2640. The Social Security field office at LAKELAND FL received the claim 11 November 1975.</p>",
@@ -213201,7 +214029,7 @@
      "type": "citation"
     }
    ],
-   "change": 1794846608,
+   "change": 1798499506,
    "flags": [],
    "handle": "1052f3f1f80f518b9a6ed809fd81",
    "html": "<p>Transcription (as written): LANGENKAMP, DANIEL 1,2 , Social Security number [number withheld] (indicating Wisconsin), was born 23 August 1918 1,2 , and died in July 1986 1,2 , Death residence: Wisconsin 2 , Zip Code 54220 2 . Sources: 1. Death Master File through 30 May 2013 2. Death Master File through 5 March 2010 Check the Source file | LANGENKAMP, DANIEL JAMES (Social Security number [number withheld]) was born 23 August 1918, entered the United States Army 29 December 1942, was released 25 November 1945, and he died 25 July 1986. Click the SOURCE FILE link to learn how to get the whole record! How cool is that? Check the Source file</p>",
@@ -213315,7 +214143,7 @@
      "type": "citation"
     }
    ],
-   "change": 1794846612,
+   "change": 1798499506,
    "flags": [],
    "handle": "1052f3f28a54602788f5d929418c",
    "html": "<p>Transcription (as written): LANGENKAMP, DANIEL 1,2 , Social Security number [number withheld] (indicating Wisconsin), was born 23 August 1918 1,2 , and died in July 1986 1,2 , Death residence: Wisconsin 2 , Zip Code 54220 2 . Sources: 1. Death Master File through 30 May 2013 2. Death Master File through 5 March 2010 Check the Source file | LANGENKAMP, DANIEL JAMES (Social Security number [number withheld]) was born 23 August 1918, entered the United States Army 29 December 1942, was released 25 November 1945, and he died 25 July 1986. Click the SOURCE FILE link to learn how to get the whole record! How cool is that? Check the Source file</p>",
@@ -213744,6 +214572,25 @@
    "tags": [],
    "text": "2026-11-21 (karel): Record-tier evidence for Vernon Alfred Sodergren (212817587641; companion to add_person 100510, applied after it): head, line 27, wife Ina line 28. The 1950 United States Federal Census record 92669748 (St Paul, age 42) is attached on Ancestry to Vernon and Ina (Ina also has a 1950 Residence fact citing it); verified on their Facts pages 21 Nov 2026. Image is a crop of the NARA sheet (header plus lines 27-30).",
    "type": "Research"
+  },
+  "N2090": {
+   "attached_to": [
+    {
+     "id": "C1367",
+     "type": "citation"
+    }
+   ],
+   "change": 1798499506,
+   "flags": [],
+   "handle": "1054378689ca2e1c91fb7507ad63",
+   "html": "<p>Transcription (as written): Mark Dressel, age 71, passed away unexpectedly on Monday, March 18, 2024, at his home. Services will be announced at a later date. Mark was born to Vernon and Mary (Gebo) Dressel on April 22, 1952, in Minneapolis. Mark is survived by his wife of 46 years and soul mate; two children; four grandchildren [names left out]. He is preceded in death by his parents and sister, Pam Dressel.</p>",
+   "id": "N2090",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Mark Dressel, age 71, passed away unexpectedly on Monday, March 18, 2024, at his home. Services will be announced at a later date. Mark was born to Vernon and Mary (Gebo) Dressel on April 22, 1952, in Minneapolis. Mark is survived by his wife of 46 years and soul mate; two children; four grandchildren [names left out]. He is preceded in death by his parents and sister, Pam Dressel.",
+   "type": "Transcript"
   },
   "N2160": {
    "attached_to": [
@@ -215956,7 +216803,7 @@
      "type": "citation"
     }
    ],
-   "change": 1795618906,
+   "change": 1798499506,
    "flags": [],
    "handle": "1054c0455d666377618ba3c6e70e",
    "html": "<p>Transcription (as written): NUMIDENT / SortedByName listing: “Irene Benz Tauber,” SSN [number withheld].</p>",
@@ -215975,7 +216822,7 @@
      "type": "citation"
     }
    ],
-   "change": 1795618906,
+   "change": 1798499506,
    "flags": [],
    "handle": "1054c0455fcf7f0a1ef0ada7fc60",
    "html": "<p>2026-11-25 (karel): The Social Security NUMIDENT entry already cited on this person (C1202) lists her as “Irene Benz Tauber,” SSN [number withheld]. Add Married Name Tauber only. Private flags and events are not changed. Ancestry 212806948717.</p>",
@@ -217153,7 +218000,7 @@
      "type": "citation"
     }
    ],
-   "change": 1795879803,
+   "change": 1798499506,
    "flags": [],
    "handle": "10555bc6fc9d391471046f07854e",
    "html": "<p>Transcription (as written): Name Louis Haeger; Social Security Number [number withheld]; Birth Date 16 Sep 1885; Issue Year Before 1951; Issue State Illinois; Death Date Apr 1963</p>",
@@ -217229,7 +218076,7 @@
      "type": "citation"
     }
    ],
-   "change": 1795879806,
+   "change": 1798499506,
    "flags": [],
    "handle": "10555bc78766216709d9e6fd0277",
    "html": "<p>Transcription (as written): Name Max Jentsch; Social Security Number [number withheld]; Birth Date 20 Jul 1901; Issue Year Before 1951; Issue State Pennsylvania; Last Residence 08028, Glassboro, Gloucester, New Jersey, USA; Death Date Mar 1972</p>",
@@ -221572,6 +222419,25 @@
    "tags": [],
    "text": "2026-12-13 (karel): Ancestry profile 212819283445 (tree 208290233, created 27 Nov 2026) shows Roger F. Plantico, M, b. 10 May 1928 Manitowoc, d. 11 Mar 2004 (no place), son of Chester A. Plantico 212819283289 (add_person 100010, this batch) and Anna D. Jentsch 212818335525 (I0516); the 1940 census record 77102894 is attached (companion 100021). His obituary (Herald Times Reporter, March 2004): 'died Thursday, March 11, 2004 at Bellin Memorial Hospital. He was born May 10, 1928 at Manitowoc, Wis., to the late Chester A. and Anna (Lodl) Plantico [...] preceded in death by one brother, Chester C. Plantico'. His father's 1952 obituary names 'two sons, Chester Jr., of this city and Roger of Milledgeville, Ill.' Checked the 27 Nov export (commit 63d614a, generated 3:17 AM ET, 517 people): no person with this Ancestry ID and no Burger, Plantico or Schlundt person; Deceased (obituary, grade B death evidence), so private false; born under 100 years ago, so the applier will hold this for Chris.\nConflicts: [\"The obituary prints his mother as 'Anna (Lodl) Plantico'; Lodl was her mother's maiden name (see note 100014).\", 'Death place is not entered: the obituary names Bellin Memorial Hospital without a town.', 'He married Lynne Stenson 28 Oct 1967 (obituary; she d. 11 Oct 1997); she is not filed.']",
    "type": "Research"
+  },
+  "N2663": {
+   "attached_to": [
+    {
+     "id": "C1644",
+     "type": "citation"
+    }
+   ],
+   "change": 1797199203,
+   "flags": [],
+   "handle": "10586e33897c3933584f001c245",
+   "html": "<p>Transcription (as written): Chester C. Plantico, age 64, of 1123A Seventh St., Manitowoc, died Tuesday, March 28, 1995, at Holy Family Memorial Medical Center, Manitowoc. [...] burial at Evergreen Cemetery. [...] Chester was born March 17, 1931, in Manitowoc, son of the late Chester and Anna Jentsch Plantico. [...] Survivors include one brother and sister-in-law, Roger and Lynne Plantico, Kewaunee [...] Herald Times Reporter, March 30, 1995 P. A2</p>",
+   "id": "N2663",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Chester C. Plantico, age 64, of 1123A Seventh St., Manitowoc, died Tuesday, March 28, 1995, at Holy Family Memorial Medical Center, Manitowoc. [...] burial at Evergreen Cemetery. [...] Chester was born March 17, 1931, in Manitowoc, son of the late Chester and Anna Jentsch Plantico. [...] Survivors include one brother and sister-in-law, Roger and Lynne Plantico, Kewaunee [...] Herald Times Reporter, March 30, 1995 P. A2",
+   "type": "Transcript"
   },
   "N2664": {
    "attached_to": [
@@ -230567,7 +231433,7 @@
      "type": "citation"
     }
    ],
-   "change": 1797913089,
+   "change": 1798499506,
    "flags": [],
    "handle": "105a17b5d4c719da0aaee990a5e1",
    "html": "<p>Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 3/4, tier index.<br>The index explicitly gives Daniel James Langenkamp&#x27;s birth as 23 August 1918 and death as 25 July 1986, and the shared Social Security number links the two entries. It does not state a birthplace of Wisconsin or a death place of Manitowoc, although the Wisconsin number and the 54220 residence are compatible with both. Those places need their own citation, such as the Find a Grave memorial mentioned in the notes or, better, a birth or death record.<br>Matches: Name Daniel James Langenkamp matches; Birth date 23 August 1918 is stated in both entries; Death date 25 July 1986 is stated in the second (military service) entry; the first entry gives July 1986; Both entries carry the same Social Security number, [number withheld], which ties them to one person; Wisconsin death residence with ZIP 54220 (Manitowoc area) fits the claimed death place; Life years 1918–1986 match the person in the database<br>Limits: The attached image is a transcript of a derivative index, not an original record; No birthplace is stated; the Social Security number indicating Wisconsin shows where the number was issued, not where he was born; No death place is stated; ZIP 54220 is a death residence and does not show that he died in Manitowoc; The exact death day appears only in the second entry, which the citation notes attribute to VA BIRLS; the entry itself names no source beyond a &#x27;Source file&#x27; link; The research note credits the birthplace and death place to a Find a Grave memorial, which is not part of this citation&#x27;s evidence; The index names no spouse, parents or relatives, so it cannot by itself connect him to Caroline M. Karl</p>",
@@ -230636,7 +231502,7 @@
      "type": "citation"
     }
    ],
-   "change": 1797913108,
+   "change": 1798499507,
    "flags": [],
    "handle": "105a17b8c421117539d5690ab08",
    "html": "<p>Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 1/4, tier index.<br>The index identifies Daniel James Langenkamp, born 23 August 1918 and died 25 July 1986, in agreement with the husband&#x27;s name and years. It is silent on Caroline M. Karl and on any marriage, so it supports only his side of the family record. The couple relationship needs its own citation, such as the obituary named in the research note.<br>Matches: Name Daniel James Langenkamp matches the husband in the claimed family; Born 23 August 1918, matching the claimed birth year 1918; Died 25 July 1986 (the first entry gives July 1986), matching the claimed death year 1986; Both entries carry the same Social Security number, [number withheld], and birth date, so they refer to the same man<br>Limits: Does not mention Caroline M. Karl, a marriage, or any spouse, so it cannot show that the couple formed a family; Gives nothing on Caroline&#x27;s 1919–2006 dates; Derivative index transcription: the attached image is a rendering of the website text, not an original record; The marriage statement cited in the research note comes from Caroline&#x27;s 2006 obituary, which is not part of this evidence; Army service ending 25 November 1945 fits with the reported 18 December 1945 marriage but is not evidence of it</p>",
@@ -232016,7 +232882,7 @@
      "type": "citation"
     }
    ],
-   "change": 1797913631,
+   "change": 1798499507,
    "flags": [],
    "handle": "105a1808907042ff4733ea6eef1f",
    "html": "<p>Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 1/4, tier index.<br>The listing gives the name “Irene Benz Tauber” with SSN [number withheld], which is compatible with a woman born Irene Benz who later used the surname Tauber. On the text supplied, the link to this particular Irene Benz (1914–1993) rests on the name alone. Checking the full NUMIDENT entry for birth date, death date and parents&#x27; names would confirm or rule out the identification.<br>Matches: The listing is for “Irene Benz Tauber”, which contains both the given name Irene and the surname Benz from the claim; Nothing in the transcription contradicts the identity or the 1914–1993 lifespan<br>Limits: No image; the evidence is a text listing from a third-party site presenting NUMIDENT data; The transcription gives no birth date, death date, birthplace or parents, so the 1914–1993 lifespan cannot be checked; The listing does not say whether Benz is a maiden name, middle name or other former name, or whether Tauber is a married name; The research note mentions citation C1202, but its content beyond the name and SSN is not provided here</p>",
@@ -267537,6 +268403,348 @@
    "tags": [],
    "text": "Caveat (karel, 2026-12-28): A newspaper obituary. The tree names his mother Emma Bouska, with the alternate name Emily Preskar; the obituary calls her Emily. No place of death is stated.",
    "type": "Research"
+  },
+  "N5174": {
+   "attached_to": [
+    {
+     "id": "C2350",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498803,
+   "flags": [],
+   "handle": "105b74d2b1874de44bbb60c5659",
+   "html": "<p>Transcription (as written): his army life began in 1909? when he enlisted as a private in the Illinois national guards 2nd infantry. He served with the guard through 1917, including the Mexican border service.</p>",
+   "id": "N5174",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): his army life began in 1909? when he enlisted as a private in the Illinois national guards 2nd infantry. He served with the guard through 1917, including the Mexican border service.",
+   "type": "Transcript"
+  },
+  "N5175": {
+   "attached_to": [
+    {
+     "id": "C2350",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498803,
+   "flags": [],
+   "handle": "105b74d2b47b6a3fa47ff2adffff",
+   "html": "<p>2026-12-28 (karel): The obituary of Col. Norman B. Wood, Two Rivers Reporter, 11 September 1950, says his army life began in 1909, when he enlisted as a private in the Illinois National Guard&#x27;s 2nd Infantry, and that he served with the Guard through 1917. The printed year carries a question mark in the transcription; the Reunion Book p. 10 says &quot;In 1909 he enlisted in the Illinois National Guard as a private.&quot; The tree has no military event for him.</p>",
+   "id": "N5175",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-28 (karel): The obituary of Col. Norman B. Wood, Two Rivers Reporter, 11 September 1950, says his army life began in 1909, when he enlisted as a private in the Illinois National Guard's 2nd Infantry, and that he served with the Guard through 1917. The printed year carries a question mark in the transcription; the Reunion Book p. 10 says \"In 1909 he enlisted in the Illinois National Guard as a private.\" The tree has no military event for him.",
+   "type": "Research"
+  },
+  "N5176": {
+   "attached_to": [
+    {
+     "id": "C2351",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498803,
+   "flags": [],
+   "handle": "105b74d2c5fd17a24ee742b52b19",
+   "html": "<p>Transcription (as written): He saw Mexican border service in 1916, went through the First World War as a captain of infantry and in World War II as a colonel.</p>",
+   "id": "N5176",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): He saw Mexican border service in 1916, went through the First World War as a captain of infantry and in World War II as a colonel.",
+   "type": "Transcript"
+  },
+  "N5177": {
+   "attached_to": [
+    {
+     "id": "C2351",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498803,
+   "flags": [],
+   "handle": "105b74d2c8d4266dad773351afc4",
+   "html": "<p>2026-12-28 (karel): The obituary of Col. Norman B. Wood, Two Rivers Reporter, 11 September 1950, says he saw Mexican border service in 1916. The tree has no event for it.</p>",
+   "id": "N5177",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-28 (karel): The obituary of Col. Norman B. Wood, Two Rivers Reporter, 11 September 1950, says he saw Mexican border service in 1916. The tree has no event for it.",
+   "type": "Research"
+  },
+  "N5178": {
+   "attached_to": [
+    {
+     "id": "C2352",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498804,
+   "flags": [],
+   "handle": "105b74d2dd182ca2bc34b6c819c4",
+   "html": "<p>Transcription (as written): That same year he entered the AEF and as a captain of infantry commanding the 132nd infantry company, went overseas and fought in six major campaigns. After the war he remained in Germany with the army of occupation. [...] Among the decorations worn by Col. Wood were the silver star, during World War I for heroism in the Meuse-Argonne sector</p>",
+   "id": "N5178",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): That same year he entered the AEF and as a captain of infantry commanding the 132nd infantry company, went overseas and fought in six major campaigns. After the war he remained in Germany with the army of occupation. [...] Among the decorations worn by Col. Wood were the silver star, during World War I for heroism in the Meuse-Argonne sector",
+   "type": "Transcript"
+  },
+  "N5179": {
+   "attached_to": [
+    {
+     "id": "C2352",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498804,
+   "flags": [],
+   "handle": "105b74d2dff27dd4c3d3e1781e5c",
+   "html": "<p>2026-12-28 (karel): The obituary of Col. Norman B. Wood, Two Rivers Reporter, 11 September 1950, says he entered the AEF in 1917 as a captain of infantry commanding the 132nd Infantry company, fought in six major campaigns, and stayed in Germany with the army of occupation. It lists the Silver Star, won in World War I for heroism in the Meuse-Argonne sector. The event is dated 1918, the year of the Meuse-Argonne campaign; the entry into the AEF was in 1917. The tree has no event for his First World War service.</p>",
+   "id": "N5179",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-28 (karel): The obituary of Col. Norman B. Wood, Two Rivers Reporter, 11 September 1950, says he entered the AEF in 1917 as a captain of infantry commanding the 132nd Infantry company, fought in six major campaigns, and stayed in Germany with the army of occupation. It lists the Silver Star, won in World War I for heroism in the Meuse-Argonne sector. The event is dated 1918, the year of the Meuse-Argonne campaign; the entry into the AEF was in 1917. The tree has no event for his First World War service.",
+   "type": "Research"
+  },
+  "N5180": {
+   "attached_to": [
+    {
+     "id": "C2353",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498805,
+   "flags": [],
+   "handle": "105b74d2f72a552b9dc63b5c2d39",
+   "html": "<p>Transcription (as written): Remaining as a reserve officer, Co. Wood became associated with the Ray-O-Vac corporation at Madison, coming to Two Rivers in 1930 to take a position with the Metal Ware corporation. For the past 14 years he had been in the sales department of the Hamilton Manufacturing company, Two Rivers.</p>",
+   "id": "N5180",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Remaining as a reserve officer, Co. Wood became associated with the Ray-O-Vac corporation at Madison, coming to Two Rivers in 1930 to take a position with the Metal Ware corporation. For the past 14 years he had been in the sales department of the Hamilton Manufacturing company, Two Rivers.",
+   "type": "Transcript"
+  },
+  "N5181": {
+   "attached_to": [
+    {
+     "id": "C2353",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498805,
+   "flags": [],
+   "handle": "105b74d2fa7477afd83fe7da4714",
+   "html": "<p>2026-12-28 (karel): The obituary of Col. Norman B. Wood, Two Rivers Reporter, 11 September 1950, says that, remaining a reserve officer, he came to Two Rivers in 1930 to take a position with the Metal Ware corporation, and that he had been in the sales department of the Hamilton Manufacturing Company, Two Rivers. The tree has his 1930, 1935, 1940 and 1950 residences but no occupation event for this.</p>",
+   "id": "N5181",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-28 (karel): The obituary of Col. Norman B. Wood, Two Rivers Reporter, 11 September 1950, says that, remaining a reserve officer, he came to Two Rivers in 1930 to take a position with the Metal Ware corporation, and that he had been in the sales department of the Hamilton Manufacturing Company, Two Rivers. The tree has his 1930, 1935, 1940 and 1950 residences but no occupation event for this.",
+   "type": "Research"
+  },
+  "N5182": {
+   "attached_to": [
+    {
+     "id": "C2354",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498805,
+   "flags": [],
+   "handle": "105b74d30ed463f7f02fb137ab78",
+   "html": "<p>Transcription (as written): At the outbreak of World War II, Col. Wood was called to active duty in March, 1941, and was assigned as morale officer for the 6th corps area. He went overseas in July, 1942, and subsequently served in various capacities on 17 Pacific islands. [...] went through the First World War as a captain of infantry and in World War II as a colonel. [...] the legion of merit in World War II for outstanding service in pacific theater, and the bronze star with two oak leaf clusters for meritorious achievement in operations against the enemy.</p>",
+   "id": "N5182",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): At the outbreak of World War II, Col. Wood was called to active duty in March, 1941, and was assigned as morale officer for the 6th corps area. He went overseas in July, 1942, and subsequently served in various capacities on 17 Pacific islands. [...] went through the First World War as a captain of infantry and in World War II as a colonel. [...] the legion of merit in World War II for outstanding service in pacific theater, and the bronze star with two oak leaf clusters for meritorious achievement in operations against the enemy.",
+   "type": "Transcript"
+  },
+  "N5183": {
+   "attached_to": [
+    {
+     "id": "C2354",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498805,
+   "flags": [],
+   "handle": "105b74d311ac29d6ee961561f195",
+   "html": "<p>2026-12-28 (karel): The obituary of Col. Norman B. Wood, Two Rivers Reporter, 11 September 1950, says he was called to active duty in March 1941 as morale officer for the 6th Corps Area, went overseas in July 1942 and served on 17 Pacific islands, and served in World War II as a colonel. It lists the Legion of Merit for outstanding service in the Pacific theater and the Bronze Star with two oak leaf clusters. The headstone application already cited on him (C2072) gives service from 1 March 1941. The tree has no event for this service.</p>",
+   "id": "N5183",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-28 (karel): The obituary of Col. Norman B. Wood, Two Rivers Reporter, 11 September 1950, says he was called to active duty in March 1941 as morale officer for the 6th Corps Area, went overseas in July 1942 and served on 17 Pacific islands, and served in World War II as a colonel. It lists the Legion of Merit for outstanding service in the Pacific theater and the Bronze Star with two oak leaf clusters. The headstone application already cited on him (C2072) gives service from 1 March 1941. The tree has no event for this service.",
+   "type": "Research"
+  },
+  "N5184": {
+   "attached_to": [
+    {
+     "id": "C2355",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498806,
+   "flags": [],
+   "handle": "105b74d32a361b814c36bba3f339",
+   "html": "<p>Transcription (as written): Co. Wood was retired on pension by the U.S. army in November, 1949, after 34 years of continuous service. [...] At the time of Col. Woods retirement from the reserve service of the U.S. army last October, he held a brigadier generals command as commanding officer of the 450th infantry training division with headquarters in Neenah.</p>",
+   "id": "N5184",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Co. Wood was retired on pension by the U.S. army in November, 1949, after 34 years of continuous service. [...] At the time of Col. Woods retirement from the reserve service of the U.S. army last October, he held a brigadier generals command as commanding officer of the 450th infantry training division with headquarters in Neenah.",
+   "type": "Transcript"
+  },
+  "N5185": {
+   "attached_to": [
+    {
+     "id": "C2355",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498806,
+   "flags": [],
+   "handle": "105b74d32d842564cd111dc5fcb",
+   "html": "<p>2026-12-28 (karel): The obituary of Col. Norman B. Wood, Two Rivers Reporter, 11 September 1950, says he was retired on pension by the U.S. Army in November 1949, after 34 years of service, and that at his retirement from the reserve in October 1949 he commanded the 450th Infantry Training Division at Neenah. The headstone application (C2072) gives his rank as Colonel and service ending 30 November 1949. The tree has no retirement event.</p>",
+   "id": "N5185",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-28 (karel): The obituary of Col. Norman B. Wood, Two Rivers Reporter, 11 September 1950, says he was retired on pension by the U.S. Army in November 1949, after 34 years of service, and that at his retirement from the reserve in October 1949 he commanded the 450th Infantry Training Division at Neenah. The headstone application (C2072) gives his rank as Colonel and service ending 30 November 1949. The tree has no retirement event.",
+   "type": "Research"
+  },
+  "N5186": {
+   "attached_to": [
+    {
+     "id": "C2356",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498807,
+   "flags": [],
+   "handle": "105b74d34284712c634543e5f8a1",
+   "html": "<p>Transcription (as written): A veteran who proudly served his country in World War II and the Korean War, he graduated from the U.S. Military Academy at West Point, Class of June 1943. Shortly after his commission as a Second Lieutenant, he was recruited into a specialized unit dedicated to code-breaking and intelligence analysis. He served in India and Burma under General Joseph Stilwell. He worked on the ULTRA project, and remained in the Defense and Army intelligence field during his long military career.</p>",
+   "id": "N5186",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): A veteran who proudly served his country in World War II and the Korean War, he graduated from the U.S. Military Academy at West Point, Class of June 1943. Shortly after his commission as a Second Lieutenant, he was recruited into a specialized unit dedicated to code-breaking and intelligence analysis. He served in India and Burma under General Joseph Stilwell. He worked on the ULTRA project, and remained in the Defense and Army intelligence field during his long military career.",
+   "type": "Transcript"
+  },
+  "N5187": {
+   "attached_to": [
+    {
+     "id": "C2356",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498807,
+   "flags": [],
+   "handle": "105b74d3452f4143cb3e646dbcf0",
+   "html": "<p>2026-12-28 (karel): Answer for Karel, 28 December 2026, point 4. Reunion Book p. 14 says Franklin Wood graduated from the U.S. Military Academy at West Point, Class of June 1943, and was commissioned a Second Lieutenant; that he served in World War II and the Korean War; that he was recruited after his commission into a specialized unit for code-breaking and intelligence analysis; that he served in India and Burma under General Joseph Stilwell; and that he worked on the ULTRA project and remained in Defense and Army intelligence. The Two Rivers Reporter engagement notice of 11 January 1944 (C1693) calls him a West Point graduate. The event is dated June 1943, the West Point class; the book gives no dates for the later postings. One event is used because the applier adds a citation to an existing event of the same type when the new one has no date, which would fold a second undated Military event into this one. The tree has no military event for him.</p>",
+   "id": "N5187",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-28 (karel): Answer for Karel, 28 December 2026, point 4. Reunion Book p. 14 says Franklin Wood graduated from the U.S. Military Academy at West Point, Class of June 1943, and was commissioned a Second Lieutenant; that he served in World War II and the Korean War; that he was recruited after his commission into a specialized unit for code-breaking and intelligence analysis; that he served in India and Burma under General Joseph Stilwell; and that he worked on the ULTRA project and remained in Defense and Army intelligence. The Two Rivers Reporter engagement notice of 11 January 1944 (C1693) calls him a West Point graduate. The event is dated June 1943, the West Point class; the book gives no dates for the later postings. One event is used because the applier adds a citation to an existing event of the same type when the new one has no date, which would fold a second undated Military event into this one. The tree has no military event for him.",
+   "type": "Research"
+  },
+  "N5188": {
+   "attached_to": [
+    {
+     "id": "C2357",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498807,
+   "flags": [],
+   "handle": "105b74d356468e9ac126f32c1ba",
+   "html": "<p>Transcription (as written): Franklin died in 2013, Beatrice in 2016; they are buried together in Arlington National Cemetery, Arlington, Virginia.</p>",
+   "id": "N5188",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Franklin died in 2013, Beatrice in 2016; they are buried together in Arlington National Cemetery, Arlington, Virginia.",
+   "type": "Transcript"
+  },
+  "N5189": {
+   "attached_to": [
+    {
+     "id": "C2357",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498807,
+   "flags": [],
+   "handle": "105b74d358ec3b9c7a44f6050ea8",
+   "html": "<p>2026-12-28 (karel): Answer for Karel, 28 December 2026, point 4. Franklin Wood&#x27;s burial E0228 (16 May 2013, Arlington National Cemetery, Arlington, Virginia) has no citation. Reunion Book p. 14 says Franklin died in 2013 and that he and Beatrice are buried together in Arlington National Cemetery, Arlington, Virginia. The book gives no burial day, so the date on E0228 is not addressed.</p>",
+   "id": "N5189",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-28 (karel): Answer for Karel, 28 December 2026, point 4. Franklin Wood's burial E0228 (16 May 2013, Arlington National Cemetery, Arlington, Virginia) has no citation. Reunion Book p. 14 says Franklin died in 2013 and that he and Beatrice are buried together in Arlington National Cemetery, Arlington, Virginia. The book gives no burial day, so the date on E0228 is not addressed.",
+   "type": "Research"
+  },
+  "N5190": {
+   "attached_to": [
+    {
+     "id": "C2358",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498808,
+   "flags": [],
+   "handle": "105b74d36b386582691887115a8d",
+   "html": "<p>Transcription (as written): Konecny, Peter, 1922, Manitowoc Series 46, certificate 1640386</p>",
+   "id": "N5190",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Konecny, Peter, 1922, Manitowoc Series 46, certificate 1640386",
+   "type": "Transcript"
+  },
+  "N5191": {
+   "attached_to": [
+    {
+     "id": "C2358",
+     "type": "citation"
+    }
+   ],
+   "change": 1798498808,
+   "flags": [],
+   "handle": "105b74d36dd5c78a0785cf50794",
+   "html": "<p>2026-12-28 (karel): Answer for Karel, 28 December 2026, point 6. UW-Green Bay&#x27;s own index, read 28 December 2026, lists Konecny, Peter, 1922, Manitowoc Series 46, certificate 1640386. This is the source for US certificate no. 1640386 on Petr Pavel Konecny&#x27;s naturalization E0536 (6 June 1922, Manitowoc County). Cited on E0536 as an index. The index entry for Frank Konecny, no. 656, is not cited.</p>",
+   "id": "N5191",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-28 (karel): Answer for Karel, 28 December 2026, point 6. UW-Green Bay's own index, read 28 December 2026, lists Konecny, Peter, 1922, Manitowoc Series 46, certificate 1640386. This is the source for US certificate no. 1640386 on Petr Pavel Konecny's naturalization E0536 (6 June 1922, Manitowoc County). Cited on E0536 as an index. The index entry for Frank Konecny, no. 656, is not cited.",
+   "type": "Research"
   }
  },
  "people": {
@@ -269333,7 +270541,7 @@
     "type": "Birth",
     "year": 1889
    },
-   "change": 1798315277,
+   "change": 1798498806,
    "citations": [
     "C2065",
     "C2066",
@@ -269402,6 +270610,30 @@
     },
     {
      "ref": "E0066",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1895",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1896",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1897",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1898",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1899",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1900",
      "role": "Primary"
     }
    ],
@@ -272501,7 +273733,7 @@
     "type": "Birth",
     "year": 1921
    },
-   "change": 1798401611,
+   "change": 1798498807,
    "citations": [
     "C1693",
     "C2131",
@@ -272540,6 +273772,10 @@
     },
     {
      "ref": "E0228",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1901",
      "role": "Primary"
     }
    ],
@@ -293943,6 +295179,10 @@
     {
      "ref": "E1240",
      "role": "Primary"
+    },
+    {
+     "ref": "E1241",
+     "role": "Primary"
     }
    ],
    "families": [
@@ -294407,6 +295647,10 @@
     },
     {
      "ref": "E1263",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1264",
      "role": "Primary"
     }
    ],
@@ -322619,6 +323863,14 @@
    "notes": [],
    "type": "Archive",
    "urls": []
+  },
+  "R0084": {
+   "handle": "105b74d36446752209690663d936",
+   "id": "R0084",
+   "name": "UW-Green Bay Archives (uwgb.edu/archives/search)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
   }
  },
  "sources": {
@@ -330092,7 +331344,9 @@
     "C1439",
     "C1440",
     "C1441",
-    "C1442"
+    "C1442",
+    "C2356",
+    "C2357"
    ],
    "flags": [
     "agent-proposed"
@@ -333340,7 +334594,13 @@
     "C1693",
     "C1694",
     "C1696",
-    "C2107"
+    "C2107",
+    "C2350",
+    "C2351",
+    "C2352",
+    "C2353",
+    "C2354",
+    "C2355"
    ],
    "flags": [
     "agent-proposed"
@@ -338653,6 +339913,39 @@
     "agent-proposed"
    ],
    "title": "Arizona Daily Star (Tucson, Arizona), obituaries via Legacy.com"
+  },
+  "S0484": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C2358"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105b74d367853229829976ea7759",
+   "id": "S0484",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0084"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "UW-Green Bay Archives, Area Research Center naturalization index"
   }
  }
 }
