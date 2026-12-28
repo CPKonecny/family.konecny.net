@@ -13,9 +13,10 @@ What installing a release does:
   1. reads woff2/ in the release: the twelve files by name, their family names, one version in all of them;
   2. refuses a release that has lost a character the version on the site has (--allow-fewer to go on anyway):
      every night the build checks the pages against the characters recorded here (site/build.py);
-  3. writes the site's copies of the ten styles the pages use. A copy is the release's file with two name records
-     added where the release has none: the copyright line and the designer (COPYRIGHT, DESIGNER below). Every other
-     table is checked to be the same as in the release, byte for byte;
+  3. writes the site's copies of the ten styles the pages use. A copy is the release's own file, byte for byte.
+     Only where a release carries no copyright line or no designer's name (0.96 carried neither) are those two name
+     records written into the copy (COPYRIGHT, DESIGNER below), and then every other table is checked to be the
+     same as in the release;
   4. records what it did in site/static/fonts/konec/konec.json (version, a checksum of each file, the characters),
      and writes the @font-face rules into site/static/site.css between the two "konec:" marks. Each file's address
      ends in a short checksum of the file, so a browser never keeps an old version under a new page.
@@ -242,20 +243,24 @@ def install(release: str, allow_fewer: bool = False, today: str | None = None) -
     styles, credit_from, credit = [], set(), {}
     for stem, family, weight, style in STYLES:
         font = TTFont(io.BytesIO(files[stem]), recalcTimestamp=False, recalcBBoxes=False)       # opened afresh: only its names are touched
-        wanted = {}
+        wanted, added = {}, False
         for name_id, words in ((0, COPYRIGHT), (9, DESIGNER)):
             wanted[name_id] = _name(font, name_id) or words
             if _name(font, name_id):
                 credit_from.add("release")
                 continue
             credit_from.add("site")
+            added = True
             font["name"].setName(words, name_id, 3, 1, 0x409)
             if font["name"].getName(1, 1, 0, 0):
                 font["name"].setName(words, name_id, 1, 0, 0)
-        font.flavor = "woff2"
-        buf = io.BytesIO()
-        font.save(buf)
-        data = buf.getvalue()
+        if added:
+            font.flavor = "woff2"
+            buf = io.BytesIO()
+            font.save(buf)
+            data = buf.getvalue()
+        else:
+            data = files[stem]                                                                  # the release's own file, as it came
         wrong = _differs(TTFont(io.BytesIO(files[stem])), TTFont(io.BytesIO(data)))               # the copy, read back beside the release
         back = TTFont(io.BytesIO(data))
         if not wrong and any(_name(back, k) != v for k, v in wanted.items()):
@@ -292,7 +297,7 @@ def install(release: str, allow_fewer: bool = False, today: str | None = None) -
         "installed": today or dt.date.today().isoformat(),
         "release": name,
         "credit": {"copyright": credit[0], "designer": credit[9],
-                   "written_by": "the release" if credit_from == {"release"} else "the site's copies only: the release carries none"},
+                   "written_by": "the release: the site's copies are its own files" if credit_from == {"release"} else "the site's copies only: the release carries none"},
         "styles": styles,
         "left_out": list(LEFT_OUT),
         "preload": [f"/static/fonts/konec/{s['file']}?v={s['sha256'][:8]}" for stem in PRELOAD for s in styles if s["file"] == stem + ".woff2"],

@@ -6,10 +6,10 @@ These font files are here so that family.konecny.net can show its pages. They ar
 source and they are not licensed for any other use: please do not copy, install, convert,
 embed or redistribute them. To ask about using the typefaces, write to Chris Konecny.
 
-The files are the site's copies of a release of the typefaces. Each is the release's own
-file with the copyright line and the designer's name written into it, and is otherwise the
-same, table for table. konec.json beside this notice records the version and a checksum of
-every file; tools/type_update.py in this repository writes both and puts a new version in.
+The files are a release of the typefaces as it came: konec.json beside this notice records
+the version and a checksum of every file. (Version 0.96 carried no copyright line; the site's
+copies of it had this one written in and were otherwise the release's files, table for table.)
+tools/type_update.py in this repository writes that record and puts a new version in.
 
 The other fonts in the folder above (Bricolage Grotesque, Source Serif 4, IBM Plex Mono)
 are under the SIL Open Font License; their licence texts sit next to them.

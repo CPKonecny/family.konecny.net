@@ -1672,7 +1672,7 @@ def main(argv=None) -> int:
           f"{len(site.places)} places, {len(lines)} lines; {n_pages} files")
     # a character the type has no drawing for is filled in by whatever font the visitor's device has: the page still
     # reads, but that character is not in the family's type. "type_missing_ok" in the config lists the ones that are
-    # known and left so (the ⌘ of the search box's hint, which only a Mac shows).
+    # known and left so (none since Konec 0.97, which drew the ⌘ of the search box's hint).
     lacking = {c: n for c, n in printed.items() if c not in (cfg.get("type_missing_ok") or "")}
     if lacking:
         shown = ", ".join(f"{c} (U+{ord(c):04X}, {n} page{'s' if n != 1 else ''})" for c, n in sorted(lacking.items(), key=lambda kv: -kv[1])[:12])

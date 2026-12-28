@@ -3037,14 +3037,17 @@ def test_the_type_is_konec_or_classic(work):
     assert konec["key"] == "konec" and not said, said
     man = json.load(open(ROOT / "site" / "static" / "fonts" / "konec" / "konec.json", encoding="utf-8"))
     assert konec["preload"] == man["preload"] and len(man["preload"]) == 3 and all(re.fullmatch(r"/static/fonts/konec/[\w-]+\.woff2\?v=[0-9a-f]{8}", u) for u in man["preload"])
-    assert {ord(c) for c in "Konečný Štěpán ďťň „“ ‚‘ † ½ → 1893"} <= konec["chars"] and ord("⌘") not in konec["chars"] and ord("⚭") not in konec["chars"]
+    assert {ord(c) for c in "Konečný Štěpán ďťň „“ ‚‘ † ½ → 1893"} <= konec["chars"]
+    absent = [c for c in "☃☂♞Жα" if ord(c) not in konec["chars"]]              # three signs the type has no drawing for, whichever version it is
+    assert len(absent) >= 3, "the test needs three characters Konec lacks; it has gained these"
+    a, b, c = absent[:3]
     assert konec["credit"]["copyright"].startswith("Copyright ") and "All rights reserved" in konec["credit"]["copyright"] and konec["credit"]["designer"]
     assert sitedata.type_view({}, static)["key"] == "classic" and sitedata.type_view({"type": "classic"}, static)["chars"] is None
     assert sitedata.type_view({"type": "konec"}, os.path.join(work, "nowhere"), warn=said.append)["key"] == "classic" and "cannot be read" in said.pop(), \
         "Konec without its files: the classic type, and the build says why"
     # what a page prints, as against what is in its markup, its scripts and its data
-    page = '<p title="⚭">Dvořák ⌘ &#x26AE;</p><script>var x = "⚰";</script><!-- ✠ --><style>a::before { content: "★"; }</style>'
-    assert sitedata.page_chars(page, konec["chars"]) == {"⌘", "⚮"}
+    page = f'<p title="{c}">Dvořák {a} &#x{ord(b):X};</p><script>var x = "{c}";</script><!-- {c} --><style>a::before {{ content: "{c}"; }}</style>'
+    assert sitedata.page_chars(page, konec["chars"]) == {a, b}
     assert sitedata.page_chars("<p>Konečný, 1893 → 1913</p>", konec["chars"]) == set()
     # the files, their record and the stylesheet agree (the tool that installs a version of the type checks the same)
     spec = importlib.util.spec_from_file_location("type_update", ROOT / "tools" / "type_update.py")
@@ -3052,6 +3055,8 @@ def test_the_type_is_konec_or_classic(work):
     spec.loader.exec_module(tool)
     assert tool.check(str(ROOT)) == [], tool.check(str(ROOT))
     assert [s["file"][:-6] for s in man["styles"]] == [s[0] for s in tool.STYLES] and not any("Light" in s["file"] for s in man["styles"])
+    if man["credit"]["written_by"].startswith("the release"):               # a release that carries its own copyright line is served as it came
+        assert all(s["sha256"] == s["release_sha256"] for s in man["styles"]), "a copy differs from the release's own file"
     assert tool.unranges(tool.ranges([0x20, 0x21, 0x22, 0x41, 0x159])) == {0x20, 0x21, 0x22, 0x41, 0x159}
     # a column's figures stay in line under either type: wherever a rule asks for tabular figures it sets --nums too
     sheets = {n: (ROOT / "site" / "static" / n).read_text(encoding="utf-8") for n in ("site.css", "pages.css", "tree.css", "archive.css")}
@@ -3060,6 +3065,8 @@ def test_the_type_is_konec_or_classic(work):
             assert css[m.end():m.end() + 30].strip().startswith("--nums: tabular-nums;"), f"{name}: a rule sets tabular figures without --nums, so Konec would not keep them: …{css[m.start() - 60:m.end()]}"
     assert ':root[data-type="konec"] * { font-variant-numeric: var(--nums, proportional-nums); }' in sheets["site.css"]
     assert sheets["site.css"].count('--display: "Konec", "Konec fallback",') == 1 and sheets["site.css"].count('--text: "Konec Text", "Konec Text fallback",') == 1
+    arrows = ':root[data-type="konec"] .wm .arr, :root[data-type="konec"] .wordmark .arr, :root[data-type="konec"] .station .place { font-feature-settings: "case"; }'
+    assert arrows in sheets["site.css"], "the masthead's arrow and the routes in capitals ask for Konec's arrows for capitals"
     for name in ("tree.js", "map.js"):                      # the pictures drawn by script take the family from the stylesheet
         js = (ROOT / "site" / "static" / name).read_text(encoding="utf-8")
         assert "getPropertyValue('--display')" in js and js.count('"Bricolage Grotesque"') == 1, f"{name} names a display font of its own"
@@ -3072,7 +3079,7 @@ def test_the_type_is_konec_or_classic(work):
     try:
         site, out = _built_site(work, "konec", {"type": "konec"})
         classic, out_classic = _built_site(work, "classic", {"type": "classic"})
-        odd, out_odd = _built_site(work, "odd", {"type": "konec"}, tour=_tour("Then open People ⚭ ⌘."))
+        odd, out_odd = _built_site(work, "odd", {"type": "konec", "type_missing_ok": b}, tour=_tour(f"Then open People {a} {b}."))
     except (AttributeError, TypeError, ValueError) as e:
         print(f"    (skipped: the export test's helpers have changed: {e})")
         return
@@ -3088,7 +3095,9 @@ def test_the_type_is_konec_or_classic(work):
         assert os.path.exists(os.path.join(site, u.split("?")[0].lstrip("/"))), f"{u}: the file the page asks for is in the built site"
     assert "warning: type:" not in out and "warning: type:" not in out_classic, out[-500:]
     line = next((ln for ln in out_odd.splitlines() if ln.startswith("warning: type:")), "")
-    assert "has no character for ⚭ (U+26AD, 1 page)" in line and "⌘" not in line, f"the build names the character the type lacks, and not one the config allows: {line or out_odd[-400:]}"
+    assert f"has no character for {a} (U+{ord(a):04X}, 1 page)" in line and b not in line, f"the build names the character the type lacks, and not one the config allows: {line or out_odd[-400:]}"
+    home = open(os.path.join(site, "index.html"), encoding="utf-8").read()
+    assert '<span class="arr">→</span>' in home[home.index('class="wordmark"'):][:200] and home.count('<span class="arr">→</span>') == 2, "the arrow of the masthead and of the home page's name is marked, so that it can take its capital form"
 
 
 def test_the_site_says_it_is_public_and_how_to_ask_for_a_login(work):

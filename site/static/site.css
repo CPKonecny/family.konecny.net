@@ -37,19 +37,19 @@
 
 /* Konec and Konec Text — © Chris Konecny, all rights reserved: fonts/konec/NOTICE.txt. The rules between the two
    marks are written by tools/type_update.py, which is also how a new version of the type goes in. */
-/* konec:begin Konec 0.96 — written by tools/type_update.py from site/static/fonts/konec/konec.json; change it there, not here */
-@font-face { font-family: "Konec"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/konec/Konec-Regular.woff2?v=e71e3f67) format("woff2"); }
-@font-face { font-family: "Konec"; font-style: italic; font-weight: 400; font-display: swap; src: url(/static/fonts/konec/Konec-Italic.woff2?v=dac0e996) format("woff2"); }
-@font-face { font-family: "Konec"; font-style: normal; font-weight: 500; font-display: swap; src: url(/static/fonts/konec/Konec-Medium.woff2?v=86e71082) format("woff2"); }
-@font-face { font-family: "Konec"; font-style: italic; font-weight: 500; font-display: swap; src: url(/static/fonts/konec/Konec-MediumItalic.woff2?v=3c7e04ef) format("woff2"); }
-@font-face { font-family: "Konec"; font-style: normal; font-weight: 600 900; font-display: swap; src: url(/static/fonts/konec/Konec-Bold.woff2?v=373ca44e) format("woff2"); }
-@font-face { font-family: "Konec"; font-style: italic; font-weight: 600 900; font-display: swap; src: url(/static/fonts/konec/Konec-BoldItalic.woff2?v=491dcb56) format("woff2"); }
-@font-face { font-family: "Konec Text"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(/static/fonts/konec/KonecText-Regular.woff2?v=be5f6cd3) format("woff2"); }
-@font-face { font-family: "Konec Text"; font-style: italic; font-weight: 400 500; font-display: swap; src: url(/static/fonts/konec/KonecText-Italic.woff2?v=6b41b2d4) format("woff2"); }
-@font-face { font-family: "Konec Text"; font-style: normal; font-weight: 600 900; font-display: swap; src: url(/static/fonts/konec/KonecText-Bold.woff2?v=33e751ba) format("woff2"); }
-@font-face { font-family: "Konec Text"; font-style: italic; font-weight: 600 900; font-display: swap; src: url(/static/fonts/konec/KonecText-BoldItalic.woff2?v=6e4a1155) format("woff2"); }
-@font-face { font-family: "Konec Text fallback"; font-weight: 400 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"); size-adjust: 98.0%; ascent-override: 95.5%; descent-override: 28.9%; line-gap-override: 0%; }
-@font-face { font-family: "Konec Text fallback"; font-weight: 600 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"); size-adjust: 96.0%; ascent-override: 97.5%; descent-override: 29.5%; line-gap-override: 0%; }
+/* konec:begin Konec 0.97 — written by tools/type_update.py from site/static/fonts/konec/konec.json; change it there, not here */
+@font-face { font-family: "Konec"; font-style: normal; font-weight: 400; font-display: swap; src: url(/static/fonts/konec/Konec-Regular.woff2?v=985e7708) format("woff2"); }
+@font-face { font-family: "Konec"; font-style: italic; font-weight: 400; font-display: swap; src: url(/static/fonts/konec/Konec-Italic.woff2?v=ba057182) format("woff2"); }
+@font-face { font-family: "Konec"; font-style: normal; font-weight: 500; font-display: swap; src: url(/static/fonts/konec/Konec-Medium.woff2?v=105d1b83) format("woff2"); }
+@font-face { font-family: "Konec"; font-style: italic; font-weight: 500; font-display: swap; src: url(/static/fonts/konec/Konec-MediumItalic.woff2?v=ad6e211f) format("woff2"); }
+@font-face { font-family: "Konec"; font-style: normal; font-weight: 600 900; font-display: swap; src: url(/static/fonts/konec/Konec-Bold.woff2?v=37d68561) format("woff2"); }
+@font-face { font-family: "Konec"; font-style: italic; font-weight: 600 900; font-display: swap; src: url(/static/fonts/konec/Konec-BoldItalic.woff2?v=5255a264) format("woff2"); }
+@font-face { font-family: "Konec Text"; font-style: normal; font-weight: 400 500; font-display: swap; src: url(/static/fonts/konec/KonecText-Regular.woff2?v=d93b2cc7) format("woff2"); }
+@font-face { font-family: "Konec Text"; font-style: italic; font-weight: 400 500; font-display: swap; src: url(/static/fonts/konec/KonecText-Italic.woff2?v=77d0849e) format("woff2"); }
+@font-face { font-family: "Konec Text"; font-style: normal; font-weight: 600 900; font-display: swap; src: url(/static/fonts/konec/KonecText-Bold.woff2?v=a55b19fe) format("woff2"); }
+@font-face { font-family: "Konec Text"; font-style: italic; font-weight: 600 900; font-display: swap; src: url(/static/fonts/konec/KonecText-BoldItalic.woff2?v=288d0e82) format("woff2"); }
+@font-face { font-family: "Konec Text fallback"; font-weight: 400 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"); size-adjust: 96.8%; ascent-override: 96.8%; descent-override: 29.3%; line-gap-override: 0%; }
+@font-face { font-family: "Konec Text fallback"; font-weight: 600 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"); size-adjust: 96.5%; ascent-override: 97.0%; descent-override: 29.4%; line-gap-override: 0%; }
 @font-face { font-family: "Konec fallback"; font-weight: 400 500; src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo"); size-adjust: 95.4%; ascent-override: 98.2%; descent-override: 29.7%; line-gap-override: 0%; }
 @font-face { font-family: "Konec fallback"; font-weight: 600 900; src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"); size-adjust: 93.9%; ascent-override: 99.7%; descent-override: 30.2%; line-gap-override: 0%; }
 /* konec:end */
@@ -121,9 +121,10 @@ time { font-variant-numeric: tabular-nums; --nums: tabular-nums; }
 .brand { flex: none; display: inline-flex; align-items: center; width: fit-content; max-width: 100%; min-height: 44px; text-decoration: none; color: var(--ink); font-family: var(--display); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em; white-space: nowrap; }
 .brand:hover .wm { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .wm i { font-style: normal; color: var(--t-konecny); }
-/* Konec's arrow is drawn to the height of the small letters; between two names it is set larger, so that its shaft
-   is as heavy as their stems */
-:root[data-type="konec"] .wm .arr, :root[data-type="konec"] .wordmark .arr { display: inline-block; font-size: 1.32em; line-height: 0; transform: translateY(0.04em); }
+/* Konec draws a second arrow for a line of capitals (its 'case' feature, from 0.97; it raises hyphens, dashes and
+   brackets for capitals too). The masthead's arrow, between two names, is that one; so are the routes set in
+   capitals on a family line's page (.station .place, further down). */
+:root[data-type="konec"] .wm .arr, :root[data-type="konec"] .wordmark .arr, :root[data-type="konec"] .station .place { font-feature-settings: "case"; }
 .nav { order: 3; flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 0 20px; min-width: 0; font-family: var(--display); font-size: min(1rem, 19px); }      /* ten names in one row on a tablet held sideways, at any text size */
 .nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; white-space: nowrap; border-block: 3px solid transparent; }
 .nav a:hover { border-bottom-color: var(--ink); }
