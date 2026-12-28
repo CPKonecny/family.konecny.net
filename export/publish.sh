@@ -6,7 +6,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 export GIT_SSH_COMMAND='ssh -i ~/.ssh/family_site_deploy -o IdentitiesOnly=yes'
 git pull -q --ff-only
-GRAMPS_USER="${GRAMPS_USER:-site-export}" \
+# The account goes with the password file: a GRAMPS_USER that the shell has set for another tool is not used here
+# (28 Dec 2026: "login failed: HTTP 403"). EXPORT_USER names another account, if that is ever wanted.
+GRAMPS_USER="${EXPORT_USER:-site-export}" \
 python3 export/gramps_export.py --password-file ~/.config/family-site/export.pw --out . > /tmp/family-export-report.md
 git add -A data media
 if git diff --cached --quiet; then

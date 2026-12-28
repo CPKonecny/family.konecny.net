@@ -42,6 +42,7 @@ jobs:
         run: |
           pip install requests
           python3 tools/test_apply_proposals.py
+          python3 tools/test_clean_texts.py
 
       - name: The export's own tests (children under 18, adopted and step children)
         run: python3 export/test_gramps_export.py

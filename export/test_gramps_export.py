@@ -526,6 +526,26 @@ def test_a_grandchild_out_of_a_recent_obituary_is_held_back(work):
     assert all(t.gid(x) in line for x in (notes["recent"], notes["years ago"], ev, photo)) and "Vilma" not in line and "Emil" not in line, line
 
 
+def test_the_nightly_run_uses_its_own_account(work):
+    """publish.sh pairs the export's account with its password file, whatever the shell has in GRAMPS_USER."""
+    home, here = os.path.join(work, "home"), os.path.join(work, "repo")
+    shutil.rmtree(work, ignore_errors=True)
+    os.makedirs(os.path.join(here, "export")); os.makedirs(home)
+    shutil.copy(ROOT / "export" / "publish.sh", os.path.join(here, "export"))
+    seen = os.path.join(work, "seen.txt")
+    for name, body in (("git", "exit 0"), ("python3", f'echo "$GRAMPS_USER $*" >> "{seen}"')):       # stand-ins on the PATH
+        path = os.path.join(work, "bin", name)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as f:
+            f.write("#!/bin/sh\n" + body + "\n")
+        os.chmod(path, 0o755)
+    env = {**os.environ, "HOME": home, "PATH": os.path.join(work, "bin") + os.pathsep + os.environ["PATH"], "GRAMPS_USER": "somebody-else"}
+    r = subprocess.run(["bash", os.path.join(here, "export", "publish.sh")], env=env, capture_output=True, text=True)
+    assert r.returncode == 0 and "export unchanged" in r.stdout, r.stdout + r.stderr
+    line = open(seen).read()
+    assert line.startswith("site-export export/gramps_export.py --password-file ") and "somebody-else" not in line, line
+
+
 def test_the_date_rule_leans_late(work):
     D = lambda y, m=0, d=0, mod=0, q=0, end=None: {"dateval": [d, m, y, False] + (list(end) + [False] if end else []),
                                                   "modifier": mod, "quality": q}

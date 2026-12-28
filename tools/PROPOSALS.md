@@ -108,8 +108,11 @@ Proposals that change the same record are marked there to be read together.
 | file someone whose surname no source gives | `add_person` with `"surname_unknown": true` |
 | take a surname off someone who was filed under a husband's or a parent's | `update_person`, `"set": {"surname_unknown": true}` (0.7.3) |
 
-Two things cannot be asked for: taking a parent out of a family, and deleting a person. Write those to
-Chris as a question. (A child can be taken out: `move_child`.)
+Three things cannot be asked for: taking a parent out of a family, deleting a person, and changing the
+words of a note, a citation's page or a media description that is already there. Write those to Chris; for
+a text, the record's ID and the words it should have. (A child can be taken out: `move_child`. An event's
+description can be changed with `update_event`, but the old words are kept in a note on the event, so not
+when the old words are what has to go.)
 
 ## Every file
 
@@ -629,6 +632,11 @@ Gramps IDs; a person may also be given as `{"ancestry_id": "…"}`. Only what is
 * Never name a child under 18, not even by first name, in a note, an event or media description, or
   anything in `content/`. The export holds back Gramps text that names one, and the site leaves out
   a story section or research card that does.
+* Never file a Social Security number, in any field. "Social Security Death Index" and the dates are
+  enough; where a transcription has one, write `[number withheld]`.
+* Survivors in an obituary who may be living: how many and how related, never their names or where they
+  live. The site shows a living relative by name, so a town beside "a daughter" says where she lives.
+  Say what is left out where it is left out: `a daughter; a son [names and towns left out]`.
 * One batch per household, so that Chris can read what he is approving.
 
 ## The rating pass (from 13 December 2026, before new research)

@@ -84,6 +84,8 @@ chmod +x ~/gramps-tools/family-site/export/publish.sh
 ( crontab -l 2>/dev/null; echo '15 3 * * * ~/gramps-tools/family-site/export/publish.sh >> ~/gramps-tools/family-site-export.log 2>&1' ) | crontab -
 ```
 
+By hand, at any time: `bash export/publish.sh` in the clone. It logs in as `site-export` whatever `GRAMPS_USER` the shell has set for another tool (until 28 Dec 2026 it used that name with the export's password, and got `login failed: HTTP 403`).
+
 Check: `tail ~/gramps-tools/family-site-export.log` the next morning; `data/report.md` in the repo is the full report of the last export.
 
 ## 5. Options worth knowing
@@ -161,6 +163,7 @@ In the CSV, review rows come first. `auto` = clean match, written as is. `review
 - `tools/backup_gramps.py` — full .gramps backup through the API to Z:\Backup\family-history. Run it before anything below that writes.
 - `tools/merge_family.py --into F0072 --from F0172` — merges a duplicate family into the real one (partners, children, events folded by type+date, citations/notes/media); dry run by default, `--apply` writes. Refuses if the two families have different partners.
 - `tools/set_note.py --person I0145 --starts "Death 28 Feb 1936" --file corrected.txt` — replaces one note's text with a file Karel sends; dry run by default.
+- `tools/clean_texts.py` — takes Social Security numbers out of citations, events, media descriptions, notes, sources and attributes, by the same rule the export masks them with, and puts clean texts in place of four that named living relatives (28 Dec 2026). Prints record IDs only; dry run by default, `--apply` writes with the applier's login and leaves an undo record for `apply_proposals.py --undo`. Can be run again whenever the export's report says that it replaced a number.
 - `tools/fix_tiers.py` — maps non-standard Tier values on citations (published, hint, newspaper …) to the six real ones; dry run by default.
 - `tools/fix_dict_notes.py` — one-off from 31 Oct 2026: notes the applier stored as a Python dict (`{'type': 'Research', 'text': …}`); dry run by default, `--apply` writes.
 - Notes are never published when their type is *GEDCOM import* or their text is an import report; attributes whose type starts with `_` (`_UID`, `_AMTID`) are dropped; literal HTML entities in note text (`&amp;`) are turned back into characters.
