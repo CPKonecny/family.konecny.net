@@ -2981,7 +2981,21 @@ def test_how_to_use_this_site(work):
         assert "Start here a one-minute video overview" in words(home) and "Site overview about a minute" in words(home)
         assert "<h1>Site overview</h1>" in body and "About the video" in body and '/static/video/tour.mp4?v=' in body and "/static/film/" not in page
         assert '<p class="resume" id="tour-resume" hidden>' in body, "the offer to carry on is there, and hidden until the script has a place to offer"
+        # one tap opens the video and starts it. A phone plays sound only for a tap on the page that holds the video, so every
+        # page carries what the player needs, and the script asks it to play in the tap itself, waiting for nothing first.
+        for rel in ("index.html", "people/index.html", "about/index.html", "how-to/index.html", "cs/index.html"):
+            html = open(os.path.join(site, rel), encoding="utf-8").read()
+            entry = re.search(r'<a class="menu-how"[^>]*>', html).group(0)
+            assert re.search(r' data-film="/static/video/tour\.mp4\?v=\w+" data-poster="/static/video/tour\.jpg\?v=\w+" data-size="\d+x\d+" data-len="[^"]+" data-cs>', entry), f"{rel}: {entry}"
+        player = js[js.index("var openPlayer = function (address) {"):js.index("window.fkTour = function (address) {")]
+        assert player.index("d.showModal();") < player.index("v.src = way.getAttribute('data-film');") < player.index("play(v);") < player.index("setTimeout(")
+        assert not re.search(r"\bfetch\(|\bthen\(|await ", player), "nothing is waited for between the tap and the sound"
+        assert "if (!d.showModal) return false;" in player and "e.metaKey || e.ctrlKey" in js[js.index("window.fkTour = function"):], \
+            "an old browser, or a new tab asked for: the link is a link"
+        search = (ROOT / "site" / "static" / "search.js").read_text(encoding="utf-8")
+        assert "window.fkTour && window.fkTour(a.getAttribute('href'))" in search, "from the search box too"
     else:
+        assert "data-film" not in home, "no player where there is no video"
         assert "<video" not in body and "video" not in words(body).lower() and not os.path.exists(os.path.join(site, "how-to", "tour.en.vtt"))
         assert "video" not in words(home[home.index('class="how-cta"'):home.index('class="how-cta"') + 600]).lower(), "no video is promised where there is none"
 
