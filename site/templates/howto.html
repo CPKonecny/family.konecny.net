@@ -17,7 +17,7 @@
     <figcaption>Captions are on: the CC button turns them off{% if tour.has_cs %}, or to Czech (Česky){% endif %}.</figcaption>
   </figure>
   {% endif %}
-  <div class="howparts">
+  <div class="howparts" id="words">
     <h2 class="vh">The {{ tour.parts|length }} parts</h2>
     <ol class="tourparts">
     {% for p in tour.parts %}

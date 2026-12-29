@@ -565,9 +565,17 @@ html:has(.player[open]) { overflow: hidden; }
 .player button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #fff; background: transparent; color: #fff; font: 600 1rem var(--display); cursor: pointer; }
 .player button:hover, .player button:focus-visible { background: #fff; color: #0d1216; }
 .player .resume { margin: 0; }
+/* opened by a link from a message: the video waits, dimmed, under one button of its own size. (Its first picture is the
+   home page, with a "Start here" of its own: it must not look like something to tap.) */
+.player .player-start, .player .player-start:hover, .player .player-start:focus-visible { grid-area: video; z-index: 1; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: auto; height: 100%; min-width: 0; min-height: 0; max-width: 100%; aspect-ratio: 780 / 1688; padding: 0; border: 0; border-radius: 12px; background: rgba(13, 18, 22, 0.62); color: #fff; outline: none; -webkit-tap-highlight-color: transparent; }
+.player-start span { flex: none; display: inline-flex; align-items: center; gap: 0.6em; white-space: nowrap; min-height: 64px; padding: 0 28px 0 24px; border-radius: 999px; background: #c0392b; color: #fff; font: 700 1.25rem/1.15 var(--display); box-shadow: 0 0 0 3px #fff, 0 8px 28px rgba(0, 0, 0, 0.45); }
+.player-start span::before { content: ""; flex: none; border-style: solid; border-width: 0.5em 0 0.5em 0.82em; border-color: transparent transparent transparent currentColor; }
+.player-start:hover span { background: #a5281b; }
+@media (max-height: 480px) { .player-start span { min-height: 48px; padding: 0 16px 0 14px; font-size: min(1rem, 18px); } }       /* a phone held sideways: the video is narrow */
+.player-start:focus-visible span { box-shadow: 0 0 0 5px #fff, 0 8px 28px rgba(0, 0, 0, 0.45); }
 @media (max-height: 480px) and (orientation: landscape) {       /* a phone held sideways: the words beside the video */
   .player[open] { grid-template: "video bar" auto "video foot" 1fr / auto minmax(0, 260px); justify-content: center; align-items: start; column-gap: 28px; }
-  .player video { height: calc(100vh - 16px); height: calc(100dvh - 16px); }
+  .player video, .player .player-start, .player .player-start:hover, .player .player-start:focus-visible { height: calc(100vh - 16px); height: calc(100dvh - 16px); }
   .player-bar { flex-wrap: wrap; }
   .player-foot { justify-content: flex-start; }
 }

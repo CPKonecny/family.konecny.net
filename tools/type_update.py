@@ -10,10 +10,11 @@ own copies of them from site/static/fonts/konec/, and "type" in site/config.json
 go from one to the other, or from one version of Konec to the next.
 
 What installing a release does:
-  1. reads woff2/ in the release: the twelve files by name, their family names, one version in all of them;
+  1. reads woff2/ in the release: the files by name (STYLES and LEFT_OUT below), their family names, one version in
+     all of them;
   2. refuses a release that has lost a character the version on the site has (--allow-fewer to go on anyway):
      every night the build checks the pages against the characters recorded here (site/build.py);
-  3. writes the site's copies of the ten styles the pages use. A copy is the release's own file, byte for byte.
+  3. writes the site's copies of the styles in STYLES. A copy is the release's own file, byte for byte.
      Only where a release carries no copyright line or no designer's name (0.96 carried neither) are those two name
      records written into the copy (COPYRIGHT, DESIGNER below), and then every other table is checked to be the
      same as in the release;
@@ -48,17 +49,24 @@ BEGIN, END = "/* konec:begin", "/* konec:end */"
 COPYRIGHT = "Copyright 2026 Chris Konecny. All rights reserved."     # written into a copy only where the release has none
 DESIGNER = "Chris Konecny"
 
-# file in the release, family, the weights it answers for, style. Konec Bold answers for everything from 600 up and
-# Konec Text Bold likewise, because the pages ask for 600, 700 and 800 and the families have one bold each.
+# file in the release, family, the weights it answers for, style. Between them the styles of a family answer for every
+# weight a page asks for: 400, 500, 600, 700 and 800 in Konec, whose Bold stands for 600 too (its makers draw no
+# SemiBold, on purpose); 400, 600 and 700 in Konec Text. A browser fetches a file only when a page uses it. Until
+# 0.97 each family had one bold, which answered for everything from 600 up; the ExtraBold came with 0.99 and Konec
+# Text's SemiBold with 0.991.
 STYLES = [
     ("Konec-Regular", "Konec", "400", "normal"), ("Konec-Italic", "Konec", "400", "italic"),
     ("Konec-Medium", "Konec", "500", "normal"), ("Konec-MediumItalic", "Konec", "500", "italic"),
-    ("Konec-Bold", "Konec", "600 900", "normal"), ("Konec-BoldItalic", "Konec", "600 900", "italic"),
+    ("Konec-Bold", "Konec", "600 700", "normal"), ("Konec-BoldItalic", "Konec", "600 700", "italic"),
+    ("Konec-ExtraBold", "Konec", "800 900", "normal"), ("Konec-ExtraBoldItalic", "Konec", "800 900", "italic"),
     ("KonecText-Regular", "Konec Text", "400 500", "normal"), ("KonecText-Italic", "Konec Text", "400 500", "italic"),
-    ("KonecText-Bold", "Konec Text", "600 900", "normal"), ("KonecText-BoldItalic", "Konec Text", "600 900", "italic"),
+    ("KonecText-SemiBold", "Konec Text", "600", "normal"), ("KonecText-SemiBoldItalic", "Konec Text", "600", "italic"),
+    ("KonecText-Bold", "Konec Text", "700 900", "normal"), ("KonecText-BoldItalic", "Konec Text", "700 900", "italic"),
 ]
-LEFT_OUT = ("Konec-Light", "Konec-LightItalic")                      # in every release; no page asks for a weight under 400
-PRELOAD = ("KonecText-Regular", "Konec-Bold", "Konec-Medium")        # what the top of nearly every page is set in
+LEFT_OUT = ("Konec-Light", "Konec-LightItalic",                      # in every release; no page asks for a weight under 400,
+            "KonecText-Medium", "KonecText-MediumItalic")            # nor for running text at 500
+UNSEEN = {0xAD}                                                      # the soft hyphen: a browser never asks a font for it, so a release may drop it (0.991 has)
+PRELOAD = ("KonecText-Regular", "Konec-Bold", "Konec-ExtraBold")     # what the top of every page is set in, on a phone and on a wide screen
 
 # Advance widths of Arial and Arial Bold in thousandths (the Helvetica widths they were made to match), for the
 # stand-in a browser shows until Konec has arrived: it is scaled so that lines break where they will in Konec.
@@ -134,7 +142,7 @@ def check(root: str = ROOT) -> list:
                 if sha(f.read()) != s["sha256"]:
                     wrong.append(f"{s['file']} is not the file the record describes (its checksum differs)")
     if [(s["file"][:-6], s["family"], s["weight"], s["style"]) for s in man["styles"]] != STYLES:
-        wrong.append("the styles in the record are not the ten this tool installs")
+        wrong.append("the styles in the record are not the ones this tool installs")
     with open(css_path, encoding="utf-8") as f:
         css = f.read()
     a, b = css.find(BEGIN), css.find(END)
@@ -226,7 +234,7 @@ def install(release: str, allow_fewer: bool = False, today: str | None = None) -
     if os.path.exists(MANIFEST):
         with open(MANIFEST, encoding="utf-8") as f:
             old = json.load(f)
-        lost = unranges(old.get("characters")) - chars
+        lost = unranges(old.get("characters")) - chars - UNSEEN
         if lost:
             shown = " ".join(f"{chr(c)} (U+{c:04X})" for c in sorted(lost)[:20])
             msg = f"the release has lost {len(lost)} character(s) that version {old['version']} on the site has: {shown}"
@@ -277,18 +285,19 @@ def install(release: str, allow_fewer: bool = False, today: str | None = None) -
         if n.endswith(".woff2") and n[:-6] not in stems:
             os.remove(os.path.join(FONTS, n))
 
-    text, disp, bold = fonts["KonecText-Regular"], fonts["Konec-Regular"], fonts["Konec-Bold"]
+    text = fonts["KonecText-Regular"]
     hhea, upm = text["hhea"], text["head"].unitsPerEm
     arial = lambda table: sum(table.get(c, 0) for c in SAMPLE)                # noqa: E731
 
-    def stand_in(family, font, table, weight, src):
-        adj = _text_width(font, "".join(c for c in SAMPLE if c in table)) / arial(table)
-        return {"family": family, "weight": weight, "src": src, "size_adjust": round(adj * 100, 1),
+    def stand_in(stem, family, weight):
+        heavy = int(weight.split()[0]) >= 600                                # beside Arial Bold, or beside Arial
+        table = _AB if heavy else _AR
+        adj = _text_width(fonts[stem], "".join(c for c in SAMPLE if c in table)) / arial(table)
+        return {"family": family + " fallback", "weight": weight, "src": bold_src if heavy else regular_src, "size_adjust": round(adj * 100, 1),
                 "ascent": round(hhea.ascent / upm / adj * 100, 1), "descent": round(-hhea.descent / upm / adj * 100, 1)}
     regular_src = 'local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Arimo")'
     bold_src = 'local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold")'
-    fallback = [stand_in("Konec Text fallback", text, _AR, "400 500", regular_src), stand_in("Konec Text fallback", fonts["KonecText-Bold"], _AB, "600 900", bold_src),
-                stand_in("Konec fallback", disp, _AR, "400 500", regular_src), stand_in("Konec fallback", bold, _AB, "600 900", bold_src)]
+    fallback = [stand_in(stem, family, weight) for stem, family, weight, style in STYLES if style == "normal"]      # one for each upright style
     gsub = sorted({fr.FeatureTag for fr in text["GSUB"].table.FeatureList.FeatureRecord}) if "GSUB" in text else []
     name = re.sub(r"^[0-9a-f]{8}-", "", os.path.basename(os.path.normpath(release)))
     man = {

@@ -2,7 +2,8 @@
 
 The page `/how-to/`, "Site overview", shows a narrated video of the site and, under it, the same words part by
 part. Its button reads "Start here" for a newcomer and "Site overview" afterwards; a tap on it, on any page, opens the
-video over that page and starts it (`site/static/site.js`). This folder is what makes the
+video over that page and starts it, and the page's own address, the link to send somebody, opens it under one large
+Play button (`site/static/site.js`). This folder is what makes the
 video. Nothing here runs in the nightly build: it is made by hand, once, and remade when the site has changed
 enough to make it look old.
 

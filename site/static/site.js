@@ -148,8 +148,13 @@
    waiting on a page of its own asked for a second one. Every link to the overview does it: the button on the home page
    and on About, the Menu, the foot of the page, the Czech welcome, the search box. Under the video is the way to the
    page itself, /how-to/ (templates/howto.html), with the same words part by part. There, those links play the video
-   that is on the page. With no script, in a browser with no <dialog>, or with a new tab asked for, the link opens the
-   page.
+   that is on the page. With no script, or in a browser with no <dialog>, the link opens the page.
+
+   The address of that page is also the address of the video: it is the link to send somebody. Opened from a message,
+   a bookmark or a new tab, it opens the player as well, but waiting, under one large button that says "Play the
+   video". Nobody has tapped on this page yet, and a browser gives no sound until somebody does; a video that started
+   by itself without its voice would only puzzle people (Chris, 29 December 2026). /how-to/#words and a part's own
+   address (#part-4) open the page and not the player.
 
    On the page, a part's time jumps the video to that part and plays it, and the part being played is marked in the
    list. In both places a visitor who came for Czech (from the Czech welcome, or with a browser set to Czech) gets the
@@ -161,8 +166,8 @@
   var play = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };       // refused: its own play button is there
   var clock = function (s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
   var isCzech = function (address) { return /(^|[#?&])cs\b/.test(address || '') || /^cs\b/i.test(navigator.language || ''); };
-  var czechCaptions = function (v) {
-    var set = function () { for (var i = 0; i < v.textTracks.length; i++) { var tr = v.textTracks[i]; if (tr.language === 'cs') { for (var j = 0; j < v.textTracks.length; j++) v.textTracks[j].mode = v.textTracks[j] === tr ? 'showing' : 'disabled'; return; } } };
+  var captions = function (v, lang) {                                                              // asked for by name: "default" alone does not show them in every browser
+    var set = function () { for (var i = 0; i < v.textTracks.length; i++) { var tr = v.textTracks[i]; if (tr.language === lang) { for (var j = 0; j < v.textTracks.length; j++) v.textTracks[j].mode = v.textTracks[j] === tr ? 'showing' : 'disabled'; return; } } };
     set(); v.addEventListener('loadedmetadata', set);
   };
   /* The place somebody stopped at. offer is a hidden paragraph with a button and a span for the time. Where the video
@@ -207,26 +212,27 @@
     };
     here.addEventListener('timeupdate', mark); here.addEventListener('seeked', mark);
     keepPlace(here, document.getElementById('tour-resume'), false);
-    if (isCzech(location.hash) || isCzech(location.search.replace(/^\?/, ''))) czechCaptions(here);
+    captions(here, isCzech(location.hash) || isCzech(location.search.replace(/^\?/, '')) ? 'cs' : 'en');
   }
 
   // the player
   var way = document.querySelector('a.menu-how[data-film]');
   if (!way) return;                                                                               // no video in this build
-  var openPlayer = function (address) {
+  var openPlayer = function (address, waits) {                                                     // waits: opened by the page's address, with no tap yet to play sound for
     var d = document.createElement('dialog'), typing = document.activeElement;
     if (!d.showModal) return false;
     if (typing && typing.tagName === 'INPUT') typing.blur();                                      // from the search box: its list does not come back afterwards
     var cs = /#cs\b/.test(address), size = way.getAttribute('data-size').split('x');
     var make = function (tag, into, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; into.appendChild(x); return x; };
-    d.className = 'player new';
+    var once = function () { d.classList.add('new'); setTimeout(function () { d.classList.remove('new'); }, 600); };        // the second half of a double click is not for the video
+    d.className = 'player';
     d.setAttribute('aria-label', 'Site overview: a video of ' + way.getAttribute('data-len'));
     if (cs) d.lang = 'cs';
     var bar = make('div', d, 'player-bar');
     make('b', bar, '', cs ? 'Krátké video' : 'Site overview');
     var shut = make('button', bar, '', cs ? 'Zavřít' : 'Close'); shut.type = 'button';
     var v = make('video', d);
-    v.controls = true; v.playsInline = true; v.preload = 'auto'; v.autofocus = true;              // focus on the video: the space bar pauses it
+    v.controls = !waits; v.playsInline = true; v.preload = 'auto'; v.autofocus = !waits;          // focus on the video: the space bar pauses it
     v.width = +size[0]; v.height = +size[1]; v.poster = way.getAttribute('data-poster');
     v.setAttribute('playsinline', ''); v.setAttribute('aria-label', d.getAttribute('aria-label'));
     [['captions', 'en', 'English'], ['subtitles', 'cs', 'Česky']].forEach(function (c) {
@@ -235,18 +241,28 @@
     });
     var foot = make('div', d, 'player-foot'), offer = make('p', foot, 'resume'), go = make('button', offer, '', cs ? 'Pokračovat od ' : 'Carry on from ');
     go.type = 'button'; make('span', go); offer.hidden = true;
-    var words = make('a', foot, '', cs ? 'Totéž slovy, po částech (anglicky)' : 'The same in words, part by part');
-    words.href = address; words.setAttribute('data-page', '');
+    var next = here ? (cs ? ['/cs/', 'Na úvodní stránku'] : ['/', 'Go to the home page'])         // over its own page, where the words are already
+      : [cs ? '/how-to/?cs#words' : '/how-to/#words', cs ? 'Totéž slovy, po částech (anglicky)' : 'The same in words, part by part'];
+    make('a', foot, '', next[1]).href = next[0];
     shut.addEventListener('click', function () { d.close(); });
     d.addEventListener('keydown', function (e) { e.stopPropagation(); });                         // the page's own shortcuts wait
-    d.addEventListener('close', function () { v.pause(); v.removeAttribute('src'); v.load(); d.remove(); });
+    d.addEventListener('close', function () {
+      var t = v.ended ? 0 : v.currentTime;
+      v.pause(); v.removeAttribute('src'); v.load(); d.remove();
+      if (here && t > 15) { try { here.currentTime = t; } catch (e) {} }                          // the page's own video goes on from where this one stopped
+    });
     keepPlace(v, offer, true);
-    if (isCzech(address)) czechCaptions(v);
+    captions(v, isCzech(address) ? 'cs' : 'en');
+    if (waits) {                                                                                  // one button, as large as the video: a tap anywhere on it plays
+      var start = make('button', d, 'player-start'); start.type = 'button'; start.autofocus = true;
+      make('span', start, '', cs ? 'Přehrát video' : 'Play the video');
+      start.addEventListener('click', function () { play(v); once(); v.focus(); });
+      v.addEventListener('play', function () { start.remove(); v.controls = true; });             // "Carry on from" starts it too
+    }
     document.body.appendChild(d);
     d.showModal();
     v.src = way.getAttribute('data-film');
-    play(v);
-    setTimeout(function () { d.classList.remove('new'); }, 600);                                  // the second half of a double click is not for the video
+    if (!waits) { play(v); once(); }
     try { localStorage.setItem('fk-tour', '1'); if (localStorage.getItem('fk-tour')) root.setAttribute('data-tour', 'seen'); } catch (e) {}
     return true;
   };
@@ -254,7 +270,7 @@
   window.fkTour = function (address) {
     if (address !== '/how-to/' && address !== '/how-to/#cs') return false;
     if (here) {
-      if (/#cs\b/.test(address)) czechCaptions(here);
+      if (/#cs\b/.test(address)) captions(here, 'cs');
       here.scrollIntoView({ block: 'nearest' }); play(here);
     } else if (!openPlayer(address)) return false;
     var menu = document.getElementById('menu'); if (menu) menu.open = false;
@@ -263,6 +279,9 @@
   document.addEventListener('click', function (e) {
     if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     var a = e.target.closest ? e.target.closest('a[href^="/how-to/"]') : null;
-    if (a && !a.target && !a.hasAttribute('data-page') && window.fkTour(a.getAttribute('href'))) e.preventDefault();
+    if (a && !a.target && window.fkTour(a.getAttribute('href'))) e.preventDefault();
   });
+  // the page opened by its address: the player opens, and waits for a tap. Not when a visitor comes back with the Back button.
+  var came = window.performance && performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  if (here && /^(#cs)?$/.test(location.hash) && !(came && came.type === 'back_forward')) openPlayer(location.hash || /^\?cs\b/.test(location.search) ? '/how-to/#cs' : '/how-to/', true);
 })();

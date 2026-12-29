@@ -2987,13 +2987,21 @@ def test_how_to_use_this_site(work):
             html = open(os.path.join(site, rel), encoding="utf-8").read()
             entry = re.search(r'<a class="menu-how"[^>]*>', html).group(0)
             assert re.search(r' data-film="/static/video/tour\.mp4\?v=\w+" data-poster="/static/video/tour\.jpg\?v=\w+" data-size="\d+x\d+" data-len="[^"]+" data-cs>', entry), f"{rel}: {entry}"
-        player = js[js.index("var openPlayer = function (address) {"):js.index("window.fkTour = function (address) {")]
-        assert player.index("d.showModal();") < player.index("v.src = way.getAttribute('data-film');") < player.index("play(v);") < player.index("setTimeout(")
+        player = js[js.index("var openPlayer = function (address, waits) {"):js.index("window.fkTour = function (address) {")]
+        assert player.index("d.showModal();") < player.index("v.src = way.getAttribute('data-film');") < player.index("if (!waits) { play(v); once(); }")
         assert not re.search(r"\bfetch\(|\bthen\(|await ", player), "nothing is waited for between the tap and the sound"
         assert "if (!d.showModal) return false;" in player and "e.metaKey || e.ctrlKey" in js[js.index("window.fkTour = function"):], \
             "an old browser, or a new tab asked for: the link is a link"
         search = (ROOT / "site" / "static" / "search.js").read_text(encoding="utf-8")
         assert "window.fkTour && window.fkTour(a.getAttribute('href'))" in search, "from the search box too"
+        # the page's own address is the link people are sent: it opens the player too, under one button, because nobody has
+        # tapped yet and a browser gives no sound until somebody does. The way to the words does not; nor does the Back button.
+        waits = player[player.index("if (waits) {"):player.index("document.body.appendChild(d);")]
+        assert "'Play the video'" in waits and "'Přehrát video'" in waits and "start.addEventListener('click', function () { play(v);" in waits, "the tap itself plays it"
+        assert "v.addEventListener('play', function () { start.remove(); v.controls = true; });" in waits and "muted" not in player, "never started without its sound"
+        assert "if (here && /^(#cs)?$/.test(location.hash) && !(came && came.type === 'back_forward')) openPlayer(" in js
+        assert body.count('id="words"') == 1 and body.index('id="words"') < body.index('id="part-1"') and "'/how-to/#words'" in player and "'/how-to/?cs#words'" in player
+        assert "captions(v, isCzech(address) ? 'cs' : 'en');" in player, "captions are turned on by name: “default” alone does not show them in every browser"
     else:
         assert "data-film" not in home, "no player where there is no video"
         assert "<video" not in body and "video" not in words(body).lower() and not os.path.exists(os.path.join(site, "how-to", "tour.en.vtt"))
@@ -3069,7 +3077,17 @@ def test_the_type_is_konec_or_classic(work):
     tool = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(tool)
     assert tool.check(str(ROOT)) == [], tool.check(str(ROOT))
-    assert [s["file"][:-6] for s in man["styles"]] == [s[0] for s in tool.STYLES] and not any("Light" in s["file"] for s in man["styles"])
+    assert [s["file"][:-6] for s in man["styles"]] == [s[0] for s in tool.STYLES] and not any(s["file"][:-6] in tool.LEFT_OUT for s in man["styles"])
+    for family in ("Konec", "Konec Text"):                                  # every weight a page can ask for has one file, and only one
+        for style in ("normal", "italic"):
+            spans = [[int(x) for x in s["weight"].split()] for s in man["styles"] if (s["family"], s["style"]) == (family, style)]
+            for w in range(400, 901, 100):
+                assert sum(r[0] <= w <= r[-1] for r in spans) == 1, f"{family} {style} {w}: {spans}"
+    stands = {(f["family"], f["weight"]) for f in man["fallback"]}
+    assert stands == {(s["family"] + " fallback", s["weight"]) for s in man["styles"] if s["style"] == "normal"}, "a stand-in, to its width, for each upright style"
+    heavy = next(s["file"] for s in man["styles"] if s["family"] == "Konec" and s["style"] == "normal" and s["weight"].split()[0] == "800")
+    share = (ROOT / "design" / "share" / "share.html").read_text(encoding="utf-8")
+    assert f"font-weight: 800; src: url(../../site/static/fonts/konec/{heavy})" in share, "the link picture's name is set in the weight the masthead has"
     if man["credit"]["written_by"].startswith("the release"):               # a release that carries its own copyright line is served as it came
         assert all(s["sha256"] == s["release_sha256"] for s in man["styles"]), "a copy differs from the release's own file"
     assert tool.unranges(tool.ranges([0x20, 0x21, 0x22, 0x41, 0x159])) == {0x20, 0x21, 0x22, 0x41, 0x159}
@@ -3082,6 +3100,8 @@ def test_the_type_is_konec_or_classic(work):
     assert sheets["site.css"].count('--display: "Konec", "Konec fallback",') == 1 and sheets["site.css"].count('--text: "Konec Text", "Konec Text fallback",') == 1
     arrows = ':root[data-type="konec"] .wm .arr, :root[data-type="konec"] .wordmark .arr, :root[data-type="konec"] .station .place { font-feature-settings: "case"; }'
     assert arrows in sheets["site.css"], "the masthead's arrow and the routes in capitals ask for Konec's arrows for capitals"
+    assert ':root[data-type="konec"] :is(h1, h2, h3, .ac-title,' in sheets["site.css"] and '{ font-feature-settings: "liga"; }' in sheets["site.css"], \
+        "headings are set a little tight, and a browser drops the joined bars of two t's there unless they are asked for"
     for name in ("tree.js", "map.js"):                      # the pictures drawn by script take the family from the stylesheet
         js = (ROOT / "site" / "static" / name).read_text(encoding="utf-8")
         assert "getPropertyValue('--display')" in js and js.count('"Bricolage Grotesque"') == 1, f"{name} names a display font of its own"
