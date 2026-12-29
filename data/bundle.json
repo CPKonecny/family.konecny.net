@@ -84464,7 +84464,7 @@
   },
   "C2350": {
    "ancestry_record_id": "",
-   "change": 1798498803,
+   "change": 1798500604,
    "cited_by": [
     {
      "id": "E1895",
@@ -84492,7 +84492,9 @@
    "media": [],
    "notes": [
     "N5174",
-    "N5175"
+    "N5175",
+    "N5192",
+    "N5193"
    ],
    "page": "11 September 1950, \"Col. N. B. Wood of Two Rivers Dies Suddenly\", section \"Made Colonel in 1939\"",
    "proposal_file": "2026-12-28_preshare-04-01_wood-norman_military-1909-guard.json",
@@ -84512,7 +84514,7 @@
   },
   "C2351": {
    "ancestry_record_id": "",
-   "change": 1798498804,
+   "change": 1798500605,
    "cited_by": [
     {
      "id": "E1896",
@@ -84540,7 +84542,9 @@
    "media": [],
    "notes": [
     "N5176",
-    "N5177"
+    "N5177",
+    "N5194",
+    "N5195"
    ],
    "page": "11 September 1950, \"Col. N. B. Wood of Two Rivers Dies Suddenly\", section \"Retired by Army\"",
    "proposal_file": "2026-12-28_preshare-04-02_wood-norman_military-1916-mexican-border.json",
@@ -84560,7 +84564,7 @@
   },
   "C2352": {
    "ancestry_record_id": "",
-   "change": 1798498804,
+   "change": 1798500605,
    "cited_by": [
     {
      "id": "E1897",
@@ -84588,7 +84592,9 @@
    "media": [],
    "notes": [
     "N5178",
-    "N5179"
+    "N5179",
+    "N5196",
+    "N5197"
    ],
    "page": "11 September 1950, \"Col. N. B. Wood of Two Rivers Dies Suddenly\", sections \"Made Colonel in 1939\" and decorations",
    "proposal_file": "2026-12-28_preshare-04-03_wood-norman_military-wwi-captain-silver-star.json",
@@ -84608,7 +84614,7 @@
   },
   "C2353": {
    "ancestry_record_id": "",
-   "change": 1798498805,
+   "change": 1798500605,
    "cited_by": [
     {
      "id": "E1898",
@@ -84636,7 +84642,9 @@
    "media": [],
    "notes": [
     "N5180",
-    "N5181"
+    "N5181",
+    "N5198",
+    "N5199"
    ],
    "page": "11 September 1950, \"Col. N. B. Wood of Two Rivers Dies Suddenly\", section \"Assigned to Rockford\"",
    "proposal_file": "2026-12-28_preshare-04-04_wood-norman_occupation-1930-two-rivers.json",
@@ -84656,7 +84664,7 @@
   },
   "C2354": {
    "ancestry_record_id": "",
-   "change": 1798498805,
+   "change": 1798500606,
    "cited_by": [
     {
      "id": "E1899",
@@ -84684,7 +84692,9 @@
    "media": [],
    "notes": [
     "N5182",
-    "N5183"
+    "N5183",
+    "N5200",
+    "N5201"
    ],
    "page": "11 September 1950, \"Col. N. B. Wood of Two Rivers Dies Suddenly\", sections on World War II service and decorations",
    "proposal_file": "2026-12-28_preshare-04-05_wood-norman_military-1941-active-duty.json",
@@ -84704,7 +84714,7 @@
   },
   "C2355": {
    "ancestry_record_id": "",
-   "change": 1798498806,
+   "change": 1798500606,
    "cited_by": [
     {
      "id": "E1900",
@@ -84732,7 +84742,9 @@
    "media": [],
    "notes": [
     "N5184",
-    "N5185"
+    "N5185",
+    "N5202",
+    "N5203"
    ],
    "page": "11 September 1950, \"Col. N. B. Wood of Two Rivers Dies Suddenly\", sections \"Retired by Army\" and \"Retired by Army\" continued",
    "proposal_file": "2026-12-28_preshare-04-06_wood-norman_military-1949-retirement.json",
@@ -84848,7 +84860,7 @@
   },
   "C2358": {
    "ancestry_record_id": "",
-   "change": 1798498808,
+   "change": 1798500606,
    "cited_by": [
     {
      "id": "E0536",
@@ -84876,7 +84888,9 @@
    "media": [],
    "notes": [
     "N5190",
-    "N5191"
+    "N5191",
+    "N5204",
+    "N5205"
    ],
    "page": "Konecny, Peter, 1922, Manitowoc Series 46, certificate 1640386, read 28 December 2026",
    "proposal_file": "2026-12-28_preshare-06_konecny-petr_E0536-uwgb-index-citation.json",
@@ -184053,7 +184067,7 @@
    "events": 1658,
    "families": 263,
    "media": 861,
-   "notes": 4159,
+   "notes": 4173,
    "people": 614,
    "places": 368,
    "repositories": 85,
@@ -184063,7 +184077,7 @@
    "full": 420,
    "living": 194
   },
-  "generated": "2026-12-28T23:15:00+00:00",
+  "generated": "2026-12-29T08:18:07+00:00",
   "generator": "gramps_export.py 0.6.0",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -184088,7 +184102,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-28",
+  "today": "2026-12-29",
   "tree": "Konecny"
  },
  "notes": {
@@ -268744,6 +268758,279 @@
    "review": "unreviewed",
    "tags": [],
    "text": "2026-12-28 (karel): Answer for Karel, 28 December 2026, point 6. UW-Green Bay's own index, read 28 December 2026, lists Konecny, Peter, 1922, Manitowoc Series 46, certificate 1640386. This is the source for US certificate no. 1640386 on Petr Pavel Konecny's naturalization E0536 (6 June 1922, Manitowoc County). Cited on E0536 as an index. The index entry for Frank Konecny, no. 656, is not cited.",
+   "type": "Research"
+  },
+  "N5192": {
+   "attached_to": [
+    {
+     "id": "C2350",
+     "type": "citation"
+    }
+   ],
+   "change": 1798500604,
+   "flags": [],
+   "handle": "105b75e58dd741f7501ce4b2fb86",
+   "html": "<p>2026-12-28 (karel): rated compiled, 3 (high). Says where the transcribed words were read, and what the index prints.</p>",
+   "id": "N5192",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-28 (karel): rated compiled, 3 (high). Says where the transcribed words were read, and what the index prints.",
+   "type": "Research"
+  },
+  "N5193": {
+   "attached_to": [
+    {
+     "id": "C2350",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798500604,
+   "flags": [],
+   "handle": "105b75e591696cd1b1c9a5981fb7",
+   "html": "<p>Caveat (karel, 2026-12-28): The words are from the transcription of this article as the Manitowoc Herald Times printed it the same day, p. 12 (2manitowoc.com/89CSchuobit.html). The article also says that he was 18 when he joined, which would be 1907 or 1908.</p>",
+   "id": "N5193",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-28): The words are from the transcription of this article as the Manitowoc Herald Times printed it the same day, p. 12 (2manitowoc.com/89CSchuobit.html). The article also says that he was 18 when he joined, which would be 1907 or 1908.",
+   "type": "Research"
+  },
+  "N5194": {
+   "attached_to": [
+    {
+     "id": "C2351",
+     "type": "citation"
+    }
+   ],
+   "change": 1798500605,
+   "flags": [],
+   "handle": "105b75e59a886591baa3b963946b",
+   "html": "<p>2026-12-28 (karel): rated compiled, 3 (high). Says where the transcribed words were read, and what the index prints.</p>",
+   "id": "N5194",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-28 (karel): rated compiled, 3 (high). Says where the transcribed words were read, and what the index prints.",
+   "type": "Research"
+  },
+  "N5195": {
+   "attached_to": [
+    {
+     "id": "C2351",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798500605,
+   "flags": [],
+   "handle": "105b75e59e5756902d512121684a",
+   "html": "<p>Caveat (karel, 2026-12-28): The words are from the transcription of this article as the Manitowoc Herald Times printed it the same day, p. 12 (2manitowoc.com/89CSchuobit.html).</p>",
+   "id": "N5195",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-28): The words are from the transcription of this article as the Manitowoc Herald Times printed it the same day, p. 12 (2manitowoc.com/89CSchuobit.html).",
+   "type": "Research"
+  },
+  "N5196": {
+   "attached_to": [
+    {
+     "id": "C2352",
+     "type": "citation"
+    }
+   ],
+   "change": 1798500605,
+   "flags": [],
+   "handle": "105b75e5a98f6a0a6a21410f2a5f",
+   "html": "<p>2026-12-28 (karel): rated compiled, 3 (high). Says where the transcribed words were read, and what the index prints.</p>",
+   "id": "N5196",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-28 (karel): rated compiled, 3 (high). Says where the transcribed words were read, and what the index prints.",
+   "type": "Research"
+  },
+  "N5197": {
+   "attached_to": [
+    {
+     "id": "C2352",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798500605,
+   "flags": [],
+   "handle": "105b75e5adcb14a840427da8e064",
+   "html": "<p>Caveat (karel, 2026-12-28): The words are from the transcription of this article as the Manitowoc Herald Times printed it the same day, p. 12 (2manitowoc.com/89CSchuobit.html). “The 132nd infantry company” is the paper&#x27;s wording: the 132nd Infantry was a regiment, and he commanded a company of it.</p>",
+   "id": "N5197",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-28): The words are from the transcription of this article as the Manitowoc Herald Times printed it the same day, p. 12 (2manitowoc.com/89CSchuobit.html). “The 132nd infantry company” is the paper's wording: the 132nd Infantry was a regiment, and he commanded a company of it.",
+   "type": "Research"
+  },
+  "N5198": {
+   "attached_to": [
+    {
+     "id": "C2353",
+     "type": "citation"
+    }
+   ],
+   "change": 1798500605,
+   "flags": [],
+   "handle": "105b75e5b72c6b12372560e6f5b6",
+   "html": "<p>2026-12-28 (karel): rated compiled, 3 (high). Says where the transcribed words were read, and what the index prints.</p>",
+   "id": "N5198",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-28 (karel): rated compiled, 3 (high). Says where the transcribed words were read, and what the index prints.",
+   "type": "Research"
+  },
+  "N5199": {
+   "attached_to": [
+    {
+     "id": "C2353",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798500605,
+   "flags": [],
+   "handle": "105b75e5bb1a771e50f728846a08",
+   "html": "<p>Caveat (karel, 2026-12-28): The words are from the transcription of this article as the Manitowoc Herald Times printed it the same day, p. 12 (2manitowoc.com/89CSchuobit.html).</p>",
+   "id": "N5199",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-28): The words are from the transcription of this article as the Manitowoc Herald Times printed it the same day, p. 12 (2manitowoc.com/89CSchuobit.html).",
+   "type": "Research"
+  },
+  "N5200": {
+   "attached_to": [
+    {
+     "id": "C2354",
+     "type": "citation"
+    }
+   ],
+   "change": 1798500606,
+   "flags": [],
+   "handle": "105b75e5c2236af10467a998e656",
+   "html": "<p>2026-12-28 (karel): rated compiled, 3 (high). Says where the transcribed words were read, and what the index prints.</p>",
+   "id": "N5200",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-28 (karel): rated compiled, 3 (high). Says where the transcribed words were read, and what the index prints.",
+   "type": "Research"
+  },
+  "N5201": {
+   "attached_to": [
+    {
+     "id": "C2354",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798500606,
+   "flags": [],
+   "handle": "105b75e5c4be2aac0f6576ce604e",
+   "html": "<p>Caveat (karel, 2026-12-28): The words are from the transcription of this article as the Manitowoc Herald Times printed it the same day, p. 12 (2manitowoc.com/89CSchuobit.html).</p>",
+   "id": "N5201",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-28): The words are from the transcription of this article as the Manitowoc Herald Times printed it the same day, p. 12 (2manitowoc.com/89CSchuobit.html).",
+   "type": "Research"
+  },
+  "N5202": {
+   "attached_to": [
+    {
+     "id": "C2355",
+     "type": "citation"
+    }
+   ],
+   "change": 1798500606,
+   "flags": [],
+   "handle": "105b75e5cb845c6e7ff491fcc43f",
+   "html": "<p>2026-12-28 (karel): rated compiled, 3 (high). Says where the transcribed words were read, and what the index prints.</p>",
+   "id": "N5202",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-28 (karel): rated compiled, 3 (high). Says where the transcribed words were read, and what the index prints.",
+   "type": "Research"
+  },
+  "N5203": {
+   "attached_to": [
+    {
+     "id": "C2355",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798500606,
+   "flags": [],
+   "handle": "105b75e5ce0362d5fabdf4de9535",
+   "html": "<p>Caveat (karel, 2026-12-28): The words are from the transcription of this article as the Manitowoc Herald Times printed it the same day, p. 12 (2manitowoc.com/89CSchuobit.html).</p>",
+   "id": "N5203",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-28): The words are from the transcription of this article as the Manitowoc Herald Times printed it the same day, p. 12 (2manitowoc.com/89CSchuobit.html).",
+   "type": "Research"
+  },
+  "N5204": {
+   "attached_to": [
+    {
+     "id": "C2358",
+     "type": "citation"
+    }
+   ],
+   "change": 1798500606,
+   "flags": [],
+   "handle": "105b75e5d4bb58a39bafe03cfe61",
+   "html": "<p>2026-12-28 (karel): rated index, 2 (normal). Says where the transcribed words were read, and what the index prints.</p>",
+   "id": "N5204",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-28 (karel): rated index, 2 (normal). Says where the transcribed words were read, and what the index prints.",
+   "type": "Research"
+  },
+  "N5205": {
+   "attached_to": [
+    {
+     "id": "C2358",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798500606,
+   "flags": [],
+   "handle": "105b75e5d76c5d909ee4d73ba72f",
+   "html": "<p>Caveat (karel, 2026-12-28): The index prints the year 1922 only. The day, 6 June, is from the naturalization index card.</p>",
+   "id": "N5205",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2026-12-28): The index prints the year 1922 only. The day, 6 June, is from the naturalization index card.",
    "type": "Research"
   }
  },
