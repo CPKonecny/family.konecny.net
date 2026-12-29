@@ -84,7 +84,9 @@
   <details class="menu" id="menu">
     <summary><span class="m-open">Menu</span><span class="m-close">Close</span></summary>
     <div class="menu-panel">
-      {% if tour %}<a class="menu-how" href="/how-to/"{% if current == 'howto' %} aria-current="page"{% endif %}><b>{% if tour.film %}<span class="tri" aria-hidden="true"></span>{% endif %}<span class="how-new">Start here</span><span class="how-seen">Site overview</span></b><span><span class="how-new">{{ tour.blurb|capitalize }}.</span><span class="how-seen">{{ tour.blurb_seen|capitalize }}.</span></span></a>{% endif %}
+      {# this link is on every page, so it carries what the player needs: "Start here", wherever it is tapped, opens the
+         video over the page and starts it (site.js). With no script it is a link to the page like any other. #}
+      {% if tour %}<a class="menu-how" href="/how-to/"{% if current == 'howto' %} aria-current="page"{% endif %}{% if tour.film %} data-film="{{ asset('video/tour.mp4') }}" data-poster="{{ asset('video/tour.jpg') }}" data-size="{{ tour.width }}x{{ tour.height }}" data-len="{{ tour.length }}"{% if tour.has_cs %} data-cs{% endif %}{% endif %}><b>{% if tour.film %}<span class="tri" aria-hidden="true"></span>{% endif %}<span class="how-new">Start here</span><span class="how-seen">Site overview</span></b><span><span class="how-new">{{ tour.blurb|capitalize }}.</span><span class="how-seen">{{ tour.blurb_seen|capitalize }}.</span></span></a>{% endif %}
       <nav class="menu-list" aria-label="Site, as a list">
         {% for key, href, label, about in navitems %}
         <a href="{{ href }}"{% if navkey == key %} aria-current="page"{% endif %}><b>{{ label }}</b><span>{{ about }}</span></a>

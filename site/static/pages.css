@@ -548,6 +548,29 @@ article.howto { max-width: 1000px; }
 .resume { margin: 10px 0 0; text-align: center; }
 .resume button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid var(--t-konecny); background: var(--card); color: var(--t-konecny); font: 600 0.95rem var(--display); cursor: pointer; }
 .resume button:hover, .resume button:focus-visible { background: var(--t-konecny); color: #fff; }
+/* the player: the video over the page, opened and started by one tap on "Start here" (site.js). Dark in both themes. */
+.player { position: fixed; inset: 0; box-sizing: border-box; width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; border: 0; overflow: hidden; overscroll-behavior: contain;
+  padding: calc(8px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left)); background: #0d1216; color: #fff; font-family: var(--display); }
+.player[open] { display: grid; grid-template: "bar" auto "video" minmax(0, 1fr) "foot" auto / minmax(0, 1fr); gap: 8px; justify-items: center; }
+.player.new { pointer-events: none; }
+.player::backdrop { background: #0d1216; }
+html:has(.player[open]) { overflow: hidden; }
+.player-bar { grid-area: bar; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; max-width: 400px; }
+.player-bar b { font-size: 1.05rem; font-weight: 700; }
+.player video { grid-area: video; display: block; box-sizing: border-box; width: auto; height: 100%; max-width: 100%; min-height: 0; aspect-ratio: 780 / 1688; object-fit: contain; border-radius: 12px; background: #000; }
+.player video:focus { outline: none; }
+.player video:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.player-foot { grid-area: foot; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 20px; }
+.player-foot a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-size: 0.95rem; }
+.player button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid #fff; background: transparent; color: #fff; font: 600 1rem var(--display); cursor: pointer; }
+.player button:hover, .player button:focus-visible { background: #fff; color: #0d1216; }
+.player .resume { margin: 0; }
+@media (max-height: 480px) and (orientation: landscape) {       /* a phone held sideways: the words beside the video */
+  .player[open] { grid-template: "video bar" auto "video foot" 1fr / auto minmax(0, 260px); justify-content: center; align-items: start; column-gap: 28px; }
+  .player video { height: calc(100vh - 16px); height: calc(100dvh - 16px); }
+  .player-bar { flex-wrap: wrap; }
+  .player-foot { justify-content: flex-start; }
+}
 .tourparts { list-style: none; margin: 0; padding: 0; counter-reset: part; }
 .tourparts > li { padding: 14px 0 14px 14px; border-top: 1px solid var(--rule); border-left: 4px solid transparent; scroll-margin-top: 12px; }
 .tourparts > li:first-child { border-top: 0; padding-top: 2px; }

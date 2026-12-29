@@ -126,7 +126,7 @@
     var act = a.getAttribute('data-act');
     if (act && DO[act]) { DO[act](); return true; }
     if (e && (e.metaKey || e.ctrlKey)) { window.open(a.getAttribute('href'), '_blank', 'noopener'); return true; }
-    return false;
+    return !!(window.fkTour && window.fkTour(a.getAttribute('href')));      /* the video overview plays where you are (site.js) */
   }
 
   /* ---- the dropdown under a search box ---- */
@@ -185,9 +185,9 @@
       }
       else if (e.key === 'Escape') { input._hint = false; if (!list.hidden) { e.preventDefault(); close(); } else input.blur(); }
     });
-    list.addEventListener('click', function (e) {          /* something to do here (the theme, print) is not a page to go to */
-      var a = e.target.closest && e.target.closest('a[data-act]');
-      if (a && open(a)) { e.preventDefault(); close(); }
+    list.addEventListener('click', function (e) {          /* something to do here (the theme, print, the video) is not a page to go to */
+      var a = e.target.closest && e.target.closest('a[data-act], a[href="/how-to/"]');
+      if (a && (a.hasAttribute('data-act') || !(e.metaKey || e.ctrlKey || e.shiftKey)) && open(a)) { e.preventDefault(); close(); }
     });
     document.addEventListener('click', function (e) { if (!form.contains(e.target)) { input._hint = false; close(); } });
   }

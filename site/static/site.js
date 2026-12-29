@@ -142,52 +142,127 @@
   });
 })();
 
-/* ---- The video overview on /how-to/ (templates/howto.html) ------------------------------------------------------
-   A part's time jumps the video to that part and plays it; the part being played is marked in the list; a visitor
-   who came for Czech (from the Czech welcome, or with a browser set to Czech) gets the Czech captions; and one who
-   stopped part-way is offered the place they stopped at (fk-tour-t, kept on this device only).
-   With no script each time is a plain link to the video at that second, and the English captions are on. */
+/* ---- The video overview -----------------------------------------------------------------------------------------
+   "Start here" opens the video over the page the visitor is on and starts it, with its sound, in the same tap. It has
+   to be the same tap: a phone's browser plays sound only for a tap on the page that holds the video, so a video
+   waiting on a page of its own asked for a second one. Every link to the overview does it: the button on the home page
+   and on About, the Menu, the foot of the page, the Czech welcome, the search box. Under the video is the way to the
+   page itself, /how-to/ (templates/howto.html), with the same words part by part. There, those links play the video
+   that is on the page. With no script, in a browser with no <dialog>, or with a new tab asked for, the link opens the
+   page.
+
+   On the page, a part's time jumps the video to that part and plays it, and the part being played is marked in the
+   list. In both places a visitor who came for Czech (from the Czech welcome, or with a browser set to Czech) gets the
+   Czech captions, and one who stopped part-way is offered the place they stopped at (fk-tour-t, kept on this device
+   only). With no script each time is a plain link to the video at that second, and the English captions are on. */
 (function () {
   'use strict';
-  var v = document.getElementById('tour');
-  if (!v) return;
-  var parts = [].slice.call(document.querySelectorAll('.tourparts > li[data-start]'));
-  [].slice.call(document.querySelectorAll('a[data-seek]')).forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      e.preventDefault();
-      try { v.currentTime = +a.getAttribute('data-seek'); } catch (err) {}
-      var p = v.play(); if (p && p.catch) p.catch(function () {});
-      if (v.getBoundingClientRect().top < 0 || v.getBoundingClientRect().bottom > window.innerHeight) v.scrollIntoView({ block: 'nearest' });
-    });
-  });
-  var mark = function () {
-    var t = v.currentTime, now = null;
-    parts.forEach(function (li) { if (+li.getAttribute('data-start') <= t + 0.05) now = li; });
-    parts.forEach(function (li) { li.classList.toggle('now', li === now && (t > 0 || !v.paused)); });
-  };
-  v.addEventListener('timeupdate', mark); v.addEventListener('seeked', mark);
-  var KEY = 'fk-tour-t', offer = document.getElementById('tour-resume'), saved = 0, last = -10;
-  try { saved = +localStorage.getItem(KEY) || 0; } catch (e) {}
+  var KEY = 'fk-tour-t', root = document.documentElement, here = document.getElementById('tour');
+  var play = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };       // refused: its own play button is there
   var clock = function (s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
-  if (offer && saved > 15) {
-    offer.querySelector('span').textContent = clock(saved); offer.hidden = false;
-    offer.querySelector('button').addEventListener('click', function () {
-      offer.hidden = true;
-      try { v.currentTime = saved; } catch (err) {}
-      var p = v.play(); if (p && p.catch) p.catch(function () {});
-    });
-  }
-  v.addEventListener('timeupdate', function () {
-    var t = v.currentTime, d = v.duration || 0;
-    if (offer && !offer.hidden && !v.paused) offer.hidden = true;                       // it is playing: the offer has had its answer
-    if (Math.abs(t - last) < 5) return;
-    last = t;
-    try { if (t > 15 && (!d || t < d - 10)) localStorage.setItem(KEY, String(Math.round(t))); else if (d && t >= d - 10) localStorage.removeItem(KEY); } catch (e) {}
-  });
-  v.addEventListener('ended', function () { try { localStorage.removeItem(KEY); } catch (e) {} });
-  var czech = /(^|[#?&])cs\b/.test(location.hash) || /(^|[?&])cs\b/.test(location.search.replace(/^\?/, '')) || /^cs\b/i.test(navigator.language || '');
-  if (czech) {
+  var isCzech = function (address) { return /(^|[#?&])cs\b/.test(address || '') || /^cs\b/i.test(navigator.language || ''); };
+  var czechCaptions = function (v) {
     var set = function () { for (var i = 0; i < v.textTracks.length; i++) { var tr = v.textTracks[i]; if (tr.language === 'cs') { for (var j = 0; j < v.textTracks.length; j++) v.textTracks[j].mode = v.textTracks[j] === tr ? 'showing' : 'disabled'; return; } } };
     set(); v.addEventListener('loadedmetadata', set);
+  };
+  /* The place somebody stopped at. offer is a hidden paragraph with a button and a span for the time. Where the video
+     waits to be started (the page) the offer goes as soon as it plays; where it plays at once (the player) the offer
+     stays until it is taken or the video has come that far. */
+  var keepPlace = function (v, offer, playsAtOnce) {
+    var saved = 0, last = -10;
+    try { saved = +localStorage.getItem(KEY) || 0; } catch (e) {}
+    if (offer && saved > 15) {
+      offer.querySelector('span').textContent = clock(saved); offer.hidden = false;
+      offer.querySelector('button').addEventListener('click', function () {
+        offer.hidden = true;
+        try { v.currentTime = saved; } catch (err) {}
+        play(v);
+      });
+    }
+    v.addEventListener('timeupdate', function () {
+      var t = v.currentTime, d = v.duration || 0;
+      if (offer && !offer.hidden && !v.paused && (!playsAtOnce || t >= saved)) offer.hidden = true;
+      if (Math.abs(t - last) < 5) return;
+      last = t;
+      try { if (t > 15 && (!d || t < d - 10)) localStorage.setItem(KEY, String(Math.round(t))); else if (d && t >= d - 10) localStorage.removeItem(KEY); } catch (e) {}
+    });
+    v.addEventListener('ended', function () { try { localStorage.removeItem(KEY); } catch (e) {} });
+  };
+
+  // the page
+  if (here) {
+    var parts = [].slice.call(document.querySelectorAll('.tourparts > li[data-start]'));
+    [].slice.call(document.querySelectorAll('a[data-seek]')).forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        try { here.currentTime = +a.getAttribute('data-seek'); } catch (err) {}
+        play(here);
+        if (here.getBoundingClientRect().top < 0 || here.getBoundingClientRect().bottom > window.innerHeight) here.scrollIntoView({ block: 'nearest' });
+      });
+    });
+    var mark = function () {
+      var t = here.currentTime, now = null;
+      parts.forEach(function (li) { if (+li.getAttribute('data-start') <= t + 0.05) now = li; });
+      parts.forEach(function (li) { li.classList.toggle('now', li === now && (t > 0 || !here.paused)); });
+    };
+    here.addEventListener('timeupdate', mark); here.addEventListener('seeked', mark);
+    keepPlace(here, document.getElementById('tour-resume'), false);
+    if (isCzech(location.hash) || isCzech(location.search.replace(/^\?/, ''))) czechCaptions(here);
   }
+
+  // the player
+  var way = document.querySelector('a.menu-how[data-film]');
+  if (!way) return;                                                                               // no video in this build
+  var openPlayer = function (address) {
+    var d = document.createElement('dialog'), typing = document.activeElement;
+    if (!d.showModal) return false;
+    if (typing && typing.tagName === 'INPUT') typing.blur();                                      // from the search box: its list does not come back afterwards
+    var cs = /#cs\b/.test(address), size = way.getAttribute('data-size').split('x');
+    var make = function (tag, into, cls, text) { var x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; into.appendChild(x); return x; };
+    d.className = 'player new';
+    d.setAttribute('aria-label', 'Site overview: a video of ' + way.getAttribute('data-len'));
+    if (cs) d.lang = 'cs';
+    var bar = make('div', d, 'player-bar');
+    make('b', bar, '', cs ? 'Krátké video' : 'Site overview');
+    var shut = make('button', bar, '', cs ? 'Zavřít' : 'Close'); shut.type = 'button';
+    var v = make('video', d);
+    v.controls = true; v.playsInline = true; v.preload = 'auto'; v.autofocus = true;              // focus on the video: the space bar pauses it
+    v.width = +size[0]; v.height = +size[1]; v.poster = way.getAttribute('data-poster');
+    v.setAttribute('playsinline', ''); v.setAttribute('aria-label', d.getAttribute('aria-label'));
+    [['captions', 'en', 'English'], ['subtitles', 'cs', 'Česky']].forEach(function (c) {
+      if (c[1] === 'cs' && !way.hasAttribute('data-cs')) return;
+      var tr = make('track', v); tr.kind = c[0]; tr.srclang = c[1]; tr.label = c[2]; tr.src = '/how-to/tour.' + c[1] + '.vtt'; tr.default = c[1] === 'en';
+    });
+    var foot = make('div', d, 'player-foot'), offer = make('p', foot, 'resume'), go = make('button', offer, '', cs ? 'Pokračovat od ' : 'Carry on from ');
+    go.type = 'button'; make('span', go); offer.hidden = true;
+    var words = make('a', foot, '', cs ? 'Totéž slovy, po částech (anglicky)' : 'The same in words, part by part');
+    words.href = address; words.setAttribute('data-page', '');
+    shut.addEventListener('click', function () { d.close(); });
+    d.addEventListener('keydown', function (e) { e.stopPropagation(); });                         // the page's own shortcuts wait
+    d.addEventListener('close', function () { v.pause(); v.removeAttribute('src'); v.load(); d.remove(); });
+    keepPlace(v, offer, true);
+    if (isCzech(address)) czechCaptions(v);
+    document.body.appendChild(d);
+    d.showModal();
+    v.src = way.getAttribute('data-film');
+    play(v);
+    setTimeout(function () { d.classList.remove('new'); }, 600);                                  // the second half of a double click is not for the video
+    try { localStorage.setItem('fk-tour', '1'); if (localStorage.getItem('fk-tour')) root.setAttribute('data-tour', 'seen'); } catch (e) {}
+    return true;
+  };
+  // true when the video has been started; search.js asks for it too
+  window.fkTour = function (address) {
+    if (address !== '/how-to/' && address !== '/how-to/#cs') return false;
+    if (here) {
+      if (/#cs\b/.test(address)) czechCaptions(here);
+      here.scrollIntoView({ block: 'nearest' }); play(here);
+    } else if (!openPlayer(address)) return false;
+    var menu = document.getElementById('menu'); if (menu) menu.open = false;
+    return true;
+  };
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest('a[href^="/how-to/"]') : null;
+    if (a && !a.target && !a.hasAttribute('data-page') && window.fkTour(a.getAttribute('href'))) e.preventDefault();
+  });
 })();
