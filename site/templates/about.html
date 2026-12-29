@@ -11,6 +11,10 @@
     <p><b>Anyone in the family can have a login.</b> {% if cfg.contact_email %}<a class="mail" data-u="{{ cfg.contact_email.split('@')[0] }}" data-d="{{ cfg.contact_email.split('@')[1] }}" data-s="family.konecny.net: a login to the research database" href="/about/#public">Write to Chris</a>{% else %}Write to Chris{% endif %} first and he will add your email address. The login page asks for that address and sends a code to it. It says it has sent one even to an address that is not on the list, so if no code comes, that is why.</p>
   </section>
   {{ body|md|mailto|safe }}
+  {% if cfg.cloudflare_analytics %}
+  <h2 id="visits">How visits are counted</h2>
+  <p>The site counts its visits with Cloudflare Web Analytics, so that Chris can see which pages are read and whether they open quickly. It sees the page, the site a visitor came from, the country, and the kind of device and browser. It does not say who anyone is. It sets no cookies, and what you type in a search box is not sent.</p>
+  {% endif %}
   <h2>The state of the research, in numbers</h2>
   <dl class="kinlist">
     <div><dt>People</dt><dd>{{ stats.people_full + stats.people_living }} — {{ stats.people_full }} deceased, shown with their records; {{ stats.people_living }} living, by name and relationship only</dd></div>

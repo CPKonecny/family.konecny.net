@@ -46,7 +46,7 @@
   <h2>Soukromí</h2>
   <p>O žijících příbuzných uvádíme jen jméno a rodinné vazby — žádná data, místa ani fotografie. U dospělých žijících příbuzných stránka navíc ukazuje „Roots“ (kořeny): odkud pocházeli jejich předkové. Vychází to jen z údajů o zemřelých předcích, nikdy z údajů o žijící osobě. Děti do 18 let nejsou jmenovány vůbec. Pokud tu jste uvedeni a nepřejete si to, {% if cfg.contact_email %}<a class="mail" data-u="{{ cfg.contact_email.split('@')[0] }}" data-d="{{ cfg.contact_email.split('@')[1] }}" data-s="family.konecny.net" href="/about/">napište Chrisovi</a>{% else %}napište Chrisovi{% endif %} a jméno odstraníme.</p>
 
-  <p>Tento web je veřejný: číst ho může kdokoli. Výzkumná databáze, ze které vychází (<a href="{{ cfg.private_site }}" rel="noopener">{{ cfg.private_site|replace('https://', '') }}</a>), je soukromá a je třeba se do ní přihlásit. O přihlašovací údaje může Chrise požádat kdokoli z rodiny.</p>
+  <p>Tento web je veřejný: číst ho může kdokoli. Výzkumná databáze, ze které vychází (<a href="{{ cfg.private_site }}" rel="noopener">{{ cfg.private_site|replace('https://', '') }}</a>), je soukromá a je třeba se do ní přihlásit. O přihlašovací údaje může Chrise požádat kdokoli z rodiny.{% if cfg.cloudflare_analytics %} Návštěvy počítá služba Cloudflare Web Analytics; nepoužívá cookies a nezjišťuje, kdo stránky čte.{% endif %}</p>
 
   <h2>Můžete pomoci?</h2>
   <p>Hledáme hlavně staré fotografie, dopisy z Ameriky, parte a rodinné zápisy. Stačí i fotografie pořízená telefonem. {% if cfg.contact_email %}<a class="mail" data-u="{{ cfg.contact_email.split('@')[0] }}" data-d="{{ cfg.contact_email.split('@')[1] }}" data-s="family.konecny.net" href="/about/">Napište Chrisovi</a>{% else %}Pište{% endif %} česky nebo anglicky.</p>

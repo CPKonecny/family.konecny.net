@@ -136,5 +136,9 @@
 {% endblock %}
 <script src="{{ asset('site.js') }}" defer></script>
 <script src="{{ asset('search.js') }}" defer></script>
-</body>
+{# Counts the visit (README, "Visits"). The last thing in the page, so nothing of the site's waits for it. "spa": false,
+   because the tree, the map, the filters and the search box change the page's address as they are used, and each change
+   would be counted as another page. #}
+{% block visits %}{% if cfg.cloudflare_analytics %}<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "{{ cfg.cloudflare_analytics }}", "spa": false}'></script><!-- End Cloudflare Web Analytics -->
+{% endif %}{% endblock %}</body>
 </html>

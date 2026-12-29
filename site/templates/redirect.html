@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block head %}<meta http-equiv="refresh" content="0; url={{ target }}">{% endblock %}
+{% block visits %}{% endblock %}{# the page it leads to is the visit #}
 {% block body %}
 <article class="prose">
   <p>This page has moved to <a href="{{ target }}">{{ target }}</a>.</p>

@@ -3049,6 +3049,48 @@ def _built_site(work, name, cfg_over=None, tour=None):
     return site, r.stdout + r.stderr
 
 
+def test_visits_are_counted_once_and_can_be_switched_off(work):
+    """The visit counter (site update 25y): Cloudflare's script, last in every page but those that only forward, with
+    "spa": false; the only thing any page loads from another host; About and the Czech welcome say so; and all of it
+    hangs on one line of the config."""
+    try:
+        import jinja2, markdown  # noqa: F401
+    except ImportError:
+        print("    (skipped: jinja2/markdown not installed)")
+        return
+    try:
+        site, _out = _built_site(work, "counted", {"cloudflare_analytics": "0123abcd"})
+        quiet, _out = _built_site(work, "uncounted", {"cloudflare_analytics": ""})
+    except (AttributeError, TypeError, ValueError) as e:
+        print(f"    (skipped: the export test's helpers have changed: {e})")
+        return
+    snippet = """<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0123abcd", "spa": false}'></script>"""
+    seen = forwards = 0
+    for base, _dirs, names in os.walk(site):
+        for n in (n for n in names if n.endswith(".html")):
+            path = os.path.join(base, n)
+            html = open(path, encoding="utf-8").read()
+            rel = os.path.relpath(path, site)
+            outside = re.findall(r'<(?:script|img|iframe|source|video|audio)\b[^>]*?\bsrc="(?:https?:)?//([^/"]+)', html) + \
+                re.findall(r'<link\b[^>]*?\brel="(?:stylesheet|preload|icon|preconnect|apple-touch-icon)"[^>]*?\bhref="(?:https?:)?//([^/"]+)', html)
+            if 'http-equiv="refresh"' in html:
+                assert not outside, f"{rel}: a page that only forwards is not a visit"
+                forwards += 1
+                continue
+            assert html.count(snippet) == 1 and outside == ["static.cloudflareinsights.com"], f"{rel}: {outside}"
+            assert re.fullmatch(r"<!-- End Cloudflare Web Analytics -->\s*</body>\s*</html>\s*", html[html.index(snippet) + len(snippet):]), f"{rel}: the counter comes last"
+            seen += 1
+    assert seen > 20 and forwards >= 1, (seen, forwards)
+    about, cs = (open(os.path.join(site, rel, "index.html"), encoding="utf-8").read() for rel in ("about", "cs"))
+    assert '<h2 id="visits">How visits are counted</h2>' in about and "It sets no cookies, and what you type in a search box is not sent." in about and "Návštěvy počítá služba Cloudflare Web Analytics" in cs
+    for base, _dirs, names in os.walk(quiet):
+        for n in (n for n in names if n.endswith(".html")):
+            html = open(os.path.join(base, n), encoding="utf-8").read()
+            assert "cloudflare" not in html.lower() and 'id="visits"' not in html, f"{n}: switched off, nothing of it is left"
+    real = json.load(open(ROOT / "site" / "config.json", encoding="utf-8")).get("cloudflare_analytics", "")
+    assert real == "" or re.fullmatch(r"[0-9a-f]{32}", real), "the site's own token"
+
+
 def test_the_type_is_konec_or_classic(work):
     """The type (site update 25s): "type" in site/config.json sets the pages in Konec, Chris Konecny's own typefaces,
     or in the classic pair, and nothing else has to change. The font files are the ones their record describes; the
