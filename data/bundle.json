@@ -93714,6 +93714,1305 @@
    ],
    "tier": "record",
    "url": "https://www.ancestry.com/discoveryui-content/view/53529899:6061"
+  },
+  "C2535": {
+   "ancestry_record_id": "",
+   "change": 1798660803,
+   "cited_by": [
+    {
+     "id": "I0398",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1900-06",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2415172,
+    "text": "June 1900",
+    "year": 1900
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd561f8af137ad9783f3a71f0",
+   "id": "C2535",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O1012"
+    }
+   ],
+   "notes": [
+    "N5558",
+    "N5559"
+   ],
+   "page": "1900 United States Federal Census, West Kewaunee, Kewaunee, Wisconsin; ED 63; Sheet 8B; Dwelling 148, Family 149, lines 80-83 (Ancestry.com, dbid 7602, rec 63439192).",
+   "proposal_file": "2026-12-30_150000_kowalski-pauline-census-63439192.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0308",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/63439192:7602"
+  },
+  "C2536": {
+   "ancestry_record_id": "",
+   "change": 1798660804,
+   "cited_by": [
+    {
+     "id": "I0124",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 13,
+    "iso": "1881-12-13",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2408428,
+    "text": "13 December 1881",
+    "year": 1881
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd562136f776cc58237e37ee5",
+   "id": "C2536",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O1013"
+    }
+   ],
+   "notes": [
+    "N5560",
+    "N5561"
+   ],
+   "page": "Vermont death record, Eunice Bowker, 13 Dec 1881, Wilmington, Vermont; Ancestry.com, dbid 4661, record 1268055, image 41269_312797-03440.",
+   "proposal_file": "2026-12-30_150002_wood-philip-death-eunice-bowker-1268055.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0422",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/1268055:4661"
+  },
+  "C2537": {
+   "ancestry_record_id": "",
+   "change": 1798660805,
+   "cited_by": [
+    {
+     "id": "I0124",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 19,
+    "iso": "1816-12-19",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2384693,
+    "text": "19 December 1816",
+    "year": 1816
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd56230d41dbabeac91b08eba",
+   "id": "C2537",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O1014"
+    }
+   ],
+   "notes": [
+    "N5562",
+    "N5563"
+   ],
+   "page": "Vermont marriage record, Jemima Wood and William Harris, 19 Dec 1816, Brattleboro, Vermont; Ancestry.com, dbid 4661, record 403739.",
+   "proposal_file": "2026-12-30_150004_wood-philip-marriage-jemima-403739.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0422",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/403739:4661"
+  },
+  "C2538": {
+   "ancestry_record_id": "",
+   "change": 1798660805,
+   "cited_by": [
+    {
+     "id": "I0124",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 1,
+    "iso": "1863-05-01",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2401627,
+    "text": "1 May 1863",
+    "year": 1863
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd562532937dd6f905ccf60c0",
+   "id": "C2538",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O1015"
+    }
+   ],
+   "notes": [
+    "N5564",
+    "N5565"
+   ],
+   "page": "Vermont death record, Elizabeth Briggs, 1 May 1863, Brattleboro, Vermont; Ancestry.com, dbid 4661, record 54259.",
+   "proposal_file": "2026-12-30_150006_wood-philip-death-elizabeth-briggs-54259.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0422",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/54259:4661"
+  },
+  "C2539": {
+   "ancestry_record_id": "",
+   "change": 1798660806,
+   "cited_by": [
+    {
+     "id": "I0124",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 25,
+    "iso": "1897-02-25",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2413981,
+    "text": "25 February 1897",
+    "year": 1897
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd56275fe6d65d9c8cb3a2f48",
+   "id": "C2539",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O1016"
+    }
+   ],
+   "notes": [
+    "N5566",
+    "N5567"
+   ],
+   "page": "Vermont death record, Royal G. Wood, 25 Feb 1897, Brattleboro, Vermont; Ancestry.com, dbid 4661, record 1381552.",
+   "proposal_file": "2026-12-30_150008_wood-philip-death-royal-g-wood-1381552.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0422",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/1381552:4661"
+  },
+  "C2540": {
+   "ancestry_record_id": "",
+   "change": 1798660807,
+   "cited_by": [
+    {
+     "id": "I0031",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1861",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2400777,
+    "text": "1861",
+    "year": 1861
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd5629ead7850270828973c9e",
+   "id": "C2540",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O1017"
+    }
+   ],
+   "notes": [
+    "N5568",
+    "N5569"
+   ],
+   "page": "1861 Census of Canada East, Village of Granby, Shefford County, personal census, p. 102, Franklin Wood household; Ancestry.com, dbid 1570, record 794208569, image 4108826_00214.",
+   "proposal_file": "2026-12-30_150010_wood-franklin-census-1861-794208569.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0499",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/794208569:1570"
+  },
+  "C2541": {
+   "ancestry_record_id": "",
+   "change": 1798660808,
+   "cited_by": [
+    {
+     "id": "I0040",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1861",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2400777,
+    "text": "1861",
+    "year": 1861
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd562c25a6050578f44ef3037",
+   "id": "C2541",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O1018"
+    }
+   ],
+   "notes": [
+    "N5570",
+    "N5571"
+   ],
+   "page": "1861 Census of Canada East, Village of Granby, Shefford County, personal census, p. 102, line 50; Ancestry.com, dbid 1570, record 794208571, image 4108826_00214.",
+   "proposal_file": "2026-12-30_150012_wood-samuel-franklin-census-1861-794208571.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0499",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/794208571:1570"
+  },
+  "C2542": {
+   "ancestry_record_id": "",
+   "change": 1798660809,
+   "cited_by": [
+    {
+     "id": "I0039",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1861",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2400777,
+    "text": "1861",
+    "year": 1861
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd562e75386d41f8671049d0",
+   "id": "C2542",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O1019"
+    }
+   ],
+   "notes": [
+    "N5572"
+   ],
+   "page": "1861 Census of Canada East, Village of Granby, Shefford County, personal census, p. 103, line 1; Ancestry.com, dbid 1570, record 794208573, image 4108826_00216.",
+   "proposal_file": "2026-12-30_150014_wood-ann-elizabeth-census-1861-794208573.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0499",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/794208573:1570"
+  },
+  "C2543": {
+   "ancestry_record_id": "",
+   "change": 1798660810,
+   "cited_by": [
+    {
+     "id": "I0031",
+     "type": "person"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": 11,
+    "iso": "1864-07-11",
+    "modifier": null,
+    "month": 7,
+    "quality": null,
+    "sort": 2402064,
+    "text": "11 July 1864",
+    "year": 1864
+   },
+   "evidence": "indirect",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd563102c423398124fee6ee2",
+   "id": "C2543",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O1020"
+    }
+   ],
+   "notes": [
+    "N5574",
+    "N5575"
+   ],
+   "page": "Bibliothèque et Archives nationales du Québec; Archives des notaires du Québec; District Bedford; Bondy, Henri Benjamin Douaine (1848-1869); répertoire, 1864; Quebec, Canada, Notarial Records, 1637-1935, Ancestry.com, dbid 61062, image 45002_83024005508_0623-00214.",
+   "proposal_file": "2026-12-30_150016_wood-franklin-notarial-3882.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0500",
+   "source_type": "index",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "index",
+   "url": "https://www.ancestry.com/imageviewer/collections/61062/images/45002_83024005508_0623-00214"
+  },
+  "C2544": {
+   "ancestry_record_id": "",
+   "change": 1798660811,
+   "cited_by": [
+    {
+     "id": "I0031",
+     "type": "person"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": 15,
+    "iso": "1864-08-15",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2402099,
+    "text": "15 August 1864",
+    "year": 1864
+   },
+   "evidence": "indirect",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd56331d364d2b8dd6a7b8348",
+   "id": "C2544",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O1021"
+    }
+   ],
+   "notes": [
+    "N5576",
+    "N5577"
+   ],
+   "page": "Bibliothèque et Archives nationales du Québec; Archives des notaires du Québec; District Bedford; Bondy, Henri Benjamin Douaine (1848-1869); répertoire, 1864; Quebec, Canada, Notarial Records, 1637-1935, Ancestry.com, dbid 61062, image 45002_83024005508_0623-00216.",
+   "proposal_file": "2026-12-30_150018_wood-franklin-notarial-3910-3912.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0500",
+   "source_type": "index",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "index",
+   "url": "https://www.ancestry.com/imageviewer/collections/61062/images/45002_83024005508_0623-00216"
+  },
+  "C2545": {
+   "ancestry_record_id": "",
+   "change": 1798660812,
+   "cited_by": [
+    {
+     "id": "I0031",
+     "type": "person"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": 19,
+    "iso": "1866-03-19",
+    "modifier": null,
+    "month": 3,
+    "quality": null,
+    "sort": 2402680,
+    "text": "19 March 1866",
+    "year": 1866
+   },
+   "evidence": "indirect",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd563489032c1a1269a9e8fdb",
+   "id": "C2545",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O1022"
+    }
+   ],
+   "notes": [
+    "N5578",
+    "N5579"
+   ],
+   "page": "Bibliothèque et Archives nationales du Québec; Archives des notaires du Québec; District Bedford; Bondy, Henri Benjamin Douaine (1848-1869); répertoire, 1866; Quebec, Canada, Notarial Records, 1637-1935, Ancestry.com, dbid 61062, image 45002_83024005508_0623-00239.",
+   "proposal_file": "2026-12-30_150020_wood-franklin-notarial-4328.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0500",
+   "source_type": "index",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "index",
+   "url": "https://www.ancestry.com/imageviewer/collections/61062/images/45002_83024005508_0623-00239"
+  },
+  "C2546": {
+   "ancestry_record_id": "",
+   "change": 1798660812,
+   "cited_by": [
+    {
+     "id": "I0031",
+     "type": "person"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": 5,
+    "iso": "1866-06-05",
+    "modifier": null,
+    "month": 6,
+    "quality": null,
+    "sort": 2402758,
+    "text": "5 June 1866",
+    "year": 1866
+   },
+   "evidence": "indirect",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd563609830f13b4fb9a7dae5",
+   "id": "C2546",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O1023"
+    }
+   ],
+   "notes": [
+    "N5580",
+    "N5581"
+   ],
+   "page": "Bibliothèque et Archives nationales du Québec; Archives des notaires du Québec; District Bedford; Bondy, Henri Benjamin Douaine (1848-1869); répertoire, 1866; Quebec, Canada, Notarial Records, 1637-1935, Ancestry.com, dbid 61062, image 45002_83024005508_0623-00242.",
+   "proposal_file": "2026-12-30_150022_wood-franklin-notarial-4390.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0500",
+   "source_type": "index",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "index",
+   "url": "https://www.ancestry.com/imageviewer/collections/61062/images/45002_83024005508_0623-00242"
+  },
+  "C2547": {
+   "ancestry_record_id": "",
+   "change": 1798660813,
+   "cited_by": [
+    {
+     "id": "I0038",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 9,
+    "iso": "1843-02-09",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2394241,
+    "text": "9 February 1843",
+    "year": 1843
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd563780355a723ca50f502ae",
+   "id": "C2547",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O1024"
+    }
+   ],
+   "notes": [
+    "N5582",
+    "N5583"
+   ],
+   "page": "Dunham Methodist register, marriage 9 Feb 1843, Samuel Wood and Hannah Paige; Ancestry.com, dbid 1091, record 14003386, image d13p_32600783.",
+   "proposal_file": "2026-12-30_150024_wood-samuel-marriage-1843-14003386.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0300",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.ancestry.com/discoveryui-content/view/14003386:1091"
+  },
+  "C2548": {
+   "ancestry_record_id": "",
+   "change": 1798662603,
+   "cited_by": [
+    {
+     "id": "I0413",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 17,
+    "iso": "1946-01-17",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2431838,
+    "text": "17 January 1946",
+    "year": 1946
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd6748a2a1b01fb1c2920fa38",
+   "id": "C2548",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O1025"
+    }
+   ],
+   "notes": [
+    "N5584",
+    "N5585"
+   ],
+   "page": "Thu 17 Jan 1946, p. 14, Minneapolis, Minnesota, \"Mrs. Mabel Toepel, DAR Leader, Dies\"; Newspapers.com image 181861523",
+   "proposal_file": "2026-12-30_150800_everest-mabel-obit-1946-181861523.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0318",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/181861523/"
+  },
+  "C2549": {
+   "ancestry_record_id": "",
+   "change": 1798662603,
+   "cited_by": [
+    {
+     "id": "I0413",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 17,
+    "iso": "1946-01-17",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2431838,
+    "text": "17 January 1946",
+    "year": 1946
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd674a5071a53d0669cd5731b",
+   "id": "C2549",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O1026"
+    }
+   ],
+   "notes": [
+    "N5586",
+    "N5587"
+   ],
+   "page": "Thu 17 Jan 1946, p. 16, Minneapolis, Minnesota, death notice \"Toepel\"; Newspapers.com image 181861536",
+   "proposal_file": "2026-12-30_150802_everest-mabel-death-notice-1946-181861536.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0318",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/181861536/"
+  },
+  "C2550": {
+   "ancestry_record_id": "",
+   "change": 1798662604,
+   "cited_by": [
+    {
+     "id": "I0408",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 28,
+    "iso": "1969-01-28",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2440250,
+    "text": "28 January 1969",
+    "year": 1969
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd674c6de6b23dfe36acd1f6c",
+   "id": "C2550",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O1027"
+    }
+   ],
+   "notes": [
+    "N5588",
+    "N5589"
+   ],
+   "page": "Tue 28 Jan 1969, p. 2, Albert Lea, Minnesota, \"Albert Gleanings\", \"Father Dies\"; Newspapers.com image 1025968545",
+   "proposal_file": "2026-12-30_150804_toepel-alfred-death-1969-1025968545.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0316",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1025968545/"
+  },
+  "C2551": {
+   "ancestry_record_id": "",
+   "change": 1798662605,
+   "cited_by": [
+    {
+     "id": "I0360",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 29,
+    "iso": "1927-11-29",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2425214,
+    "text": "29 November 1927",
+    "year": 1927
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd674e95e32e81e30df08f0eb",
+   "id": "C2551",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O1028"
+    }
+   ],
+   "notes": [
+    "N5590",
+    "N5591"
+   ],
+   "page": "Tue 29 Nov 1927, p. 5, Albert Lea, Minnesota, \"Former Local Woman Dies in Far West\"; Newspapers.com",
+   "proposal_file": "2026-12-30_150806_simonson-anna-obit-1927-1129.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0315",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": ""
+  },
+  "C2552": {
+   "ancestry_record_id": "",
+   "change": 1798662606,
+   "cited_by": [
+    {
+     "id": "I0360",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 3,
+    "iso": "1927-12-03",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2425218,
+    "text": "3 December 1927",
+    "year": 1927
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd67506cb3df8c7861e690b42",
+   "id": "C2552",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O1029"
+    }
+   ],
+   "notes": [
+    "N5592",
+    "N5593"
+   ],
+   "page": "Sat 3 Dec 1927, p. 3, Albert Lea, Minnesota, \"Funeral Tuesday\"; Newspapers.com",
+   "proposal_file": "2026-12-30_150808_simonson-anna-funeral-1927-1203.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0315",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": ""
+  },
+  "C2553": {
+   "ancestry_record_id": "",
+   "change": 1798662606,
+   "cited_by": [
+    {
+     "id": "I0360",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 1,
+    "iso": "1927-12-01",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2425216,
+    "text": "1 December 1927",
+    "year": 1927
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd6751dbc25f0eb719f6b60dc",
+   "id": "C2553",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O1030"
+    }
+   ],
+   "notes": [
+    "N5594",
+    "N5595"
+   ],
+   "page": "Thu 1 Dec 1927, p. 4, Albert Lea, Minnesota, \"Former Resident Dies\"; Newspapers.com",
+   "proposal_file": "2026-12-30_150810_simonson-anna-obit-1927-1201-fcs.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0347",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": ""
+  },
+  "C2554": {
+   "ancestry_record_id": "",
+   "change": 1798662607,
+   "cited_by": [
+    {
+     "id": "I0360",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 22,
+    "iso": "1927-12-22",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2425237,
+    "text": "22 December 1927",
+    "year": 1927
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd675366d4331608a34610c14",
+   "id": "C2554",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O1031"
+    }
+   ],
+   "notes": [
+    "N5596",
+    "N5597"
+   ],
+   "page": "Thu 22 Dec 1927, p. 6, Albert Lea, Minnesota, legal notice \"Citation for Hearing On Petition for Probate of Will\", Estate of Anna Peterson; Newspapers.com image 1024978629",
+   "proposal_file": "2026-12-30_150812_simonson-anna-probate-1927-1222-1024978629.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0347",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1024978629/"
+  },
+  "C2555": {
+   "ancestry_record_id": "",
+   "change": 1798662608,
+   "cited_by": [
+    {
+     "id": "I0360",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 29,
+    "iso": "1927-12-29",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2425244,
+    "text": "29 December 1927",
+    "year": 1927
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd6754e182d7aaa22cd95e273",
+   "id": "C2555",
+   "information": "primary",
+   "media": [
+    {
+     "ref": "O1032"
+    }
+   ],
+   "notes": [
+    "N5598",
+    "N5599"
+   ],
+   "page": "Thu 29 Dec 1927, p. 7, Albert Lea, Minnesota, legal notice \"Citation for Hearing On Petition for Probate of Will\", Estate of Anna Peterson; Newspapers.com image 1024978783",
+   "proposal_file": "2026-12-30_150814_simonson-anna-probate-1927-1229-1024978783.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0347",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1024978783/"
+  },
+  "C2556": {
+   "ancestry_record_id": "",
+   "change": 1798662608,
+   "cited_by": [
+    {
+     "id": "I0360",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 8,
+    "iso": "1927-12-08",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2425223,
+    "text": "8 December 1927",
+    "year": 1927
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd6756742283f58ad32c2cd3f",
+   "id": "C2556",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O1033"
+    }
+   ],
+   "notes": [
+    "N5600",
+    "N5601"
+   ],
+   "page": "Thu 8 Dec 1927, p. 4, Albert Lea, Minnesota, \"Card of Thanks\"; Newspapers.com image 1024014670",
+   "proposal_file": "2026-12-30_150816_simonson-anna-card-of-thanks-1927-1024014670.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0315",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/1024014670/"
+  },
+  "C2557": {
+   "ancestry_record_id": "",
+   "change": 1798662609,
+   "cited_by": [
+    {
+     "id": "I0124",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 13,
+    "iso": "1845-08-13",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2395157,
+    "text": "13 August 1845",
+    "year": 1845
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd67582391abda3ed64810a0b",
+   "id": "C2557",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O1034"
+    }
+   ],
+   "notes": [
+    "N5602",
+    "N5603"
+   ],
+   "page": "Wed 13 Aug 1845, p. 3, Bellows Falls, Vermont, deaths column; Newspapers.com image 489158283",
+   "proposal_file": "2026-12-30_150818_wood-philip-death-vermont-chronicle-1845-489158283.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0501",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/489158283/"
+  },
+  "C2558": {
+   "ancestry_record_id": "",
+   "change": 1798662610,
+   "cited_by": [
+    {
+     "id": "I0124",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 7,
+    "iso": "1845-08-07",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2395151,
+    "text": "7 August 1845",
+    "year": 1845
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd675a63c322abb164ba5bafe",
+   "id": "C2558",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O1035"
+    }
+   ],
+   "notes": [
+    "N5604",
+    "N5605"
+   ],
+   "page": "Thu 7 Aug 1845, p. 3, Montpelier, Vermont, deaths column; Newspapers.com image 490543702",
+   "proposal_file": "2026-12-30_150820_wood-philip-death-vermont-patriot-1845-490543702.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0502",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/490543702/"
+  },
+  "C2559": {
+   "ancestry_record_id": "",
+   "change": 1798662611,
+   "cited_by": [
+    {
+     "id": "I0038",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 25,
+    "iso": "1848-02-25",
+    "modifier": null,
+    "month": 2,
+    "quality": null,
+    "sort": 2396083,
+    "text": "25 February 1848",
+    "year": 1848
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd675cf0025df412953975f13",
+   "id": "C2559",
+   "information": "secondary",
+   "media": [
+    {
+     "ref": "O1036"
+    }
+   ],
+   "notes": [
+    "N5606",
+    "N5607"
+   ],
+   "page": "Fri 25 Feb 1848, p. 3, Brattleboro, Vermont, deaths column; Newspapers.com image 443013262",
+   "proposal_file": "2026-12-30_150822_wood-samuel-death-brattleboro-eagle-1848-443013262.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0503",
+   "source_type": "original",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "record",
+   "url": "https://www.newspapers.com/image/443013262/"
   }
  },
  "events": {
@@ -197380,6 +198679,831 @@
     "agent-karel",
     "agent-proposed"
    ]
+  },
+  "O1012": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2535",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150000_kowalski-pauline-census-63439192.jpg"
+   },
+   "checksum": "62d02328277071e386b497723dbda3dd",
+   "citations": [],
+   "date": null,
+   "desc": "1900 United States Federal Census — 1900 United States Federal Census, West Kewaunee, Kewaunee, Wisconsin; ED 63; Sheet 8B; Dwelling 148, Family 149, lines 80-83 (Ancestry.com, dbid 7602, rec 63439192).",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd561f18c4b76fe5a5ecabf69",
+   "id": "O1012",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1012",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1013": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2536",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150002_wood-philip-death-eunice-bowker-1268055.jpg"
+   },
+   "checksum": "2b8cdedd50c97956e4c4dd80b7cba3c3",
+   "citations": [],
+   "date": null,
+   "desc": "Vermont, U.S., Vital Records, 1720-1908 — Vermont death record, Eunice Bowker, 13 Dec 1881, Wilmington, Vermont; Ancestry.com, dbid 4661, record 1268055, image 41269_312797-03440.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd5620b331b2da0da5b7da9fc",
+   "id": "O1013",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1013",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1014": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2537",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150004_wood-philip-marriage-jemima-403739.jpg"
+   },
+   "checksum": "70432473908353376e628ab48facee02",
+   "citations": [],
+   "date": null,
+   "desc": "Vermont, U.S., Vital Records, 1720-1908 — Vermont marriage record, Jemima Wood and William Harris, 19 Dec 1816, Brattleboro, Vermont; Ancestry.com, dbid 4661, record 403739.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd562281344dd590290a7ad74",
+   "id": "O1014",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1014",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1015": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2538",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150006_wood-philip-death-elizabeth-briggs-54259.jpg"
+   },
+   "checksum": "ab0a7123200c3f04744eb0c5d3789411",
+   "citations": [],
+   "date": null,
+   "desc": "Vermont, U.S., Vital Records, 1720-1908 — Vermont death record, Elizabeth Briggs, 1 May 1863, Brattleboro, Vermont; Ancestry.com, dbid 4661, record 54259.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd56248236fd132ee76d3ec14",
+   "id": "O1015",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1015",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1016": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2539",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150008_wood-philip-death-royal-g-wood-1381552.jpg"
+   },
+   "checksum": "6b0af7d41070869ac73c471e87ec72ce",
+   "citations": [],
+   "date": null,
+   "desc": "Vermont, U.S., Vital Records, 1720-1908 — Vermont death record, Royal G. Wood, 25 Feb 1897, Brattleboro, Vermont; Ancestry.com, dbid 4661, record 1381552.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd5626cf3316955fcd800cc50",
+   "id": "O1016",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1016",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1017": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2540",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150010_wood-franklin-census-1861-794208569.jpg"
+   },
+   "checksum": "703af18c013a39b806951c35264d5ff3",
+   "citations": [],
+   "date": null,
+   "desc": "1861 Census of Canada — 1861 Census of Canada East, Village of Granby, Shefford County, personal census, p. 102, Franklin Wood household; Ancestry.com, dbid 1570, record 794208569, image 4108826_00214.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd56293be7a3c1f196deb50cd",
+   "id": "O1017",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1017",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1018": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2541",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150012_wood-samuel-franklin-census-1861-794208571.jpg"
+   },
+   "checksum": "703af18c013a39b806951c35264d5ff3",
+   "citations": [],
+   "date": null,
+   "desc": "1861 Census of Canada — 1861 Census of Canada East, Village of Granby, Shefford County, personal census, p. 102, line 50; Ancestry.com, dbid 1570, record 794208571, image 4108826_00214.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd562b79057446c4e52229cd7",
+   "id": "O1018",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1018",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1019": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2542",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150014_wood-ann-elizabeth-census-1861-794208573.jpg"
+   },
+   "checksum": "449bbf94bd356a8d608945fbf2fcf86c",
+   "citations": [],
+   "date": null,
+   "desc": "1861 Census of Canada — 1861 Census of Canada East, Village of Granby, Shefford County, personal census, p. 103, line 1; Ancestry.com, dbid 1570, record 794208573, image 4108826_00216.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd562dbfa5e5c85a5409daa73",
+   "id": "O1019",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1019",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1020": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2543",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150016_wood-franklin-notarial-3882.jpg"
+   },
+   "checksum": "0b91a6b2797de8decf06ce84a11be965",
+   "citations": [],
+   "date": null,
+   "desc": "Quebec, Canada, Notarial Records, 1637-1935 — Bibliothèque et Archives nationales du Québec; Archives des notaires du Québec; District Bedford; Bondy, Henri Benjamin Douaine (1848-1869); répertoire, 1864; Quebec, Canada, Notarial Records, 1637-1935, Ancestry.com, dbid 61062, image 45002_83024005508_0623-00214.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd56305336f50ff9e2072484d",
+   "id": "O1020",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1020",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1021": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2544",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150018_wood-franklin-notarial-3910-3912.jpg"
+   },
+   "checksum": "800ac44f92735fe3aaea178ae89be671",
+   "citations": [],
+   "date": null,
+   "desc": "Quebec, Canada, Notarial Records, 1637-1935 — Bibliothèque et Archives nationales du Québec; Archives des notaires du Québec; District Bedford; Bondy, Henri Benjamin Douaine (1848-1869); répertoire, 1864; Quebec, Canada, Notarial Records, 1637-1935, Ancestry.com, dbid 61062, image 45002_83024005508_0623-00216.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd56328d3b370873ec23b1bc",
+   "id": "O1021",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1021",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1022": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2545",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150020_wood-franklin-notarial-4328.jpg"
+   },
+   "checksum": "7ac11c62c4b2c564ad66b2ecd564b837",
+   "citations": [],
+   "date": null,
+   "desc": "Quebec, Canada, Notarial Records, 1637-1935 — Bibliothèque et Archives nationales du Québec; Archives des notaires du Québec; District Bedford; Bondy, Henri Benjamin Douaine (1848-1869); répertoire, 1866; Quebec, Canada, Notarial Records, 1637-1935, Ancestry.com, dbid 61062, image 45002_83024005508_0623-00239.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd563419a4e626b8b57a351cf",
+   "id": "O1022",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1022",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1023": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2546",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150022_wood-franklin-notarial-4390.jpg"
+   },
+   "checksum": "959abcbf1dbb6d81856fa33422401852",
+   "citations": [],
+   "date": null,
+   "desc": "Quebec, Canada, Notarial Records, 1637-1935 — Bibliothèque et Archives nationales du Québec; Archives des notaires du Québec; District Bedford; Bondy, Henri Benjamin Douaine (1848-1869); répertoire, 1866; Quebec, Canada, Notarial Records, 1637-1935, Ancestry.com, dbid 61062, image 45002_83024005508_0623-00242.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd56359212dd740a321790012",
+   "id": "O1023",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1023",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1024": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2547",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150024_wood-samuel-marriage-1843-14003386.jpg"
+   },
+   "checksum": "7abffee5bed57d2fa25c2ad2d35eabe0",
+   "citations": [],
+   "date": null,
+   "desc": "Quebec, Canada, Vital and Church Records (Drouin Collection), 1621-1968 — Dunham Methodist register, marriage 9 Feb 1843, Samuel Wood and Hannah Paige; Ancestry.com, dbid 1091, record 14003386, image d13p_32600783.",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd563707d78549d86c69703dc",
+   "id": "O1024",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1024",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1025": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2548",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150800_everest-mabel-obit-1946-181861523.jpg"
+   },
+   "checksum": "1f3c17cc1c385324678f7fd06f1b53bf",
+   "citations": [],
+   "date": null,
+   "desc": "Star Tribune (Minneapolis) — Thu 17 Jan 1946, p. 14, Minneapolis, Minnesota, \"Mrs. Mabel Toepel, DAR Leader, Dies\"; Newspapers.com image 181861523",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd67482b17a6924702bff0fcf",
+   "id": "O1025",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1025",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1026": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2549",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150802_everest-mabel-death-notice-1946-181861536.jpg"
+   },
+   "checksum": "7b3f4cd8208e4fa891b3d54c3cc5eaaf",
+   "citations": [],
+   "date": null,
+   "desc": "Star Tribune (Minneapolis) — Thu 17 Jan 1946, p. 16, Minneapolis, Minnesota, death notice \"Toepel\"; Newspapers.com image 181861536",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd6749d23293a20e9cd2e8473",
+   "id": "O1026",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1026",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1027": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2550",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150804_toepel-alfred-death-1969-1025968545.jpg"
+   },
+   "checksum": "b1a685f5dd49154def9295c28dcd3b4e",
+   "citations": [],
+   "date": null,
+   "desc": "Albert Lea Tribune — Tue 28 Jan 1969, p. 2, Albert Lea, Minnesota, \"Albert Gleanings\", \"Father Dies\"; Newspapers.com image 1025968545",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd674bbe024973acffa6121ff",
+   "id": "O1027",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1027",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1028": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2551",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150806_simonson-anna-obit-1927-1129.jpg"
+   },
+   "checksum": "273b37398d5e23ad036dc62a6d2d4e83",
+   "citations": [],
+   "date": null,
+   "desc": "The Evening Tribune (Albert Lea) — Tue 29 Nov 1927, p. 5, Albert Lea, Minnesota, \"Former Local Woman Dies in Far West\"; Newspapers.com",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd674ded77b3b0eea4cd1f79a",
+   "id": "O1028",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1028",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1029": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2552",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150808_simonson-anna-funeral-1927-1203.jpg"
+   },
+   "checksum": "c8eedd007a779e9f957aadec593a20f2",
+   "citations": [],
+   "date": null,
+   "desc": "The Evening Tribune (Albert Lea) — Sat 3 Dec 1927, p. 3, Albert Lea, Minnesota, \"Funeral Tuesday\"; Newspapers.com",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd674ff1955c81e8eeb52de59",
+   "id": "O1029",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1029",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1030": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2553",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150810_simonson-anna-obit-1927-1201-fcs.jpg"
+   },
+   "checksum": "f5534416f18d1548be9b2acb73e8a2fd",
+   "citations": [],
+   "date": null,
+   "desc": "Freeborn County Standard (Albert Lea) — Thu 1 Dec 1927, p. 4, Albert Lea, Minnesota, \"Former Resident Dies\"; Newspapers.com",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd675165fd81bfddd4a5406a",
+   "id": "O1030",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1030",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1031": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2554",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150812_simonson-anna-probate-1927-1222-1024978629.jpg"
+   },
+   "checksum": "5b9c9d1a5e6e5ca64f7791797d287199",
+   "citations": [],
+   "date": null,
+   "desc": "Freeborn County Standard (Albert Lea) — Thu 22 Dec 1927, p. 6, Albert Lea, Minnesota, legal notice \"Citation for Hearing On Petition for Probate of Will\", Estate of Anna Peterson; Newspapers.com image 1024978629",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd6752edb73a599ebf1489b6e",
+   "id": "O1031",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1031",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1032": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2555",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150814_simonson-anna-probate-1927-1229-1024978783.jpg"
+   },
+   "checksum": "4c3ca866cd6e80e55d80f85f10f757e9",
+   "citations": [],
+   "date": null,
+   "desc": "Freeborn County Standard (Albert Lea) — Thu 29 Dec 1927, p. 7, Albert Lea, Minnesota, legal notice \"Citation for Hearing On Petition for Probate of Will\", Estate of Anna Peterson; Newspapers.com image 1024978783",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd67546b4799d23dae7075e6c",
+   "id": "O1032",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1032",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1033": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2556",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150816_simonson-anna-card-of-thanks-1927-1024014670.jpg"
+   },
+   "checksum": "d50faf756c2889ce95da7c29876b83b6",
+   "citations": [],
+   "date": null,
+   "desc": "The Evening Tribune (Albert Lea) — Thu 8 Dec 1927, p. 4, Albert Lea, Minnesota, \"Card of Thanks\"; Newspapers.com image 1024014670",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd6755e9f46d0cc5a9073775a",
+   "id": "O1033",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1033",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1034": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2557",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150818_wood-philip-death-vermont-chronicle-1845-489158283.jpg"
+   },
+   "checksum": "55e26d8d79f800acda2ccea3609fec48",
+   "citations": [],
+   "date": null,
+   "desc": "Vermont Chronicle (Bellows Falls) — Wed 13 Aug 1845, p. 3, Bellows Falls, Vermont, deaths column; Newspapers.com image 489158283",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd6757b207e3bd892300275e5",
+   "id": "O1034",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1034",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1035": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2558",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150820_wood-philip-death-vermont-patriot-1845-490543702.jpg"
+   },
+   "checksum": "4318a45254aeabf136ded9e9a6db1519",
+   "citations": [],
+   "date": null,
+   "desc": "Vermont Patriot (Montpelier) — Thu 7 Aug 1845, p. 3, Montpelier, Vermont, deaths column; Newspapers.com image 490543702",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd6759a4549225100e0f79778",
+   "id": "O1035",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1035",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
+  },
+  "O1036": {
+   "access": "login",
+   "attached_to": [
+    {
+     "id": "C2559",
+     "type": "citation"
+    }
+   ],
+   "attributes": {
+    "Original file": "2026-12-30_150822_wood-samuel-death-brattleboro-eagle-1848-443013262.jpg"
+   },
+   "checksum": "4c44fcc6e3373efee9e95d15e9f485de",
+   "citations": [],
+   "date": null,
+   "desc": "The Brattleboro' Eagle (Brattleboro) — Fri 25 Feb 1848, p. 3, Brattleboro, Vermont, deaths column; Newspapers.com image 443013262",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd675c4d44c25fb946b6f2565",
+   "id": "O1036",
+   "mime": "image/jpeg",
+   "notes": [],
+   "private_url": "https://familytree.konecny.net/media/O1036",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ]
   }
  },
  "meta": {
@@ -197391,21 +199515,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 2291,
+   "citations": 2316,
    "events": 1658,
    "families": 263,
-   "media": 998,
-   "notes": 4525,
+   "media": 1023,
+   "notes": 4574,
    "people": 614,
    "places": 368,
    "repositories": 85,
-   "sources": 487
+   "sources": 492
   },
   "counts_people": {
    "full": 420,
    "living": 194
   },
-  "generated": "2026-12-30T08:18:08+00:00",
+  "generated": "2026-12-31T08:18:09+00:00",
   "generator": "gramps_export.py 0.6.0",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -197430,7 +199554,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-30",
+  "today": "2026-12-31",
   "tree": "Konecny"
  },
  "notes": {
@@ -289048,6 +291172,937 @@
    "tags": [],
    "text": "2026-12-29 (karel): 1920 United States Federal Census, 1920. Cited on Daniel James Langenkamp I0418.",
    "type": "Research"
+  },
+  "N5558": {
+   "attached_to": [
+    {
+     "id": "C2535",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660803,
+   "flags": [],
+   "handle": "105bd561eb742b159175a6e0fb8c",
+   "html": "<p>Transcription (as written): 1900 United States Federal Census, West Kewaunee, Kewaunee, Wisconsin, ED 63, sheet 8B, dwelling 148, family 149: line 80 Kewalsky, Frank, head, born Oct 1876, Poland (Ger.), farmer; line 81 Charlotte, wife, born May 1876, Poland (Ger.); line 82 Mary, daughter, born Nov 1896, Wisconsin; line 83 Paul, son, born Jun 1898, Wisconsin. Line 83 records the child as Paul, son, male. The harvest identifies this line as Pauline A. Kowalski I0398, born 25 Jun 1898, and treats the sex and relationship as an enumerator error.</p>",
+   "id": "N5558",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1900 United States Federal Census, West Kewaunee, Kewaunee, Wisconsin, ED 63, sheet 8B, dwelling 148, family 149: line 80 Kewalsky, Frank, head, born Oct 1876, Poland (Ger.), farmer; line 81 Charlotte, wife, born May 1876, Poland (Ger.); line 82 Mary, daughter, born Nov 1896, Wisconsin; line 83 Paul, son, born Jun 1898, Wisconsin. Line 83 records the child as Paul, son, male. The harvest identifies this line as Pauline A. Kowalski I0398, born 25 Jun 1898, and treats the sex and relationship as an enumerator error.",
+   "type": "Transcript"
+  },
+  "N5559": {
+   "attached_to": [
+    {
+     "id": "C2535",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660803,
+   "flags": [],
+   "handle": "105bd561ee6320263ad1c4e394d1",
+   "html": "<p>2026-12-30 (karel): H198. 1900 census attached on Ancestry to Pauline A. Kowalski pid 212814977135 as a source only. The line is recorded as Paul, son; that reading is kept as written and is not filed as a correction.</p>",
+   "id": "N5559",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): H198. 1900 census attached on Ancestry to Pauline A. Kowalski pid 212814977135 as a source only. The line is recorded as Paul, son; that reading is kept as written and is not filed as a correction.",
+   "type": "Research"
+  },
+  "N5560": {
+   "attached_to": [
+    {
+     "id": "C2536",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660803,
+   "flags": [],
+   "handle": "105bd56203786f4c8b41c2742d78",
+   "html": "<p>Transcription (as written): DEATH—FEMALE, card 1337. Full Name of Deceased Bowker, Eunice; Age 81 Yrs. 3 Mos. 17 Days; Widowed; Birthplace Brattleboro; Father&#x27;s Name Phillip Wood; Mother&#x27;s Maiden Name — Pierce; Date of Death 1881 Dec 13; Disease Causing Death Old age; Town Wilmington.</p>",
+   "id": "N5560",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): DEATH—FEMALE, card 1337. Full Name of Deceased Bowker, Eunice; Age 81 Yrs. 3 Mos. 17 Days; Widowed; Birthplace Brattleboro; Father's Name Phillip Wood; Mother's Maiden Name — Pierce; Date of Death 1881 Dec 13; Disease Causing Death Old age; Town Wilmington.",
+   "type": "Transcript"
+  },
+  "N5561": {
+   "attached_to": [
+    {
+     "id": "C2536",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660803,
+   "flags": [],
+   "handle": "105bd56206694dd37495d34cc39a",
+   "html": "<p>2026-12-30 (karel): H183. Eunice Bowker death record, 13 Dec 1881, names father Phillip Wood and mother Pierce. Saved to Philip Wood I0124 on Ancestry as a source only. Eunice (Wood) Bowker is not in the tree; no person is added.</p>",
+   "id": "N5561",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): H183. Eunice Bowker death record, 13 Dec 1881, names father Phillip Wood and mother Pierce. Saved to Philip Wood I0124 on Ancestry as a source only. Eunice (Wood) Bowker is not in the tree; no person is added.",
+   "type": "Research"
+  },
+  "N5562": {
+   "attached_to": [
+    {
+     "id": "C2537",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660804,
+   "flags": [],
+   "handle": "105bd5621fcc3cc88bc8a1265eb8",
+   "html": "<p>Transcription (as written): MARRIAGE–BRIDE. Name of Bride Jemima Wood; Name of Groom William Harris; Date of Marriage Dec. 19, 1816; Father&#x27;s Name Philip Wood; Mother&#x27;s Name Eunice; Town Brattleboro; signed William S. Newton, Town Clerk.</p>",
+   "id": "N5562",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): MARRIAGE–BRIDE. Name of Bride Jemima Wood; Name of Groom William Harris; Date of Marriage Dec. 19, 1816; Father's Name Philip Wood; Mother's Name Eunice; Town Brattleboro; signed William S. Newton, Town Clerk.",
+   "type": "Transcript"
+  },
+  "N5563": {
+   "attached_to": [
+    {
+     "id": "C2537",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660804,
+   "flags": [],
+   "handle": "105bd56224466bfb8c1894cdc76f",
+   "html": "<p>2026-12-30 (karel): H183. Jemima Wood marriage, 19 Dec 1816, names father Philip Wood and mother Eunice. Saved on 30 Dec 2026 to Philip Wood pid 212735895872 as a source only. Jemima Wood and William Harris are not in the tree; no person is added.</p>",
+   "id": "N5563",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): H183. Jemima Wood marriage, 19 Dec 1816, names father Philip Wood and mother Eunice. Saved on 30 Dec 2026 to Philip Wood pid 212735895872 as a source only. Jemima Wood and William Harris are not in the tree; no person is added.",
+   "type": "Research"
+  },
+  "N5564": {
+   "attached_to": [
+    {
+     "id": "C2538",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660805,
+   "flags": [],
+   "handle": "105bd5623e445d4c6e5a0b8ede2b",
+   "html": "<p>Transcription (as written): DEATH–FEMALE, card 1048. Full Name of Deceased Briggs, Elizabeth; Age 67 Yrs.; Father&#x27;s Name Philip Wood; Mother&#x27;s Maiden Name Eunice; Date of Death 1863 May 1; Cause Typhoid fever; Town Brattleboro.</p>",
+   "id": "N5564",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): DEATH–FEMALE, card 1048. Full Name of Deceased Briggs, Elizabeth; Age 67 Yrs.; Father's Name Philip Wood; Mother's Maiden Name Eunice; Date of Death 1863 May 1; Cause Typhoid fever; Town Brattleboro.",
+   "type": "Transcript"
+  },
+  "N5565": {
+   "attached_to": [
+    {
+     "id": "C2538",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660805,
+   "flags": [],
+   "handle": "105bd562430f52b8ba958251c5fa",
+   "html": "<p>2026-12-30 (karel): H183. Elizabeth Briggs death, 1 May 1863, names father Philip Wood and mother Eunice. Saved on 30 Dec 2026 to Philip Wood pid 212735895872 as a source only. Elizabeth (Wood) Briggs is not in the tree; no person is added.</p>",
+   "id": "N5565",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): H183. Elizabeth Briggs death, 1 May 1863, names father Philip Wood and mother Eunice. Saved on 30 Dec 2026 to Philip Wood pid 212735895872 as a source only. Elizabeth (Wood) Briggs is not in the tree; no person is added.",
+   "type": "Research"
+  },
+  "N5566": {
+   "attached_to": [
+    {
+     "id": "C2539",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660806,
+   "flags": [],
+   "handle": "105bd56263ae39ddf9210d11a5ef",
+   "html": "<p>Transcription (as written): DEATH–MALE. Name Wood, Royal G.; Place of death Brattleboro; Age 89 Yrs. 11 Mos. 10 Days; Occupation Farmer; Father&#x27;s name Philip; Mother&#x27;s maiden name Eunice (Pierce); Date of death 1897 February 25 (25 read as 26 on the card; index says 25); Cause Cystitis, senile decay; Town Brattleboro, Vt.</p>",
+   "id": "N5566",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): DEATH–MALE. Name Wood, Royal G.; Place of death Brattleboro; Age 89 Yrs. 11 Mos. 10 Days; Occupation Farmer; Father's name Philip; Mother's maiden name Eunice (Pierce); Date of death 1897 February 25 (25 read as 26 on the card; index says 25); Cause Cystitis, senile decay; Town Brattleboro, Vt.",
+   "type": "Transcript"
+  },
+  "N5567": {
+   "attached_to": [
+    {
+     "id": "C2539",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660806,
+   "flags": [],
+   "handle": "105bd56267a8524f1f4e3e898094",
+   "html": "<p>2026-12-30 (karel): H183. Royal G. Wood death, 25 Feb 1897, names father Philip and mother Eunice (Pierce). Saved on 30 Dec 2026 to Philip Wood pid 212735895872 as a source only. Royal G. Wood is not in the tree; no person is added.</p>",
+   "id": "N5567",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): H183. Royal G. Wood death, 25 Feb 1897, names father Philip and mother Eunice (Pierce). Saved on 30 Dec 2026 to Philip Wood pid 212735895872 as a source only. Royal G. Wood is not in the tree; no person is added.",
+   "type": "Research"
+  },
+  "N5568": {
+   "attached_to": [
+    {
+     "id": "C2540",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660807,
+   "flags": [],
+   "handle": "105bd5628bc91aa8ae977cf7d76",
+   "html": "<p>Transcription (as written): Page 102, line 48: F[ranklin] Wood, farmer, Church of England, age 46, male. Line 49: S. E. Wood, U.S., Church of England, age 41, female. Line 50: Saml. Wood, U.S., Church of England, age 17, male. Line 50 gives Samuel&#x27;s birthplace by ditto as U.S., repeating the entry for the woman on line 49. None of these entries state a relationship.</p>",
+   "id": "N5568",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Page 102, line 48: F[ranklin] Wood, farmer, Church of England, age 46, male. Line 49: S. E. Wood, U.S., Church of England, age 41, female. Line 50: Saml. Wood, U.S., Church of England, age 17, male. Line 50 gives Samuel's birthplace by ditto as U.S., repeating the entry for the woman on line 49. None of these entries state a relationship.",
+   "type": "Transcript"
+  },
+  "N5569": {
+   "attached_to": [
+    {
+     "id": "C2540",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660807,
+   "flags": [],
+   "handle": "105bd5628fd8680fcdb64d26ee2a",
+   "html": "<p>2026-12-30 (karel): H201. 1861 census, Village of Granby, p. 102, saved on Ancestry as a source only to Franklin Wood 212735895264.</p>",
+   "id": "N5569",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): H201. 1861 census, Village of Granby, p. 102, saved on Ancestry as a source only to Franklin Wood 212735895264.",
+   "type": "Research"
+  },
+  "N5570": {
+   "attached_to": [
+    {
+     "id": "C2541",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660808,
+   "flags": [],
+   "handle": "105bd562adc96a2318f9af59a269",
+   "html": "<p>Transcription (as written): Page 102, line 50: Saml. Wood, U.S. [ditto], Church of England, age 17, male. The birthplace is by ditto from the woman on line 49. The entry does not state a relationship.</p>",
+   "id": "N5570",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Page 102, line 50: Saml. Wood, U.S. [ditto], Church of England, age 17, male. The birthplace is by ditto from the woman on line 49. The entry does not state a relationship.",
+   "type": "Transcript"
+  },
+  "N5571": {
+   "attached_to": [
+    {
+     "id": "C2541",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660808,
+   "flags": [],
+   "handle": "105bd562b1696e560ff321d5d569",
+   "html": "<p>2026-12-30 (karel): H201. 1861 census, Village of Granby, p. 102, line 50, saved on Ancestry as a source only to Samuel Franklin Wood 212735895607.</p>",
+   "id": "N5571",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): H201. 1861 census, Village of Granby, p. 102, line 50, saved on Ancestry as a source only to Samuel Franklin Wood 212735895607.",
+   "type": "Research"
+  },
+  "N5572": {
+   "attached_to": [
+    {
+     "id": "C2542",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660809,
+   "flags": [],
+   "handle": "105bd562d369667650949a42ff6c",
+   "html": "<p>Transcription (as written): Page 103, line 1: [Ann E.] Wood, U.C., Church of England, age 14, female. The given names on this page are faint.</p>",
+   "id": "N5572",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Page 103, line 1: [Ann E.] Wood, U.C., Church of England, age 14, female. The given names on this page are faint.",
+   "type": "Transcript"
+  },
+  "N5574": {
+   "attached_to": [
+    {
+     "id": "C2543",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660810,
+   "flags": [],
+   "handle": "105bd562fb503494554339f85dd9",
+   "html": "<p>Transcription (as written): 3882 | 11 Jul 1864 | of Franklin Wood (see Inventory No 3862) | Declaration</p>",
+   "id": "N5574",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 3882 | 11 Jul 1864 | of Franklin Wood (see Inventory No 3862) | Declaration",
+   "type": "Transcript"
+  },
+  "N5575": {
+   "attached_to": [
+    {
+     "id": "C2543",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660810,
+   "flags": [],
+   "handle": "105bd562ff9c3c3432f79c101f46",
+   "html": "<p>2026-12-30 (karel): H194. Bondy répertoire, act 3882, 11 Jul 1864, of Franklin Wood. Saved to Franklin Wood 212735895264 on Ancestry as a source only. Index page only; the act itself is not included.</p>",
+   "id": "N5575",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): H194. Bondy répertoire, act 3882, 11 Jul 1864, of Franklin Wood. Saved to Franklin Wood 212735895264 on Ancestry as a source only. Index page only; the act itself is not included.",
+   "type": "Research"
+  },
+  "N5576": {
+   "attached_to": [
+    {
+     "id": "C2544",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660811,
+   "flags": [],
+   "handle": "105bd5631fc43aa65b572c2ccac8",
+   "html": "<p>Transcription (as written): 3910 | 15 Aug 1864 | Franklin Wood, tutor &amp;c to François Xavier [Charbonneau?] | Sale<br>3912 | 15 Aug 1864 (Ancestry 11 Aug) | Robert Nicol to Franklin Wood | Sale</p>",
+   "id": "N5576",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 3910 | 15 Aug 1864 | Franklin Wood, tutor &c to François Xavier [Charbonneau?] | Sale\n3912 | 15 Aug 1864 (Ancestry 11 Aug) | Robert Nicol to Franklin Wood | Sale",
+   "type": "Transcript"
+  },
+  "N5577": {
+   "attached_to": [
+    {
+     "id": "C2544",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660811,
+   "flags": [],
+   "handle": "105bd56324412e6fd5773531b3fb",
+   "html": "<p>2026-12-30 (karel): H194. Bondy répertoire, acts 3910 and 3912, saved to Franklin Wood 212735895264 on Ancestry as a source only. Act 3911 was not saved. Index page only.</p>",
+   "id": "N5577",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): H194. Bondy répertoire, acts 3910 and 3912, saved to Franklin Wood 212735895264 on Ancestry as a source only. Act 3911 was not saved. Index page only.",
+   "type": "Research"
+  },
+  "N5578": {
+   "attached_to": [
+    {
+     "id": "C2545",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660811,
+   "flags": [],
+   "handle": "105bd5633be2b84f90467d3340d",
+   "html": "<p>Transcription (as written): 4328 | 19 Mar 1866 | Franklin Wood, Tutor &amp;c. to Philip Wood the Second | Sale by Licitation</p>",
+   "id": "N5578",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 4328 | 19 Mar 1866 | Franklin Wood, Tutor &c. to Philip Wood the Second | Sale by Licitation",
+   "type": "Transcript"
+  },
+  "N5579": {
+   "attached_to": [
+    {
+     "id": "C2545",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660811,
+   "flags": [],
+   "handle": "105bd5633e5b1219c03e4a4f76e7",
+   "html": "<p>2026-12-30 (karel): H194. Bondy répertoire, act 4328, 19 Mar 1866, Franklin Wood, Tutor &amp;c. to Philip Wood the Second. Saved to Franklin Wood 212735895264 on Ancestry as a source only. Index page only.</p>",
+   "id": "N5579",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): H194. Bondy répertoire, act 4328, 19 Mar 1866, Franklin Wood, Tutor &c. to Philip Wood the Second. Saved to Franklin Wood 212735895264 on Ancestry as a source only. Index page only.",
+   "type": "Research"
+  },
+  "N5580": {
+   "attached_to": [
+    {
+     "id": "C2546",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660812,
+   "flags": [],
+   "handle": "105bd56353096f35786e5a483586",
+   "html": "<p>Transcription (as written): 4390 | 5 Jun 1866 | of Franklin Wood | Last Will</p>",
+   "id": "N5580",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 4390 | 5 Jun 1866 | of Franklin Wood | Last Will",
+   "type": "Transcript"
+  },
+  "N5581": {
+   "attached_to": [
+    {
+     "id": "C2546",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660812,
+   "flags": [],
+   "handle": "105bd56355cdaf671c995df2221",
+   "html": "<p>2026-12-30 (karel): H194. Bondy répertoire, act 4390, 5 Jun 1866, last will of Franklin Wood. Saved to Franklin Wood 212735895264 on Ancestry as a source only. Index page only; the will itself is not included.</p>",
+   "id": "N5581",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): H194. Bondy répertoire, act 4390, 5 Jun 1866, last will of Franklin Wood. Saved to Franklin Wood 212735895264 on Ancestry as a source only. Index page only; the will itself is not included.",
+   "type": "Research"
+  },
+  "N5582": {
+   "attached_to": [
+    {
+     "id": "C2547",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660813,
+   "flags": [],
+   "handle": "105bd5636aac999f36ceb0a9e9a",
+   "html": "<p>Transcription (as written): On 9 Feb 1843, at Dunham Methodist, Samuel Wood, Justice of the Peace of Farnham, County of Shefford, widower, married Hannah Paige, spinster, by licence. The Ancestry index wrongly names Betsey Wood.</p>",
+   "id": "N5582",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): On 9 Feb 1843, at Dunham Methodist, Samuel Wood, Justice of the Peace of Farnham, County of Shefford, widower, married Hannah Paige, spinster, by licence. The Ancestry index wrongly names Betsey Wood.",
+   "type": "Transcript"
+  },
+  "N5583": {
+   "attached_to": [
+    {
+     "id": "C2547",
+     "type": "citation"
+    }
+   ],
+   "change": 1798660813,
+   "flags": [],
+   "handle": "105bd5636d6734aceef513d3fdd1",
+   "html": "<p>2026-12-30 (karel): H184. The 9 Feb 1843 Dunham Methodist marriage was read from the image and saved to Samuel Wood 212735895605 on Ancestry as a source only. The compiled notices already give this marriage. No marriage event is filed, and Hannah Paige is not in the tree.</p>",
+   "id": "N5583",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): H184. The 9 Feb 1843 Dunham Methodist marriage was read from the image and saved to Samuel Wood 212735895605 on Ancestry as a source only. The compiled notices already give this marriage. No marriage event is filed, and Hannah Paige is not in the tree.",
+   "type": "Research"
+  },
+  "N5584": {
+   "attached_to": [
+    {
+     "id": "C2548",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662602,
+   "flags": [],
+   "handle": "105bd6747cc67db2e1f5b7fdea28",
+   "html": "<p>Transcription (as written): Mrs. Mabel Toepel, DAR Leader, Dies. Mrs. Mabel E. Toepel, 53, 4445 Zenith avenue S., died Wednesday at St. Mary&#x27;s hospital. Funeral services will be held Friday at 3 p.m. at Lakewood cemetery chapel. Mrs. Toepel is survived by her husband, Alfred L.; a daughter, Mrs. Marshall S. Pratt; a son, Lt. James E.; [one sister], and [one granddaughter]. Resident of Minneapolis 28 years, Mrs. Toepel was active in Linden Hills Congregational church and past regent of John Prescott chapter, DAR.</p>",
+   "id": "N5584",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Mrs. Mabel Toepel, DAR Leader, Dies. Mrs. Mabel E. Toepel, 53, 4445 Zenith avenue S., died Wednesday at St. Mary's hospital. Funeral services will be held Friday at 3 p.m. at Lakewood cemetery chapel. Mrs. Toepel is survived by her husband, Alfred L.; a daughter, Mrs. Marshall S. Pratt; a son, Lt. James E.; [one sister], and [one granddaughter]. Resident of Minneapolis 28 years, Mrs. Toepel was active in Linden Hills Congregational church and past regent of John Prescott chapter, DAR.",
+   "type": "Transcript"
+  },
+  "N5585": {
+   "attached_to": [
+    {
+     "id": "C2548",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662602,
+   "flags": [],
+   "handle": "105bd6747f145910cc2a36905566",
+   "html": "<p>2026-12-30 (karel): Obituary of Mabel E. Toepel (born Everest), who died 16 Jan 1946 in Minneapolis. It names her husband Alfred L., a daughter (Mrs. Marshall S. Pratt) and a son, Lt. James E. Uploaded to Mabel Everest on Ancestry as a newspaper article. Her daughter and son both have recorded deaths. The sister and granddaughter are given only by relationship.</p>",
+   "id": "N5585",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): Obituary of Mabel E. Toepel (born Everest), who died 16 Jan 1946 in Minneapolis. It names her husband Alfred L., a daughter (Mrs. Marshall S. Pratt) and a son, Lt. James E. Uploaded to Mabel Everest on Ancestry as a newspaper article. Her daughter and son both have recorded deaths. The sister and granddaughter are given only by relationship.",
+   "type": "Research"
+  },
+  "N5586": {
+   "attached_to": [
+    {
+     "id": "C2549",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662603,
+   "flags": [],
+   "handle": "105bd67495bc3c989913ac5b2e0d",
+   "html": "<p>Transcription (as written): TOEPEL—Mabel Everest, age 52, of 4445 Zenith av S. Survived by her husband, Alfred L.; 1 daughter, Mrs. Marshall Pratt; son, Lt. James E., &amp; [one grandchild]; [one sister]. Funeral services will be held at Lakewood chapel Fri. afternoon at 3 o&#x27;clock. Arrangements with Davies.</p>",
+   "id": "N5586",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): TOEPEL—Mabel Everest, age 52, of 4445 Zenith av S. Survived by her husband, Alfred L.; 1 daughter, Mrs. Marshall Pratt; son, Lt. James E., & [one grandchild]; [one sister]. Funeral services will be held at Lakewood chapel Fri. afternoon at 3 o'clock. Arrangements with Davies.",
+   "type": "Transcript"
+  },
+  "N5587": {
+   "attached_to": [
+    {
+     "id": "C2549",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662603,
+   "flags": [],
+   "handle": "105bd67499927fdd1a62817c9fac",
+   "html": "<p>2026-12-30 (karel): Paid death notice for Mabel Everest Toepel, age 52, naming her husband Alfred L., a daughter and a son. Uploaded to Mabel Everest on Ancestry as a newspaper article. The age here (52) differs from the obituary on p. 14 (53).</p>",
+   "id": "N5587",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): Paid death notice for Mabel Everest Toepel, age 52, naming her husband Alfred L., a daughter and a son. Uploaded to Mabel Everest on Ancestry as a newspaper article. The age here (52) differs from the obituary on p. 14 (53).",
+   "type": "Research"
+  },
+  "N5588": {
+   "attached_to": [
+    {
+     "id": "C2550",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662604,
+   "flags": [],
+   "handle": "105bd674b2e35cd5ac56cec0e634",
+   "html": "<p>Transcription (as written): FATHER DIES — Alfred Toepel, Minneapolis, father of Mrs. Marshall Pratt, 1401 Todd Ave., died Saturday. Services were held there today.</p>",
+   "id": "N5588",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): FATHER DIES — Alfred Toepel, Minneapolis, father of Mrs. Marshall Pratt, 1401 Todd Ave., died Saturday. Services were held there today.",
+   "type": "Transcript"
+  },
+  "N5589": {
+   "attached_to": [
+    {
+     "id": "C2550",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662604,
+   "flags": [],
+   "handle": "105bd674b6ea3812a148cefa611c",
+   "html": "<p>2026-12-30 (karel): Short item reporting that Alfred Toepel of Minneapolis, father of Mrs. Marshall Pratt, died on Saturday (25 Jan 1969). Uploaded to Alfred Louis Toepel on Ancestry as a newspaper article. His daughter June has a recorded death.</p>",
+   "id": "N5589",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): Short item reporting that Alfred Toepel of Minneapolis, father of Mrs. Marshall Pratt, died on Saturday (25 Jan 1969). Uploaded to Alfred Louis Toepel on Ancestry as a newspaper article. His daughter June has a recorded death.",
+   "type": "Research"
+  },
+  "N5590": {
+   "attached_to": [
+    {
+     "id": "C2551",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662604,
+   "flags": [],
+   "handle": "105bd674d4e42e3f435bccffb0f3",
+   "html": "<p>Transcription (as written): FORMER LOCAL WOMAN DIES IN FAR WEST Mrs. Hans Peterson, Seventy-Six Passed Away in Eugene, Ore., Yesterday Morning—Daughter of Mrs. Marie Simonson, Who Will Be One Hundred Years Old Next Thursday. Word was received in Albert Lea yesterday announcing the death of Mrs. Hans Peterson at her home in Eugene, Ore. She was a former Albert Lea woman. Death came Monday morning, Nov. 28. She has been in poor health for a long time. Mrs. Peterson leaves besides her husband the following children: Mrs. George Hanson, College street; Mrs. N. Bagaason, Clark street; Mrs. William Anderson, Court street; Mrs. Ole Bagaason, Eugene, Ore., and Edward Ingvaldson, Riceland. Mr. Ingvaldson, her first husband, is the father of all the children. Mrs. Peterson is the daughter of Mrs. Marie Simonson, South Broadway. If Mrs. Simonson lives until Thursday, Dec. 2 she will be 100 years of age. At present she is enjoying good health. The body of Mrs. Peterson will be brought to Albert Lea for burial in the East church cemetery.</p>",
+   "id": "N5590",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): FORMER LOCAL WOMAN DIES IN FAR WEST Mrs. Hans Peterson, Seventy-Six Passed Away in Eugene, Ore., Yesterday Morning—Daughter of Mrs. Marie Simonson, Who Will Be One Hundred Years Old Next Thursday. Word was received in Albert Lea yesterday announcing the death of Mrs. Hans Peterson at her home in Eugene, Ore. She was a former Albert Lea woman. Death came Monday morning, Nov. 28. She has been in poor health for a long time. Mrs. Peterson leaves besides her husband the following children: Mrs. George Hanson, College street; Mrs. N. Bagaason, Clark street; Mrs. William Anderson, Court street; Mrs. Ole Bagaason, Eugene, Ore., and Edward Ingvaldson, Riceland. Mr. Ingvaldson, her first husband, is the father of all the children. Mrs. Peterson is the daughter of Mrs. Marie Simonson, South Broadway. If Mrs. Simonson lives until Thursday, Dec. 2 she will be 100 years of age. At present she is enjoying good health. The body of Mrs. Peterson will be brought to Albert Lea for burial in the East church cemetery.",
+   "type": "Transcript"
+  },
+  "N5591": {
+   "attached_to": [
+    {
+     "id": "C2551",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662605,
+   "flags": [],
+   "handle": "105bd674d89a208ac93dca2bd46f",
+   "html": "<p>2026-12-30 (karel): Obituary of Mrs. Hans Peterson (Anna Simonson), who died 28 Nov 1927 at Eugene, Oregon. It names her mother Mrs. Marie Simonson, her first husband Mr. Ingvaldson, and five children. Uploaded to Anna Simonson on Ancestry as a newspaper article.</p>",
+   "id": "N5591",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): Obituary of Mrs. Hans Peterson (Anna Simonson), who died 28 Nov 1927 at Eugene, Oregon. It names her mother Mrs. Marie Simonson, her first husband Mr. Ingvaldson, and five children. Uploaded to Anna Simonson on Ancestry as a newspaper article.",
+   "type": "Research"
+  },
+  "N5592": {
+   "attached_to": [
+    {
+     "id": "C2552",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662605,
+   "flags": [],
+   "handle": "105bd674f92f710e5af79c20cf30",
+   "html": "<p>Transcription (as written): Funeral Tuesday—The funeral of Mrs. Hans Peterson will be held from the home of her sister, Mrs. T. G. Vollum, South Broadway, on Tuesday, December 6, at 1 o&#x27;clock and 1:30 o&#x27;clock from the First Lutheran church. Interment will be made in East Lutheran church cemetery.</p>",
+   "id": "N5592",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Funeral Tuesday—The funeral of Mrs. Hans Peterson will be held from the home of her sister, Mrs. T. G. Vollum, South Broadway, on Tuesday, December 6, at 1 o'clock and 1:30 o'clock from the First Lutheran church. Interment will be made in East Lutheran church cemetery.",
+   "type": "Transcript"
+  },
+  "N5593": {
+   "attached_to": [
+    {
+     "id": "C2552",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662605,
+   "flags": [],
+   "handle": "105bd674fbd226bff1579619c877",
+   "html": "<p>2026-12-30 (karel): Funeral notice for Mrs. Hans Peterson, held 6 Dec 1927 from the home of her sister Mrs. T. G. Vollum and the First Lutheran church, with burial in East Lutheran church cemetery. Uploaded to Anna Simonson on Ancestry as a newspaper article.</p>",
+   "id": "N5593",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): Funeral notice for Mrs. Hans Peterson, held 6 Dec 1927 from the home of her sister Mrs. T. G. Vollum and the First Lutheran church, with burial in East Lutheran church cemetery. Uploaded to Anna Simonson on Ancestry as a newspaper article.",
+   "type": "Research"
+  },
+  "N5594": {
+   "attached_to": [
+    {
+     "id": "C2553",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662606,
+   "flags": [],
+   "handle": "105bd675108640c7d04c70fb46cf",
+   "html": "<p>Transcription (as written): Former Resident Dies Mrs. Hans Peterson of Eugene, Oregon passed away at her home on Monday morning at the age of seventy-six years. Mrs. Peterson&#x27;s mother, Mrs. Marie Simonson of South Broadway who is nearly 100 years old survives her as do the following children: Mrs. George Hanson, Mrs. N. Bagaason, and Mrs. William Anderson, all of this city, and Mrs. Ole Bagaason of Eugene, Oregon, and a son, Edward of Riceland.</p>",
+   "id": "N5594",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Former Resident Dies Mrs. Hans Peterson of Eugene, Oregon passed away at her home on Monday morning at the age of seventy-six years. Mrs. Peterson's mother, Mrs. Marie Simonson of South Broadway who is nearly 100 years old survives her as do the following children: Mrs. George Hanson, Mrs. N. Bagaason, and Mrs. William Anderson, all of this city, and Mrs. Ole Bagaason of Eugene, Oregon, and a son, Edward of Riceland.",
+   "type": "Transcript"
+  },
+  "N5595": {
+   "attached_to": [
+    {
+     "id": "C2553",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662606,
+   "flags": [],
+   "handle": "105bd6751329311d3c783633f9b7",
+   "html": "<p>2026-12-30 (karel): Weekly obituary of Mrs. Hans Peterson of Eugene, Oregon, age 76, naming her mother Mrs. Marie Simonson and five children. Uploaded to Anna Simonson on Ancestry as a newspaper article.</p>",
+   "id": "N5595",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): Weekly obituary of Mrs. Hans Peterson of Eugene, Oregon, age 76, naming her mother Mrs. Marie Simonson and five children. Uploaded to Anna Simonson on Ancestry as a newspaper article.",
+   "type": "Research"
+  },
+  "N5596": {
+   "attached_to": [
+    {
+     "id": "C2554",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662607,
+   "flags": [],
+   "handle": "105bd675286149c8080930360ca7",
+   "html": "<p>Transcription (as written): Citation for Hearing On Petition for Probate of Will. State of Minnesota, County of Freeborn, in Probate Court. In the Matter of the Estate of Anna Peterson, Decedent. The State of Minnesota, to Lena Bagaason, Nettie Bagaason, Annie Marie Anderson, Eddie A. Ingvaldson, Alma Hanson, Helen Christenson Dye, Irvin Kaasa, Alert Kaasa, Loyd Kaasa, Idella Kaasa, Lucille Kaasa, Hans Peterson Hulegard, and all persons interested in the allowance and probate of the will of said decedent: The petition of Alma Hanson being duly filed in this court, representing that Anna Peterson, then a resident of the County of Lane, State of Oregon, died on the 28th day of November, 1927, leaving a last will and testament which is presented to this court with said petition, and praying that said instrument be allowed as the last will and testament of said decedent, and that letters of Administration with the Will annexed be issued thereon to Albert Lea State Bank. NOW THEREFORE, you, and each of you, are hereby cited and required to show cause, if any you have, before this court, at the Probate Court Rooms in the Court House, in Albert Lea, County of Freeborn, State of Minnesota, on the 16th day of January, 1928, at 10 o&#x27;clock A. M., why the prayer of said petition should not be granted. Witness, the Honorable A. W. Johnson, Judge of said court, and the seal of said court, this 19th day of December, 1927. (Court Seal) A. W. JOHNSON, Judge. ALFRED T. VOLLUM, Attorney for Petitioner, Albert Lea, Minn. 22-29-4</p>",
+   "id": "N5596",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Citation for Hearing On Petition for Probate of Will. State of Minnesota, County of Freeborn, in Probate Court. In the Matter of the Estate of Anna Peterson, Decedent. The State of Minnesota, to Lena Bagaason, Nettie Bagaason, Annie Marie Anderson, Eddie A. Ingvaldson, Alma Hanson, Helen Christenson Dye, Irvin Kaasa, Alert Kaasa, Loyd Kaasa, Idella Kaasa, Lucille Kaasa, Hans Peterson Hulegard, and all persons interested in the allowance and probate of the will of said decedent: The petition of Alma Hanson being duly filed in this court, representing that Anna Peterson, then a resident of the County of Lane, State of Oregon, died on the 28th day of November, 1927, leaving a last will and testament which is presented to this court with said petition, and praying that said instrument be allowed as the last will and testament of said decedent, and that letters of Administration with the Will annexed be issued thereon to Albert Lea State Bank. NOW THEREFORE, you, and each of you, are hereby cited and required to show cause, if any you have, before this court, at the Probate Court Rooms in the Court House, in Albert Lea, County of Freeborn, State of Minnesota, on the 16th day of January, 1928, at 10 o'clock A. M., why the prayer of said petition should not be granted. Witness, the Honorable A. W. Johnson, Judge of said court, and the seal of said court, this 19th day of December, 1927. (Court Seal) A. W. JOHNSON, Judge. ALFRED T. VOLLUM, Attorney for Petitioner, Albert Lea, Minn. 22-29-4",
+   "type": "Transcript"
+  },
+  "N5597": {
+   "attached_to": [
+    {
+     "id": "C2554",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662607,
+   "flags": [],
+   "handle": "105bd6752b8873208da2d069183e",
+   "html": "<p>2026-12-30 (karel): Probate court citation for the will of Anna Peterson, who died 28 Nov 1927 while living in Lane County, Oregon. It lists the heirs cited to the hearing, including Annie Marie Anderson (Mary Anna Ingvaldson) and Eddie A. Ingvaldson. Uploaded to Anna Simonson on Ancestry as a newspaper article. First of the notice&#x27;s printings.</p>",
+   "id": "N5597",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): Probate court citation for the will of Anna Peterson, who died 28 Nov 1927 while living in Lane County, Oregon. It lists the heirs cited to the hearing, including Annie Marie Anderson (Mary Anna Ingvaldson) and Eddie A. Ingvaldson. Uploaded to Anna Simonson on Ancestry as a newspaper article. First of the notice's printings.",
+   "type": "Research"
+  },
+  "N5598": {
+   "attached_to": [
+    {
+     "id": "C2555",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662607,
+   "flags": [],
+   "handle": "105bd67540bc3281de09fc98f8a0",
+   "html": "<p>Transcription (as written): Citation for Hearing On Petition for Probate of Will. State of Minnesota, County of Freeborn, in Probate Court. In the Matter of the Estate of Anna Peterson, Decedent. The State of Minnesota, to Lena Bagaason, Nettie Bagaason, Annie Marie Anderson, Eddie A. Ingvaldson, Alma Hanson, Helen Christenson Dye, Irvin Kaasa, Alert Kaasa, Loyd Kaasa, Idella Kaasa, Lucille Kaasa, Hans Peterson Hulegard, and all persons interested in the allowance and probate of the will of said decedent: The petition of Alma Hanson being duly filed in this court, representing that Anna Peterson, then a resident of the County of Lane, State of Oregon, died on the 28th day of November, 1927, leaving a last will and testament which is presented to this court with said petition, and praying that said instrument be allowed as the last will and testament of said decedent, and that letters of Administration with the Will annexed be issued thereon to Albert Lea State Bank. NOW THEREFORE, you, and each of you, are hereby cited and required to show cause, if any you have, before this court, at the Probate Court Rooms in the Court House, in Albert Lea, County of Freeborn, State of Minnesota, on the 16th day of January, 1928, at 10 o&#x27;clock A. M., why the prayer of said petition should not be granted. Witness the Honorable A. W. Johnson, Judge of said court, and the seal of said court, this 19th day of December, 1927. (Court Seal) A. W. JOHNSON, Judge. ALFRED T. VOLLUM, Attorney for Petitioner, Albert Lea, Minn. 22-29-4</p>",
+   "id": "N5598",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Citation for Hearing On Petition for Probate of Will. State of Minnesota, County of Freeborn, in Probate Court. In the Matter of the Estate of Anna Peterson, Decedent. The State of Minnesota, to Lena Bagaason, Nettie Bagaason, Annie Marie Anderson, Eddie A. Ingvaldson, Alma Hanson, Helen Christenson Dye, Irvin Kaasa, Alert Kaasa, Loyd Kaasa, Idella Kaasa, Lucille Kaasa, Hans Peterson Hulegard, and all persons interested in the allowance and probate of the will of said decedent: The petition of Alma Hanson being duly filed in this court, representing that Anna Peterson, then a resident of the County of Lane, State of Oregon, died on the 28th day of November, 1927, leaving a last will and testament which is presented to this court with said petition, and praying that said instrument be allowed as the last will and testament of said decedent, and that letters of Administration with the Will annexed be issued thereon to Albert Lea State Bank. NOW THEREFORE, you, and each of you, are hereby cited and required to show cause, if any you have, before this court, at the Probate Court Rooms in the Court House, in Albert Lea, County of Freeborn, State of Minnesota, on the 16th day of January, 1928, at 10 o'clock A. M., why the prayer of said petition should not be granted. Witness the Honorable A. W. Johnson, Judge of said court, and the seal of said court, this 19th day of December, 1927. (Court Seal) A. W. JOHNSON, Judge. ALFRED T. VOLLUM, Attorney for Petitioner, Albert Lea, Minn. 22-29-4",
+   "type": "Transcript"
+  },
+  "N5599": {
+   "attached_to": [
+    {
+     "id": "C2555",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662607,
+   "flags": [],
+   "handle": "105bd6754374257e7d7a703bd796",
+   "html": "<p>2026-12-30 (karel): Second printing of the probate court citation for the will of Anna Peterson; the text matches the 22 Dec 1927 printing. Uploaded to Anna Simonson on Ancestry as a newspaper article.</p>",
+   "id": "N5599",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): Second printing of the probate court citation for the will of Anna Peterson; the text matches the 22 Dec 1927 printing. Uploaded to Anna Simonson on Ancestry as a newspaper article.",
+   "type": "Research"
+  },
+  "N5600": {
+   "attached_to": [
+    {
+     "id": "C2556",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662608,
+   "flags": [],
+   "handle": "105bd675585150be63aa01993e99",
+   "html": "<p>Transcription (as written): CARD OF THANKS We wish to thank all our friends and neighbors for their sympathy shown us upon the death of our mother and for all the beautiful flowers. Also want to thank Rev. Preus and Mr. and Mrs. Emmons for their faithful service. MRS. WM. J. ANDERSON MRS. GEO. E. HANSON MRS. N. G. BAGAASON MRS OLE BAGAASON EDWARD INGVALDSON</p>",
+   "id": "N5600",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): CARD OF THANKS We wish to thank all our friends and neighbors for their sympathy shown us upon the death of our mother and for all the beautiful flowers. Also want to thank Rev. Preus and Mr. and Mrs. Emmons for their faithful service. MRS. WM. J. ANDERSON MRS. GEO. E. HANSON MRS. N. G. BAGAASON MRS OLE BAGAASON EDWARD INGVALDSON",
+   "type": "Transcript"
+  },
+  "N5601": {
+   "attached_to": [
+    {
+     "id": "C2556",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662608,
+   "flags": [],
+   "handle": "105bd6755afe446c34c249013e82",
+   "html": "<p>2026-12-30 (karel): Card of thanks for sympathy on the death of their mother, signed by Mrs. Wm. J. Anderson, Mrs. Geo. E. Hanson, Mrs. N. G. Bagaason, Mrs. Ole Bagaason and Edward Ingvaldson. Uploaded to Anna Simonson on Ancestry as a newspaper article.</p>",
+   "id": "N5601",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): Card of thanks for sympathy on the death of their mother, signed by Mrs. Wm. J. Anderson, Mrs. Geo. E. Hanson, Mrs. N. G. Bagaason, Mrs. Ole Bagaason and Edward Ingvaldson. Uploaded to Anna Simonson on Ancestry as a newspaper article.",
+   "type": "Research"
+  },
+  "N5602": {
+   "attached_to": [
+    {
+     "id": "C2557",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662609,
+   "flags": [],
+   "handle": "105bd67575476c4eeb5e1b24eefe",
+   "html": "<p>Transcription (as written): In Brattleboro&#x27;, Mr. PHILIP WOOD, 89.</p>",
+   "id": "N5602",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): In Brattleboro', Mr. PHILIP WOOD, 89.",
+   "type": "Transcript"
+  },
+  "N5603": {
+   "attached_to": [
+    {
+     "id": "C2557",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662609,
+   "flags": [],
+   "handle": "105bd67577f678bb8d240fbea648",
+   "html": "<p>2026-12-30 (karel): Deaths column entry for Mr. Philip Wood of Brattleboro, age 89. No date of death is given here. Uploaded to Philip Wood on Ancestry as a newspaper article.</p>",
+   "id": "N5603",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): Deaths column entry for Mr. Philip Wood of Brattleboro, age 89. No date of death is given here. Uploaded to Philip Wood on Ancestry as a newspaper article.",
+   "type": "Research"
+  },
+  "N5604": {
+   "attached_to": [
+    {
+     "id": "C2558",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662609,
+   "flags": [],
+   "handle": "105bd67591a3303438cc0fbdf1a4",
+   "html": "<p>Transcription (as written): In Brattleboro, July 16th, Mr. Philip Wood, aged 89.</p>",
+   "id": "N5604",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): In Brattleboro, July 16th, Mr. Philip Wood, aged 89.",
+   "type": "Transcript"
+  },
+  "N5605": {
+   "attached_to": [
+    {
+     "id": "C2558",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662609,
+   "flags": [],
+   "handle": "105bd6759578639abea1712fbe9c",
+   "html": "<p>2026-12-30 (karel): Deaths column entry giving Philip Wood&#x27;s death at Brattleboro on 16 July 1845, age 89, which agrees with the death date in the tree. Uploaded to Philip Wood on Ancestry as a newspaper article.</p>",
+   "id": "N5605",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): Deaths column entry giving Philip Wood's death at Brattleboro on 16 July 1845, age 89, which agrees with the death date in the tree. Uploaded to Philip Wood on Ancestry as a newspaper article.",
+   "type": "Research"
+  },
+  "N5606": {
+   "attached_to": [
+    {
+     "id": "C2559",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662610,
+   "flags": [],
+   "handle": "105bd675bb626916513e577e67f4",
+   "html": "<p>Transcription (as written): In Farnham, C. E., 24th Jan., Hon. SAMUEL WOOD, formerly of this town, aged 61 years.</p>",
+   "id": "N5606",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): In Farnham, C. E., 24th Jan., Hon. SAMUEL WOOD, formerly of this town, aged 61 years.",
+   "type": "Transcript"
+  },
+  "N5607": {
+   "attached_to": [
+    {
+     "id": "C2559",
+     "type": "citation"
+    }
+   ],
+   "change": 1798662610,
+   "flags": [],
+   "handle": "105bd675bfa22c6bf8dcc66fb957",
+   "html": "<p>2026-12-30 (karel): Deaths column entry for Hon. Samuel Wood, formerly of Brattleboro, who died at Farnham, Canada East, on 24 Jan 1848, age 61. This agrees with the death date in the tree. Uploaded to Samuel Wood on Ancestry as a newspaper article.</p>",
+   "id": "N5607",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2026-12-30 (karel): Deaths column entry for Hon. Samuel Wood, formerly of Brattleboro, who died at Farnham, Canada East, on 24 Jan 1848, age 61. This agrees with the death date in the tree. Uploaded to Samuel Wood on Ancestry as a newspaper article.",
+   "type": "Research"
   }
  },
  "people": {
@@ -291545,9 +294600,14 @@
     "type": "Birth",
     "year": 1815
    },
-   "change": 1793481955,
+   "change": 1798660813,
    "citations": [
-    "C1183"
+    "C1183",
+    "C2540",
+    "C2543",
+    "C2544",
+    "C2545",
+    "C2546"
    ],
    "death": {
     "date": {
@@ -292381,9 +295441,11 @@
     "type": "Birth",
     "year": 1787
    },
-   "change": 1796223604,
+   "change": 1798662611,
    "citations": [
-    "C1540"
+    "C1540",
+    "C2547",
+    "C2559"
    ],
    "death": {
     "date": {
@@ -292518,8 +295580,10 @@
     "type": "Birth",
     "year": 1848
    },
-   "change": 1793043739,
-   "citations": [],
+   "change": 1798660809,
+   "citations": [
+    "C2542"
+   ],
    "death": {
     "date": {
      "day": 14,
@@ -292551,7 +295615,9 @@
     }
    ],
    "families": [],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "gender": "F",
    "handle": "104ebd54a6ef68ffe13c10055077",
    "id": "I0039",
@@ -292573,13 +295639,17 @@
     "F0017"
    ],
    "provenance": [
+    "agent-karel",
+    "agent-proposed",
     "import-ancestry-2026-10-25"
    ],
    "review": "unreviewed",
    "status": "full",
    "tags": [
     "import-ancestry-2026-10-25",
-    "unreviewed"
+    "unreviewed",
+    "agent-karel",
+    "agent-proposed"
    ],
    "urls": [],
    "xref": {
@@ -292606,13 +295676,14 @@
     "type": "Birth",
     "year": 1845
    },
-   "change": 1797537617,
+   "change": 1798660809,
    "citations": [
     "C1688",
     "C1713",
     "C1714",
     "C1715",
-    "C1716"
+    "C1716",
+    "C2541"
    ],
    "death": {
     "date": {
@@ -299319,9 +302390,15 @@
     "type": "Birth",
     "year": 1756
    },
-   "change": 1796223606,
+   "change": 1798662610,
    "citations": [
-    "C1542"
+    "C1542",
+    "C2536",
+    "C2537",
+    "C2538",
+    "C2539",
+    "C2557",
+    "C2558"
    ],
    "death": {
     "date": {
@@ -319492,13 +322569,19 @@
     "type": "Birth",
     "year": 1851
    },
-   "change": 1798574522,
+   "change": 1798662608,
    "citations": [
     "C1928",
     "C1931",
     "C2510",
     "C2511",
-    "C2512"
+    "C2512",
+    "C2551",
+    "C2552",
+    "C2553",
+    "C2554",
+    "C2555",
+    "C2556"
    ],
    "death": {
     "date": {
@@ -322094,10 +325177,11 @@
     "type": "Birth",
     "year": 1898
    },
-   "change": 1798142415,
+   "change": 1798660803,
    "citations": [
     "C1276",
-    "C1836"
+    "C1836",
+    "C2535"
    ],
    "death": {
     "date": {
@@ -323082,14 +326166,15 @@
     "type": "Birth",
     "year": 1888
    },
-   "change": 1798228818,
+   "change": 1798662604,
    "citations": [
     "C1291",
     "C1301",
     "C1702",
     "C1703",
     "C1913",
-    "C1914"
+    "C1914",
+    "C2550"
    ],
    "death": {
     "date": {
@@ -323624,11 +326709,13 @@
     "type": "Birth",
     "year": 1893
    },
-   "change": 1798228818,
+   "change": 1798662603,
    "citations": [
     "C1307",
     "C1316",
-    "C1915"
+    "C1915",
+    "C2548",
+    "C2549"
    ],
    "death": {
     "date": {
@@ -354034,7 +357121,8 @@
    "author": "",
    "citations": [
     "C1537",
-    "C1545"
+    "C1545",
+    "C2547"
    ],
    "flags": [
     "agent-proposed"
@@ -354331,7 +357419,8 @@
     "C2478",
     "C2482",
     "C2485",
-    "C2499"
+    "C2499",
+    "C2535"
    ],
    "flags": [
     "agent-proposed"
@@ -354635,7 +357724,10 @@
     "C1571",
     "C1793",
     "C2116",
-    "C2117"
+    "C2117",
+    "C2551",
+    "C2552",
+    "C2556"
    ],
    "flags": [
     "agent-proposed"
@@ -354696,7 +357788,8 @@
     "C1680",
     "C1681",
     "C1683",
-    "C1686"
+    "C1686",
+    "C2550"
    ],
    "flags": [
     "agent-proposed"
@@ -354763,7 +357856,9 @@
    "author": "",
    "citations": [
     "C1579",
-    "C1651"
+    "C1651",
+    "C2548",
+    "C2549"
    ],
    "flags": [
     "agent-proposed"
@@ -355786,7 +358881,10 @@
    "attributes": {},
    "author": "",
    "citations": [
-    "C1675"
+    "C1675",
+    "C2553",
+    "C2554",
+    "C2555"
    ],
    "flags": [
     "agent-proposed"
@@ -358460,7 +361558,11 @@
    "author": "",
    "citations": [
     "C2060",
-    "C2063"
+    "C2063",
+    "C2536",
+    "C2537",
+    "C2538",
+    "C2539"
    ],
    "flags": [
     "agent-proposed"
@@ -361108,6 +364210,176 @@
     "agent-proposed"
    ],
    "title": "Florida, U.S., Death Index, 1877-1998"
+  },
+  "S0499": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C2540",
+    "C2541",
+    "C2542"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd56285d44d67897c63c5835",
+   "id": "S0499",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0001"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "1861 Census of Canada"
+  },
+  "S0500": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C2543",
+    "C2544",
+    "C2545",
+    "C2546"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd562f5ee798d49389c5efb60",
+   "id": "S0500",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0001"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Quebec, Canada, Notarial Records, 1637-1935"
+  },
+  "S0501": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C2557"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd67571be92b166b6b2e5355",
+   "id": "S0501",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Vermont Chronicle (Bellows Falls)"
+  },
+  "S0502": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C2558"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd6758c354da5b86d8adbc6cd",
+   "id": "S0502",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "Vermont Patriot (Montpelier)"
+  },
+  "S0503": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C2559"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105bd675b52b487f1507d7f6e946",
+   "id": "S0503",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0075"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "The Brattleboro' Eagle (Brattleboro)"
   }
  }
 }
