@@ -47583,9 +47583,7 @@
     }
    ],
    "notes": [
-    "N2467",
-    "N2468",
-    "N2996"
+    "N2468"
    ],
    "page": "Archives of Ontario; Toronto, Ontario, Canada; Series: Delayed Registrations of Births and Stillbirths, \"90\" Series, 1869-1911, 1913; Reel: 8; image ONMS933_8-1731; record 1747121",
    "proposal_file": "2026-12-04_104502_morris-alice_birth-1881.json",
@@ -53282,9 +53280,7 @@
     }
    ],
    "notes": [
-    "N2692",
-    "N2693",
-    "N3008"
+    "N2693"
    ],
    "page": "Mon 22 Apr 1963, p. 3, Albert Lea, Minnesota, \"Mrs. O. Toepel Dies at Age 81\"; Newspapers.com image 1025042243; clipping 212147383 (private)",
    "proposal_file": "2026-12-14_150006_toepel-alice_obit-albert-lea-tribune-1963.json",
@@ -53334,9 +53330,7 @@
     }
    ],
    "notes": [
-    "N2694",
-    "N2695",
-    "N3009"
+    "N2695"
    ],
    "page": "Mon 22 Apr 1963, p. 3, Albert Lea, Minnesota, \"Mrs. O. Toepel Dies at Age 81\"; Newspapers.com image 1025042243; clipping 212147383 (private)",
    "proposal_file": "2026-12-14_150008_toepel-alice_burial-graceland-1963.json",
@@ -164972,6 +164966,14 @@
     "agent-proposed"
    ],
    "type": "Unknown"
+  },
+  "F0272": {
+   "children": [],
+   "father": "I0629",
+   "handle": "105c08e1c2bb5b17f4e6c85d02c7",
+   "id": "F0272",
+   "mother": "I0630",
+   "status": "living"
   }
  },
  "media": {
@@ -199517,19 +199519,19 @@
   "counts": {
    "citations": 2316,
    "events": 1658,
-   "families": 263,
+   "families": 264,
    "media": 1023,
-   "notes": 4574,
-   "people": 614,
+   "notes": 4568,
+   "people": 616,
    "places": 368,
    "repositories": 85,
    "sources": 492
   },
   "counts_people": {
    "full": 420,
-   "living": 194
+   "living": 196
   },
-  "generated": "2026-12-31T08:18:09+00:00",
+  "generated": "2027-01-01T08:19:53+00:00",
   "generator": "gramps_export.py 0.6.0",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -199554,7 +199556,7 @@
    "oral",
    "ai-draft"
   ],
-  "today": "2026-12-31",
+  "today": "2027-01-01",
   "tree": "Konecny"
  },
  "notes": {
@@ -234238,25 +234240,6 @@
    "text": "2026-12-04 (karel): Harvest job H021 (4 Dec 2026). Gramps has only 'Arrival 1912' and 'Arrival 1913 Milwaukee' for František I0149 (28 Nov export). This manifest gives the exact New York arrival on the same page as his father Jan Konecny I0147 (Gramps already has Jan's Arrival 14 May 1913, New York) and names his mother Veronika. Record 4011990213 attached on Ancestry to František 212735561761 on 4 Dec 2026 (arrival fact only).\nConflicts: [\"Manifest residence Kostany / birthplace 'Sidoring' vs Gramps birth Svatý Štěpán (osada of Bylnice); 'Arrival 1912' in Gramps not supported by this record - flagged, not changed.\"]",
    "type": "Research"
   },
-  "N2467": {
-   "attached_to": [
-    {
-     "id": "C1548",
-     "type": "citation"
-    }
-   ],
-   "change": 1796398203,
-   "flags": [],
-   "handle": "105690c4aaae1874383d17c4c837",
-   "html": "<p>Transcription (as written): [Ancestry index, record 1747121:] Alice Maud Morris, female, born 1 Jul 1881, Peel, Ontario, Canada; father Samuel Alfred Morris; mother Isabelle Orr. [Image, delayed registration, partial read, NEEDS REVIEW:] affidavit sworn at Ashland, Wisconsin (year appears to be 1943); birth at Alton, Peel Co.; parents Samuel Alfred Morris, farmer, and Isabella Orr.</p>",
-   "id": "N2467",
-   "preformatted": false,
-   "provenance": [],
-   "review": "unreviewed",
-   "tags": [],
-   "text": "Transcription (as written): [Ancestry index, record 1747121:] Alice Maud Morris, female, born 1 Jul 1881, Peel, Ontario, Canada; father Samuel Alfred Morris; mother Isabelle Orr. [Image, delayed registration, partial read, NEEDS REVIEW:] affidavit sworn at Ashland, Wisconsin (year appears to be 1943); birth at Alton, Peel Co.; parents Samuel Alfred Morris, farmer, and Isabella Orr.",
-   "type": "Transcript"
-  },
   "N2468": {
    "attached_to": [
     {
@@ -238380,25 +238363,6 @@
    "text": "2026-12-14 (karel): Harvest job H054 (13e). NEW fact: F0192 (I0408 Alfred x I0413 Mabel) has no marriage event in Gramps (13 Dec 2026 bundle). Evening Telegram 2 May 1914, Ashland column: married Tuesday afternoon = 28 Apr 1914 at the residence of the bride's mother on West Front street, Ashland. Clipping uploaded to both galleries (Alfred 212815367550, Mabel 212815726200).",
    "type": "Research"
   },
-  "N2692": {
-   "attached_to": [
-    {
-     "id": "C1657",
-     "type": "citation"
-    }
-   ],
-   "change": 1797278404,
-   "flags": [],
-   "handle": "10589d68a7da43ccde12efe27407",
-   "html": "<p>Transcription (as written): &quot;Services for Mrs. Oscar (Alice M. (Toepel, 81, will be at 11 a. m. Tuesday in Christ Episcopal Church, Albert Lea. Interment will be in Graceland Cemetery.&quot; &quot;Mrs. Toepel, a daughter of the late Mr. and Mrs. Samuel Morris was born July 1, 1881, at Toronto, Canada. She had also lived at Ashland, Wis., and Minneapolis, before coming to Albert Lea 25 years ago.&quot; &quot;Mrs. Toepel died at 1:10 p.m. Saturday in Naeve Hospital.&quot; (Saturday = 20 Apr 1963) &quot;She was married to Oscar Toepel Feb. 12, 1907, at Ashland. He died Feb. 11, 1963.&quot; (survivors: two sons, two daughters, 12 grandchildren)</p>",
-   "id": "N2692",
-   "preformatted": false,
-   "provenance": [],
-   "review": "unreviewed",
-   "tags": [],
-   "text": "Transcription (as written): \"Services for Mrs. Oscar (Alice M. (Toepel, 81, will be at 11 a. m. Tuesday in Christ Episcopal Church, Albert Lea. Interment will be in Graceland Cemetery.\" \"Mrs. Toepel, a daughter of the late Mr. and Mrs. Samuel Morris was born July 1, 1881, at Toronto, Canada. She had also lived at Ashland, Wis., and Minneapolis, before coming to Albert Lea 25 years ago.\" \"Mrs. Toepel died at 1:10 p.m. Saturday in Naeve Hospital.\" (Saturday = 20 Apr 1963) \"She was married to Oscar Toepel Feb. 12, 1907, at Ashland. He died Feb. 11, 1963.\" (survivors: two sons, two daughters, 12 grandchildren)",
-   "type": "Transcript"
-  },
   "N2693": {
    "attached_to": [
     {
@@ -238417,25 +238381,6 @@
    "tags": [],
    "text": "2026-12-14 (karel): Harvest job H054 (13e). Alice's obituary in the Albert Lea Tribune, 22 Apr 1963 p3, cited on her Death E1379 (20 April 1963, agrees). Gramps E1379 already cites the Stevens Point Journal 22 Apr 1963 p8 notice (C1556), a different paper. Clipping uploaded to Alice's Ancestry Gallery 212807148915, confirmed 13e.\nConflicts: [\"Marriage year: this obituary says married 12 Feb 1907 at Ashland (agrees with Gramps F0154 E1511 12 February 1907); Oscar's obituary says 12 Feb 1910. Flag only; no change.\", \"Birthplace: 'born July 1, 1881, at Toronto, Canada'; Gramps E1375 place is 'Canada' (consistent, more specific). Not filed as a change.\"]",
    "type": "Research"
-  },
-  "N2694": {
-   "attached_to": [
-    {
-     "id": "C1658",
-     "type": "citation"
-    }
-   ],
-   "change": 1797278405,
-   "flags": [],
-   "handle": "10589d68bbd555ff997e2f2029ea",
-   "html": "<p>Transcription (as written): &quot;Services for Mrs. Oscar (Alice M. (Toepel, 81, will be at 11 a. m. Tuesday in Christ Episcopal Church, Albert Lea. Interment will be in Graceland Cemetery.&quot; &quot;Mrs. Toepel, a daughter of the late Mr. and Mrs. Samuel Morris was born July 1, 1881, at Toronto, Canada. She had also lived at Ashland, Wis., and Minneapolis, before coming to Albert Lea 25 years ago.&quot; &quot;Mrs. Toepel died at 1:10 p.m. Saturday in Naeve Hospital.&quot; (Saturday = 20 Apr 1963) &quot;She was married to Oscar Toepel Feb. 12, 1907, at Ashland. He died Feb. 11, 1963.&quot; (survivors: two sons, two daughters, 12 grandchildren)</p>",
-   "id": "N2694",
-   "preformatted": false,
-   "provenance": [],
-   "review": "unreviewed",
-   "tags": [],
-   "text": "Transcription (as written): \"Services for Mrs. Oscar (Alice M. (Toepel, 81, will be at 11 a. m. Tuesday in Christ Episcopal Church, Albert Lea. Interment will be in Graceland Cemetery.\" \"Mrs. Toepel, a daughter of the late Mr. and Mrs. Samuel Morris was born July 1, 1881, at Toronto, Canada. She had also lived at Ashland, Wis., and Minneapolis, before coming to Albert Lea 25 years ago.\" \"Mrs. Toepel died at 1:10 p.m. Saturday in Naeve Hospital.\" (Saturday = 20 Apr 1963) \"She was married to Oscar Toepel Feb. 12, 1907, at Ashland. He died Feb. 11, 1963.\" (survivors: two sons, two daughters, 12 grandchildren)",
-   "type": "Transcript"
   },
   "N2695": {
    "attached_to": [
@@ -244109,29 +244054,6 @@
    "text": "Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 2/4, tier index.\nThe index entry for Alice M. Toepel matches the given name, middle initial, birth year and death year of the claim. It does not show that she was born a Morris, so the identification depends on evidence not supplied here. A marriage record to a Toepel, or a death certificate naming parents who match her known parents (mother née Orr), would confirm it.\nMatches: Given name Alice and middle initial M. agree with Alice Maud; Birth date 1 Jul 1881 agrees with the claimed birth year 1881; Death date 20 Apr 1963 agrees with the claimed death year 1963\nLimits: Index entry only, with no image of the death certificate; The entry gives the surname Toepel and does not mention Morris; nothing supplied documents a marriage linking Alice Maud Morris to Toepel; Only the initial M. is given, not the name Maud; The mother's maiden name ORR cannot be compared, because the claim and notes give no parents; The research note relies on this same index entry, so it is not independent support for the identification; The claim gives no place to compare with Freeborn County",
    "type": "Research"
   },
-  "N2996": {
-   "attached_to": [
-    {
-     "id": "C1548",
-     "type": "citation"
-    }
-   ],
-   "change": 1797911996,
-   "flags": [],
-   "handle": "105a170f0ca01e25a274daf557fe",
-   "html": "<p>Validator (claude-sonnet-5-6, 2026-12-22): supports, confidence 4/4, tier record.<br>The image is a readable Ontario delayed birth registration for Alice Maud Morris, born 1 July 1881 at Alton, Peel County, to Samuel Alfred Morris and Isabelle Orr. Her mother, Isabelle Morris, swore it at Ashland, Wisconsin, on 18 March 1943, citing a family Bible entry in the father&#x27;s handwriting. The year 1943 is clear and is supported by the 27 March 1943 stamp, and the mother&#x27;s name reads &#x27;Isabelle&#x27;, not &#x27;Isabella&#x27; as in the transcription note. The citation date of 1 July 1881 is the birth date, not the date the document was made.<br>Matches: Child&#x27;s full name is typed as &#x27;Alice Maud Morris&#x27;, female, and repeated in the file caption &#x27;MORRIS, Alice Maud&#x27;; Date of birth is given as July 1, 1881, matching the claimed birth year; Birthplace is Alton, Peel County, Ontario, consistent with the Canadian birth recorded for her; Parents are named as Samuel Alfred Morris (farmer, of Alton) and Isabelle Orr; Mother&#x27;s maiden name Orr agrees with the Minnesota death index as reported in the research note; The declaration says the Alice Maud Morris in the family Bible is the same person then applying to register her birth<br>Limits: This is a delayed registration sworn on 18 March 1943, more than 60 years after the birth, so the birth details are not contemporary; The family Bible and the notary&#x27;s attached certificate that the declaration relies on are not in this image; The record does not show the 1963 death year; The research notes report that 1910, 1940 and 1950 census ages imply a birth about 1884; this image does not explain that difference; The handwritten &#x27;43&#x27; beside the father&#x27;s name is not labelled, so its meaning cannot be determined</p>",
-   "id": "N2996",
-   "preformatted": false,
-   "provenance": [
-    "agent-validator"
-   ],
-   "review": "unreviewed",
-   "tags": [
-    "agent-validator"
-   ],
-   "text": "Validator (claude-sonnet-5-6, 2026-12-22): supports, confidence 4/4, tier record.\nThe image is a readable Ontario delayed birth registration for Alice Maud Morris, born 1 July 1881 at Alton, Peel County, to Samuel Alfred Morris and Isabelle Orr. Her mother, Isabelle Morris, swore it at Ashland, Wisconsin, on 18 March 1943, citing a family Bible entry in the father's handwriting. The year 1943 is clear and is supported by the 27 March 1943 stamp, and the mother's name reads 'Isabelle', not 'Isabella' as in the transcription note. The citation date of 1 July 1881 is the birth date, not the date the document was made.\nMatches: Child's full name is typed as 'Alice Maud Morris', female, and repeated in the file caption 'MORRIS, Alice Maud'; Date of birth is given as July 1, 1881, matching the claimed birth year; Birthplace is Alton, Peel County, Ontario, consistent with the Canadian birth recorded for her; Parents are named as Samuel Alfred Morris (farmer, of Alton) and Isabelle Orr; Mother's maiden name Orr agrees with the Minnesota death index as reported in the research note; The declaration says the Alice Maud Morris in the family Bible is the same person then applying to register her birth\nLimits: This is a delayed registration sworn on 18 March 1943, more than 60 years after the birth, so the birth details are not contemporary; The family Bible and the notary's attached certificate that the declaration relies on are not in this image; The record does not show the 1963 death year; The research notes report that 1910, 1940 and 1950 census ages imply a birth about 1884; this image does not explain that difference; The handwritten '43' beside the father's name is not labelled, so its meaning cannot be determined",
-   "type": "Research"
-  },
   "N2997": {
    "attached_to": [
     {
@@ -244383,52 +244305,6 @@
     "agent-validator"
    ],
    "text": "Validator (claude-sonnet-5-6, 2026-12-22): consistent, confidence 3/4, tier record.\nThe image is readable, and the first entry under 'DEATHS' gives Edith M. Hansen, 89, who died at Good Samaritan Center on Tuesday, 13 September. The date is stated directly and the age fits a birth in 1898. The identification with Edith Marvyl Anderson rests on information outside this notice, and the notice does not name the place as Freeborn.\nMatches: The notice reads 'Edith M. Hansen, 89, of Good Samaritan Center died there Tuesday (Sept. 13)', which states the claimed death date of 13 September.; The citation dates the paper to Wednesday, 14 September 1988, so 'Tuesday (Sept. 13)' falls in 1988.; Age 89 at death implies a birth in 1898 or 1899, which agrees with the claimed birth year of 1898.; The given name Edith and middle initial M. agree with Edith Marvyl.; The notice is in the Albert Lea Tribune, a Freeborn County newspaper, which fits a death in that area.\nLimits: The notice uses the surname Hansen and does not give the maiden name Anderson. It is presumably a married name, but this item alone does not show the link.; Only the initial M. appears, not the name Marvyl.; The place of death is given only as Good Samaritan Center, with no town, county or state. 'Freeborn, Minnesota' is not stated.; If the database place means the city of Freeborn rather than Freeborn County, check it separately. The research note's statement that the notice agrees on place goes further than the printed text.; No birth date, parents, spouse or other relatives are named.; The 15 September 1988 obituary mentioned in the research note was not provided and was not assessed.",
-   "type": "Research"
-  },
-  "N3008": {
-   "attached_to": [
-    {
-     "id": "C1657",
-     "type": "citation"
-    }
-   ],
-   "change": 1797912109,
-   "flags": [],
-   "handle": "105a17205f4f7bd7e0d47175f81f",
-   "html": "<p>Validator (claude-sonnet-5-6, 2026-12-22): supports, confidence 4/4, tier record.<br>The image shows an obituary for Alice M. Toepel, née Morris, born 1881, who died at 1:10 p.m. Saturday in Naeve Hospital. Counting back from the cited Monday 22 April 1963 issue gives Saturday 20 April 1963, matching the claim. The place agrees, since the obituary&#x27;s Albert Lea setting is in Freeborn County, Minnesota.<br>Matches: Obituary headed &#x27;Mrs. O. Toepel Dies at Age 81&#x27; for Mrs. Oscar (Alice M.) Toepel; Daughter of the late Mr. and Mrs. Samuel Morris, matching the maiden name Morris; Born 1 July 1881 at Toronto, matching birth year 1881; age 81 fits a death in April 1963; Died at 1:10 p.m. Saturday; with the cited issue date of Monday 22 April 1963, that is 20 April 1963; Died in Naeve Hospital, with services and residence context in Albert Lea, consistent with Freeborn County, Minnesota<br>Limits: The obituary gives the death day as &#x27;Saturday&#x27;; the full date is calculated from the issue date; The clipping does not show the newspaper name, issue date or page, which come from the citation detail; The middle name appears only as the initial &#x27;M.&#x27;, not &#x27;Maud&#x27;; Freeborn County and Minnesota are not named in the text; they are inferred from Naeve Hospital and Albert Lea; An obituary is secondary information and is not a death certificate</p>",
-   "id": "N3008",
-   "preformatted": false,
-   "provenance": [
-    "agent-validator"
-   ],
-   "review": "unreviewed",
-   "tags": [
-    "agent-validator"
-   ],
-   "text": "Validator (claude-sonnet-5-6, 2026-12-22): supports, confidence 4/4, tier record.\nThe image shows an obituary for Alice M. Toepel, née Morris, born 1881, who died at 1:10 p.m. Saturday in Naeve Hospital. Counting back from the cited Monday 22 April 1963 issue gives Saturday 20 April 1963, matching the claim. The place agrees, since the obituary's Albert Lea setting is in Freeborn County, Minnesota.\nMatches: Obituary headed 'Mrs. O. Toepel Dies at Age 81' for Mrs. Oscar (Alice M.) Toepel; Daughter of the late Mr. and Mrs. Samuel Morris, matching the maiden name Morris; Born 1 July 1881 at Toronto, matching birth year 1881; age 81 fits a death in April 1963; Died at 1:10 p.m. Saturday; with the cited issue date of Monday 22 April 1963, that is 20 April 1963; Died in Naeve Hospital, with services and residence context in Albert Lea, consistent with Freeborn County, Minnesota\nLimits: The obituary gives the death day as 'Saturday'; the full date is calculated from the issue date; The clipping does not show the newspaper name, issue date or page, which come from the citation detail; The middle name appears only as the initial 'M.', not 'Maud'; Freeborn County and Minnesota are not named in the text; they are inferred from Naeve Hospital and Albert Lea; An obituary is secondary information and is not a death certificate",
-   "type": "Research"
-  },
-  "N3009": {
-   "attached_to": [
-    {
-     "id": "C1658",
-     "type": "citation"
-    }
-   ],
-   "change": 1797912116,
-   "flags": [],
-   "handle": "105a172152b457ecd77c738c5fa",
-   "html": "<p>Validator (claude-sonnet-5-6, 2026-12-22): supports, confidence 3/4, tier record.<br>The image is readable, and the obituary headed &quot;Mrs. O. Toepel Dies at Age 81&quot; says interment will be in Graceland Cemetery, following services in Albert Lea. Her maiden name, birth date and marriage to Oscar Toepel identify her as the person in the claim. A sexton&#x27;s record, death certificate or gravestone would confirm that the burial actually took place there.<br>Matches: Obituary of Mrs. Oscar (Alice M.) Toepel states &quot;Interment will be in Graceland Cemetery&quot;; Daughter of the late Mr. and Mrs. Samuel Morris, which matches the maiden name Morris; Born July 1, 1881, at Toronto, matching the 1881 birth year; age 81 fits; Services at Christ Episcopal Church, Albert Lea, and she had lived in Albert Lea 25 years, consistent with the Albert Lea cemetery location; Married Oscar Toepel in 1907 at Ashland; he died Feb. 11, 1963<br>Limits: This announces a planned interment before the service, so it does not confirm that the burial took place; No burial date is given; the claim records none; The cemetery&#x27;s town, county and state are not spelled out and are inferred from the Albert Lea context; Only the middle initial M. appears, not &quot;Maud&quot;; The newspaper date and page come from the citation detail and are not visible in the clipping</p>",
-   "id": "N3009",
-   "preformatted": false,
-   "provenance": [
-    "agent-validator"
-   ],
-   "review": "unreviewed",
-   "tags": [
-    "agent-validator"
-   ],
-   "text": "Validator (claude-sonnet-5-6, 2026-12-22): supports, confidence 3/4, tier record.\nThe image is readable, and the obituary headed \"Mrs. O. Toepel Dies at Age 81\" says interment will be in Graceland Cemetery, following services in Albert Lea. Her maiden name, birth date and marriage to Oscar Toepel identify her as the person in the claim. A sexton's record, death certificate or gravestone would confirm that the burial actually took place there.\nMatches: Obituary of Mrs. Oscar (Alice M.) Toepel states \"Interment will be in Graceland Cemetery\"; Daughter of the late Mr. and Mrs. Samuel Morris, which matches the maiden name Morris; Born July 1, 1881, at Toronto, matching the 1881 birth year; age 81 fits; Services at Christ Episcopal Church, Albert Lea, and she had lived in Albert Lea 25 years, consistent with the Albert Lea cemetery location; Married Oscar Toepel in 1907 at Ashland; he died Feb. 11, 1963\nLimits: This announces a planned interment before the service, so it does not confirm that the burial took place; No burial date is given; the claim records none; The cemetery's town, county and state are not spelled out and are inferred from the Albert Lea context; Only the middle initial M. appears, not \"Maud\"; The newspaper date and page come from the citation detail and are not visible in the clipping",
    "type": "Research"
   },
   "N3010": {
@@ -336515,6 +336391,62 @@
    "parents": [
     "F0266"
    ],
+   "status": "living"
+  },
+  "I0629": {
+   "families": [
+    "F0272"
+   ],
+   "gender": "M",
+   "handle": "105c08e195fb52f98f4306a5d58b",
+   "id": "I0629",
+   "name": {
+    "call": "",
+    "display": "Samuel Alfred Morris",
+    "first": "Samuel Alfred",
+    "nick": "",
+    "prefix": "",
+    "sort": "Morris, Samuel Alfred",
+    "suffix": "",
+    "surname": "Morris",
+    "title": ""
+   },
+   "parents": [],
+   "status": "living"
+  },
+  "I0630": {
+   "alt_names": [
+    {
+     "call": "",
+     "display": "Isabelle Morris",
+     "first": "Isabelle",
+     "nick": "",
+     "prefix": "",
+     "sort": "Morris, Isabelle",
+     "suffix": "",
+     "surname": "Morris",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
+   "families": [
+    "F0272"
+   ],
+   "gender": "F",
+   "handle": "105c08e1baaa2c0146dfcd16151c",
+   "id": "I0630",
+   "name": {
+    "call": "",
+    "display": "Isabelle Orr",
+    "first": "Isabelle",
+    "nick": "",
+    "prefix": "",
+    "sort": "Orr, Isabelle",
+    "suffix": "",
+    "surname": "Orr",
+    "title": ""
+   },
+   "parents": [],
    "status": "living"
   }
  },
