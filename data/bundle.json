@@ -98149,6 +98149,1202 @@
    ],
    "tier": "compiled",
    "url": ""
+  },
+  "C2625": {
+   "ancestry_record_id": "",
+   "change": 1798915683,
+   "cited_by": [
+    {
+     "id": "E1957",
+     "type": "event"
+    },
+    {
+     "id": "I0650",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 23,
+    "iso": "1605-10-23",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2307570,
+    "text": "23 October 1605",
+    "year": 1605
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4d99cc11c7b88033ceb22a",
+   "id": "C2625",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5803",
+    "N5804"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 108, no. 1 John Semare; p. 106, will of John Semare; p. 107, Sawbridgeworth register extracts",
+   "proposal_file": "2027-01-02_seymour-05_john-seymour-elder_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2626": {
+   "ancestry_record_id": "",
+   "change": 1798915684,
+   "cited_by": [
+    {
+     "id": "I0651",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 9,
+    "iso": "1562-05-09",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2291697,
+    "text": "9 May 1562",
+    "year": 1562
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4dbe936e3184221f90a235",
+   "id": "C2626",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5805",
+    "N5806"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 108, no. 1 John Semare; p. 107, Sawbridgeworth register extracts, marriages",
+   "proposal_file": "2027-01-02_seymour-06_dyzory-porter_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2627": {
+   "ancestry_record_id": "",
+   "change": 1798915685,
+   "cited_by": [
+    {
+     "id": "E1958",
+     "type": "event"
+    },
+    {
+     "id": "I0652",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 17,
+    "iso": "1618-05-17",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2312159,
+    "text": "17 May 1618",
+    "year": 1618
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4de4047970a77ce6c1b926",
+   "id": "C2627",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5807",
+    "N5808"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 106, nuncupative will of Roger Ruscoe; p. 112, Addenda I, The Ruscoe Family of Sawbridgeworth",
+   "proposal_file": "2027-01-02_seymour-07_roger-ruscoe_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2628": {
+   "ancestry_record_id": "",
+   "change": 1798915686,
+   "cited_by": [
+    {
+     "id": "I0653",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 16,
+    "iso": "1618-05-16",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2312158,
+    "text": "16 May 1618",
+    "year": 1618
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4e0455129b5ff852227978",
+   "id": "C2628",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5809",
+    "N5810"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 106, nuncupative will of Roger Ruscoe",
+   "proposal_file": "2027-01-02_seymour-08_sarah-wife-of-roger-ruscoe_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2629": {
+   "ancestry_record_id": "",
+   "change": 1798915687,
+   "cited_by": [
+    {
+     "id": "E1959",
+     "type": "event"
+    },
+    {
+     "id": "I0654",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 11,
+    "iso": "1575-09-11",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2296570,
+    "text": "11 September 1575",
+    "year": 1575
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4e2c7de1607ee9571336c",
+   "id": "C2629",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5811",
+    "N5812",
+    "N5813"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 107, Sawbridgeworth register extracts; p. 109, no. 2 Robert Seymer (John)",
+   "proposal_file": "2027-01-02_seymour-09_john-waller_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2630": {
+   "ancestry_record_id": "",
+   "change": 1798915688,
+   "cited_by": [
+    {
+     "id": "I0655",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 11,
+    "iso": "1575-09-11",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2296570,
+    "text": "11 September 1575",
+    "year": 1575
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4e49b0211682ddc9576125",
+   "id": "C2630",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5814",
+    "N5815"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 107, Sawbridgeworth register extracts, marriages; p. 109, no. 2 Robert Seymer (John)",
+   "proposal_file": "2027-01-02_seymour-10_elizabeth-bayford_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2631": {
+   "ancestry_record_id": "",
+   "change": 1798915689,
+   "cited_by": [
+    {
+     "id": "E1960",
+     "type": "event"
+    },
+    {
+     "id": "I0656",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 18,
+    "iso": "1631-04-18",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2316878,
+    "text": "18 April 1631",
+    "year": 1631
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4e712d357bc914d4f4fe6c",
+   "id": "C2631",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5816",
+    "N5817",
+    "N5818"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 111, Richard Seamer and Mercy Ruscoe; p. 106, nuncupative will of Roger Ruscoe",
+   "proposal_file": "2027-01-02_seymour-02_mercy-ruscoe_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2632": {
+   "ancestry_record_id": "",
+   "change": 1798915690,
+   "cited_by": [
+    {
+     "id": "I0657",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 30,
+    "iso": "1573-11-30",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2295920,
+    "text": "30 November 1573",
+    "year": 1573
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4ea10a227453660f90d80a",
+   "id": "C2632",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5819",
+    "N5820"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 109, no. 2 Robert Seymer (John); p. 107, Sawbridgeworth register extracts",
+   "proposal_file": "2027-01-02_seymour-03_robert-seymour_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2633": {
+   "ancestry_record_id": "",
+   "change": 1798915691,
+   "cited_by": [
+    {
+     "id": "I0658",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1578-12-12",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2297758,
+    "text": "12 December 1578",
+    "year": 1578
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4ec5a617cb844c65613a9c",
+   "id": "C2633",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5821",
+    "N5822",
+    "N5823"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 109, no. 2 Robert Seymer (John); p. 107, Sawbridgeworth register extracts",
+   "proposal_file": "2027-01-02_seymour-04_elizabeth-waller_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2634": {
+   "ancestry_record_id": "",
+   "change": 1798915692,
+   "cited_by": [
+    {
+     "id": "E1961",
+     "type": "event"
+    },
+    {
+     "id": "I0659",
+     "type": "person"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": null,
+    "iso": "1655",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2325537,
+    "text": "1655",
+    "year": 1655
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4ef96c44d69fa947fc42aa",
+   "id": "C2634",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5824",
+    "N5825",
+    "N5826"
+   ],
+   "page": "vol. 72 (July 1918), p. 209, \"Richard Seymour of Hartford and Norwalk, Conn., and Some of His Descendants\" (Seymour Morris), no. 1 Richard",
+   "proposal_file": "2027-01-02_seymour-01_richard-seymour_add-person.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C2635": {
+   "ancestry_record_id": "",
+   "change": 1798915694,
+   "cited_by": [
+    {
+     "id": "E1962",
+     "type": "event"
+    },
+    {
+     "id": "F0280",
+     "type": "family"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 27,
+    "iso": "1604-01-27",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2306935,
+    "text": "27 January 1604",
+    "year": 1604
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4f35866116fe0d9434d340",
+   "id": "C2635",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5827",
+    "N5828"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 107, Sawbridgeworth register extracts; p. 109, no. 2 Robert Seymer (John)",
+   "proposal_file": "2027-01-02_seymour-12_robert-elizabeth_parents-of-richard_add-family.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2636": {
+   "ancestry_record_id": "",
+   "change": 1798915695,
+   "cited_by": [
+    {
+     "id": "E1963",
+     "type": "event"
+    },
+    {
+     "id": "F0277",
+     "type": "family"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 9,
+    "iso": "1562-05-09",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2291697,
+    "text": "9 May 1562",
+    "year": 1562
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4f56cf384d3bfcaa52d348",
+   "id": "C2636",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5829",
+    "N5830"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 108, no. 1 John Semare; p. 107, Sawbridgeworth register extracts",
+   "proposal_file": "2027-01-02_seymour-13_john-dyzory_parents-of-robert_add-family.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2637": {
+   "ancestry_record_id": "",
+   "change": 1798915696,
+   "cited_by": [
+    {
+     "id": "F0278",
+     "type": "family"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 17,
+    "iso": "1618-05-17",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2312159,
+    "text": "17 May 1618",
+    "year": 1618
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4f79805792548ad126e611",
+   "id": "C2637",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5831",
+    "N5832"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 106, nuncupative will of Roger Ruscoe; p. 113, children of Roger Ruscoe",
+   "proposal_file": "2027-01-02_seymour-14_roger-sarah-ruscoe_parents-of-mercy_add-family.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2638": {
+   "ancestry_record_id": "",
+   "change": 1798915696,
+   "cited_by": [
+    {
+     "id": "E1964",
+     "type": "event"
+    },
+    {
+     "id": "F0279",
+     "type": "family"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 11,
+    "iso": "1575-09-11",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2296570,
+    "text": "11 September 1575",
+    "year": 1575
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4f929447cf1e910d6fa155",
+   "id": "C2638",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5833",
+    "N5834",
+    "N5835"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 107, Sawbridgeworth register extracts; p. 109, no. 2 Robert Seymer (John)",
+   "proposal_file": "2027-01-02_seymour-15_john-waller-elizabeth-bayford_parents-of-elizabeth_add-family.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2639": {
+   "ancestry_record_id": "",
+   "change": 1798915697,
+   "cited_by": [
+    {
+     "id": "E1965",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 27,
+    "iso": "1604-01-27",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2306935,
+    "text": "27 January 1604",
+    "year": 1604
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4fb43284d620e85888b01",
+   "id": "C2639",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5836",
+    "N5837"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 107, Sawbridgeworth register extracts, baptisms",
+   "proposal_file": "2027-01-02_seymour-16_richard-seymour_baptism-1604-05.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2640": {
+   "ancestry_record_id": "",
+   "change": 1798915698,
+   "cited_by": [
+    {
+     "id": "E1966",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 30,
+    "iso": "1573-11-30",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2295920,
+    "text": "30 November 1573",
+    "year": 1573
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4fcf8877dff5afe2894dd5",
+   "id": "C2640",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5838",
+    "N5839"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 107, Sawbridgeworth register extracts, baptisms",
+   "proposal_file": "2027-01-02_seymour-17_robert-seymour_baptism-1573.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2641": {
+   "ancestry_record_id": "",
+   "change": 1798915699,
+   "cited_by": [
+    {
+     "id": "E1967",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 23,
+    "iso": "1637-08-23",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2319197,
+    "text": "23 August 1637",
+    "year": 1637
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4fec9e4d0955fcc9e1a8d0",
+   "id": "C2641",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5840",
+    "N5841"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 107, Sawbridgeworth register extracts, burials",
+   "proposal_file": "2027-01-02_seymour-18_robert-seymour_burial-1637.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2642": {
+   "ancestry_record_id": "",
+   "change": 1798915700,
+   "cited_by": [
+    {
+     "id": "E1968",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 20,
+    "iso": "1637-08-20",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2319194,
+    "text": "20 August 1637",
+    "year": 1637
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d5018a2345b09f5cb89cc49",
+   "id": "C2642",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5842",
+    "N5843",
+    "N5844"
+   ],
+   "page": "chapter \"The English Origin of Richard and Mercy Seymour\", editor's note referring to Robert Seymour's will; will as printed by S. Allyn Peck, \"Richard Seymour's Father\", Connecticut Nutmegger, vol. 22 (1989)",
+   "proposal_file": "2027-01-02_seymour-19_robert-seymour_will-1637.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0507",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C2643": {
+   "ancestry_record_id": "",
+   "change": 1798915700,
+   "cited_by": [
+    {
+     "id": "E1969",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 12,
+    "iso": "1578-12-12",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2297758,
+    "text": "12 December 1578",
+    "year": 1578
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d5037fd36f759cccb3e7996",
+   "id": "C2643",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5845",
+    "N5846",
+    "N5847"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 107, Sawbridgeworth register extracts, baptisms",
+   "proposal_file": "2027-01-02_seymour-20_elizabeth-waller_baptism-1578.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2644": {
+   "ancestry_record_id": "",
+   "change": 1798915701,
+   "cited_by": [
+    {
+     "id": "E1970",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 23,
+    "iso": "1605-10-23",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2307570,
+    "text": "23 October 1605",
+    "year": 1605
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d50562d4bd880b8ba29c49d",
+   "id": "C2644",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5848",
+    "N5849"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 107, Sawbridgeworth register extracts, burials",
+   "proposal_file": "2027-01-02_seymour-21_john-seymour-elder_burial-1605.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2645": {
+   "ancestry_record_id": "",
+   "change": 1798915702,
+   "cited_by": [
+    {
+     "id": "E1971",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 7,
+    "iso": "1605-10-07",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2307554,
+    "text": "7 October 1605",
+    "year": 1605
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d50728a30e29eb5c4d229ac",
+   "id": "C2645",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5850",
+    "N5851"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 106, will of John Semare of Sawbridgeworth",
+   "proposal_file": "2027-01-02_seymour-22_john-seymour-elder_will-1605.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2646": {
+   "ancestry_record_id": "",
+   "change": 1798915703,
+   "cited_by": [
+    {
+     "id": "E1972",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 29,
+    "iso": "1655-07-29",
+    "modifier": null,
+    "month": 7,
+    "quality": null,
+    "sort": 2325746,
+    "text": "29 July 1655",
+    "year": 1655
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d50927a67725a66ae421e0e",
+   "id": "C2646",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5852",
+    "N5853"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 111, will of Richard Seamer",
+   "proposal_file": "2027-01-02_seymour-23_richard-seymour_will-1655.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2647": {
+   "ancestry_record_id": "",
+   "change": 1798915704,
+   "cited_by": [
+    {
+     "id": "E1973",
+     "type": "event"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 16,
+    "iso": "1618-05-16",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2312158,
+    "text": "16 May 1618",
+    "year": 1618
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d50b0276d386e285886274",
+   "id": "C2647",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5854",
+    "N5855"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 106, nuncupative will of Roger Ruscoe",
+   "proposal_file": "2027-01-02_seymour-24_roger-ruscoe_will-1618.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2648": {
+   "ancestry_record_id": "",
+   "change": 1798915756,
+   "cited_by": [
+    {
+     "id": "E1974",
+     "type": "event"
+    },
+    {
+     "id": "F0281",
+     "type": "family"
+    }
+   ],
+   "confidence": 3,
+   "date": {
+    "day": 29,
+    "iso": "1655-07-29",
+    "modifier": null,
+    "month": 7,
+    "quality": null,
+    "sort": 2325746,
+    "text": "29 July 1655",
+    "year": 1655
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d58bbac62c1113ed414e394",
+   "id": "C2648",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5856",
+    "N5857",
+    "N5858"
+   ],
+   "page": "vol. 71 (April 1917), pp. 105-115, \"The English Home and Ancestry of Richard Seamer or Semer of Hartford, Conn.\" (George D. Seymour, from researches by J. Gardner Bartlett), p. 111, will of Richard Seamer and children; p. 112, no. iv John",
+   "proposal_file": "2027-01-02_seymour-11_richard-mercy_parents-of-john-I0639_add-family.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0506",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": "https://archive.org/details/newenglandhistor71wate"
   }
  },
  "events": {
@@ -161620,6 +162816,780 @@
     "agent-proposed"
    ],
    "type": "Marriage"
+  },
+  "E1957": {
+   "attributes": [],
+   "change": 1798915684,
+   "citations": [
+    "C2625"
+   ],
+   "date": {
+    "day": 23,
+    "iso": "1605-10-23",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2307570,
+    "text": "23 October 1605",
+    "year": 1605
+   },
+   "description": "Buried at Sawbridgeworth 23 October 1605; will dated 7 October 1605, proved 13 November 1605",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4da508309d921369d57f5f",
+   "id": "E1957",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0650",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0403",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
+  },
+  "E1958": {
+   "attributes": [],
+   "change": 1798915685,
+   "citations": [
+    "C2627"
+   ],
+   "date": {
+    "day": 17,
+    "iso": "1618-05-17",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2312159,
+    "text": "17 May 1618",
+    "year": 1618
+   },
+   "description": "Died 17 May 1618, the day after his nuncupative will",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4deb3a53d19fce5c0be180",
+   "id": "E1958",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0652",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0403",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
+  },
+  "E1959": {
+   "attributes": [],
+   "change": 1798915687,
+   "citations": [
+    "C2629"
+   ],
+   "date": {
+    "day": 17,
+    "iso": "1593-04-17",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2302998,
+    "text": "17 April 1593",
+    "year": 1593
+   },
+   "description": "Buried at Sawbridgeworth 17 April 1593",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4e33ea1d2e9af1bae54be7",
+   "id": "E1959",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0654",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0403",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
+  },
+  "E1960": {
+   "attributes": [],
+   "change": 1798915689,
+   "citations": [
+    "C2631"
+   ],
+   "date": {
+    "day": 4,
+    "iso": "1668-07-04",
+    "modifier": "after",
+    "month": 7,
+    "quality": null,
+    "sort": 2330470,
+    "text": "after 4 July 1668",
+    "year": 1668
+   },
+   "description": "Living 4 July 1668, when John Winthrop treated \"Mrs. Steele, widow, 67 y. of Farmington\"",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4e80559fb44bcf33e37e2",
+   "id": "E1960",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0656",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0404",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
+  },
+  "E1961": {
+   "attributes": [],
+   "change": 1798915693,
+   "citations": [
+    "C2634"
+   ],
+   "date": {
+    "day": null,
+    "iso": "1655",
+    "modifier": null,
+    "month": null,
+    "quality": null,
+    "sort": 2325537,
+    "text": "1655",
+    "year": 1655
+   },
+   "description": "Died at Norwalk between 29 July 1655, the date of his will, and 10 October 1655, the date of the inventory of his estate",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4f08532a320924301ee3a",
+   "id": "E1961",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0659",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0405",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Death"
+  },
+  "E1962": {
+   "attributes": [],
+   "change": 1798915694,
+   "citations": [
+    "C2635"
+   ],
+   "date": {
+    "day": 14,
+    "iso": "1603-11-14",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2306861,
+    "text": "14 November 1603",
+    "year": 1603
+   },
+   "description": "Robert Seymer and Elizabeth Waller married at Sawbridgeworth",
+   "families": [
+    {
+     "family": "F0280",
+     "role": "Family"
+    }
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4f43407cc03c2c7d6a69a3",
+   "id": "E1962",
+   "media": [],
+   "notes": [],
+   "participants": [],
+   "place": "P0403",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Marriage"
+  },
+  "E1963": {
+   "attributes": [],
+   "change": 1798915695,
+   "citations": [
+    "C2636"
+   ],
+   "date": {
+    "day": 9,
+    "iso": "1562-05-09",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2291697,
+    "text": "9 May 1562",
+    "year": 1562
+   },
+   "description": "John Seymer and Dyzory Porter married at Sawbridgeworth; his second marriage",
+   "families": [
+    {
+     "family": "F0277",
+     "role": "Family"
+    }
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4f647519e74e32d7dd13de",
+   "id": "E1963",
+   "media": [],
+   "notes": [],
+   "participants": [],
+   "place": "P0403",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Marriage"
+  },
+  "E1964": {
+   "attributes": [],
+   "change": 1798915697,
+   "citations": [
+    "C2638"
+   ],
+   "date": {
+    "day": 11,
+    "iso": "1575-09-11",
+    "modifier": null,
+    "month": 9,
+    "quality": null,
+    "sort": 2296570,
+    "text": "11 September 1575",
+    "year": 1575
+   },
+   "description": "John Waller and Elizabeth Bayford married at Sawbridgeworth",
+   "families": [
+    {
+     "family": "F0279",
+     "role": "Family"
+    }
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4fa0812f77c2b15610a787",
+   "id": "E1964",
+   "media": [],
+   "notes": [],
+   "participants": [],
+   "place": "P0403",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Marriage"
+  },
+  "E1965": {
+   "attributes": [],
+   "change": 1798915697,
+   "citations": [
+    "C2639"
+   ],
+   "date": {
+    "day": 27,
+    "iso": "1604-01-27",
+    "modifier": null,
+    "month": 1,
+    "quality": null,
+    "sort": 2306935,
+    "text": "27 January 1604",
+    "year": 1604
+   },
+   "description": "Baptized at Sawbridgeworth 27 January 1604/5, son of Robert Seymer",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4fba6c3055a9229479195e",
+   "id": "E1965",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0659",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0403",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Baptism"
+  },
+  "E1966": {
+   "attributes": [],
+   "change": 1798915698,
+   "citations": [
+    "C2640"
+   ],
+   "date": {
+    "day": 30,
+    "iso": "1573-11-30",
+    "modifier": null,
+    "month": 11,
+    "quality": null,
+    "sort": 2295920,
+    "text": "30 November 1573",
+    "year": 1573
+   },
+   "description": "Baptized at Sawbridgeworth 30 November 1573",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4fd59c1720eea9f9e58496",
+   "id": "E1966",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0657",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0403",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Baptism"
+  },
+  "E1967": {
+   "attributes": [],
+   "change": 1798915699,
+   "citations": [
+    "C2641"
+   ],
+   "date": {
+    "day": 23,
+    "iso": "1637-08-23",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2319197,
+    "text": "23 August 1637",
+    "year": 1637
+   },
+   "description": "Buried at Sawbridgeworth 23 August 1637",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4ff1fe3b6e7a86c40d0ad9",
+   "id": "E1967",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0657",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0403",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Burial"
+  },
+  "E1968": {
+   "attributes": [],
+   "change": 1798915700,
+   "citations": [
+    "C2642"
+   ],
+   "date": {
+    "day": 20,
+    "iso": "1637-08-20",
+    "modifier": null,
+    "month": 8,
+    "quality": null,
+    "sort": 2319194,
+    "text": "20 August 1637",
+    "year": 1637
+   },
+   "description": "Nuncupative will of Robert Seamer of Sawbridgeworth, shoemaker, made 20 August 1637 and proved 10 November 1637: goods to his wife Elizabeth for life, then to his son Richard; Elizabeth executrix; witnesses William Waller and John Waller",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d501f88218c814fe5f44a9d",
+   "id": "E1968",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0657",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0403",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Will"
+  },
+  "E1969": {
+   "attributes": [],
+   "change": 1798915701,
+   "citations": [
+    "C2643"
+   ],
+   "date": {
+    "day": 12,
+    "iso": "1578-12-12",
+    "modifier": null,
+    "month": 12,
+    "quality": null,
+    "sort": 2297758,
+    "text": "12 December 1578",
+    "year": 1578
+   },
+   "description": "Baptized at Sawbridgeworth 12 December 1578",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d503ede6401f6c770314bfa",
+   "id": "E1969",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0658",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0403",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Baptism"
+  },
+  "E1970": {
+   "attributes": [],
+   "change": 1798915701,
+   "citations": [
+    "C2644"
+   ],
+   "date": {
+    "day": 23,
+    "iso": "1605-10-23",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2307570,
+    "text": "23 October 1605",
+    "year": 1605
+   },
+   "description": "Buried at Sawbridgeworth 23 October 1605",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d505affb73a17ac3797ef5",
+   "id": "E1970",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0650",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0403",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Burial"
+  },
+  "E1971": {
+   "attributes": [],
+   "change": 1798915702,
+   "citations": [
+    "C2645"
+   ],
+   "date": {
+    "day": 7,
+    "iso": "1605-10-07",
+    "modifier": null,
+    "month": 10,
+    "quality": null,
+    "sort": 2307554,
+    "text": "7 October 1605",
+    "year": 1605
+   },
+   "description": "Will of John Semare of Sawbridgeworth, dated 7 October 1605 and proved 13 November 1605; son Robert executor; names sons John and Peter and daughters Annie, Jane and Dorothy",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d507943203f225a85bb32e3",
+   "id": "E1971",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0650",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0403",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Will"
+  },
+  "E1972": {
+   "attributes": [],
+   "change": 1798915703,
+   "citations": [
+    "C2646"
+   ],
+   "date": {
+    "day": 29,
+    "iso": "1655-07-29",
+    "modifier": null,
+    "month": 7,
+    "quality": null,
+    "sort": 2325746,
+    "text": "29 July 1655",
+    "year": 1655
+   },
+   "description": "Will of Richard Seamer of Norwalk, dated 29 July 1655 and proved 25 October 1655; names his wife Mercy, eldest son Thomas, and sons John, Zachary and Richard, then under age",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d5099fc1607dfc79202caed",
+   "id": "E1972",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0659",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0405",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Will"
+  },
+  "E1973": {
+   "attributes": [],
+   "change": 1798915704,
+   "citations": [
+    "C2647"
+   ],
+   "date": {
+    "day": 16,
+    "iso": "1618-05-16",
+    "modifier": null,
+    "month": 5,
+    "quality": null,
+    "sort": 2312158,
+    "text": "16 May 1618",
+    "year": 1618
+   },
+   "description": "Nuncupative will of Roger Ruscoe of Sawbridgeworth, laborer, made 16 May 1618; all goods to his wife Sarah, and after her death to his son John, except 20s. each to his daughters Mercy and Katherine; administration granted to Sarah 26 June 1618",
+   "families": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d50b72f722a01a5dc8e17c",
+   "id": "E1973",
+   "media": [],
+   "notes": [],
+   "participants": [
+    {
+     "person": "I0652",
+     "role": "Primary"
+    }
+   ],
+   "place": "P0403",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Will"
+  },
+  "E1974": {
+   "attributes": [],
+   "change": 1798915757,
+   "citations": [
+    "C2648"
+   ],
+   "date": {
+    "day": 18,
+    "iso": "1631-04-18",
+    "modifier": null,
+    "month": 4,
+    "quality": null,
+    "sort": 2316878,
+    "text": "18 April 1631",
+    "year": 1631
+   },
+   "description": "Richard Seamer and Mercy Ruscoe married at Sawbridgeworth",
+   "families": [
+    {
+     "family": "F0281",
+     "role": "Family"
+    }
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d58d300698d94c6671731d0",
+   "id": "E1974",
+   "media": [],
+   "notes": [],
+   "participants": [],
+   "place": "P0403",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Marriage"
   }
  },
  "families": {
@@ -170843,6 +172813,251 @@
     "agent-proposed"
    ],
    "type": "Unknown"
+  },
+  "F0277": {
+   "attributes": [],
+   "change": 1798915695,
+   "children": [
+    {
+     "ref": "I0657"
+    }
+   ],
+   "citations": [
+    "C2636"
+   ],
+   "events": [
+    {
+     "ref": "E1963",
+     "role": "Family"
+    }
+   ],
+   "father": "I0650",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4dcf1168345b76451e773f",
+   "id": "F0277",
+   "marriage": {
+    "date": {
+     "day": 9,
+     "iso": "1562-05-09",
+     "modifier": null,
+     "month": 5,
+     "quality": null,
+     "sort": 2291697,
+     "text": "9 May 1562",
+     "year": 1562
+    },
+    "event": "E1963",
+    "place": "P0403",
+    "year": 1562
+   },
+   "media": [],
+   "mother": "I0651",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Married"
+  },
+  "F0278": {
+   "attributes": [],
+   "change": 1798915696,
+   "children": [
+    {
+     "ref": "I0656"
+    }
+   ],
+   "citations": [
+    "C2637"
+   ],
+   "events": [],
+   "father": "I0652",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4e15d2d93880d3a1e32b8",
+   "id": "F0278",
+   "media": [],
+   "mother": "I0653",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Married"
+  },
+  "F0279": {
+   "attributes": [],
+   "change": 1798915697,
+   "children": [
+    {
+     "ref": "I0658"
+    }
+   ],
+   "citations": [
+    "C2638"
+   ],
+   "events": [
+    {
+     "ref": "E1964",
+     "role": "Family"
+    }
+   ],
+   "father": "I0654",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4e5af5262f9e0574dfadd9",
+   "id": "F0279",
+   "marriage": {
+    "date": {
+     "day": 11,
+     "iso": "1575-09-11",
+     "modifier": null,
+     "month": 9,
+     "quality": null,
+     "sort": 2296570,
+     "text": "11 September 1575",
+     "year": 1575
+    },
+    "event": "E1964",
+    "place": "P0403",
+    "year": 1575
+   },
+   "media": [],
+   "mother": "I0655",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Married"
+  },
+  "F0280": {
+   "attributes": [],
+   "change": 1798915694,
+   "children": [
+    {
+     "ref": "I0659"
+    }
+   ],
+   "citations": [
+    "C2635"
+   ],
+   "events": [
+    {
+     "ref": "E1962",
+     "role": "Family"
+    }
+   ],
+   "father": "I0657",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4ee0994b1d20ebcd126661",
+   "id": "F0280",
+   "marriage": {
+    "date": {
+     "day": 14,
+     "iso": "1603-11-14",
+     "modifier": null,
+     "month": 11,
+     "quality": null,
+     "sort": 2306861,
+     "text": "14 November 1603",
+     "year": 1603
+    },
+    "event": "E1962",
+    "place": "P0403",
+    "year": 1603
+   },
+   "media": [],
+   "mother": "I0658",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Married"
+  },
+  "F0281": {
+   "attributes": [],
+   "change": 1798915757,
+   "children": [
+    {
+     "ref": "I0639"
+    }
+   ],
+   "citations": [
+    "C2648"
+   ],
+   "events": [
+    {
+     "ref": "E1974",
+     "role": "Family"
+    }
+   ],
+   "father": "I0659",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4f2242216ccd1b8059a5ed",
+   "id": "F0281",
+   "marriage": {
+    "date": {
+     "day": 18,
+     "iso": "1631-04-18",
+     "modifier": null,
+     "month": 4,
+     "quality": null,
+     "sort": 2316878,
+     "text": "18 April 1631",
+     "year": 1631
+    },
+    "event": "E1974",
+    "place": "P0403",
+    "year": 1631
+   },
+   "media": [],
+   "mother": "I0656",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "type": "Married"
   }
  },
  "media": {
@@ -205419,21 +207634,21 @@
    "very high"
   ],
   "counts": {
-   "citations": 2378,
-   "events": 1712,
-   "families": 268,
+   "citations": 2402,
+   "events": 1730,
+   "families": 273,
    "media": 1024,
-   "notes": 4754,
-   "people": 635,
-   "places": 374,
-   "repositories": 86,
-   "sources": 494
+   "notes": 4810,
+   "people": 645,
+   "places": 377,
+   "repositories": 88,
+   "sources": 496
   },
   "counts_people": {
-   "full": 439,
+   "full": 449,
    "living": 196
   },
-  "generated": "2027-01-02T08:19:53+00:00",
+  "generated": "2027-01-02T18:54:35+00:00",
   "generator": "gramps_export.py 0.6.0",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -301477,6 +303692,1078 @@
    "tags": [],
    "text": "Caveat (karel, 2027-01-01): Family-supplied: a family-compiled typescript of 1994, much of it copied from George S. Wood's 1962 Wood genealogy. Not yet checked against original records.",
    "type": "Research"
+  },
+  "N5803": {
+   "attached_to": [
+    {
+     "id": "C2625",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915683,
+   "flags": [],
+   "handle": "105c6d4d90d7a1003ff0f4c9057",
+   "html": "<p>Transcription (as written): 1. John Semare, of Sawbridgeworth, co. Herts, England, born probably about 1535, grandfather of the emigrant Richard Seamer or Semer, is the earliest member of this line who has been positively traced. ... his burial taking place on 23 Oct. 1605. He left a will, dated 7 Oct. 1605 and proved 13 Nov. 1605 ... He married first, 11 Nov. 1560, Jone Androw, who was buried 3 Oct. 1561, leaving no issue; and secondly, 9 May 1562, Dyzory Porter, who survived him. Children by second wife, recorded at Sawbridgeworth: ... iv. Robert, bapt. 30 Nov. 1573; mentioned in his father&#x27;s will in 1605. || 1605 &quot;John Seymer ye elder was buryed ye xxiijth day of October.&quot;</p>",
+   "id": "N5803",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1. John Semare, of Sawbridgeworth, co. Herts, England, born probably about 1535, grandfather of the emigrant Richard Seamer or Semer, is the earliest member of this line who has been positively traced. ... his burial taking place on 23 Oct. 1605. He left a will, dated 7 Oct. 1605 and proved 13 Nov. 1605 ... He married first, 11 Nov. 1560, Jone Androw, who was buried 3 Oct. 1561, leaving no issue; and secondly, 9 May 1562, Dyzory Porter, who survived him. Children by second wife, recorded at Sawbridgeworth: ... iv. Robert, bapt. 30 Nov. 1573; mentioned in his father's will in 1605. || 1605 \"John Seymer ye elder was buryed ye xxiijth day of October.\"",
+   "type": "Transcript"
+  },
+  "N5804": {
+   "attached_to": [
+    {
+     "id": "C2625",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915683,
+   "flags": [],
+   "handle": "105c6d4d97964fee05e784c29b29",
+   "html": "<p>2027-01-02 (karel): John Seymer the elder of Sawbridgeworth married Dyzory Porter there 9 May 1562, his second wife; his first wife, Jone Androw, whom he married 11 November 1560, was buried 3 October 1561. His son Robert was baptized there 30 November 1573. He was buried at Sawbridgeworth 23 October 1605. His will, dated 7 October 1605 and proved 13 November 1605, names his son Robert as executor. The earliest member of this line traced in the records. Not in the tree. A different man from the later John Seymours of Hartford (I0639, I0136, I0134). Linked as husband of Dyzory Porter and father of Robert by the files in this batch.</p>",
+   "id": "N5804",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): John Seymer the elder of Sawbridgeworth married Dyzory Porter there 9 May 1562, his second wife; his first wife, Jone Androw, whom he married 11 November 1560, was buried 3 October 1561. His son Robert was baptized there 30 November 1573. He was buried at Sawbridgeworth 23 October 1605. His will, dated 7 October 1605 and proved 13 November 1605, names his son Robert as executor. The earliest member of this line traced in the records. Not in the tree. A different man from the later John Seymours of Hartford (I0639, I0136, I0134). Linked as husband of Dyzory Porter and father of Robert by the files in this batch.",
+   "type": "Research"
+  },
+  "N5805": {
+   "attached_to": [
+    {
+     "id": "C2626",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915684,
+   "flags": [],
+   "handle": "105c6d4db6b12e7fa5f25e174511",
+   "html": "<p>Transcription (as written): He married first, 11 Nov. 1560, Jone Androw, who was buried 3 Oct. 1561, leaving no issue; and secondly, 9 May 1562, Dyzory Porter, who survived him. Children by second wife, recorded at Sawbridgeworth: ... iv. Robert, bapt. 30 Nov. 1573 || 1562 John Seymer and Dyzory Porter 9 May.</p>",
+   "id": "N5805",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): He married first, 11 Nov. 1560, Jone Androw, who was buried 3 Oct. 1561, leaving no issue; and secondly, 9 May 1562, Dyzory Porter, who survived him. Children by second wife, recorded at Sawbridgeworth: ... iv. Robert, bapt. 30 Nov. 1573 || 1562 John Seymer and Dyzory Porter 9 May.",
+   "type": "Transcript"
+  },
+  "N5806": {
+   "attached_to": [
+    {
+     "id": "C2626",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915684,
+   "flags": [],
+   "handle": "105c6d4db9f1660559c476242aa1",
+   "html": "<p>2027-01-02 (karel): Dyzory Porter married John Seymer at Sawbridgeworth 9 May 1562, his second wife. Their son Robert was baptized there 30 November 1573. She survived her husband, who was buried 23 October 1605. Not in the tree. Linked as wife of John Seymour (SEY-0005) and mother of Robert by the files in this batch.</p>",
+   "id": "N5806",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): Dyzory Porter married John Seymer at Sawbridgeworth 9 May 1562, his second wife. Their son Robert was baptized there 30 November 1573. She survived her husband, who was buried 23 October 1605. Not in the tree. Linked as wife of John Seymour (SEY-0005) and mother of Robert by the files in this batch.",
+   "type": "Research"
+  },
+  "N5807": {
+   "attached_to": [
+    {
+     "id": "C2627",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915685,
+   "flags": [],
+   "handle": "105c6d4ddbda7e8f3f6047c5e85f",
+   "html": "<p>Transcription (as written): The nuncupative Will of Roger Ruscoe of Sabridgeworth, co. Herts, laborer, made 16 May 1618, gave all his goods to his wife Sarah. ... The next day (on which he died) he gave said goods, after his wife&#x27;s death, to his son John, except 20s. each to his daughters Mercy and Katherine. ... Administration was granted 26 June 1618 to relict Sarah. (Commissary Court of London for Essex and Herts [Somerset House], 1618, original will.) || 1. Roger Ruscoe or Rescoe, of Sawbridgeworth, co. Herts, England, born probably about 1585, died 17 May 1618, having made his nuncupative will on the previous day. He married Sarah ___, who survived him.</p>",
+   "id": "N5807",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): The nuncupative Will of Roger Ruscoe of Sabridgeworth, co. Herts, laborer, made 16 May 1618, gave all his goods to his wife Sarah. ... The next day (on which he died) he gave said goods, after his wife's death, to his son John, except 20s. each to his daughters Mercy and Katherine. ... Administration was granted 26 June 1618 to relict Sarah. (Commissary Court of London for Essex and Herts [Somerset House], 1618, original will.) || 1. Roger Ruscoe or Rescoe, of Sawbridgeworth, co. Herts, England, born probably about 1585, died 17 May 1618, having made his nuncupative will on the previous day. He married Sarah ___, who survived him.",
+   "type": "Transcript"
+  },
+  "N5808": {
+   "attached_to": [
+    {
+     "id": "C2627",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915685,
+   "flags": [],
+   "handle": "105c6d4ddf7e548843b49021582d",
+   "html": "<p>2027-01-02 (karel): Roger Ruscoe of Sawbridgeworth, laborer, made a nuncupative will on 16 May 1618 leaving all his goods to his wife Sarah, and the next day, 17 May 1618, the day he died, left them after his wife&#x27;s death to his son John, except 20s. each to his daughters Mercy and Katherine. Administration was granted to his widow Sarah on 26 June 1618. Not in the tree. Linked as husband of Sarah and father of Mercy Ruscoe (SEY-0002) by the files in this batch.</p>",
+   "id": "N5808",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): Roger Ruscoe of Sawbridgeworth, laborer, made a nuncupative will on 16 May 1618 leaving all his goods to his wife Sarah, and the next day, 17 May 1618, the day he died, left them after his wife's death to his son John, except 20s. each to his daughters Mercy and Katherine. Administration was granted to his widow Sarah on 26 June 1618. Not in the tree. Linked as husband of Sarah and father of Mercy Ruscoe (SEY-0002) by the files in this batch.",
+   "type": "Research"
+  },
+  "N5809": {
+   "attached_to": [
+    {
+     "id": "C2628",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915686,
+   "flags": [],
+   "handle": "105c6d4dfd826ec2bf296c91897e",
+   "html": "<p>Transcription (as written): The nuncupative Will of Roger Ruscoe of Sabridgeworth, co. Herts, laborer, made 16 May 1618, gave all his goods to his wife Sarah. ... Administration was granted 26 June 1618 to relict Sarah.</p>",
+   "id": "N5809",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): The nuncupative Will of Roger Ruscoe of Sabridgeworth, co. Herts, laborer, made 16 May 1618, gave all his goods to his wife Sarah. ... Administration was granted 26 June 1618 to relict Sarah.",
+   "type": "Transcript"
+  },
+  "N5810": {
+   "attached_to": [
+    {
+     "id": "C2628",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915686,
+   "flags": [],
+   "handle": "105c6d4e00b21285ee4284001dde",
+   "html": "<p>2027-01-02 (karel): Sarah was the wife of Roger Ruscoe of Sawbridgeworth. His nuncupative will of 16 May 1618 gave all his goods to his wife Sarah, and administration was granted to his widow Sarah on 26 June 1618. Their daughter Mercy married Richard Seamer at Sawbridgeworth in 1631. No record found gives Sarah&#x27;s surname, birth or married, so she is filed by her first name alone. Not in the tree. Linked as wife of Roger Ruscoe (SEY-0007) and mother of Mercy by the files in this batch.</p>",
+   "id": "N5810",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): Sarah was the wife of Roger Ruscoe of Sawbridgeworth. His nuncupative will of 16 May 1618 gave all his goods to his wife Sarah, and administration was granted to his widow Sarah on 26 June 1618. Their daughter Mercy married Richard Seamer at Sawbridgeworth in 1631. No record found gives Sarah's surname, birth or married, so she is filed by her first name alone. Not in the tree. Linked as wife of Roger Ruscoe (SEY-0007) and mother of Mercy by the files in this batch.",
+   "type": "Research"
+  },
+  "N5811": {
+   "attached_to": [
+    {
+     "id": "C2629",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915687,
+   "flags": [],
+   "handle": "105c6d4e209d708021eb06769078",
+   "html": "<p>Transcription (as written): 1575 John Waller and Elizabeth Bayford 11 September. ... 1593 John Waller 17 April. ... 1578 &quot;Elizabeth Waller was baptized ye xijth of December.&quot; [footnote:] Other records prove that this infant was a child of John and Elizabeth (Bayford) Waller. || ... Elizabeth Waller, baptized there 12 Dec. 1578, daughter and second child of John and Elizabeth (Bayford) Waller</p>",
+   "id": "N5811",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1575 John Waller and Elizabeth Bayford 11 September. ... 1593 John Waller 17 April. ... 1578 \"Elizabeth Waller was baptized ye xijth of December.\" [footnote:] Other records prove that this infant was a child of John and Elizabeth (Bayford) Waller. || ... Elizabeth Waller, baptized there 12 Dec. 1578, daughter and second child of John and Elizabeth (Bayford) Waller",
+   "type": "Transcript"
+  },
+  "N5812": {
+   "attached_to": [
+    {
+     "id": "C2629",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915687,
+   "flags": [],
+   "handle": "105c6d4e23b67278b6445d8fdbfe",
+   "html": "<p>2027-01-02 (karel): John Waller of Sawbridgeworth married Elizabeth Bayford there 11 September 1575. Elizabeth, baptized there 12 December 1578, was their daughter; she married Robert Seymer in 1603. A John Waller was buried at Sawbridgeworth 17 April 1593. Not in the tree. Linked as husband of Elizabeth Bayford and father of Elizabeth Waller (SEY-0004) by the files in this batch.</p>",
+   "id": "N5812",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): John Waller of Sawbridgeworth married Elizabeth Bayford there 11 September 1575. Elizabeth, baptized there 12 December 1578, was their daughter; she married Robert Seymer in 1603. A John Waller was buried at Sawbridgeworth 17 April 1593. Not in the tree. Linked as husband of Elizabeth Bayford and father of Elizabeth Waller (SEY-0004) by the files in this batch.",
+   "type": "Research"
+  },
+  "N5813": {
+   "attached_to": [
+    {
+     "id": "C2629",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798915687,
+   "flags": [],
+   "handle": "105c6d4e283a5ccfb89cc6fd2700",
+   "html": "<p>Caveat (karel, 2027-01-02): The burial of 17 April 1593 names only John Waller; the Register places it in this family.</p>",
+   "id": "N5813",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2027-01-02): The burial of 17 April 1593 names only John Waller; the Register places it in this family.",
+   "type": "Research"
+  },
+  "N5814": {
+   "attached_to": [
+    {
+     "id": "C2630",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915688,
+   "flags": [],
+   "handle": "105c6d4e4472106997f2d0290096",
+   "html": "<p>Transcription (as written): 1575 John Waller and Elizabeth Bayford 11 September. || ... Elizabeth Waller, baptized there 12 Dec. 1578, daughter and second child of John and Elizabeth (Bayford) Waller</p>",
+   "id": "N5814",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1575 John Waller and Elizabeth Bayford 11 September. || ... Elizabeth Waller, baptized there 12 Dec. 1578, daughter and second child of John and Elizabeth (Bayford) Waller",
+   "type": "Transcript"
+  },
+  "N5815": {
+   "attached_to": [
+    {
+     "id": "C2630",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915688,
+   "flags": [],
+   "handle": "105c6d4e472e5d91871279727c2e",
+   "html": "<p>2027-01-02 (karel): Elizabeth Bayford married John Waller at Sawbridgeworth 11 September 1575. Their daughter Elizabeth, baptized there 12 December 1578, married Robert Seymer in 1603. Not in the tree. Linked as wife of John Waller (SEY-0009) and mother of Elizabeth Waller by the files in this batch.</p>",
+   "id": "N5815",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): Elizabeth Bayford married John Waller at Sawbridgeworth 11 September 1575. Their daughter Elizabeth, baptized there 12 December 1578, married Robert Seymer in 1603. Not in the tree. Linked as wife of John Waller (SEY-0009) and mother of Elizabeth Waller by the files in this batch.",
+   "type": "Research"
+  },
+  "N5816": {
+   "attached_to": [
+    {
+     "id": "C2631",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915689,
+   "flags": [],
+   "handle": "105c6d4e664519ad90143d01f281",
+   "html": "<p>Transcription (as written): Richard Seamer married at Sawbridge worth, co. Herts, England, 18 Apr. 1631, Mercy Ruscoe, born probably about 1610, daughter of Roger Ruscoe of Sawbridge worth, the testator of 1618, ... by his wife Sarah ... Mercy (Ruscoe) Seamer came with her husband to New England about 1638-9, survived him, and married secondly, 25 Nov. 1655, as his second wife, John Steele of Farmington, Conn. ... The nuncupative Will of Roger Ruscoe of Sabridgeworth, co. Herts, laborer, made 16 May 1618, gave all his goods to his wife Sarah. ... The next day (on which he died) he gave said goods, after his wife&#x27;s death, to his son John, except 20s. each to his daughters Mercy and Katherine.</p>",
+   "id": "N5816",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Richard Seamer married at Sawbridge worth, co. Herts, England, 18 Apr. 1631, Mercy Ruscoe, born probably about 1610, daughter of Roger Ruscoe of Sawbridge worth, the testator of 1618, ... by his wife Sarah ... Mercy (Ruscoe) Seamer came with her husband to New England about 1638-9, survived him, and married secondly, 25 Nov. 1655, as his second wife, John Steele of Farmington, Conn. ... The nuncupative Will of Roger Ruscoe of Sabridgeworth, co. Herts, laborer, made 16 May 1618, gave all his goods to his wife Sarah. ... The next day (on which he died) he gave said goods, after his wife's death, to his son John, except 20s. each to his daughters Mercy and Katherine.",
+   "type": "Transcript"
+  },
+  "N5817": {
+   "attached_to": [
+    {
+     "id": "C2631",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915689,
+   "flags": [],
+   "handle": "105c6d4e69629e8d49436c3f671",
+   "html": "<p>2027-01-02 (karel): Mercy Ruscoe married Richard Seamer at Sawbridgeworth 18 April 1631. She was a daughter of Roger Ruscoe of Sawbridgeworth, whose nuncupative will of 16-17 May 1618 left 20s. each to his daughters Mercy and Katherine, and of his wife Sarah. She came to New England with Richard, was named as his wife in his will of 29 July 1655, and married second, 25 November 1655, John Steele of Farmington (not filed). On 4 July 1668 John Winthrop treated &quot;Mrs. Steele, widow, 67 y. of Farmington&quot;. Not in the tree. Linked as wife of Richard Seymour (SEY-0001) and daughter of Roger and Sarah Ruscoe by the files in this batch.</p>",
+   "id": "N5817",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): Mercy Ruscoe married Richard Seamer at Sawbridgeworth 18 April 1631. She was a daughter of Roger Ruscoe of Sawbridgeworth, whose nuncupative will of 16-17 May 1618 left 20s. each to his daughters Mercy and Katherine, and of his wife Sarah. She came to New England with Richard, was named as his wife in his will of 29 July 1655, and married second, 25 November 1655, John Steele of Farmington (not filed). On 4 July 1668 John Winthrop treated \"Mrs. Steele, widow, 67 y. of Farmington\". Not in the tree. Linked as wife of Richard Seymour (SEY-0001) and daughter of Roger and Sarah Ruscoe by the files in this batch.",
+   "type": "Research"
+  },
+  "N5818": {
+   "attached_to": [
+    {
+     "id": "C2631",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798915689,
+   "flags": [],
+   "handle": "105c6d4e6d686c5ba07e8b105bf1",
+   "html": "<p>Caveat (karel, 2027-01-02): Her birth year is not recorded. The Register gives about 1610; if the widow aged 67 treated in July 1668 was Mercy, she was born about 1601.</p>",
+   "id": "N5818",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2027-01-02): Her birth year is not recorded. The Register gives about 1610; if the widow aged 67 treated in July 1668 was Mercy, she was born about 1601.",
+   "type": "Research"
+  },
+  "N5819": {
+   "attached_to": [
+    {
+     "id": "C2632",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915690,
+   "flags": [],
+   "handle": "105c6d4e9a6a3b1b6558f9f36157",
+   "html": "<p>Transcription (as written): 2. Robert Seymer (John), of Sawbridgeworth, co. Herts, England, baptized there 30 Nov. 1573, was executor of the will of his father in 1605. ... He was buried at Sawbridgeworth 23 Aug. 1637. ... He married at Sawbridgeworth, 14 Nov. 1603, Elizabeth Waller, baptized there 12 Dec. 1578, daughter and second child of John and Elizabeth (Bayford) Waller ... Children: 3. i. Richard, the emigrant to New England, bapt. at Sawbridgeworth 27 Jan. 1604/5. || 1573 &quot;Robert Seymer bapt ye xxxth day of Nouember 1573.&quot; || 1603 &quot;Robert Seymer and Elizabeth Waller wer married ye xiv of November.&quot; || 1637 &quot;Robert Semer was Buryed August 23.&quot;</p>",
+   "id": "N5819",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 2. Robert Seymer (John), of Sawbridgeworth, co. Herts, England, baptized there 30 Nov. 1573, was executor of the will of his father in 1605. ... He was buried at Sawbridgeworth 23 Aug. 1637. ... He married at Sawbridgeworth, 14 Nov. 1603, Elizabeth Waller, baptized there 12 Dec. 1578, daughter and second child of John and Elizabeth (Bayford) Waller ... Children: 3. i. Richard, the emigrant to New England, bapt. at Sawbridgeworth 27 Jan. 1604/5. || 1573 \"Robert Seymer bapt ye xxxth day of Nouember 1573.\" || 1603 \"Robert Seymer and Elizabeth Waller wer married ye xiv of November.\" || 1637 \"Robert Semer was Buryed August 23.\"",
+   "type": "Transcript"
+  },
+  "N5820": {
+   "attached_to": [
+    {
+     "id": "C2632",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915690,
+   "flags": [],
+   "handle": "105c6d4e9cf57a50dadbad7833f",
+   "html": "<p>2027-01-02 (karel): Robert Seymer of Sawbridgeworth was baptized there 30 November 1573, son of John Seymer. He married Elizabeth Waller at Sawbridgeworth 14 November 1603, and their son Richard was baptized there 27 January 1604/5. He was executor of his father&#x27;s will in 1605 and was buried at Sawbridgeworth 23 August 1637. His nuncupative will, made 20 August 1637, left his goods to his wife Elizabeth for life and afterwards to his son Richard. Not in the tree. Linked as father of Richard Seymour (SEY-0001), husband of Elizabeth Waller, and son of John Seymour and Dyzory Porter by the files in this batch.</p>",
+   "id": "N5820",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): Robert Seymer of Sawbridgeworth was baptized there 30 November 1573, son of John Seymer. He married Elizabeth Waller at Sawbridgeworth 14 November 1603, and their son Richard was baptized there 27 January 1604/5. He was executor of his father's will in 1605 and was buried at Sawbridgeworth 23 August 1637. His nuncupative will, made 20 August 1637, left his goods to his wife Elizabeth for life and afterwards to his son Richard. Not in the tree. Linked as father of Richard Seymour (SEY-0001), husband of Elizabeth Waller, and son of John Seymour and Dyzory Porter by the files in this batch.",
+   "type": "Research"
+  },
+  "N5821": {
+   "attached_to": [
+    {
+     "id": "C2633",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915691,
+   "flags": [],
+   "handle": "105c6d4ebbf635a32d60b870b04",
+   "html": "<p>Transcription (as written): He married at Sawbridgeworth, 14 Nov. 1603, Elizabeth Waller, baptized there 12 Dec. 1578, daughter and second child of John and Elizabeth (Bayford) Waller and niece of William Waller, the testator of 1603 ... || 1578 &quot;Elizabeth Waller was baptized ye xijth of December.&quot; [footnote:] Other records prove that this infant was a child of John and Elizabeth (Bayford) Waller.</p>",
+   "id": "N5821",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): He married at Sawbridgeworth, 14 Nov. 1603, Elizabeth Waller, baptized there 12 Dec. 1578, daughter and second child of John and Elizabeth (Bayford) Waller and niece of William Waller, the testator of 1603 ... || 1578 \"Elizabeth Waller was baptized ye xijth of December.\" [footnote:] Other records prove that this infant was a child of John and Elizabeth (Bayford) Waller.",
+   "type": "Transcript"
+  },
+  "N5822": {
+   "attached_to": [
+    {
+     "id": "C2633",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915691,
+   "flags": [],
+   "handle": "105c6d4ebf7b6d430ae891b28f7a",
+   "html": "<p>2027-01-02 (karel): Elizabeth Waller was baptized at Sawbridgeworth 12 December 1578, daughter of John and Elizabeth (Bayford) Waller. She married Robert Seymer at Sawbridgeworth 14 November 1603, and their son Richard was baptized there 27 January 1604/5. Robert&#x27;s nuncupative will of 20 August 1637 left his goods to &quot;Elizabeth his lovinge wife&quot; for her life and named her executrix. Not in the tree. Linked as wife of Robert Seymour (SEY-0003), mother of Richard, and daughter of John Waller and Elizabeth Bayford by the files in this batch. Not the same person as her mother Elizabeth Bayford (SEY-0010, filed in this batch), who is also Elizabeth Waller by marriage.</p>",
+   "id": "N5822",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): Elizabeth Waller was baptized at Sawbridgeworth 12 December 1578, daughter of John and Elizabeth (Bayford) Waller. She married Robert Seymer at Sawbridgeworth 14 November 1603, and their son Richard was baptized there 27 January 1604/5. Robert's nuncupative will of 20 August 1637 left his goods to \"Elizabeth his lovinge wife\" for her life and named her executrix. Not in the tree. Linked as wife of Robert Seymour (SEY-0003), mother of Richard, and daughter of John Waller and Elizabeth Bayford by the files in this batch. Not the same person as her mother Elizabeth Bayford (SEY-0010, filed in this batch), who is also Elizabeth Waller by marriage.",
+   "type": "Research"
+  },
+  "N5823": {
+   "attached_to": [
+    {
+     "id": "C2633",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798915691,
+   "flags": [],
+   "handle": "105c6d4ec30910a11a38f4917fa9",
+   "html": "<p>Caveat (karel, 2027-01-02): The baptism entry of 12 December 1578 names no parents. The Register says other records show she was a child of John and Elizabeth (Bayford) Waller.</p>",
+   "id": "N5823",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2027-01-02): The baptism entry of 12 December 1578 names no parents. The Register says other records show she was a child of John and Elizabeth (Bayford) Waller.",
+   "type": "Research"
+  },
+  "N5824": {
+   "attached_to": [
+    {
+     "id": "C2634",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915692,
+   "flags": [],
+   "handle": "105c6d4eeea66d9b2622b4b951d0",
+   "html": "<p>Transcription (as written): 1, Richard Seamer, the first of the Seymour name in this country, was baptized at Sawbridgeworth, co. Herts, England, 27 Jan. 1604/5, the son of Robert and Elizabeth (Waller) and the grandson of John and Dyzory (Porter), and died at Norwalk, Conn., between 29 July 1655, the date of his will, and 10 Oct. 1655, the date of the inventory of his estate. He married at Sawbridgeworth, 18 Apr. 1631, Mercy Ruscoe, born about 1610, daughter of Roger and Sarah of Sawbridgeworth. ... His will, dated 29 July and proved 25 Oct. 1655, names wife Mercy, eldest son Thomas, and &quot;other three sons,&quot; John, Zachary, and Richard, who were under age.</p>",
+   "id": "N5824",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1, Richard Seamer, the first of the Seymour name in this country, was baptized at Sawbridgeworth, co. Herts, England, 27 Jan. 1604/5, the son of Robert and Elizabeth (Waller) and the grandson of John and Dyzory (Porter), and died at Norwalk, Conn., between 29 July 1655, the date of his will, and 10 Oct. 1655, the date of the inventory of his estate. He married at Sawbridgeworth, 18 Apr. 1631, Mercy Ruscoe, born about 1610, daughter of Roger and Sarah of Sawbridgeworth. ... His will, dated 29 July and proved 25 Oct. 1655, names wife Mercy, eldest son Thomas, and \"other three sons,\" John, Zachary, and Richard, who were under age.",
+   "type": "Transcript"
+  },
+  "N5825": {
+   "attached_to": [
+    {
+     "id": "C2634",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915692,
+   "flags": [],
+   "handle": "105c6d4ef0e6caedfd290d8cce",
+   "html": "<p>2027-01-02 (karel): Richard Seymour (Seamer, Semer), the immigrant of Hartford (1639) and Norwalk, was baptized at Sawbridgeworth, Hertfordshire, 27 January 1604/5, son of Robert and Elizabeth (Waller) Seymer. He married Mercy Ruscoe at Sawbridgeworth 18 April 1631. His will, dated 29 July 1655 at Norwalk, names his wife Mercy and sons Thomas, John, Zachary and Richard; it was proved 25 October 1655. He died between 29 July 1655 and 10 October 1655, the date of the inventory. His son John is John Seymour (I0639) of Hartford. Not in the tree. Linked as father of I0639 by the add_family in this batch, and to his wife Mercy Ruscoe and his parents by the files in this batch.</p>",
+   "id": "N5825",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): Richard Seymour (Seamer, Semer), the immigrant of Hartford (1639) and Norwalk, was baptized at Sawbridgeworth, Hertfordshire, 27 January 1604/5, son of Robert and Elizabeth (Waller) Seymer. He married Mercy Ruscoe at Sawbridgeworth 18 April 1631. His will, dated 29 July 1655 at Norwalk, names his wife Mercy and sons Thomas, John, Zachary and Richard; it was proved 25 October 1655. He died between 29 July 1655 and 10 October 1655, the date of the inventory. His son John is John Seymour (I0639) of Hartford. Not in the tree. Linked as father of I0639 by the add_family in this batch, and to his wife Mercy Ruscoe and his parents by the files in this batch.",
+   "type": "Research"
+  },
+  "N5826": {
+   "attached_to": [
+    {
+     "id": "C2634",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798915692,
+   "flags": [],
+   "handle": "105c6d4ef5a16cdc1d7877782e59",
+   "html": "<p>Caveat (karel, 2027-01-02): No single record says in so many words that the Richard Seymour of Hartford and Norwalk is the Richard baptized at Sawbridgeworth in 1604/5. The identification rests on matching facts: the same wife Mercy, an eldest son Thomas baptized at Sawbridgeworth in 1632 who was of age in 1653/4, the family&#x27;s disappearance from the Sawbridgeworth registers after 1636 and the father&#x27;s burial in 1637, and close dealings in Hartford and Norwalk with the Ruscoe family, his wife&#x27;s kin. Jacobus (1939) and the Register (1917) accept it.</p>",
+   "id": "N5826",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2027-01-02): No single record says in so many words that the Richard Seymour of Hartford and Norwalk is the Richard baptized at Sawbridgeworth in 1604/5. The identification rests on matching facts: the same wife Mercy, an eldest son Thomas baptized at Sawbridgeworth in 1632 who was of age in 1653/4, the family's disappearance from the Sawbridgeworth registers after 1636 and the father's burial in 1637, and close dealings in Hartford and Norwalk with the Ruscoe family, his wife's kin. Jacobus (1939) and the Register (1917) accept it.",
+   "type": "Research"
+  },
+  "N5827": {
+   "attached_to": [
+    {
+     "id": "C2635",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915694,
+   "flags": [],
+   "handle": "105c6d4f2f0b68292cee0c248160",
+   "html": "<p>Transcription (as written): 1604 &quot;Richard Seamer ye sonne of Robert Seymer was baptised ye xxvijth day of January&quot; [1604/5]. ... 1603 &quot;Robert Seymer and Elizabeth Waller wer married ye xiv of November.&quot; || Children: 3. i. Richard, the emigrant to New England, bapt. at Sawbridgeworth 27 Jan. 1604/5.</p>",
+   "id": "N5827",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1604 \"Richard Seamer ye sonne of Robert Seymer was baptised ye xxvijth day of January\" [1604/5]. ... 1603 \"Robert Seymer and Elizabeth Waller wer married ye xiv of November.\" || Children: 3. i. Richard, the emigrant to New England, bapt. at Sawbridgeworth 27 Jan. 1604/5.",
+   "type": "Transcript"
+  },
+  "N5828": {
+   "attached_to": [
+    {
+     "id": "C2635",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915694,
+   "flags": [],
+   "handle": "105c6d4f31aa585fdf6a51ec5c4d",
+   "html": "<p>2027-01-02 (karel): The Sawbridgeworth register records the baptism of &quot;Richard Seamer ye sonne of Robert Seymer&quot; on 27 January 1604/5, and the marriage of Robert Seymer and Elizabeth Waller on 14 November 1603. Robert&#x27;s nuncupative will of 20 August 1637, proved 10 November 1637, left the remainder of his goods after his wife Elizabeth&#x27;s death to his son Richard Seamer. This records the marriage of Robert and Elizabeth (both filed in this batch) and their son Richard (SEY-0001).</p>",
+   "id": "N5828",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): The Sawbridgeworth register records the baptism of \"Richard Seamer ye sonne of Robert Seymer\" on 27 January 1604/5, and the marriage of Robert Seymer and Elizabeth Waller on 14 November 1603. Robert's nuncupative will of 20 August 1637, proved 10 November 1637, left the remainder of his goods after his wife Elizabeth's death to his son Richard Seamer. This records the marriage of Robert and Elizabeth (both filed in this batch) and their son Richard (SEY-0001).",
+   "type": "Research"
+  },
+  "N5829": {
+   "attached_to": [
+    {
+     "id": "C2636",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915695,
+   "flags": [],
+   "handle": "105c6d4f506e1e0d76d1b8833deb",
+   "html": "<p>Transcription (as written): He married first, 11 Nov. 1560, Jone Androw, who was buried 3 Oct. 1561, leaving no issue; and secondly, 9 May 1562, Dyzory Porter, who survived him. Children by second wife, recorded at Sawbridgeworth: ... iv. Robert, bapt. 30 Nov. 1573; mentioned in his father&#x27;s will in 1605. || 1562 John Seymer and Dyzory Porter 9 May.</p>",
+   "id": "N5829",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): He married first, 11 Nov. 1560, Jone Androw, who was buried 3 Oct. 1561, leaving no issue; and secondly, 9 May 1562, Dyzory Porter, who survived him. Children by second wife, recorded at Sawbridgeworth: ... iv. Robert, bapt. 30 Nov. 1573; mentioned in his father's will in 1605. || 1562 John Seymer and Dyzory Porter 9 May.",
+   "type": "Transcript"
+  },
+  "N5830": {
+   "attached_to": [
+    {
+     "id": "C2636",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915695,
+   "flags": [],
+   "handle": "105c6d4f534c1eccb276e1016f47",
+   "html": "<p>2027-01-02 (karel): Robert Seymer, baptized at Sawbridgeworth 30 November 1573, was a son of John Seymer by his second wife Dyzory Porter, married there 9 May 1562. John&#x27;s will of 7 October 1605 names his son Robert as executor. This records the marriage of John and Dyzory (both filed in this batch) and their son Robert (SEY-0003).</p>",
+   "id": "N5830",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): Robert Seymer, baptized at Sawbridgeworth 30 November 1573, was a son of John Seymer by his second wife Dyzory Porter, married there 9 May 1562. John's will of 7 October 1605 names his son Robert as executor. This records the marriage of John and Dyzory (both filed in this batch) and their son Robert (SEY-0003).",
+   "type": "Research"
+  },
+  "N5831": {
+   "attached_to": [
+    {
+     "id": "C2637",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915695,
+   "flags": [],
+   "handle": "105c6d4f71ee36daeef33a4dbd37",
+   "html": "<p>Transcription (as written): The next day (on which he died) he gave said goods, after his wife&#x27;s death, to his son John, except 20s. each to his daughters Mercy and Katherine. ... Administration was granted 26 June 1618 to relict Sarah. || Children: i. Mercy, b. abt. 1610; m. (1) at Sawbridgeworth, 18 Apr. 1631, Richard Seamer</p>",
+   "id": "N5831",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): The next day (on which he died) he gave said goods, after his wife's death, to his son John, except 20s. each to his daughters Mercy and Katherine. ... Administration was granted 26 June 1618 to relict Sarah. || Children: i. Mercy, b. abt. 1610; m. (1) at Sawbridgeworth, 18 Apr. 1631, Richard Seamer",
+   "type": "Transcript"
+  },
+  "N5832": {
+   "attached_to": [
+    {
+     "id": "C2637",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915695,
+   "flags": [],
+   "handle": "105c6d4f75a5b59b890409c13dd",
+   "html": "<p>2027-01-02 (karel): Roger Ruscoe of Sawbridgeworth, in the nuncupative will he made on 16-17 May 1618, named his wife Sarah and left 20s. each to his daughters Mercy and Katherine. Mercy Ruscoe married Richard Seamer at Sawbridgeworth 18 April 1631. No marriage record for Roger and Sarah has been found. This records the family of Roger and Sarah (both filed in this batch) with their daughter Mercy (SEY-0002).</p>",
+   "id": "N5832",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): Roger Ruscoe of Sawbridgeworth, in the nuncupative will he made on 16-17 May 1618, named his wife Sarah and left 20s. each to his daughters Mercy and Katherine. Mercy Ruscoe married Richard Seamer at Sawbridgeworth 18 April 1631. No marriage record for Roger and Sarah has been found. This records the family of Roger and Sarah (both filed in this batch) with their daughter Mercy (SEY-0002).",
+   "type": "Research"
+  },
+  "N5833": {
+   "attached_to": [
+    {
+     "id": "C2638",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915696,
+   "flags": [],
+   "handle": "105c6d4f86383f3780044b6f66cb",
+   "html": "<p>Transcription (as written): 1575 John Waller and Elizabeth Bayford 11 September. ... 1578 &quot;Elizabeth Waller was baptized ye xijth of December.&quot; [footnote:] Other records prove that this infant was a child of John and Elizabeth (Bayford) Waller. || ... Elizabeth Waller, baptized there 12 Dec. 1578, daughter and second child of John and Elizabeth (Bayford) Waller</p>",
+   "id": "N5833",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1575 John Waller and Elizabeth Bayford 11 September. ... 1578 \"Elizabeth Waller was baptized ye xijth of December.\" [footnote:] Other records prove that this infant was a child of John and Elizabeth (Bayford) Waller. || ... Elizabeth Waller, baptized there 12 Dec. 1578, daughter and second child of John and Elizabeth (Bayford) Waller",
+   "type": "Transcript"
+  },
+  "N5834": {
+   "attached_to": [
+    {
+     "id": "C2638",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915696,
+   "flags": [],
+   "handle": "105c6d4f8a621c085a0568011f5b",
+   "html": "<p>2027-01-02 (karel): John Waller and Elizabeth Bayford married at Sawbridgeworth 11 September 1575. The Register identifies Elizabeth Waller, baptized there 12 December 1578, as their daughter and second child; she married Robert Seymer in 1603. This records the marriage of John Waller and Elizabeth Bayford (both filed in this batch) and their daughter Elizabeth (SEY-0004).</p>",
+   "id": "N5834",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): John Waller and Elizabeth Bayford married at Sawbridgeworth 11 September 1575. The Register identifies Elizabeth Waller, baptized there 12 December 1578, as their daughter and second child; she married Robert Seymer in 1603. This records the marriage of John Waller and Elizabeth Bayford (both filed in this batch) and their daughter Elizabeth (SEY-0004).",
+   "type": "Research"
+  },
+  "N5835": {
+   "attached_to": [
+    {
+     "id": "C2638",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798915696,
+   "flags": [],
+   "handle": "105c6d4f8eb34fd523e370ff2c33",
+   "html": "<p>Caveat (karel, 2027-01-02): The baptism entry of 12 December 1578 names no parents. The Register says other records show she was a child of John and Elizabeth (Bayford) Waller.</p>",
+   "id": "N5835",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2027-01-02): The baptism entry of 12 December 1578 names no parents. The Register says other records show she was a child of John and Elizabeth (Bayford) Waller.",
+   "type": "Research"
+  },
+  "N5836": {
+   "attached_to": [
+    {
+     "id": "C2639",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915697,
+   "flags": [],
+   "handle": "105c6d4fadb5c384adb77aaab38",
+   "html": "<p>Transcription (as written): 1604 &quot;Richard Seamer ye sonne of Robert Seymer was baptised ye xxvijth day of January&quot; [1604/5].</p>",
+   "id": "N5836",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1604 \"Richard Seamer ye sonne of Robert Seymer was baptised ye xxvijth day of January\" [1604/5].",
+   "type": "Transcript"
+  },
+  "N5837": {
+   "attached_to": [
+    {
+     "id": "C2639",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915697,
+   "flags": [],
+   "handle": "105c6d4fb103c7398f9581e848c",
+   "html": "<p>2027-01-02 (karel): The Sawbridgeworth parish register records the baptism of Richard, son of Robert Seymer, on 27 January 1604/5. This is Richard Seymour (SEY-0001), filed in this batch.</p>",
+   "id": "N5837",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): The Sawbridgeworth parish register records the baptism of Richard, son of Robert Seymer, on 27 January 1604/5. This is Richard Seymour (SEY-0001), filed in this batch.",
+   "type": "Research"
+  },
+  "N5838": {
+   "attached_to": [
+    {
+     "id": "C2640",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915698,
+   "flags": [],
+   "handle": "105c6d4fc8df6fc25f7c49a250ea",
+   "html": "<p>Transcription (as written): 1573 &quot;Robert Seymer bapt ye xxxth day of Nouember 1573.&quot;</p>",
+   "id": "N5838",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1573 \"Robert Seymer bapt ye xxxth day of Nouember 1573.\"",
+   "type": "Transcript"
+  },
+  "N5839": {
+   "attached_to": [
+    {
+     "id": "C2640",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915698,
+   "flags": [],
+   "handle": "105c6d4fcc41b4525328976ecd1",
+   "html": "<p>2027-01-02 (karel): The Sawbridgeworth parish register records the baptism of Robert Seymer on 30 November 1573. The Register places him as a son of John Seymer and his second wife Dyzory Porter. This is Robert Seymour (SEY-0003), filed in this batch.</p>",
+   "id": "N5839",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): The Sawbridgeworth parish register records the baptism of Robert Seymer on 30 November 1573. The Register places him as a son of John Seymer and his second wife Dyzory Porter. This is Robert Seymour (SEY-0003), filed in this batch.",
+   "type": "Research"
+  },
+  "N5840": {
+   "attached_to": [
+    {
+     "id": "C2641",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915698,
+   "flags": [],
+   "handle": "105c6d4fe45e3b7b44d78307b1ce",
+   "html": "<p>Transcription (as written): 1637 &quot;Robert Semer was Buryed August 23.&quot;</p>",
+   "id": "N5840",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1637 \"Robert Semer was Buryed August 23.\"",
+   "type": "Transcript"
+  },
+  "N5841": {
+   "attached_to": [
+    {
+     "id": "C2641",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915698,
+   "flags": [],
+   "handle": "105c6d4fe8b5195489b44a94a7f6",
+   "html": "<p>2027-01-02 (karel): The Sawbridgeworth parish register records the burial of Robert Semer on 23 August 1637. This is Robert Seymour (SEY-0003), filed in this batch.</p>",
+   "id": "N5841",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): The Sawbridgeworth parish register records the burial of Robert Semer on 23 August 1637. This is Robert Seymour (SEY-0003), filed in this batch.",
+   "type": "Research"
+  },
+  "N5842": {
+   "attached_to": [
+    {
+     "id": "C2642",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915699,
+   "flags": [],
+   "handle": "105c6d500cca3206a98ae6d9d683",
+   "html": "<p>Transcription (as written): Memorand that the xxth Day of August Anno Dni 1637 Robert Seamer of Sabrudsworth in the County of Hertfd Shooemaker beinge sicke in bodye but of good &amp; perfect remembrance Did make &amp; Declare his will nuncupative ... hee willed &amp; bequeathed all his moveable goodes ... vnto Elizabeth his lovinge wife; for the terme of her naturall life shee payinge &amp; Discharging his Debtes &amp; funerall charges And the remaynder of his goods ... after the Decease of his wife hee willed to his sonne Richard Seamer And hee appointed the said Elizabeth his Executor ... in the prnce &amp; hearing of vs Willm Waller &amp; John Waller. (Probated 10 Nov. 1637)</p>",
+   "id": "N5842",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Memorand that the xxth Day of August Anno Dni 1637 Robert Seamer of Sabrudsworth in the County of Hertfd Shooemaker beinge sicke in bodye but of good & perfect remembrance Did make & Declare his will nuncupative ... hee willed & bequeathed all his moveable goodes ... vnto Elizabeth his lovinge wife; for the terme of her naturall life shee payinge & Discharging his Debtes & funerall charges And the remaynder of his goods ... after the Decease of his wife hee willed to his sonne Richard Seamer And hee appointed the said Elizabeth his Executor ... in the prnce & hearing of vs Willm Waller & John Waller. (Probated 10 Nov. 1637)",
+   "type": "Transcript"
+  },
+  "N5843": {
+   "attached_to": [
+    {
+     "id": "C2642",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915699,
+   "flags": [],
+   "handle": "105c6d50112e64371aa8f222d9fc",
+   "html": "<p>2027-01-02 (karel): Robert Seamer of Sawbridgeworth, shoemaker, made a nuncupative will on 20 August 1637, proved 10 November 1637, leaving his goods to his wife Elizabeth for life and then to his son Richard. The will was found in the Consistory Court of London and published in 1989. This is Robert Seymour (SEY-0003), filed in this batch.</p>",
+   "id": "N5843",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): Robert Seamer of Sawbridgeworth, shoemaker, made a nuncupative will on 20 August 1637, proved 10 November 1637, leaving his goods to his wife Elizabeth for life and then to his son Richard. The will was found in the Consistory Court of London and published in 1989. This is Robert Seymour (SEY-0003), filed in this batch.",
+   "type": "Research"
+  },
+  "N5844": {
+   "attached_to": [
+    {
+     "id": "C2642",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798915700,
+   "flags": [],
+   "handle": "105c6d5015196ddf48b58e9b29b0",
+   "html": "<p>Caveat (karel, 2027-01-02): The Register (1917) reported that Robert left no will; the will was later found in another London probate court.</p>",
+   "id": "N5844",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2027-01-02): The Register (1917) reported that Robert left no will; the will was later found in another London probate court.",
+   "type": "Research"
+  },
+  "N5845": {
+   "attached_to": [
+    {
+     "id": "C2643",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915700,
+   "flags": [],
+   "handle": "105c6d502e3661f0a49ce30adf18",
+   "html": "<p>Transcription (as written): 1578 &quot;Elizabeth Waller was baptized ye xijth of December.&quot; [footnote:] Other records prove that this infant was a child of John and Elizabeth (Bayford) Waller.</p>",
+   "id": "N5845",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1578 \"Elizabeth Waller was baptized ye xijth of December.\" [footnote:] Other records prove that this infant was a child of John and Elizabeth (Bayford) Waller.",
+   "type": "Transcript"
+  },
+  "N5846": {
+   "attached_to": [
+    {
+     "id": "C2643",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915700,
+   "flags": [],
+   "handle": "105c6d50311514fda177537b7e51",
+   "html": "<p>2027-01-02 (karel): The Sawbridgeworth parish register records the baptism of Elizabeth Waller on 12 December 1578. This is Elizabeth Waller (SEY-0004), filed in this batch.</p>",
+   "id": "N5846",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): The Sawbridgeworth parish register records the baptism of Elizabeth Waller on 12 December 1578. This is Elizabeth Waller (SEY-0004), filed in this batch.",
+   "type": "Research"
+  },
+  "N5847": {
+   "attached_to": [
+    {
+     "id": "C2643",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798915700,
+   "flags": [],
+   "handle": "105c6d50352b677b1ed767fd9a54",
+   "html": "<p>Caveat (karel, 2027-01-02): The baptism entry names no parents.</p>",
+   "id": "N5847",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2027-01-02): The baptism entry names no parents.",
+   "type": "Research"
+  },
+  "N5848": {
+   "attached_to": [
+    {
+     "id": "C2644",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915701,
+   "flags": [],
+   "handle": "105c6d504dbb36448f8c13ca2a3c",
+   "html": "<p>Transcription (as written): 1605 &quot;John Seymer ye elder was buryed ye xxiijth day of October.&quot;</p>",
+   "id": "N5848",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): 1605 \"John Seymer ye elder was buryed ye xxiijth day of October.\"",
+   "type": "Transcript"
+  },
+  "N5849": {
+   "attached_to": [
+    {
+     "id": "C2644",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915701,
+   "flags": [],
+   "handle": "105c6d50529c77ffd340e7f2723d",
+   "html": "<p>2027-01-02 (karel): The Sawbridgeworth parish register records the burial of John Seymer the elder on 23 October 1605. This is John Seymour (SEY-0005), filed in this batch.</p>",
+   "id": "N5849",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): The Sawbridgeworth parish register records the burial of John Seymer the elder on 23 October 1605. This is John Seymour (SEY-0005), filed in this batch.",
+   "type": "Research"
+  },
+  "N5850": {
+   "attached_to": [
+    {
+     "id": "C2645",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915702,
+   "flags": [],
+   "handle": "105c6d506ab95f2d7a4a0e7a4b98",
+   "html": "<p>Transcription (as written): The Will of John Semare of Sabridgeworth, co. Herts, 7 October 1605. To my son Robert a table. To my daughter Annie my &quot;wafer yernes.&quot; To my sons John and Peter 6d. each. To my daughters Jane and Dorothy a bed each. All residue to my wife [unnamed], who is to be executrix, and my son Robert is to be executor. Witnesses: Thomas Browne, Mathew Thorowgood. Proved 13 November 1605. (Commissary Court of London for Essex and Herts [Somerset House], 1605, no. 126, original will.)</p>",
+   "id": "N5850",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): The Will of John Semare of Sabridgeworth, co. Herts, 7 October 1605. To my son Robert a table. To my daughter Annie my \"wafer yernes.\" To my sons John and Peter 6d. each. To my daughters Jane and Dorothy a bed each. All residue to my wife [unnamed], who is to be executrix, and my son Robert is to be executor. Witnesses: Thomas Browne, Mathew Thorowgood. Proved 13 November 1605. (Commissary Court of London for Essex and Herts [Somerset House], 1605, no. 126, original will.)",
+   "type": "Transcript"
+  },
+  "N5851": {
+   "attached_to": [
+    {
+     "id": "C2645",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915702,
+   "flags": [],
+   "handle": "105c6d506e73108e55f6771e7043",
+   "html": "<p>2027-01-02 (karel): John Semare of Sawbridgeworth made his will on 7 October 1605; it was proved 13 November 1605, with his son Robert as executor. This is John Seymour (SEY-0005), filed in this batch.</p>",
+   "id": "N5851",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): John Semare of Sawbridgeworth made his will on 7 October 1605; it was proved 13 November 1605, with his son Robert as executor. This is John Seymour (SEY-0005), filed in this batch.",
+   "type": "Research"
+  },
+  "N5852": {
+   "attached_to": [
+    {
+     "id": "C2646",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915703,
+   "flags": [],
+   "handle": "105c6d5089727cdc8c869f23f964",
+   "html": "<p>Transcription (as written): It is alsoe my Will that my other three sons, John &amp; Zachary and Richard receive out of this totall estate the sum of forty pounds each of them viz : fourty pounds to John and fourty pounds to Zachary and forty pounds to Richard : duly and faythfully to be payd to them severally at the age of twenty-one years ... To this my last will and testament I have set to my hand this 29th July 1655: The mark of Richard Seamer. In the presence of us, Thomas Handford, Jno Rescoe.&quot; Proved 25 October 1655. ... (Fairfield Probate Records, vol. 1, p. 6.)</p>",
+   "id": "N5852",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): It is alsoe my Will that my other three sons, John & Zachary and Richard receive out of this totall estate the sum of forty pounds each of them viz : fourty pounds to John and fourty pounds to Zachary and forty pounds to Richard : duly and faythfully to be payd to them severally at the age of twenty-one years ... To this my last will and testament I have set to my hand this 29th July 1655: The mark of Richard Seamer. In the presence of us, Thomas Handford, Jno Rescoe.\" Proved 25 October 1655. ... (Fairfield Probate Records, vol. 1, p. 6.)",
+   "type": "Transcript"
+  },
+  "N5853": {
+   "attached_to": [
+    {
+     "id": "C2646",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915703,
+   "flags": [],
+   "handle": "105c6d508e4a4b785015ae1c86b3",
+   "html": "<p>2027-01-02 (karel): Richard Seamer of Norwalk made his will on 29 July 1655; it was proved 25 October 1655. It names his wife Mercy and his sons Thomas, John, Zachary and Richard. This is Richard Seymour (SEY-0001), filed in this batch.</p>",
+   "id": "N5853",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): Richard Seamer of Norwalk made his will on 29 July 1655; it was proved 25 October 1655. It names his wife Mercy and his sons Thomas, John, Zachary and Richard. This is Richard Seymour (SEY-0001), filed in this batch.",
+   "type": "Research"
+  },
+  "N5854": {
+   "attached_to": [
+    {
+     "id": "C2647",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915703,
+   "flags": [],
+   "handle": "105c6d50a7fc5b8b8ca9da15a0ef",
+   "html": "<p>Transcription (as written): The nuncupative Will of Roger Ruscoe of Sabridgeworth, co. Herts, laborer, made 16 May 1618, gave all his goods to his wife Sarah. ... The next day (on which he died) he gave said goods, after his wife&#x27;s death, to his son John, except 20s. each to his daughters Mercy and Katherine. ... Administration was granted 26 June 1618 to relict Sarah. (Commissary Court of London for Essex and Herts [Somerset House], 1618, original will.)</p>",
+   "id": "N5854",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): The nuncupative Will of Roger Ruscoe of Sabridgeworth, co. Herts, laborer, made 16 May 1618, gave all his goods to his wife Sarah. ... The next day (on which he died) he gave said goods, after his wife's death, to his son John, except 20s. each to his daughters Mercy and Katherine. ... Administration was granted 26 June 1618 to relict Sarah. (Commissary Court of London for Essex and Herts [Somerset House], 1618, original will.)",
+   "type": "Transcript"
+  },
+  "N5855": {
+   "attached_to": [
+    {
+     "id": "C2647",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915703,
+   "flags": [],
+   "handle": "105c6d50abf75504368af001f286",
+   "html": "<p>2027-01-02 (karel): Roger Ruscoe of Sawbridgeworth made a nuncupative will on 16 May 1618 naming his wife Sarah and his children John, Mercy and Katherine. This is Roger Ruscoe (SEY-0007), filed in this batch.</p>",
+   "id": "N5855",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): Roger Ruscoe of Sawbridgeworth made a nuncupative will on 16 May 1618 naming his wife Sarah and his children John, Mercy and Katherine. This is Roger Ruscoe (SEY-0007), filed in this batch.",
+   "type": "Research"
+  },
+  "N5856": {
+   "attached_to": [
+    {
+     "id": "C2648",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915756,
+   "flags": [],
+   "handle": "105c6d58b2c32ee14947c76abd2d",
+   "html": "<p>Transcription (as written): It is alsoe my Will that my other three sons, John &amp; Zachary and Richard receive out of this totall estate the sum of forty pounds each of them ... at the age of twenty-one years ... (Fairfield Probate Records, vol. 1, p. 6.) ... On 30 Oct. 1668 John Semer, Zackery Semer, and Richard Semer acknowledged the receipt from Mr. John Steele, deceased, of six score pounds sterling, or forty pounds each, in full account of the legacies due them by the last will of their father Richard Semer, deceased ... (Fairfield Probate Records, vol. 2, p. 33.) || iv. John, b., probably in New England, abt. 1639; d. at Hartford, Conn., in 1713; m. abt. 1665 Mary Watson, dau. of John and Margaret of Hartford. ... His will, dated 10 Dec. 1712, was proved 3 Aug. 1713. Children, b. at Hartford: 1. John, b. 12 June 1666</p>",
+   "id": "N5856",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): It is alsoe my Will that my other three sons, John & Zachary and Richard receive out of this totall estate the sum of forty pounds each of them ... at the age of twenty-one years ... (Fairfield Probate Records, vol. 1, p. 6.) ... On 30 Oct. 1668 John Semer, Zackery Semer, and Richard Semer acknowledged the receipt from Mr. John Steele, deceased, of six score pounds sterling, or forty pounds each, in full account of the legacies due them by the last will of their father Richard Semer, deceased ... (Fairfield Probate Records, vol. 2, p. 33.) || iv. John, b., probably in New England, abt. 1639; d. at Hartford, Conn., in 1713; m. abt. 1665 Mary Watson, dau. of John and Margaret of Hartford. ... His will, dated 10 Dec. 1712, was proved 3 Aug. 1713. Children, b. at Hartford: 1. John, b. 12 June 1666",
+   "type": "Transcript"
+  },
+  "N5857": {
+   "attached_to": [
+    {
+     "id": "C2648",
+     "type": "citation"
+    }
+   ],
+   "change": 1798915756,
+   "flags": [],
+   "handle": "105c6d58b55868cea6fedbb71163",
+   "html": "<p>2027-01-02 (karel): Richard Seymour&#x27;s will, dated 29 July 1655 at Norwalk and proved 25 October 1655, names his wife Mercy and his sons Thomas, John, Zachary and Richard, the last three then under age. On 30 October 1668 John, Zachary and Richard acknowledged receipt of their legacies. John settled at Hartford, where he and his wife Mary owned the covenant at the Second Church in 1670; his will, dated 10 December 1712 and proved 3 August 1713, names his wife Mary and his son John. This is John Seymour (I0639), father of John Seymour born 12 June 1666 (I0136). The family I0639 heads has no mother, and Mary Watson is not filed. This makes a new family of Richard and Mercy (both filed in this batch) with I0639 as their son. It gives a man on Chris&#x27;s line new parents.</p>",
+   "id": "N5857",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): Richard Seymour's will, dated 29 July 1655 at Norwalk and proved 25 October 1655, names his wife Mercy and his sons Thomas, John, Zachary and Richard, the last three then under age. On 30 October 1668 John, Zachary and Richard acknowledged receipt of their legacies. John settled at Hartford, where he and his wife Mary owned the covenant at the Second Church in 1670; his will, dated 10 December 1712 and proved 3 August 1713, names his wife Mary and his son John. This is John Seymour (I0639), father of John Seymour born 12 June 1666 (I0136). The family I0639 heads has no mother, and Mary Watson is not filed. This makes a new family of Richard and Mercy (both filed in this batch) with I0639 as their son. It gives a man on Chris's line new parents.",
+   "type": "Research"
+  },
+  "N5858": {
+   "attached_to": [
+    {
+     "id": "C2648",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798915756,
+   "flags": [],
+   "handle": "105c6d58b8531f26a94769c67b9f",
+   "html": "<p>Caveat (karel, 2027-01-02): Richard&#x27;s will names his son John but gives no age or birth date. The identification with John Seymour of Hartford rests on the 1668 receipt and on John&#x27;s later life at Hartford.</p>",
+   "id": "N5858",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2027-01-02): Richard's will names his son John but gives no age or birth date. The identification with John Seymour of Hartford rests on the 1668 receipt and on John's later life at Hartford.",
+   "type": "Research"
   }
  },
  "people": {
@@ -346872,7 +350159,7 @@
     "type": "Birth",
     "year": 1642
    },
-   "change": 1798861065,
+   "change": 1798915757,
    "citations": [
     "C2570"
    ],
@@ -346925,7 +350212,9 @@
     "type": "Birth Name"
    },
    "notes": [],
-   "parents": [],
+   "parents": [
+    "F0281"
+   ],
    "provenance": [
     "agent-karel",
     "agent-proposed"
@@ -347633,6 +350922,747 @@
    "urls": [],
    "xref": {
     "local": "WOOD94-019"
+   }
+  },
+  "I0650": {
+   "alt_names": [],
+   "attributes": [],
+   "change": 1798915702,
+   "citations": [
+    "C2625"
+   ],
+   "death": {
+    "date": {
+     "day": 23,
+     "iso": "1605-10-23",
+     "modifier": null,
+     "month": 10,
+     "quality": null,
+     "sort": 2307570,
+     "text": "23 October 1605",
+     "year": 1605
+    },
+    "event": "E1957",
+    "place": "P0403",
+    "type": "Death",
+    "year": 1605
+   },
+   "events": [
+    {
+     "ref": "E1957",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1970",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1971",
+     "role": "Primary"
+    }
+   ],
+   "families": [
+    "F0277"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "M",
+   "handle": "105c6d4dac5e33f1fa00058082b",
+   "id": "I0650",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "John Seymour",
+    "first": "John",
+    "nick": "",
+    "prefix": "",
+    "sort": "Seymour, John",
+    "suffix": "",
+    "surname": "Seymour",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "local": "SEY-0005"
+   }
+  },
+  "I0651": {
+   "alt_names": [
+    {
+     "call": "",
+     "date": null,
+     "display": "Dyzory Seymour",
+     "first": "Dyzory",
+     "nick": "",
+     "prefix": "",
+     "sort": "Seymour, Dyzory",
+     "suffix": "",
+     "surname": "Seymour",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
+   "attributes": [],
+   "change": 1798915685,
+   "citations": [
+    "C2626"
+   ],
+   "events": [],
+   "families": [
+    "F0277"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "F",
+   "handle": "105c6d4dc62a5b634b17b109c114",
+   "id": "I0651",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Dyzory Porter",
+    "first": "Dyzory",
+    "nick": "",
+    "prefix": "",
+    "sort": "Porter, Dyzory",
+    "suffix": "",
+    "surname": "Porter",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "local": "SEY-0006"
+   }
+  },
+  "I0652": {
+   "alt_names": [],
+   "attributes": [],
+   "change": 1798915704,
+   "citations": [
+    "C2627"
+   ],
+   "death": {
+    "date": {
+     "day": 17,
+     "iso": "1618-05-17",
+     "modifier": null,
+     "month": 5,
+     "quality": null,
+     "sort": 2312159,
+     "text": "17 May 1618",
+     "year": 1618
+    },
+    "event": "E1958",
+    "place": "P0403",
+    "type": "Death",
+    "year": 1618
+   },
+   "events": [
+    {
+     "ref": "E1958",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1973",
+     "role": "Primary"
+    }
+   ],
+   "families": [
+    "F0278"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "M",
+   "handle": "105c6d4df30d393f981f8355ea17",
+   "id": "I0652",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Roger Ruscoe",
+    "first": "Roger",
+    "nick": "",
+    "prefix": "",
+    "sort": "Ruscoe, Roger",
+    "suffix": "",
+    "surname": "Ruscoe",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "local": "SEY-0007"
+   }
+  },
+  "I0653": {
+   "alt_names": [],
+   "attributes": [],
+   "change": 1798915687,
+   "citations": [
+    "C2628"
+   ],
+   "events": [],
+   "families": [
+    "F0278"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "F",
+   "handle": "105c6d4e0c0ccbc3135e3764607",
+   "id": "I0653",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Sarah",
+    "first": "Sarah",
+    "nick": "",
+    "prefix": "",
+    "sort": "Sarah",
+    "suffix": "",
+    "surname": "",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "local": "SEY-0008"
+   }
+  },
+  "I0654": {
+   "alt_names": [],
+   "attributes": [],
+   "change": 1798915688,
+   "citations": [
+    "C2629"
+   ],
+   "death": {
+    "date": {
+     "day": 17,
+     "iso": "1593-04-17",
+     "modifier": null,
+     "month": 4,
+     "quality": null,
+     "sort": 2302998,
+     "text": "17 April 1593",
+     "year": 1593
+    },
+    "event": "E1959",
+    "place": "P0403",
+    "type": "Death",
+    "year": 1593
+   },
+   "events": [
+    {
+     "ref": "E1959",
+     "role": "Primary"
+    }
+   ],
+   "families": [
+    "F0279"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "M",
+   "handle": "105c6d4e3a8550d1b2cc875b7a57",
+   "id": "I0654",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "John Waller",
+    "first": "John",
+    "nick": "",
+    "prefix": "",
+    "sort": "Waller, John",
+    "suffix": "",
+    "surname": "Waller",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "local": "SEY-0009"
+   }
+  },
+  "I0655": {
+   "alt_names": [
+    {
+     "call": "",
+     "date": null,
+     "display": "Elizabeth Waller",
+     "first": "Elizabeth",
+     "nick": "",
+     "prefix": "",
+     "sort": "Waller, Elizabeth",
+     "suffix": "",
+     "surname": "Waller",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
+   "attributes": [],
+   "change": 1798915688,
+   "citations": [
+    "C2630"
+   ],
+   "events": [],
+   "families": [
+    "F0279"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "F",
+   "handle": "105c6d4e50ab66a3bfb7b49163fd",
+   "id": "I0655",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Elizabeth Bayford",
+    "first": "Elizabeth",
+    "nick": "",
+    "prefix": "",
+    "sort": "Bayford, Elizabeth",
+    "suffix": "",
+    "surname": "Bayford",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "local": "SEY-0010"
+   }
+  },
+  "I0656": {
+   "alt_names": [
+    {
+     "call": "",
+     "date": null,
+     "display": "Mercy Seymour",
+     "first": "Mercy",
+     "nick": "",
+     "prefix": "",
+     "sort": "Seymour, Mercy",
+     "suffix": "",
+     "surname": "Seymour",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
+   "attributes": [],
+   "change": 1798915693,
+   "citations": [
+    "C2631"
+   ],
+   "death": {
+    "date": {
+     "day": 4,
+     "iso": "1668-07-04",
+     "modifier": "after",
+     "month": 7,
+     "quality": null,
+     "sort": 2330470,
+     "text": "after 4 July 1668",
+     "year": 1668
+    },
+    "event": "E1960",
+    "place": "P0404",
+    "type": "Death",
+    "year": 1668
+   },
+   "events": [
+    {
+     "ref": "E1960",
+     "role": "Primary"
+    }
+   ],
+   "families": [
+    "F0281"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "F",
+   "handle": "105c6d4e8908eafad903bc58aa4",
+   "id": "I0656",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Mercy Ruscoe",
+    "first": "Mercy",
+    "nick": "",
+    "prefix": "",
+    "sort": "Ruscoe, Mercy",
+    "suffix": "",
+    "surname": "Ruscoe",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [
+    "F0278"
+   ],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "local": "SEY-0002"
+   }
+  },
+  "I0657": {
+   "alt_names": [],
+   "attributes": [],
+   "birth": {
+    "date": {
+     "day": 30,
+     "iso": "1573-11-30",
+     "modifier": null,
+     "month": 11,
+     "quality": null,
+     "sort": 2295920,
+     "text": "30 November 1573",
+     "year": 1573
+    },
+    "event": "E1966",
+    "place": "P0403",
+    "type": "Baptism",
+    "year": 1573
+   },
+   "change": 1798915700,
+   "citations": [
+    "C2632"
+   ],
+   "death": {
+    "date": {
+     "day": 23,
+     "iso": "1637-08-23",
+     "modifier": null,
+     "month": 8,
+     "quality": null,
+     "sort": 2319197,
+     "text": "23 August 1637",
+     "year": 1637
+    },
+    "event": "E1967",
+    "place": "P0403",
+    "type": "Burial",
+    "year": 1637
+   },
+   "events": [
+    {
+     "ref": "E1966",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1967",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1968",
+     "role": "Primary"
+    }
+   ],
+   "families": [
+    "F0280"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "M",
+   "handle": "105c6d4ea8fc3bd8cdc9bd54bb40",
+   "id": "I0657",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Robert Seymour",
+    "first": "Robert",
+    "nick": "",
+    "prefix": "",
+    "sort": "Seymour, Robert",
+    "suffix": "",
+    "surname": "Seymour",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [
+    "F0277"
+   ],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "local": "SEY-0003"
+   }
+  },
+  "I0658": {
+   "alt_names": [
+    {
+     "call": "",
+     "date": null,
+     "display": "Elizabeth Seymour",
+     "first": "Elizabeth",
+     "nick": "",
+     "prefix": "",
+     "sort": "Seymour, Elizabeth",
+     "suffix": "",
+     "surname": "Seymour",
+     "title": "",
+     "type": "Married Name"
+    }
+   ],
+   "attributes": [],
+   "birth": {
+    "date": {
+     "day": 12,
+     "iso": "1578-12-12",
+     "modifier": null,
+     "month": 12,
+     "quality": null,
+     "sort": 2297758,
+     "text": "12 December 1578",
+     "year": 1578
+    },
+    "event": "E1969",
+    "place": "P0403",
+    "type": "Baptism",
+    "year": 1578
+   },
+   "change": 1798915701,
+   "citations": [
+    "C2633"
+   ],
+   "events": [
+    {
+     "ref": "E1969",
+     "role": "Primary"
+    }
+   ],
+   "families": [
+    "F0280"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "F",
+   "handle": "105c6d4eccce19c5020684731ac2",
+   "id": "I0658",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Elizabeth Waller",
+    "first": "Elizabeth",
+    "nick": "",
+    "prefix": "",
+    "sort": "Waller, Elizabeth",
+    "suffix": "",
+    "surname": "Waller",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [
+    "F0279"
+   ],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "local": "SEY-0004"
+   }
+  },
+  "I0659": {
+   "alt_names": [],
+   "attributes": [],
+   "birth": {
+    "date": {
+     "day": 27,
+     "iso": "1604-01-27",
+     "modifier": null,
+     "month": 1,
+     "quality": null,
+     "sort": 2306935,
+     "text": "27 January 1604",
+     "year": 1604
+    },
+    "event": "E1965",
+    "place": "P0403",
+    "type": "Baptism",
+    "year": 1604
+   },
+   "change": 1798915703,
+   "citations": [
+    "C2634"
+   ],
+   "death": {
+    "date": {
+     "day": null,
+     "iso": "1655",
+     "modifier": null,
+     "month": null,
+     "quality": null,
+     "sort": 2325537,
+     "text": "1655",
+     "year": 1655
+    },
+    "event": "E1961",
+    "place": "P0405",
+    "type": "Death",
+    "year": 1655
+   },
+   "events": [
+    {
+     "ref": "E1961",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1965",
+     "role": "Primary"
+    },
+    {
+     "ref": "E1972",
+     "role": "Primary"
+    }
+   ],
+   "families": [
+    "F0281"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "gender": "M",
+   "handle": "105c6d4f10ee7ded1b2b778661b7",
+   "id": "I0659",
+   "media": [],
+   "name": {
+    "call": "",
+    "display": "Richard Seymour",
+    "first": "Richard",
+    "nick": "",
+    "prefix": "",
+    "sort": "Seymour, Richard",
+    "suffix": "",
+    "surname": "Seymour",
+    "title": "",
+    "type": "Birth Name"
+   },
+   "notes": [],
+   "parents": [
+    "F0280"
+   ],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "status": "full",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "urls": [],
+   "xref": {
+    "local": "SEY-0001"
    }
   }
  },
@@ -358124,6 +362154,102 @@
    ],
    "type": "Unknown",
    "urls": []
+  },
+  "P0403": {
+   "alt_names": [],
+   "citations": [],
+   "code": "",
+   "display": "Sawbridgeworth, Hertfordshire, England",
+   "enclosed_by": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4d9f4427bad1a6ef653be6",
+   "hierarchy": [
+    "P0403"
+   ],
+   "id": "P0403",
+   "lat": null,
+   "long": null,
+   "media": [],
+   "name": "Sawbridgeworth, Hertfordshire, England",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed",
+    "needs-place"
+   ],
+   "type": "Unknown",
+   "urls": []
+  },
+  "P0404": {
+   "alt_names": [],
+   "citations": [],
+   "code": "",
+   "display": "Farmington, Hartford, Connecticut",
+   "enclosed_by": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4e794b5e56099ca2200f7e",
+   "hierarchy": [
+    "P0404"
+   ],
+   "id": "P0404",
+   "lat": null,
+   "long": null,
+   "media": [],
+   "name": "Farmington, Hartford, Connecticut",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed",
+    "needs-place"
+   ],
+   "type": "Unknown",
+   "urls": []
+  },
+  "P0405": {
+   "alt_names": [],
+   "citations": [],
+   "code": "",
+   "display": "Norwalk, Fairfield, Connecticut",
+   "enclosed_by": [],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4f018b43898a3d87536768",
+   "hierarchy": [
+    "P0405"
+   ],
+   "id": "P0405",
+   "lat": null,
+   "long": null,
+   "media": [],
+   "name": "Norwalk, Fairfield, Connecticut",
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed",
+    "needs-place"
+   ],
+   "type": "Unknown",
+   "urls": []
   }
  },
  "repositories": {
@@ -358811,6 +362937,22 @@
    "handle": "105c3f98fdc36b8aadefc417a5f2",
    "id": "R0085",
    "name": "Konecny family papers (binder scanned by Chris Konecny, January 2027)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0086": {
+   "handle": "105c6d4d89802847603516cc1d1c",
+   "id": "R0086",
+   "name": "Internet Archive, New England Historical and Genealogical Register, vol. 71 (1917)",
+   "notes": [],
+   "type": "Archive",
+   "urls": []
+  },
+  "R0087": {
+   "handle": "105c6d5000e55e0a0b7dc4f6833d",
+   "id": "R0087",
+   "name": "American Seymour Genealogy (s560.com), transcription of S. Allyn Peck, Connecticut Nutmegger, vol. 22 (1989)",
    "notes": [],
    "type": "Archive",
    "urls": []
@@ -375824,6 +379966,94 @@
     "agent-proposed"
    ],
    "title": "All Saints' Church (Brooklyn, New York), certificate of Holy Baptism, certified copy"
+  },
+  "S0506": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C2625",
+    "C2626",
+    "C2627",
+    "C2628",
+    "C2629",
+    "C2630",
+    "C2631",
+    "C2632",
+    "C2633",
+    "C2634",
+    "C2635",
+    "C2636",
+    "C2637",
+    "C2638",
+    "C2639",
+    "C2640",
+    "C2641",
+    "C2643",
+    "C2644",
+    "C2645",
+    "C2646",
+    "C2647",
+    "C2648"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d4d8d664c1ba37a3b23a756",
+   "id": "S0506",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0086"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "New England Historical and Genealogical Register"
+  },
+  "S0507": {
+   "abbrev": "",
+   "attributes": {},
+   "author": "",
+   "citations": [
+    "C2642"
+   ],
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6d5005b4127c685c117c625d",
+   "id": "S0507",
+   "media": [],
+   "notes": [],
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "pubinfo": "",
+   "repositories": [
+    {
+     "call_number": "",
+     "media_type": "Electronic",
+     "ref": "R0087"
+    }
+   ],
+   "review": "unreviewed",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "title": "A History of the Seymour Family, by George Dudley Seymour and Donald Lines Jacobus (New Haven, 1939)"
   }
  }
 }
