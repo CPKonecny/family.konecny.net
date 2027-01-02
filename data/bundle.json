@@ -99345,6 +99345,104 @@
    ],
    "tier": "compiled",
    "url": "https://archive.org/details/newenglandhistor71wate"
+  },
+  "C2649": {
+   "ancestry_record_id": "",
+   "change": 1798919958,
+   "cited_by": [
+    {
+     "id": "E1453",
+     "type": "event"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": null,
+    "iso": "1994-07",
+    "modifier": null,
+    "month": 7,
+    "quality": null,
+    "sort": 2449535,
+    "text": "July 1994",
+    "year": 1994
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6fd9ef8952fdee464f284678",
+   "id": "C2649",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5859",
+    "N5860",
+    "N5861"
+   ],
+   "page": "page 'Decendants of Mae Chill and Norman B. Wood, compiled in 1993 by Katherine Wood Taylor'",
+   "proposal_file": "2027-01-02_1994-15_taylor-katherine_marriage-1950-08-26_family-refile.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0504",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
+  },
+  "C2650": {
+   "ancestry_record_id": "",
+   "change": 1798919960,
+   "cited_by": [
+    {
+     "id": "E1452",
+     "type": "event"
+    }
+   ],
+   "confidence": 2,
+   "date": {
+    "day": null,
+    "iso": "1994-07",
+    "modifier": null,
+    "month": 7,
+    "quality": null,
+    "sort": 2449535,
+    "text": "July 1994",
+    "year": 1994
+   },
+   "evidence": "direct",
+   "flags": [
+    "agent-proposed"
+   ],
+   "handle": "105c6fda178cbfff6005e9b944a",
+   "id": "C2650",
+   "information": "secondary",
+   "media": [],
+   "notes": [
+    "N5863",
+    "N5864",
+    "N5865"
+   ],
+   "page": "page 'Decendants of Mae Chill and Norman B. Wood, compiled in 1993 by Katherine Wood Taylor'",
+   "proposal_file": "2027-01-02_1994-16_wood-franklin-1921_marriage-1946-06-08_family-refile.json",
+   "provenance": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "review": "unreviewed",
+   "source": "S0504",
+   "source_type": "derivative",
+   "tags": [
+    "agent-karel",
+    "agent-proposed"
+   ],
+   "tier": "compiled",
+   "url": ""
   }
  },
  "events": {
@@ -145879,18 +145977,19 @@
   },
   "E1452": {
    "attributes": [],
-   "change": 1797914360,
+   "change": 1798919960,
    "citations": [
-    "C1605"
+    "C1605",
+    "C2650"
    ],
    "date": {
-    "day": null,
-    "iso": "1946",
+    "day": 8,
+    "iso": "1946-06-08",
     "modifier": null,
-    "month": null,
+    "month": 6,
     "quality": null,
-    "sort": 2431822,
-    "text": "1946",
+    "sort": 2431980,
+    "text": "8 June 1946",
     "year": 1946
    },
    "description": "",
@@ -145900,15 +145999,20 @@
      "role": "Family"
     }
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54cade66813d0e86295e3c",
    "id": "E1452",
    "media": [],
-   "notes": [],
+   "notes": [
+    "N5866"
+   ],
    "participants": [],
    "place": null,
    "provenance": [
     "agent-karel",
+    "agent-proposed",
     "agent-validator",
     "import-ancestry-2026-10-25"
    ],
@@ -145917,25 +146021,27 @@
     "import-ancestry-2026-10-25",
     "agent-karel",
     "ai-validated",
-    "agent-validator"
+    "agent-validator",
+    "agent-proposed"
    ],
    "type": "Marriage"
   },
   "E1453": {
    "attributes": [],
-   "change": 1797914954,
+   "change": 1798919959,
    "citations": [
     "C1652",
-    "C1695"
+    "C1695",
+    "C2649"
    ],
    "date": {
-    "day": null,
-    "iso": "1950",
+    "day": 26,
+    "iso": "1950-08-26",
     "modifier": null,
-    "month": null,
+    "month": 8,
     "quality": null,
-    "sort": 2433283,
-    "text": "1950",
+    "sort": 2433520,
+    "text": "26 August 1950",
     "year": 1950
    },
    "description": "",
@@ -145945,15 +146051,20 @@
      "role": "Family"
     }
    ],
-   "flags": [],
+   "flags": [
+    "agent-proposed"
+   ],
    "handle": "104ebd54cae53fff49fa1175a2f9",
    "id": "E1453",
    "media": [],
-   "notes": [],
+   "notes": [
+    "N5862"
+   ],
    "participants": [],
    "place": null,
    "provenance": [
     "agent-karel",
+    "agent-proposed",
     "agent-validator",
     "import-ancestry-2026-10-25"
    ],
@@ -145962,7 +146073,8 @@
     "import-ancestry-2026-10-25",
     "agent-karel",
     "agent-validator",
-    "ai-validated"
+    "ai-validated",
+    "agent-proposed"
    ],
    "type": "Marriage"
   },
@@ -164704,13 +164816,13 @@
    "id": "F0029",
    "marriage": {
     "date": {
-     "day": null,
-     "iso": "1946",
+     "day": 8,
+     "iso": "1946-06-08",
      "modifier": null,
-     "month": null,
+     "month": 6,
      "quality": null,
-     "sort": 2431822,
-     "text": "1946",
+     "sort": 2431980,
+     "text": "8 June 1946",
      "year": 1946
     },
     "event": "E1452",
@@ -164811,13 +164923,13 @@
    "id": "F0031",
    "marriage": {
     "date": {
-     "day": null,
-     "iso": "1950",
+     "day": 26,
+     "iso": "1950-08-26",
      "modifier": null,
-     "month": null,
+     "month": 8,
      "quality": null,
-     "sort": 2433283,
-     "text": "1950",
+     "sort": 2433520,
+     "text": "26 August 1950",
      "year": 1950
     },
     "event": "E1453",
@@ -207634,11 +207746,11 @@
    "very high"
   ],
   "counts": {
-   "citations": 2402,
+   "citations": 2404,
    "events": 1730,
    "families": 273,
    "media": 1024,
-   "notes": 4810,
+   "notes": 4818,
    "people": 645,
    "places": 377,
    "repositories": 88,
@@ -207648,7 +207760,7 @@
    "full": 449,
    "living": 196
   },
-  "generated": "2027-01-02T18:54:35+00:00",
+  "generated": "2027-01-02T20:05:01+00:00",
   "generator": "gramps_export.py 0.6.0",
   "gramps_version": "6.0.8",
   "gramps_webapi_version": "3.17.0",
@@ -304764,6 +304876,160 @@
    "tags": [],
    "text": "Caveat (karel, 2027-01-02): Richard's will names his son John but gives no age or birth date. The identification with John Seymour of Hartford rests on the 1668 receipt and on John's later life at Hartford.",
    "type": "Research"
+  },
+  "N5859": {
+   "attached_to": [
+    {
+     "id": "C2649",
+     "type": "citation"
+    }
+   ],
+   "change": 1798919958,
+   "flags": [],
+   "handle": "105c6fd9e3e82f3eceea9161c076",
+   "html": "<p>Transcription (as written): Katherine Wood Taylor b February 18, 1927 in Madison, Wisconsin, m August 26, 1950 to John Fox Taylor, b April 13, 1926 in Chicago, Illinois.</p>",
+   "id": "N5859",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Katherine Wood Taylor b February 18, 1927 in Madison, Wisconsin, m August 26, 1950 to John Fox Taylor, b April 13, 1926 in Chicago, Illinois.",
+   "type": "Transcript"
+  },
+  "N5860": {
+   "attached_to": [
+    {
+     "id": "C2649",
+     "type": "citation"
+    }
+   ],
+   "change": 1798919958,
+   "flags": [],
+   "handle": "105c6fd9e77f3158f2c544e066b4",
+   "html": "<p>2027-01-02 (karel): The 1993 descendants list gives the marriage of Katherine Wood and John Fox Taylor as 26 August 1950. The tree has the year 1950 only; this adds the day and month. Contemporary newspapers, the Two Rivers Reporter of 26 August 1950 and The Stoughton Courier of 28 August 1950, support the same date.</p>",
+   "id": "N5860",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): The 1993 descendants list gives the marriage of Katherine Wood and John Fox Taylor as 26 August 1950. The tree has the year 1950 only; this adds the day and month. Contemporary newspapers, the Two Rivers Reporter of 26 August 1950 and The Stoughton Courier of 28 August 1950, support the same date.",
+   "type": "Research"
+  },
+  "N5861": {
+   "attached_to": [
+    {
+     "id": "C2649",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798919958,
+   "flags": [],
+   "handle": "105c6fd9ebd9370046df7c1fe21b",
+   "html": "<p>Caveat (karel, 2027-01-02): Family-supplied: a family-compiled typescript of 1994, much of it copied from George S. Wood&#x27;s 1962 Wood genealogy. Not yet checked against original records.</p>",
+   "id": "N5861",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2027-01-02): Family-supplied: a family-compiled typescript of 1994, much of it copied from George S. Wood's 1962 Wood genealogy. Not yet checked against original records.",
+   "type": "Research"
+  },
+  "N5862": {
+   "attached_to": [
+    {
+     "id": "E1453",
+     "type": "event"
+    }
+   ],
+   "change": 1798919959,
+   "flags": [],
+   "handle": "105c6fd9f60e2255d487f09bbb53",
+   "html": "<p>2027-01-02 (karel): this Marriage record was corrected (2027-01-02_1994-15_taylor-katherine_marriage-1950-08-26_family-refile.json). Before, it said: date 1950. The 1993 descendants list gives the marriage of Katherine Wood and John Fox Taylor as 26 August 1950. The tree has the year 1950 only; this adds the day and month. Contemporary newspapers, the Two Rivers Reporter of 26 August 1950 and The Stoughton Courier of 28 August 1950, support the same date.</p>",
+   "id": "N5862",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): this Marriage record was corrected (2027-01-02_1994-15_taylor-katherine_marriage-1950-08-26_family-refile.json). Before, it said: date 1950. The 1993 descendants list gives the marriage of Katherine Wood and John Fox Taylor as 26 August 1950. The tree has the year 1950 only; this adds the day and month. Contemporary newspapers, the Two Rivers Reporter of 26 August 1950 and The Stoughton Courier of 28 August 1950, support the same date.",
+   "type": "Research"
+  },
+  "N5863": {
+   "attached_to": [
+    {
+     "id": "C2650",
+     "type": "citation"
+    }
+   ],
+   "change": 1798919959,
+   "flags": [],
+   "handle": "105c6fda0cec32bdd34241f2beaa",
+   "html": "<p>Transcription (as written): Franklin b January 10, 1921, Rockford, Ill. m Beatrice Elizabeth Wentura of Newark, N.J. on June 8, 1946.</p>",
+   "id": "N5863",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Transcription (as written): Franklin b January 10, 1921, Rockford, Ill. m Beatrice Elizabeth Wentura of Newark, N.J. on June 8, 1946.",
+   "type": "Transcript"
+  },
+  "N5864": {
+   "attached_to": [
+    {
+     "id": "C2650",
+     "type": "citation"
+    }
+   ],
+   "change": 1798919959,
+   "flags": [],
+   "handle": "105c6fda10aa7321093eb685a2f1",
+   "html": "<p>2027-01-02 (karel): The 1993 descendants list gives the marriage of Franklin Wood and Beatrice Elizabeth Wentura of Newark, New Jersey as 8 June 1946. The Two Rivers Reporter of 11 June 1946, already cited on this marriage, reports the ceremony on the afternoon of June 8; 11 June 1946 is the date the newspaper was published. The tree has the year 1946 only; this adds the day and month.</p>",
+   "id": "N5864",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): The 1993 descendants list gives the marriage of Franklin Wood and Beatrice Elizabeth Wentura of Newark, New Jersey as 8 June 1946. The Two Rivers Reporter of 11 June 1946, already cited on this marriage, reports the ceremony on the afternoon of June 8; 11 June 1946 is the date the newspaper was published. The tree has the year 1946 only; this adds the day and month.",
+   "type": "Research"
+  },
+  "N5865": {
+   "attached_to": [
+    {
+     "id": "C2650",
+     "type": "citation"
+    }
+   ],
+   "caveat": true,
+   "change": 1798919959,
+   "flags": [],
+   "handle": "105c6fda14c45b8723019fd9afc1",
+   "html": "<p>Caveat (karel, 2027-01-02): Family-supplied: a family-compiled typescript of 1994, much of it copied from George S. Wood&#x27;s 1962 Wood genealogy. Not yet checked against original records.</p>",
+   "id": "N5865",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "Caveat (karel, 2027-01-02): Family-supplied: a family-compiled typescript of 1994, much of it copied from George S. Wood's 1962 Wood genealogy. Not yet checked against original records.",
+   "type": "Research"
+  },
+  "N5866": {
+   "attached_to": [
+    {
+     "id": "E1452",
+     "type": "event"
+    }
+   ],
+   "change": 1798919960,
+   "flags": [],
+   "handle": "105c6fda1ead2e351c6613ec0a79",
+   "html": "<p>2027-01-02 (karel): this Marriage record was corrected (2027-01-02_1994-16_wood-franklin-1921_marriage-1946-06-08_family-refile.json). Before, it said: date 1946. The 1993 descendants list gives the marriage of Franklin Wood and Beatrice Elizabeth Wentura of Newark, New Jersey as 8 June 1946. The Two Rivers Reporter of 11 June 1946, already cited on this marriage, reports the ceremony on the afternoon of June 8; 11 June 1946 is the date the newspaper was published. The tree has the year 1946 only; this adds the day and month.</p>",
+   "id": "N5866",
+   "preformatted": false,
+   "provenance": [],
+   "review": "unreviewed",
+   "tags": [],
+   "text": "2027-01-02 (karel): this Marriage record was corrected (2027-01-02_1994-16_wood-franklin-1921_marriage-1946-06-08_family-refile.json). Before, it said: date 1946. The 1993 descendants list gives the marriage of Franklin Wood and Beatrice Elizabeth Wentura of Newark, New Jersey as 8 June 1946. The Two Rivers Reporter of 11 June 1946, already cited on this marriage, reports the ceremony on the afternoon of June 8; 11 June 1946 is the date the newspaper was published. The tree has the year 1946 only; this adds the day and month.",
+   "type": "Research"
   }
  },
  "people": {
@@ -379906,7 +380172,9 @@
     "C2621",
     "C2622",
     "C2623",
-    "C2624"
+    "C2624",
+    "C2649",
+    "C2650"
    ],
    "flags": [
     "agent-proposed"
